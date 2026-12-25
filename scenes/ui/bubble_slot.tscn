@@ -2,20 +2,20 @@
 
 [ext_resource type="Script" path="res://scripts/ui/bubble_slot.gd" id="script"]
 [ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_empty.png" id="empty"]
-[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_33.png" id="bubble_33"]
-[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_35.png" id="bubble_35"]
-[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_37.png" id="bubble_37"]
-[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_39.png" id="bubble_39"]
-[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_41.png" id="bubble_41"]
-[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_43.png" id="bubble_43"]
-[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_45.png" id="bubble_45"]
-[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_47.png" id="bubble_47"]
-[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_49.png" id="bubble_49"]
-[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_51.png" id="bubble_51"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_1.png" id="bubble_1"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_2.png" id="bubble_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_3.png" id="bubble_3"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_4.png" id="bubble_4"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_5.png" id="bubble_5"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_6.png" id="bubble_6"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_7.png" id="bubble_7"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_8.png" id="bubble_8"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_9.png" id="bubble_9"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_10.png" id="bubble_10"]
 
 [node name="BubbleSlot" type="Control"]
-offset_right = 33.0
-offset_bottom = 33.0
+offset_right = 99.0
+offset_bottom = 99.0
 script = ExtResource("script")
 empty_texture = ExtResource("empty")
-full_textures = Array[Texture2D]([ExtResource("bubble_33"), ExtResource("bubble_35"), ExtResource("bubble_37"), ExtResource("bubble_39"), ExtResource("bubble_41"), ExtResource("bubble_43"), ExtResource("bubble_45"), ExtResource("bubble_47"), ExtResource("bubble_49"), ExtResource("bubble_51")])
+full_textures = Array[Texture2D]([ExtResource("bubble_1"), ExtResource("bubble_2"), ExtResource("bubble_3"), ExtResource("bubble_4"), ExtResource("bubble_5"), ExtResource("bubble_6"), ExtResource("bubble_7"), ExtResource("bubble_8"), ExtResource("bubble_9"), ExtResource("bubble_10")])

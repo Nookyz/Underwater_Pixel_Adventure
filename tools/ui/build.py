@@ -9,26 +9,30 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/locations"))
 import reef_parts as P  # noqa: E402
-from canvas import Canvas, ramp  # noqa: E402
+from canvas import K, Canvas, ramp  # noqa: E402
 
 PEARL = ramp("#8f6f9c", "#c3a0bd", "#ecd0d3", "#fdeee6", "#ffffff")
 
 
 def bubble(size, empty):
-    """Glassy ball: clear center, bright rim, two reflections."""
+    """Glassy ball: clear center, bright rim, two reflections. Size in pixels."""
     a = np.zeros((size, size, 4), np.uint8)
-    r = size / 2
+    r, u = size / 2, K / 2
     Y, X = np.mgrid[:size, :size] + 0.5 - r
     d = np.hypot(X, Y)
     inside = d < r
-    a[inside] = (24, 84, 128, 96 if empty else 128)
-    a[inside & (d > r - 5) & (Y > 0)] = (64, 176, 200, 120)
-    a[inside & (d > r - 3) & (Y > r * 0.3)] = (124, 226, 222, 170)
-    a[inside & (d > r - 1.5)] = (196, 248, 240, 190 if empty else 255)
-    shine = inside & (d > r * 0.68) & (d < r * 0.80) & (X < -r * 0.12) & (Y < -r * 0.12)
-    a[shine] = (255, 255, 255, 190 if empty else 240)
-    spot = np.hypot(X - r * 0.45, Y - r * 0.50) < 1.6
-    a[spot] = (255, 255, 255, 170)
+    a[inside] = (20, 76, 122, 100 if empty else 135)
+    a[inside & (d > r * 0.62)] = (28, 96, 142, 112 if empty else 142)
+    a[inside & (d > r - 13 * u) & (Y > r * 0.05)] = (44, 140, 176, 118)
+    a[inside & (d > r - 9 * u) & (Y > r * 0.18)] = (76, 190, 206, 135)
+    a[inside & (d > r - 5 * u) & (Y > r * 0.32)] = (136, 230, 224, 175)
+    a[inside & (d > r - 2.6 * u)] = (190, 244, 238, 170 if empty else 235)
+    a[inside & (d > r - 1.3 * u)] = (226, 255, 250, 200 if empty else 255)
+    angle = np.degrees(np.arctan2(-Y, X))
+    glow = 200 if empty else 245
+    a[(d > r * 0.70) & (d < r * 0.82) & (angle > 112) & (angle < 162)] = (255, 255, 255, glow)
+    a[(d > r * 0.71) & (d < r * 0.80) & (angle > 98) & (angle < 106)] = (255, 255, 255, glow)
+    a[np.hypot(X - r * 0.46, Y - r * 0.52) < 2.6 * u] = (255, 255, 255, 170)
     return Image.fromarray(a)
 
 
@@ -36,10 +40,10 @@ def pearl(size):
     c = Canvas(size, size)
     c.new()
     r = size / 2
-    c.ball(r, r, 0, r - 1.3, r - 1.3, PEARL)
+    c.ball(r, r, 0, r - 1, r - 1, PEARL)
+    c.ball(r + r * 0.28, r + r * 0.42, 40, r * 0.34, r * 0.2, PEARL[2:4])  # soft inner glow
+    c.dot(r * 0.72, r * 0.66, r * 0.20, "#ffffff")
     c.outline()
-    k = size // 4 + (size > 12)
-    c.rgb[k : k + 2, k + 1 : k + 3] = 255
     return c.image()
 
 
@@ -55,10 +59,14 @@ def shell_icon():
 
 
 def sparkle(n):
+    """Four-pointed star with soft edges."""
     a = np.zeros((n, n, 4), np.uint8)
     Y, X = np.abs(np.mgrid[:n, :n] - n // 2)
-    a[(X == 0) | (Y == 0)] = (255, 246, 196, 255)
-    a[X + Y <= n // 5] = (255, 255, 255, 255)
+    r = n // 2
+    star = np.sqrt(X / r) + np.sqrt(Y / r)
+    a[star <= 1.22] = (255, 236, 160, 110)
+    a[star <= 1.01] = (255, 247, 206, 255)
+    a[star <= 0.72] = (255, 255, 255, 255)
     return Image.fromarray(a)
 
 
@@ -74,35 +82,33 @@ def cursor(active):
     c = Canvas(25, 25)
     c.new()
     body, band = (P.YELLOW[1:], P.RED[3:5]) if active else (P.CREAM, P.PINK[2:4])
-    c.limb((1.9, 1.9), (7, 7), 0.75, 2.4, 0, body)
-    whorls = 6
-    for i in range(whorls):  # each turn of the spiral is a bit wider
+    c.limb((1.4, 1.4), (7, 7), 0.7, 2.4, 0, body)
+    whorls = 7
+    for i in range(1, whorls):  # each turn of the spiral is a bit wider
         t = i / (whorls - 1)
         x = 2.6 + 13.5 * t**0.85
         r = 1.1 + 4.6 * t
         c.ball(x, x, i * 3, r, r, body)
-        if i == 0:
-            continue
-        c.limb((x + r * 0.55, x - r * 0.62), (x - r * 0.62, x + r * 0.55), 0.55, 0.55, i * 3 + 9, band)
-    c.ball(18.4, 17.0, 30, 2.6, 3.4, P.RED[:2] if active else P.PINK[:2])
+        c.limb((x + r * 0.55, x - r * 0.62), (x - r * 0.62, x + r * 0.55), 0.5, 0.5, i * 3 + 9, band)
+    c.ball(18.4, 17.0, 30, 2.6, 3.4, P.RED[:3] if active else P.PINK[:3])
     c.outline()
     im = c.image()
     if active:
-        im.alpha_composite(sparkle(7), (17, 1))
+        im.alpha_composite(sparkle(23), (17 * K, K))
     return im
 
 
 for path, image in {
-    "ui/inventory/bubble_empty": bubble(33, True),
-    # one per item in a stack: 33 px for one, 2 px more for each next
-    **{f"ui/inventory/bubble_{s}": bubble(s, False) for s in range(33, 53, 2)},
-    "ui/inventory/bubble_toggle": bubble(41, False),
+    "ui/inventory/bubble_empty": bubble(33 * K, True),
+    # one per number of items in a stack, each 2 units larger
+    **{f"ui/inventory/bubble_{n}": bubble((31 + n * 2) * K, False) for n in range(1, 11)},
+    "ui/inventory/bubble_toggle": bubble(41 * K, False),
     "ui/inventory/shell_icon": shell_icon(),
     "ui/cursor/default": cursor(False),
     "ui/cursor/active": cursor(True),
-    "effects/sparkle_small": sparkle(5),
-    "effects/sparkle_medium": sparkle(9),
-    "effects/sparkle_large": sparkle(13),
+    "effects/sparkle_small": sparkle(13),
+    "effects/sparkle_medium": sparkle(25),
+    "effects/sparkle_large": sparkle(41),
     "items/treasure_bottle": bottle_icon(),
     "items/pearl": pearl(15),
     "items/pearl_small": pearl(11),

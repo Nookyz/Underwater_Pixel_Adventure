@@ -2,10 +2,20 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-25: 3D pixel art
+- The user likes the pufferfish as 3D pixel art and wants the whole world in that look.
+- `canvas.py` now builds solid shapes with depth and lights the whole scene at once: sun, cast shadows, dark hollows. All reef layers, objects and icons re-rendered; faceted mossy rocks, rippled sand, a planked hull, small corals and distant rock towers added.
+- Rebuilding one large layer takes about 20–30 s; run layers in parallel.
+
+## 2026-12-25: HD graphics
+- Inventory moved to the top left corner; it no longer covers objects.
+- Base resolution 1920×1080 instead of 640×360, after a step at 1280×720; all art redrawn by the generators in the same design, with richer shading, sun shafts, caustics, mist, plankton and a vignette.
+- Corals are now seated on their support automatically; the shipwreck lies in the sand.
+- The user chose Full HD to try. The 1280×720 version is kept in the local git ref `refs/backup/hd-1280x720`. Rendering at 2560×1440 lost the pixel-art look.
+
 ## 2026-12-25: Reef details, bottle, cursor
 - Sponge, starfish and a shy fish with a second pearl; the half-buried sparkling bottle; a shell cursor.
 - The cursor is a system cursor redrawn for the current pixel scale, so it has no lag.
-- Remaining: the open inventory row covers the lower left objects.
 
 ## 2026-12-25: Growing pearl bubble
 - Equal items share one bubble that grows, drawn at each size instead of scaled. The user chose this over a counter.

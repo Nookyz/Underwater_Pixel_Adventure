@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://4a34h66tofjv"
-path="res://.godot/imported/bubble_33.png-712d9275c6f11d317ecc69f887e0a460.ctex"
+uid="uid://5mkhcb06arqn"
+path="res://.godot/imported/bubble_9.png-7463f2d6264514073346f63366f5a5d7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/inventory/bubble_33.png"
-dest_files=["res://.godot/imported/bubble_33.png-712d9275c6f11d317ecc69f887e0a460.ctex"]
+source_file="res://assets/ui/inventory/bubble_9.png"
+dest_files=["res://.godot/imported/bubble_9.png-7463f2d6264514073346f63366f5a5d7.ctex"]
 
 [params]
 

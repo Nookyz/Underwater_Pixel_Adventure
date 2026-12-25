@@ -27,10 +27,11 @@ func _toggle_fullscreen() -> void:
 
 
 ## Uses the largest whole multiple of the base resolution, so pixels stay even.
+## On screens too small for that the window shrinks to fit.
 func _fit_window(window: Window) -> void:
 	var base := window.content_scale_size
 	var usable := DisplayServer.screen_get_usable_rect(window.current_screen)
 	var available := Vector2(usable.size) * WINDOWED_SCREEN_SHARE
-	var factor := maxi(1, floori(minf(available.x / base.x, available.y / base.y)))
-	window.size = base * factor
+	var ratio := minf(available.x / base.x, available.y / base.y)
+	window.size = Vector2i(Vector2(base) * (floorf(ratio) if ratio >= 1.0 else ratio))
 	window.position = usable.position + (usable.size - window.size) / 2

@@ -34,7 +34,7 @@ Rooms read GameState when they load, so a collected item stays gone.
 - `ItemSource` is the base for anything that gives an item once (`Clam`, `Pickup`, `ShyFish`). `ReactingObject` covers scenery with sound, bubbles or an animation and needs no code.
 - `Sparkle` scene draws attention to items.
 - `Entry` and `Start` markers define the swim-in.
-- Draw order: water, far, light rays, plants, ground, objects, player, foreground. The ground layer never shifts, so click areas stay put.
+- Draw order: water, far, light rays, plants, ground, objects, plankton, player, foreground, vignette. The ground layer never shifts, so click areas stay put.
 
 ## Resources
 - `ItemData`: ID, icon, `max_stack` (1 = unique, more = share one growing bubble) with a smaller `stack_icon`. Name and description keys, states and combinations are added when first needed. File name = ID, in `resources/items/`.
@@ -54,8 +54,9 @@ State (which items, which state) is separate from presentation (bubbles). The UI
 Each cutscene is a scene with an AnimationPlayer and a small shared script for input locking, skipping and the completion flag.
 
 ## Rendering
-- Base resolution 640×360, fullscreen by default: scales by whole numbers to 720p, 1080p, 1440p and 4K.
-- Viewport stretch, keep aspect, integer scaling, nearest filtering.
+- Base resolution 1920×1080, fullscreen by default: ×1 on 1080p, ×1.33 on 1440p, ×2 on 4K.
+- Viewport stretch, keep aspect, fractional scaling allowed for 1440p.
+- Light is part baked (layers darker toward the sides, mist), part shaders: rays, caustics, vignette.
 - Fixed camera; background layers shift slightly with the cursor.
 
 ## Testing
@@ -66,6 +67,6 @@ Automated tests for state logic, headless loading checks for scenes, visual chec
 |---|---|
 | 2026-12-25 | Fixed camera, moves only in cutscenes |
 | 2026-12-25 | Contextual left click, look on right click |
-| 2026-12-25 | Fullscreen by default, 640×360 base |
+| 2026-12-25 | Fullscreen by default, 1920×1080 base (was 640×360, then 1280×720) for more detail |
 | 2026-12-25 | No free swimming; the player moves only to objects and exits |
 | 2026-12-25 | Serializable state from Phase 2 |

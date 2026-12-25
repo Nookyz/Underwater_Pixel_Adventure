@@ -3,10 +3,11 @@ extends CanvasLayer
 ## Row of floating bubbles that mirrors the items in GameState.
 
 const SLOT_SCENE := preload("res://scenes/ui/bubble_slot.tscn")
-const SLOT_GAP := 5.0
-const HIDDEN_OFFSET := 64.0
+const SLOT_GAP := 15.0
+## Far enough up to hide the largest bubble.
+const HIDDEN_OFFSET := -210.0
 const FLIGHT_TIME := 0.75
-const FLIGHT_ARC := 70.0
+const FLIGHT_ARC := 210.0
 const AUTO_CLOSE_DELAY := 2.2
 
 var _is_open := false
@@ -46,7 +47,7 @@ func set_open(open: bool) -> void:
 		_row_tween.kill()
 	_row_tween = create_tween().set_parallel()
 	for i in _slots.size():
-		var target := _get_slot_y(i)
+		var target := _get_slot_y()
 		var order := i if open else _slots.size() - 1 - i
 		_row_tween.tween_property(_slots[i], "position:y", target, 0.32).set_delay(
 			order * 0.035
@@ -65,7 +66,7 @@ func collect(item: ItemData, from: Vector2) -> void:
 	set_open(true)
 	_pickup_sound.play()
 	var slot := _slots[_find_newest_slot(item)]
-	var target := _row.position + Vector2(slot.position.x, _row.size.y - slot.size.y) + slot.size / 2.0
+	var target := _row.position + Vector2(slot.position.x, 0.0) + slot.size / 2.0
 	var flying := Sprite2D.new()
 	flying.texture = item.icon
 	flying.position = from
@@ -93,16 +94,16 @@ func _refresh() -> void:
 		_place_slots()
 
 
-## Bubbles stand on one line and make room for the ones that have grown.
+## Bubbles hang from one line and make room for the ones that have grown.
 func _place_slots() -> void:
 	var x := 0.0
 	for i in _slots.size():
-		_slots[i].position = Vector2(x, _get_slot_y(i))
+		_slots[i].position = Vector2(x, _get_slot_y())
 		x += _slots[i].size.x + SLOT_GAP
 
 
-func _get_slot_y(index: int) -> float:
-	return _row.size.y - _slots[index].size.y + (0.0 if _is_open else HIDDEN_OFFSET)
+func _get_slot_y() -> float:
+	return 0.0 if _is_open else HIDDEN_OFFSET
 
 
 func _find_newest_slot(item: ItemData) -> int:
