@@ -1,6 +1,6 @@
 # Roadmap
 
-**Now:** user reviews the pearl pickup and bubble inventory. **Next:** finish M2.3.
+**Now:** user reviews the growing pearl bubble and interact animation. **Next:** finish M2.3.
 
 ## Phase 1: Foundation
 | Milestone | Accepted when | Status |
@@ -32,6 +32,6 @@ Refine animation, lighting, effects and UI; performance; full test of transition
 Phases 3–5 are split into milestones when they get close.
 
 ## Blockers and risks
-- Missing assets: interact animation, bottle, map, NPC, music.
+- Missing assets: bottle, map, NPC, music.
 - Object names need a pixel font with Cyrillic, and the game languages are undecided.
 - Changing the base resolution after backgrounds are drawn means redrawing them.

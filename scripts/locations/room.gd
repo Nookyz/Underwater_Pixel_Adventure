@@ -20,11 +20,14 @@ func _ready() -> void:
 			interactable.clicked.connect(_on_interactable_clicked)
 			interactable.item_given.connect(item_given.emit)
 	_player.destination_reached.connect(_on_player_arrived)
+	_player.object_touched.connect(_on_object_touched)
 	_player.position = _entry.position
 	_player.swim_to(_start.position)
 
 
 func _on_interactable_clicked(interactable: Interactable) -> void:
+	if interactable == _target:
+		return
 	_target = interactable
 	_player.swim_to(
 		to_local(interactable.get_approach_point()), to_local(interactable.global_position)
@@ -32,6 +35,11 @@ func _on_interactable_clicked(interactable: Interactable) -> void:
 
 
 func _on_player_arrived() -> void:
+	if _target:
+		_player.play_interact()
+
+
+func _on_object_touched() -> void:
 	if _target == null:
 		return
 	var target := _target

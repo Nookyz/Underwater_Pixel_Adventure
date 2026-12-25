@@ -5,6 +5,7 @@ extends Node
 signal items_changed
 
 const VERSION := 1
+## Number of bubbles. Stacked items share one.
 const CAPACITY := 6
 
 var _items: Array[StringName] = []
@@ -15,8 +16,28 @@ func get_items() -> Array[StringName]:
 	return _items.duplicate()
 
 
+## Items grouped by bubble, in the order they were found.
+## [param skip_newest] leaves out that many of the latest items.
+func get_stacks(skip_newest := 0) -> Array[ItemStack]:
+	var stacks: Array[ItemStack] = []
+	for id in _items.slice(0, _items.size() - skip_newest):
+		var open_stack: ItemStack = null
+		for stack in stacks:
+			if stack.item.id == id and stack.count < stack.item.max_stack:
+				open_stack = stack
+		if open_stack:
+			open_stack.count += 1
+		else:
+			stacks.append(ItemStack.new(ItemData.from_id(id)))
+	return stacks
+
+
 func can_add_item(item: ItemData) -> bool:
-	return _items.size() < CAPACITY and (item.allow_duplicates or item.id not in _items)
+	var owned := _items.count(item.id)
+	if item.max_stack == 1 and owned > 0:
+		return false
+	var fits_in_stack := owned % item.max_stack != 0
+	return fits_in_stack or get_stacks().size() < CAPACITY
 
 
 func add_item(item: ItemData) -> bool:
