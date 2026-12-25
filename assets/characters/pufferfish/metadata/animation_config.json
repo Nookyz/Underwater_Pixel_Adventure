@@ -85,6 +85,25 @@
       "total_duration_ms": 1100,
       "notes": "Starts and ends at the normal body size. Pause on frame 3 to stay inflated.",
       "hold_frame": 3
+    },
+    "interact": {
+      "sheet": "spritesheets/interact.png",
+      "frames_dir": "frames/interact",
+      "frame_count": 6,
+      "columns": 6,
+      "rows": 1,
+      "loop": false,
+      "frame_durations_ms": [
+        110,
+        70,
+        120,
+        90,
+        170,
+        110
+      ],
+      "total_duration_ms": 670,
+      "notes": "Dart toward an object. The touch happens on frame 2.",
+      "contact_frame": 2
     }
   }
 }

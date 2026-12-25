@@ -3,7 +3,7 @@ extends CanvasLayer
 ## Row of floating bubbles that mirrors the items in GameState.
 
 const SLOT_SCENE := preload("res://scenes/ui/bubble_slot.tscn")
-const SLOT_STEP := 38.0
+const SLOT_GAP := 5.0
 const HIDDEN_OFFSET := 64.0
 const FLIGHT_TIME := 0.75
 const FLIGHT_ARC := 70.0
@@ -26,7 +26,6 @@ func _ready() -> void:
 	for i in GameState.CAPACITY:
 		var slot: BubbleSlot = SLOT_SCENE.instantiate()
 		slot.phase = i * 0.9
-		slot.position = Vector2(i * SLOT_STEP, HIDDEN_OFFSET)
 		_row.add_child(slot)
 		_slots.append(slot)
 	_row.hide()
@@ -34,6 +33,7 @@ func _ready() -> void:
 	_auto_close.timeout.connect(set_open.bind(false))
 	GameState.items_changed.connect(_refresh)
 	_refresh()
+	_place_slots()
 
 
 func set_open(open: bool) -> void:
@@ -46,7 +46,7 @@ func set_open(open: bool) -> void:
 		_row_tween.kill()
 	_row_tween = create_tween().set_parallel()
 	for i in _slots.size():
-		var target := 0.0 if open else HIDDEN_OFFSET
+		var target := _get_slot_y(i)
 		var order := i if open else _slots.size() - 1 - i
 		_row_tween.tween_property(_slots[i], "position:y", target, 0.32).set_delay(
 			order * 0.035
@@ -64,8 +64,8 @@ func collect(item: ItemData, from: Vector2) -> void:
 		return
 	set_open(true)
 	_pickup_sound.play()
-	var slot := GameState.get_items().size() - 1
-	var target := _row.position + Vector2(slot * SLOT_STEP, 0.0) + _slots[slot].size / 2.0
+	var slot := _slots[_find_newest_slot(item)]
+	var target := _row.position + Vector2(slot.position.x, _row.size.y - slot.size.y) + slot.size / 2.0
 	var flying := Sprite2D.new()
 	flying.texture = item.icon
 	flying.position = from
@@ -80,15 +80,37 @@ func collect(item: ItemData, from: Vector2) -> void:
 	_in_flight -= 1
 	_pop_sound.play()
 	_refresh()
+	slot.pop()
 	if opened_here:
 		_auto_close.start(AUTO_CLOSE_DELAY)
 
 
 func _refresh() -> void:
-	var items := GameState.get_items()
-	var landed := items.size() - _in_flight
+	var stacks := GameState.get_stacks(_in_flight)
 	for i in _slots.size():
-		_slots[i].show_item(ItemData.from_id(items[i]) if i < landed else null)
+		_slots[i].show_stack(stacks[i] if i < stacks.size() else null)
+	if not (_row_tween and _row_tween.is_running()):
+		_place_slots()
+
+
+## Bubbles stand on one line and make room for the ones that have grown.
+func _place_slots() -> void:
+	var x := 0.0
+	for i in _slots.size():
+		_slots[i].position = Vector2(x, _get_slot_y(i))
+		x += _slots[i].size.x + SLOT_GAP
+
+
+func _get_slot_y(index: int) -> float:
+	return _row.size.y - _slots[index].size.y + (0.0 if _is_open else HIDDEN_OFFSET)
+
+
+func _find_newest_slot(item: ItemData) -> int:
+	var stacks := GameState.get_stacks()
+	for i in range(stacks.size() - 1, -1, -1):
+		if stacks[i].item.id == item.id:
+			return i
+	return 0
 
 
 func _on_toggle_pressed() -> void:

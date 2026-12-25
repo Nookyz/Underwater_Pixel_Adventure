@@ -4,10 +4,14 @@ extends Node2D
 
 ## Emitted when the player has reached the requested point and faces the right way.
 signal destination_reached
+## Emitted at the moment the player touches an object, see [method play_interact].
+signal object_touched
 
 ## Horizontal distance below which the player does not bother to turn around.
 const TURN_DEAD_ZONE := 6.0
 const ARRIVAL_DISTANCE := 1.0
+## Frame of the interact animation where the touch happens.
+const TOUCH_FRAME := 2
 
 @export var max_speed := 150.0
 ## Must stay above [member braking], or the player overshoots the destination.
@@ -27,6 +31,7 @@ var _is_turning := false
 
 func _ready() -> void:
 	_sprite.animation_finished.connect(_on_animation_finished)
+	_sprite.frame_changed.connect(_on_frame_changed)
 	_sprite.play(&"idle")
 
 
@@ -50,6 +55,11 @@ func swim_to(point: Vector2, look_at := point) -> void:
 	_destination = point
 	_look_at = look_at
 	_is_swimming = true
+
+
+## Darts at the object in front. Swimming away cancels it.
+func play_interact() -> void:
+	_sprite.play(&"interact")
 
 
 func _move(delta: float) -> void:
@@ -80,9 +90,17 @@ func _turn_toward(point: Vector2) -> void:
 
 
 func _on_animation_finished() -> void:
+	if _sprite.animation == &"interact":
+		_sprite.play(&"idle")
+		return
 	if _sprite.animation != &"turn":
 		return
 	# The turn is drawn from the current side to the opposite one.
 	_sprite.flip_h = not _sprite.flip_h
 	_is_turning = false
 	_sprite.play(&"swim")
+
+
+func _on_frame_changed() -> void:
+	if _sprite.animation == &"interact" and _sprite.frame == TOUCH_FRAME:
+		object_touched.emit()

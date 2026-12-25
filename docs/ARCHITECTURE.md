@@ -29,13 +29,13 @@ click → Interactable → action → Inventory / Dialogue / Puzzle
 Rooms read GameState when they load, so a collected item stays gone.
 
 ## Rooms
-- `Room` connects its `Interactables` children to the player: click → swim to the object's `Approach` marker → face it → `interact()`. A new click before arrival replaces the target.
+- `Room` connects its `Interactables` children to the player: click → swim to the object's `Approach` marker → face it → interact animation → `interact()` on its touch frame. A new click before arrival replaces the target.
 - An object extends `Interactable` and overrides `_interact()`.
 - `Entry` and `Start` markers define the swim-in.
 - Draw order: water, far, light rays, plants, ground, objects, player, foreground. The ground layer never shifts, so click areas stay put.
 
 ## Resources
-- `ItemData`: ID, icon, duplicates allowed. Name and description keys, states and combinations are added when first needed. File name = ID, in `resources/items/`.
+- `ItemData`: ID, icon, `max_stack` (1 = unique, more = share one growing bubble) with a smaller `stack_icon`. Name and description keys, states and combinations are added when first needed. File name = ID, in `resources/items/`.
 - `DialogueData`: lines, speakers, conditions, results.
 - `QuestData`: ID, objectives, completion flags.
 

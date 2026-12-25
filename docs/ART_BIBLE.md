@@ -16,7 +16,7 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 | swim | 8 | yes |
 | turn | 4 | no |
 | inflate | 6 | no, frame 3 can be held |
-| interact | **missing** | – |
+| interact | 6 | no, the touch is on frame 2 |
 
 ## Observed style
 - Warm orange and cream body with teal eyes, contrasting with blue water.

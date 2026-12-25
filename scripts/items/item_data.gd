@@ -8,8 +8,10 @@ const PATH := "res://resources/items/%s.tres"
 ## Unique and permanent: saves refer to it. Must match the file name.
 @export var id: StringName
 @export var icon: Texture2D
-## Off for story items, so they can never be collected twice.
-@export var allow_duplicates := false
+## How many share one bubble. 1 means unique: it can never be collected twice.
+@export var max_stack := 1
+## Smaller picture for items that share a bubble.
+@export var stack_icon: Texture2D
 
 
 static func from_id(item_id: StringName) -> ItemData:

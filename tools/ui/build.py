@@ -32,12 +32,14 @@ def bubble(size, empty):
     return Image.fromarray(a)
 
 
-def pearl():
-    c = Canvas(15, 15)
+def pearl(size):
+    c = Canvas(size, size)
     c.new()
-    c.ball(7.5, 7.5, 0, 6.2, 6.2, PEARL)
+    r = size / 2
+    c.ball(r, r, 0, r - 1.3, r - 1.3, PEARL)
     c.outline()
-    c.rgb[4:6, 5:7] = 255
+    k = size // 4 + (size > 12)
+    c.rgb[k : k + 2, k + 1 : k + 3] = 255
     return c.image()
 
 
@@ -63,10 +65,12 @@ def sparkle():
 
 for path, image in {
     "ui/inventory/bubble_empty": bubble(33, True),
-    "ui/inventory/bubble_full": bubble(33, False),
+    # one per item in a stack: 33 px for one, 2 px more for each next
+    **{f"ui/inventory/bubble_{s}": bubble(s, False) for s in range(33, 53, 2)},
     "ui/inventory/bubble_toggle": bubble(41, False),
     "ui/inventory/shell_icon": shell_icon(),
     "ui/sparkle": sparkle(),
-    "items/pearl": pearl(),
+    "items/pearl": pearl(15),
+    "items/pearl_small": pearl(11),
 }.items():
     image.save(ROOT / f"assets/{path}.png", optimize=True)

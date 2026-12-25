@@ -70,6 +70,16 @@ def inflate():
     yield dict(mouth="relief", lid=1, flap=-0.3, tail=-2, squash=-0.5)
 
 
+def interact():
+    """Leans back, darts at the object, then settles with a happy squint."""
+    yield dict(dx=-2, pitch=5, tail=-5, flap=-0.5, gaze=(0.6, -0.2))
+    yield dict(dx=3, pitch=-5, tail=9, tail_curl=-5, flap=0.6, mouth="gulp", gaze=(0.8, -0.5))
+    yield dict(dx=7, dy=2, pitch=-9, tail=-9, tail_curl=6, flap=1, mouth="gulp", gaze=(0.8, -0.6))
+    yield dict(dx=5, dy=1, pitch=-4, tail=5, flap=0.3, lid=0.4)
+    yield dict(dx=2, dy=-2, pitch=5, tail=-6, flap=0.8, lid=1, squash=0.8)
+    yield dict(dy=-1, pitch=2, tail=3, flap=0.2, lid=0.3)
+
+
 ANIMS = {  # name: (poses, frame durations in ms, loop, note)
     "idle": (
         idle,
@@ -90,6 +100,12 @@ ANIMS = {  # name: (poses, frame durations in ms, loop, note)
         [160, 100, 100, 450, 110, 180],
         False,
         "Starts and ends at the normal body size. Pause on frame 3 to stay inflated.",
+    ),
+    "interact": (
+        interact,
+        [110, 70, 120, 90, 170, 110],
+        False,
+        "Dart toward an object. The touch happens on frame 2.",
     ),
 }
 WATER = ["#0d3b5c", "#11507a", "#17688f", "#2186a6"]
@@ -274,6 +290,7 @@ def main():
             notes=note,
         )
     cfg["inflate"]["hold_frame"] = 3
+    cfg["interact"]["contact_frame"] = 2
     meta = dict(
         character="pufferfish",
         engine="Godot 4.x",

@@ -1,10 +1,12 @@
-[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_item"]
 [ext_resource type="Texture2D" path="res://assets/items/pearl.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/items/pearl_small.png" id="3_small"]
 
 [resource]
 script = ExtResource("1_item")
 id = &"pearl"
 icon = ExtResource("2_icon")
-allow_duplicates = true
+max_stack = 10
+stack_icon = ExtResource("3_small")

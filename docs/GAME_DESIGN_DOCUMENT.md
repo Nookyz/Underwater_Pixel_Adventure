@@ -37,7 +37,9 @@ A signature feature: each item floats inside its own bubble. Original art and UI
 **Layout:** a shell button in the bottom left corner opens a row of 6 bubbles. The row opens by itself on a pickup and then closes, unless the player opened it.
 
 ### Tutorial item: pearl
-The clam on the coral reef teaches interaction without text: it hops and releases bubbles every few seconds until clicked → opens and shows a sparkling pearl → a second click sends the pearl flying into a bubble. Pearls are exchanged with a trader in a later location. Several can be carried.
+The clam on the coral reef teaches interaction without text: it hops and releases bubbles every few seconds until clicked → opens and shows a sparkling pearl → a second click sends the pearl flying into a bubble. Pearls are exchanged with a trader in a later location.
+
+All pearls share one bubble. It grows with each pearl, and the pearls float inside it slightly smaller. No number is shown. One bubble holds up to 10.
 
 ### First story item: bottle with a treasure map
 Found in the first location. It can be inspected, picked up, inspected again in the inventory, and used to discover the map. Example states, not final: unopened, opened, map removed, map discovered.

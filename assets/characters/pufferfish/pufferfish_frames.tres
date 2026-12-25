@@ -1,9 +1,10 @@
-[gd_resource type="SpriteFrames" load_steps=29 format=3]
+[gd_resource type="SpriteFrames" load_steps=36 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/characters/pufferfish/spritesheets/idle.png" id="1_idle"]
 [ext_resource type="Texture2D" path="res://assets/characters/pufferfish/spritesheets/swim.png" id="2_swim"]
 [ext_resource type="Texture2D" path="res://assets/characters/pufferfish/spritesheets/turn.png" id="3_turn"]
 [ext_resource type="Texture2D" path="res://assets/characters/pufferfish/spritesheets/inflate.png" id="4_inflate"]
+[ext_resource type="Texture2D" path="res://assets/characters/pufferfish/spritesheets/interact.png" id="5_interact"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_idle_0"]
 atlas = ExtResource("1_idle")
@@ -101,6 +102,30 @@ region = Rect2(512, 0, 128, 128)
 atlas = ExtResource("4_inflate")
 region = Rect2(640, 0, 128, 128)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_interact_0"]
+atlas = ExtResource("5_interact")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_interact_1"]
+atlas = ExtResource("5_interact")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_interact_2"]
+atlas = ExtResource("5_interact")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_interact_3"]
+atlas = ExtResource("5_interact")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_interact_4"]
+atlas = ExtResource("5_interact")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_interact_5"]
+atlas = ExtResource("5_interact")
+region = Rect2(640, 0, 128, 128)
+
 [resource]
 animations = [{
 "frames": [{
@@ -193,5 +218,28 @@ animations = [{
 }],
 "loop": false,
 "name": &"inflate",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_interact_0")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_interact_1")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_interact_2")
+}, {
+"duration": 0.9,
+"texture": SubResource("AtlasTexture_interact_3")
+}, {
+"duration": 1.7,
+"texture": SubResource("AtlasTexture_interact_4")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_interact_5")
+}],
+"loop": false,
+"name": &"interact",
 "speed": 10.0
 }]
