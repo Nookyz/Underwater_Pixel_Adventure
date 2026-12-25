@@ -1,0 +1,90 @@
+{
+  "character": "pufferfish",
+  "engine": "Godot 4.x",
+  "frame_size": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    64
+  ],
+  "default_facing": "right",
+  "flip_h_safe": true,
+  "texture_filter": "nearest",
+  "animations": {
+    "idle": {
+      "sheet": "spritesheets/idle.png",
+      "frames_dir": "frames/idle",
+      "frame_count": 6,
+      "columns": 6,
+      "rows": 1,
+      "loop": true,
+      "frame_durations_ms": [
+        170,
+        170,
+        170,
+        110,
+        110,
+        140
+      ],
+      "total_duration_ms": 870,
+      "notes": "Gentle bob with one blink per loop."
+    },
+    "swim": {
+      "sheet": "spritesheets/swim.png",
+      "frames_dir": "frames/swim",
+      "frame_count": 8,
+      "columns": 8,
+      "rows": 1,
+      "loop": true,
+      "frame_durations_ms": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "total_duration_ms": 720,
+      "notes": "One full tail beat per loop."
+    },
+    "turn": {
+      "sheet": "spritesheets/turn.png",
+      "frames_dir": "frames/turn",
+      "frame_count": 4,
+      "columns": 4,
+      "rows": 1,
+      "loop": false,
+      "frame_durations_ms": [
+        80,
+        80,
+        80,
+        80
+      ],
+      "total_duration_ms": 320,
+      "notes": "Right to left. For left to right, play the same animation with flip_h = true. Toggle flip_h when it finishes."
+    },
+    "inflate": {
+      "sheet": "spritesheets/inflate.png",
+      "frames_dir": "frames/inflate",
+      "frame_count": 6,
+      "columns": 6,
+      "rows": 1,
+      "loop": false,
+      "frame_durations_ms": [
+        160,
+        100,
+        100,
+        450,
+        110,
+        180
+      ],
+      "total_duration_ms": 1100,
+      "notes": "Starts and ends at the normal body size. Pause on frame 3 to stay inflated.",
+      "hold_frame": 3
+    }
+  }
+}

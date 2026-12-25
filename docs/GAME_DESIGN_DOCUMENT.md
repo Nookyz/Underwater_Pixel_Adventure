@@ -1,0 +1,60 @@
+# Game Design Document
+
+## Overview
+Adventure, exploration, puzzle and mystery in an original underwater world. The player controls a pufferfish with the mouse.
+
+**Core loop:** explore a location → inspect and talk → collect items → use or combine them to solve puzzles → unlock story and new locations.
+
+## Controls
+| Input | Action |
+|---|---|
+| Left click on open water | Swim there |
+| Left click on an object or NPC | Contextual action: talk, use or pick up |
+| Right click | Look |
+| Hover | Highlight and name |
+
+The cursor shows which action a left click will perform.
+
+## Interaction
+Objects offer Look, Talk, Use and Pick Up. Each object defines in data which it supports and which is its default. The character swims to the object before acting.
+
+## Air bubble inventory
+A signature feature: each item floats inside its own bubble. Original art and UI only.
+
+**Look:** round transparent bubbles, soft highlights and reflections, subtle floating, smooth hover effect, item icon inside.
+
+**Behaviour**
+- Open and close; select; hover for name; inspect.
+- Use an item on an object in the world; combine two items.
+- Items can be removed, or change state after story events.
+- Configurable capacity. No duplicate pickups unless the item allows it.
+
+**Pickup sequence:** pickup animation → item flies to the inventory → lands in a free bubble → state updates → item is usable. Includes sound.
+
+**Item data:** unique ID, name, description, icon, states, combinations.
+
+### First item: bottle with a treasure map
+Found in the first location. It can be inspected, picked up, inspected again in the inventory, and used to discover the map. Example states, not final: unopened, opened, map removed, map discovered.
+
+## Dialogue
+NPC conversations with subtitles. Branching and remembered choices arrive in Phase 3.
+
+## Quests and puzzles
+Quests have objectives and tracked state. Puzzles are environmental and use items or objects. Neither may lead to a dead end.
+
+## Cutscenes
+Reusable sequences can combine: character animation and movement, dialogue and subtitles, camera movement and transitions, scene transitions, sound and music, object animation, timed events, gameplay events, input lock and release. Build only what a real cutscene needs.
+
+## Locations and NPCs
+Rooms are connected and can be locked or unlocked. No location or NPC is designed yet.
+
+## Progression and saves
+Tracked and saved: discovered objects, collected items and their states, completed quests, unlocked locations, dialogue choices, solved puzzles, story events, viewed cutscenes.
+
+## Settings and accessibility
+Fullscreen and configurable window, volume, subtitles, language. Further accessibility options: undecided.
+
+## Open questions
+- Target audience and approximate length.
+- Game languages.
+- Source of backgrounds, NPCs, items, sound and music.

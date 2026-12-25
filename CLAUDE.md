@@ -1,0 +1,63 @@
+# Underwater Pixel Adventure
+
+Original 2D underwater point-and-click adventure for Windows PC. Gameplay inspired by Freddi Fish, look inspired by Dave the Diver. References only: never copy their characters, stories, art, UI or other content.
+
+**Stack:** Godot 4.8, GDScript, 16:9, 60 FPS, mouse-first, high-resolution pixel art.
+
+## Working with the user
+- Work in small, independently testable increments. Never build the whole game in one step.
+- Explain purpose and architecture before a major system. Ask before major architectural changes.
+- Never modify, regenerate or replace existing artwork without approval.
+- The story is unfinished. Never invent facts; label them CONFIRMED / PROPOSED / UNDECIDED.
+- When the user brings a new idea, check how it fits the design and architecture, and point out conflicts.
+- Report incomplete work, blockers and unverified results. Never present placeholders as finished.
+- Do not remove existing functionality silently. Keep the project runnable after each milestone.
+- Do not commit unless asked. After a task, suggest a commit message.
+
+## Design decisions
+- **Display:** starts fullscreen, F11 toggles a window. Art is drawn at 640×360 and scaled by whole numbers.
+- **Camera:** fixed during play; moves only in cutscenes. Background layers shift slightly with the cursor for parallax.
+- **Input:** left click = contextual action (talk / use / pick up), right click = look. No verb menu.
+- **Prototype visuals:** basic lighting, bubbles and a water shader belong in Phase 2, not Phase 5.
+- **Save data:** progression state is serializable from Phase 2; save/load UI comes in Phase 3.
+- **Simplicity:** build a system only when gameplay needs it. No unnecessary dependencies.
+
+## Where to look
+Open only what the task needs.
+
+| Task | File |
+|---|---|
+| Mechanics, inventory, UI | `docs/GAME_DESIGN_DOCUMENT.md` |
+| Systems, data flow, save state | `docs/ARCHITECTURE.md` |
+| Story, characters | `docs/STORY_BIBLE.md` |
+| Visual style, sprite specs | `docs/ART_BIBLE.md` |
+| Current phase, next tasks, blockers | `docs/ROADMAP.md` |
+| History | `docs/DEVELOPMENT_LOG.md` (latest entries only) |
+
+Rules in `.claude/rules/` load when a matching file is read. Before creating the first file of a kind, read its rule: `architecture`, `gdscript-style`, `testing`, `assets-and-art`, `story-and-content`.
+
+`docs/archive/` is the original brief. Do not read it unless the user asks or a requirement seems missing.
+
+## Directories
+- `assets/` art and audio; `assets/characters/pufferfish/` is the finished protagonist
+- `scenes/`, `scripts/`, `resources/`, `shaders/`, `localization/`, `tests/`: create when first needed
+- `tools/pufferfish/` Python generator for the protagonist's sprites
+
+## Commands
+Godot is not in PATH; use the full path (Git Bash):
+
+```bash
+GODOT="D:/Godot_v4.8-stable/Godot_v4.8-stable_win64_console.exe"
+"$GODOT" -e --path .                       # open the editor
+"$GODOT" --path .                          # run the game
+"$GODOT" --path . scenes/path/to/scene.tscn   # run one scene
+"$GODOT" --headless --path . --import         # import assets and surface errors
+```
+
+`python tools/pufferfish/build.py` rebuilds and overwrites the protagonist's assets (needs pillow, numpy). Run it only with approval.
+
+## Finishing a task
+1. Review the diff: complexity, duplication, naming, error handling.
+2. Run relevant tests. For visual work, run the scene in graphical mode; reading code is not visual verification.
+3. Update a doc only if a decision or behaviour it describes changed.
+4. Tell the user what changed, how to launch it, what they should see and what is unverified. Wait for feedback when visual approval matters.

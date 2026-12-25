@@ -1,0 +1,23 @@
+# Godot
+.godot/
+/android/
+/build/
+/export/
+
+# Python tools
+__pycache__/
+*.pyc
+.venv/
+
+# Personal settings and secrets
+.claude/settings.local.json
+CLAUDE.local.md
+.env
+.env.*
+
+# OS and temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.log

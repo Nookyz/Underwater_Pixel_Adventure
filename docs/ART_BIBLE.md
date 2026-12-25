@@ -1,0 +1,32 @@
+# Art Bible
+
+Detailed, colorful, high-resolution pixel art. The existing pufferfish is approved and sets the standard for everything else.
+
+## Protagonist
+Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
+
+- Frame 128×128, pivot 64,64, faces right, safe to flip horizontally.
+- Exact colors: `metadata/palette.json`. Timings: `metadata/animation_config.json`.
+- Ready for Godot: `pufferfish_frames.tres`.
+
+| Animation | Frames | Loop |
+|---|---|---|
+| idle | 6 | yes |
+| swim | 8 | yes |
+| turn | 4 | no |
+| inflate | 6 | no, frame 3 can be held |
+| interact | **missing** | – |
+
+## Observed style
+- Warm orange and cream body with teal eyes, contrasting with blue water.
+- Dark outline, stepped shading, light from above, crisp pixels without blur.
+- Large expressive eyes, readable silhouette.
+
+## Working rules
+- Base resolution 640×360. All art is drawn at 1:1 pixel density.
+- Backgrounds stay cooler and lower in contrast than characters and interactive objects.
+- Rooms use several background layers, light from above, bubbles, particles and small ambient animation.
+- UI uses bubbles, soft highlights and the same pixel density.
+
+## To define with the first location
+Environment palette, NPC proportions, background detail level, UI font, animation timing for NPCs and objects.

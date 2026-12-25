@@ -1,0 +1,59 @@
+# Architecture
+
+Status: accepted 2026-12-25; the user delegated architecture decisions to Claude. Only the project and display setup exist so far.
+
+## Systems
+| System | Responsibility | Form | Phase |
+|---|---|---|---|
+| GameState | All persistent state; the only thing that is saved | Autoload | 2 |
+| RoomManager | Loads rooms, transitions, entry points | Autoload | 2 |
+| Player | Movement and animation | Scene | 1–2 |
+| Interaction | Clickable objects, contextual action | Component on Area2D | 2 |
+| Inventory | Item rules on top of GameState, plus bubble UI | Script + UI scene | 2 |
+| Dialogue | Plays dialogue data | Script + UI scene | 2 |
+| Puzzle | Local puzzle logic, result stored in GameState | Per-room scenes | 2 |
+| Quest | Objectives driven by story flags | Script + Resources | 3 |
+| Cutscene | Plays sequences, locks input | Scene base | 3 |
+| Save / Load | Writes GameState to disk | Script | 3 |
+| Audio | Music and shared sounds | Autoload | 3 |
+
+Phase 2 plays its few sounds with plain AudioStreamPlayer nodes. Localization uses Godot's built-in TranslationServer. No separate Game, UI, Story Progression or Presentation managers: GameState flags cover story progression, and the others are added only if a real need appears.
+
+## Data flow
+```text
+click → Interactable → action → Inventory / Dialogue / Puzzle
+                                        ↓
+                                    GameState ──signal──→ UI, room objects, quests
+```
+
+Rooms read GameState when they load, so a collected item stays gone.
+
+## Resources
+- `ItemData`: ID, name key, description key, icon, states, combinations, duplicates allowed.
+- `DialogueData`: lines, speakers, conditions, results.
+- `QuestData`: ID, objectives, completion flags.
+
+## State and saves
+GameState holds only plain data keyed by stable IDs: story flags, items with their states, room, dialogue choices, viewed cutscenes. It has `to_dict()` / `from_dict()` and a version number from the first version, so save/load can be added without reworking the inventory.
+
+## Inventory
+State (which items, which state) is separate from presentation (bubbles). The UI redraws from signals and knows nothing about specific items. The bottle is ordinary `ItemData` with states.
+
+## Cutscenes
+Each cutscene is a scene with an AnimationPlayer and a small shared script for input locking, skipping and the completion flag.
+
+## Rendering
+- Base resolution 640×360, fullscreen by default: scales by whole numbers to 720p, 1080p, 1440p and 4K.
+- Viewport stretch, keep aspect, integer scaling, nearest filtering.
+- Fixed camera; background layers shift slightly with the cursor.
+
+## Testing
+Automated tests for state logic, headless loading checks for scenes, visual checks in the running game.
+
+## Decisions
+| Date | Decision |
+|---|---|
+| 2026-12-25 | Fixed camera, moves only in cutscenes |
+| 2026-12-25 | Contextual left click, look on right click |
+| 2026-12-25 | Fullscreen by default, 640×360 base |
+| 2026-12-25 | Serializable state from Phase 2 |
