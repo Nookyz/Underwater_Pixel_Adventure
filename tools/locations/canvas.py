@@ -2,7 +2,7 @@
 
 Shapes are solid: per pixel at native resolution they have depth and a surface
 direction, are lit together and snapped to color ramps (dark to light). Builders work in units
-of K pixels: a 640x360 unit scene is drawn as 1920x1080 pixels.
+of one art pixel: a 640x360 scene fills 1920x1080 with 3x3 pixel blocks.
 """
 
 import numpy as np
@@ -13,7 +13,12 @@ BAYER = (
 ) / 16 - 0.5
 
 
-K = 3  # pixels per unit
+K = 1  # art pixels per unit
+SCALE = 3  # screen pixels per art pixel; the files are saved enlarged
+
+
+def enlarge(image):
+    return image.resize((image.width * SCALE, image.height * SCALE), Image.Resampling.NEAREST)
 
 
 def dense(r):
@@ -160,6 +165,13 @@ def one_piece(mask, x, y):
     return mask & joined
 
 
+def joined_to_edge(mask):
+    """Drop islands that touch no side of the picture."""
+    framed = Image.fromarray(np.pad(mask, 1, constant_values=True).astype(np.uint8)).copy()
+    ImageDraw.floodfill(framed, (0, 0), 2)
+    return np.array(framed)[1:-1, 1:-1] == 2
+
+
 class Canvas:
     """Scene of solid shapes. Each pixel keeps depth, surface direction and
     material; light, shadows and color steps are computed for the whole scene
@@ -184,6 +196,10 @@ class Canvas:
         self.floor = np.zeros((h, w), bool)  # sand, which takes shadows of what stands on it
         self.next_id = 0
         self.shaded = False
+        self.key = None  # main light: x, y, reach, power
+        self.ambient = 0.2
+        self.shadow = 0.21
+        self.lights = []  # small colored lights: x, y, reach, power, color
 
     def new(self):
         """Start a new object; outlines appear between objects."""
@@ -252,7 +268,7 @@ class Canvas:
         nz = np.sqrt(np.clip(1 - d2, 0, 1))
         zz = z + ((z if z2 is None else z2) - z) * t
         tt = np.broadcast_to(tex(t) if tex is not None else 0.0, t.shape)
-        if r > 1.5:  # small pores
+        if r > 2.5:  # small pores
             q = np.hypot((X * 0.9 + Y * 0.35) % 2.6 - 1.3, (Y * 0.95 - X * 0.3) % 2.4 - 1.2)
             tt = tt + np.where(q < 0.62, 0.07, 0.0)
         self.put(s, d2 < 1, zz + nz * rr, np.stack([ox, oy, nz + 1e-6], -1), colors, tt, **kw)
@@ -278,27 +294,37 @@ class Canvas:
 
     # --------------------------------------------------------------- light
     def shade(self):
-        """Sun from above plus soft light from the viewer, cast shadows,
-        darkening in hollows, then clean steps of each material's ramp."""
+        """Light every pixel from its surface direction, then snap to clean
+        steps of each material's ramp. Colored lights tint what they reach."""
         if self.shaded:
             return
         self.shaded = True
         solid = self.id > 0
         z = np.where(solid, self.z, -60.0)
         n = self.n
-        v = (0.66 * -n[..., 1] + 0.46 * n[..., 2] - 0.14 * n[..., 0] + 0.60) / 1.40
-        v = v - 0.21 * self._shadow(z) - 0.30 * self._hollows(z, solid)
-        v = v + self.tex
-        # smooth away single stray pixels before stepping
-        im = Image.fromarray(np.clip(v * 255, 0, 255).astype(np.uint8))
-        smooth = np.array(im.filter(ImageFilter.MedianFilter(3))) / 255
-        v = np.where(np.abs(self.tex) > 0.02, np.clip(v, 0, 1), smooth)
-        step = np.zeros(z.shape, int)
+        if self.key is None:  # small sprites: plain light from above
+            v = (0.66 * -n[..., 1] + 0.46 * n[..., 2] - 0.14 * n[..., 0] + 0.60) / 1.40
+        else:
+            v = self.ambient * (0.55 + 0.45 * n[..., 2]) + self._reach(*self.key)
+        v = v - self.shadow * self._shadow(z) - 0.30 * self._hollows(z, solid) + self.tex
+        glow = np.zeros(self.rgb.shape)
+        for x, y, reach, power, color in self.lights:
+            light = self._reach(x, y, reach, power, 14)
+            v = v + light * 0.55
+            glow += (np.round(light * 7) / 7)[..., None] * rgb(color) * 0.42
+        v = np.clip(v, 0, 1)
         for i, colors in enumerate(self.ramps):
             m = solid & (self.mat == i)
             if m.any():
-                k = np.clip((v[m] * len(colors)).astype(int), 0, len(colors) - 1)
-                self.rgb[m], step[m] = colors[k], k
+                self.rgb[m] = colors[np.clip((v[m] * len(colors)).astype(int), 0, len(colors) - 1)]
+        self.rgb = self.rgb + glow
+
+    def _reach(self, x, y, reach, power, height=60):
+        """Light arriving from a point in front of the picture plane."""
+        way = np.stack([x - self.X, y - self.Y, np.full(self.X.shape, float(height))], -1)
+        d = np.linalg.norm(way, axis=-1)
+        facing = np.clip((way / d[..., None] * self.n).sum(-1), 0, 1)
+        return power * facing / (1 + (d / reach) ** 2)
 
     def _shadow(self, z):
         dark = np.zeros(z.shape)
@@ -314,7 +340,7 @@ class Canvas:
                 hit |= (over > 1.2) & (over < 46) & (~self.floor | (t < 24))
             dark += hit * 0.5
         im = Image.fromarray((dark * 255).astype(np.uint8))
-        return np.array(im.filter(ImageFilter.MedianFilter(5))) / 255
+        return np.array(im.filter(ImageFilter.MedianFilter(3))) / 255
 
     def _hollows(self, z, solid):
         total = np.zeros(z.shape)

@@ -1,0 +1,38 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/drifter.gd" id="drifter"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/jellyfish_0.png" id="jellyfish_0"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/jellyfish_1.png" id="jellyfish_1"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/jellyfish_2.png" id="jellyfish_2"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/glow.png" id="glow"]
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{
+"duration": 3.0,
+"texture": ExtResource("jellyfish_0")
+}, {
+"duration": 3.0,
+"texture": ExtResource("jellyfish_1")
+}, {
+"duration": 2.0,
+"texture": ExtResource("jellyfish_0")
+}, {
+"duration": 4.0,
+"texture": ExtResource("jellyfish_2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Jellyfish" type="Node2D"]
+script = ExtResource("drifter")
+
+[node name="Glow" type="Sprite2D" parent="."]
+position = Vector2(0, -15)
+texture = ExtResource("glow")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("frames")
+autoplay = "default"

@@ -6,18 +6,18 @@ import numpy as np
 
 from PIL import Image, ImageFilter
 
-from canvas import K, facets, fbm, noise, normals, one_piece, ramp, tilt
+from canvas import K, facets, fbm, joined_to_edge, noise, normals, one_piece, ramp, shift, tilt
 
-ROCK = ramp("#2b2350", "#3c3569", "#524f86", "#6c74a3", "#8fa0bd", "#b9cdd3")
-MOSS = ramp("#1f4a55", "#2a6b63", "#3d9170", "#6bb878", "#a9da86")
-SAND = ramp("#a9805f", "#c79c70", "#e0bb83", "#f2d79c", "#fdecbd")
-PINK = ramp("#6d1f56", "#a1306b", "#d44b7f", "#f27a98", "#ffb0b4", "#ffdcd0")
-RED = ramp("#5e1a3f", "#952645", "#cc3d48", "#ec6650", "#ff9a6b", "#ffcf9a")
-WOOD = ramp("#2f2238", "#4c3440", "#6e4b45", "#94694f", "#bd9062", "#e0bd86")
-PURPLE = ramp("#33205f", "#51308a", "#7649b4", "#9d6cd6", "#c79bee", "#ecd0fb")
-YELLOW = ramp("#7a4028", "#b26a2a", "#dc9a34", "#f5c64f", "#ffe883", "#fff8c4")
-TEAL = ramp("#12405e", "#17647a", "#1f8f92", "#3fbca5", "#83e0b8", "#ccf7d2")
-GREEN = ramp("#143f4a", "#1c5f55", "#2f8759", "#5bb05f", "#9ad46c", "#d5ee94")
+ROCK = ramp("#0a0d2b", "#121743", "#1d2560", "#2d3a86", "#475bae", "#7f96dc")
+MOSS = ramp("#0c2140", "#113f5a", "#1a6a74", "#34a08c", "#83dba0", "#dcf8ac")
+SAND = ramp("#10163d", "#1a2558", "#283a78", "#3d589b", "#6288c2", "#a4d3e2")
+PINK = ramp("#320d48", "#64136c", "#a81c84", "#e93b94", "#ff7ca8", "#ffc6c8")
+RED = ramp("#360e3e", "#74184a", "#c02c4e", "#f55a48", "#ff9750", "#ffdc90")
+WOOD = ramp("#141a40", "#222a58", "#3a3f70", "#5c5a86", "#8a80a0", "#c4b4b8")
+PURPLE = ramp("#180f48", "#2f1c80", "#5432b6", "#8552e2", "#ba88ff", "#ecd0ff")
+YELLOW = ramp("#521a3a", "#963434", "#dc6428", "#ff9c2c", "#ffd054", "#fff4ae")
+TEAL = ramp("#0a1f4a", "#0e406c", "#13748e", "#2aaeac", "#78e6c2", "#d6ffe2")
+GREEN = ramp("#0a1e40", "#0f4056", "#1a6c66", "#3ca474", "#92dc80", "#e6faa4")
 CREAM = ramp("#7b5a72", "#ae8590", "#d9b5a8", "#f3dcc2", "#fff6e2")
 
 
@@ -54,13 +54,77 @@ def rock(c, x, y, w, h, z=0, seed=0, colors=ROCK, moss=MOSS, depth=None):
     broad = normals(depth * np.sqrt(np.clip(mass, 0, 1.4)) + (big * 5 + ledge * 9) * chunky)
     f = fbm(X.shape, 11, seed + 3)
     grow = m & (-broad[..., 1] + (f - 0.5) * 1.5 > 0.52)
-    patches = Image.fromarray((grow * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(9))
+    patches = Image.fromarray((grow * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(3))
     grow = m & (np.array(patches) > 0)  # no thin slivers of moss
     clumps = noise(X.shape, 4.2, seed + 8) * 2.6 + noise(X.shape, 2.0, seed + 9) * 0.9
     c.mat[s][grow] = c.material(moss)
     c.n[s][grow] = tilt(broad, clumps)[grow]
     c.z[s][grow] += 1.5 + clumps[grow]
     c.tex[s][grow] = 0.0
+
+
+def grotto(c, cx, cy, rx, ry, z, seed, colors, moss=None, rough=0.34, depth=70):
+    """Cave wall around an opening. Its faces turn toward the light inside."""
+    c.new()
+    shape = c.X.shape
+    u, v = (c.X - cx) / rx, (c.Y - cy) / ry
+    f = np.abs(u) ** 2.2 + np.abs(v) ** 2.2 - 1
+    f += (fbm(shape, 62, seed) - 0.5) * rough * 5 + facets(shape, 26, seed + 4) * rough * 0.5
+    f += facets(shape, 9, seed + 5) * rough * 0.16
+    big, small = facets(shape, 30, seed + 1), facets(shape, 9, seed + 2)
+    broad = z + depth * np.sqrt(np.clip(f, 0, 1.6)) + big * 13
+    everything = (slice(None), slice(None))
+    m = c.surface(everything, joined_to_edge(f > 0), broad + small * 3.0 + noise(shape, 2.5, seed + 3) * 1.4, colors)
+    if moss is not None:
+        up = -normals(broad)[..., 1] + (fbm(shape, 13, seed + 6) - 0.5) * 2.0
+        grow = m & (up > 0.72)
+        c.mat[grow] = c.material(moss)
+        c.n[grow] = tilt(normals(broad), noise(shape, 2.2, seed + 7) * 3)[grow]
+    return m
+
+
+def vines(c, n, seed, colors, longest=46):
+    """Strands hanging from overhangs, brighter toward the tip."""
+    rng = np.random.default_rng(seed)
+    solid = c.id > 0
+    under = solid & ~shift(solid, 0, -1, True)
+    ys, xs = np.nonzero(under)
+    if not len(xs):
+        return
+    c.new()
+    mat = c.material(colors)
+    for i in rng.integers(0, len(xs), n):
+        x, y, length = xs[i], ys[i], int(longest * rng.uniform(0.15, 1) ** 2) + 3
+        for k in range(length):
+            if y + k >= c.h or (k > 2 and solid[y + k, x]):
+                break
+            t = k / length
+            if t > 0.6 and k % 3 == 2:  # breaks up into beads
+                continue
+            _speck(c, x, y + k, mat, -0.1 + 0.75 * t**2)
+
+
+def _speck(c, x, y, mat, bright):
+    """One art pixel with its own brightness."""
+    if 0 <= x < c.w and 0 <= y < c.h:
+        c.id[y, x], c.mat[y, x], c.tex[y, x] = c.next_id, mat, bright
+        c.z[y, x] = max(c.z[y, x], -200) + 0.5
+        c.n[y, x] = (0, 0, 1)
+
+
+def polyps(c, spots, seed, palette):
+    """Colonies of tiny glowing animals on solid ground: (x, y, radius) each."""
+    rng = np.random.default_rng(seed)
+    for i, (x, y, r) in enumerate(spots):
+        colors = palette[i % len(palette)]
+        mat = c.material(colors)
+        for _ in range(int(r * r * 0.55)):
+            a, d = rng.uniform(0, math.tau), r * rng.random() ** 0.8
+            px, py = int(x + math.cos(a) * d * 1.3), int(y + math.sin(a) * d * 0.8)
+            for qx in (px, px + 1) if rng.random() < 0.45 else (px,):
+                if 0 <= qx < c.w and 0 <= py < c.h and c.id[py, qx] > 0:
+                    c.mat[py, qx] = mat
+                    c.tex[py, qx] = rng.uniform(0.15, 0.75)
 
 
 def branch_coral(c, x, y, size, colors, z=0, seed=0, spread=1.0, thick=0.075):

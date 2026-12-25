@@ -9,7 +9,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/locations"))
 import reef_parts as P  # noqa: E402
-from canvas import K, Canvas, ramp  # noqa: E402
+from canvas import K, Canvas, enlarge, ramp  # noqa: E402
 
 PEARL = ramp("#8f6f9c", "#c3a0bd", "#ecd0d3", "#fdeee6", "#ffffff")
 
@@ -94,7 +94,7 @@ def cursor(active):
     c.outline()
     im = c.image()
     if active:
-        im.alpha_composite(sparkle(23), (17 * K, K))
+        im.alpha_composite(sparkle(7), (17, 1))
     return im
 
 
@@ -106,11 +106,11 @@ for path, image in {
     "ui/inventory/shell_icon": shell_icon(),
     "ui/cursor/default": cursor(False),
     "ui/cursor/active": cursor(True),
-    "effects/sparkle_small": sparkle(13),
-    "effects/sparkle_medium": sparkle(25),
-    "effects/sparkle_large": sparkle(41),
+    "effects/sparkle_small": sparkle(5),
+    "effects/sparkle_medium": sparkle(9),
+    "effects/sparkle_large": sparkle(13),
     "items/treasure_bottle": bottle_icon(),
     "items/pearl": pearl(15),
     "items/pearl_small": pearl(11),
 }.items():
-    image.save(ROOT / f"assets/{path}.png", optimize=True)
+    enlarge(image).save(ROOT / f"assets/{path}.png", optimize=True)
