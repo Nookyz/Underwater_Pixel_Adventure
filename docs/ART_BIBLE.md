@@ -5,6 +5,7 @@ Detailed, colorful, high-resolution pixel art. The existing pufferfish is approv
 ## Protagonist
 Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 
+- Drawn in the game at 0.75 of the concept size (about 66×57 px), re-rendered, never scaled in the engine.
 - Frame 128×128, pivot 64,64, faces right, safe to flip horizontally.
 - Exact colors: `metadata/palette.json`. Timings: `metadata/animation_config.json`.
 - Ready for Godot: `pufferfish_frames.tres`.
@@ -28,5 +29,11 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 - Rooms use several background layers, light from above, bubbles, particles and small ambient animation.
 - UI uses bubbles, soft highlights and the same pixel density.
 
-## To define with the first location
-Environment palette, NPC proportions, background detail level, UI font, animation timing for NPCs and objects.
+## Coral reef (awaiting approval)
+- Palettes: ramps in `tools/locations/reef_parts.py`, dark to light, 5–6 steps; water ramp in `coral_reef.py`.
+- Depth: full color and dark outlines on the ground layer; middle layer mixed about 50% with the water color; far layer nearly all water color; dark blue foreground corners.
+- Layers are 672×376 to leave room for parallax.
+- Interactive objects sit on open sand, away from decoration, and brighten on hover.
+
+## Still to define
+NPC proportions, UI font, animation timing for NPCs and objects.

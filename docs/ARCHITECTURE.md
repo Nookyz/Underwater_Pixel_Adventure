@@ -1,6 +1,6 @@
 # Architecture
 
-Status: accepted 2026-12-25; the user delegated architecture decisions to Claude. Only the project and display setup exist so far.
+Status: accepted 2026-12-25; the user delegated architecture decisions to Claude. Built so far: display setup, Player, Room, Interactable, the coral reef.
 
 ## Systems
 | System | Responsibility | Form | Phase |
@@ -27,6 +27,12 @@ click → Interactable → action → Inventory / Dialogue / Puzzle
 ```
 
 Rooms read GameState when they load, so a collected item stays gone.
+
+## Rooms
+- `Room` connects its `Interactables` children to the player: click → swim to the object's `Approach` marker → face it → `interact()`. A new click before arrival replaces the target.
+- An object extends `Interactable` and overrides `_interact()`.
+- `Entry` and `Start` markers define the swim-in.
+- Draw order: water, far, light rays, plants, ground, objects, player, foreground. The ground layer never shifts, so click areas stay put.
 
 ## Resources
 - `ItemData`: ID, name key, description key, icon, states, combinations, duplicates allowed.
@@ -56,4 +62,5 @@ Automated tests for state logic, headless loading checks for scenes, visual chec
 | 2026-12-25 | Fixed camera, moves only in cutscenes |
 | 2026-12-25 | Contextual left click, look on right click |
 | 2026-12-25 | Fullscreen by default, 640×360 base |
+| 2026-12-25 | No free swimming; the player moves only to objects and exits |
 | 2026-12-25 | Serializable state from Phase 2 |

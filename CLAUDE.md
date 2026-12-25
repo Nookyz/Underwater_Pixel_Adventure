@@ -18,6 +18,7 @@ Original 2D underwater point-and-click adventure for Windows PC. Gameplay inspir
 - **Display:** starts fullscreen, F11 toggles a window. Art is drawn at 640×360 and scaled by whole numbers.
 - **Camera:** fixed during play; moves only in cutscenes. Background layers shift slightly with the cursor for parallax.
 - **Input:** left click = contextual action (talk / use / pick up), right click = look. No verb menu.
+- **Movement:** no free swimming. The player swims only to an object it will use or when changing location; clicks on empty water do nothing.
 - **Prototype visuals:** basic lighting, bubbles and a water shader belong in Phase 2, not Phase 5.
 - **Save data:** progression state is serializable from Phase 2; save/load UI comes in Phase 3.
 - **Simplicity:** build a system only when gameplay needs it. No unnecessary dependencies.
@@ -42,6 +43,7 @@ Rules in `.claude/rules/` load when a matching file is read. Before creating the
 - `assets/` art and audio; `assets/characters/pufferfish/` is the finished protagonist
 - `scenes/`, `scripts/`, `resources/`, `shaders/`, `localization/`, `tests/`: create when first needed
 - `tools/pufferfish/` Python generator for the protagonist's sprites
+- `tools/locations/` Python generators for location art (`canvas.py` drawing core, `reef_parts.py` reusable corals and rocks, one script per location)
 
 ## Commands
 Godot is not in PATH; use the full path (Git Bash):
@@ -54,7 +56,9 @@ GODOT="D:/Godot_v4.8-stable/Godot_v4.8-stable_win64_console.exe"
 "$GODOT" --headless --path . --import         # import assets and surface errors
 ```
 
-`python tools/pufferfish/build.py` rebuilds and overwrites the protagonist's assets (needs pillow, numpy). Run it only with approval.
+Art tools need pillow and numpy; use the project venv (`python -m venv .venv`, not in git):
+- `.venv/Scripts/python tools/pufferfish/build.py` overwrites the protagonist's assets. Run it only with approval.
+- `.venv/Scripts/python tools/locations/coral_reef.py [layer ...]` rebuilds reef layers; name only the layers that changed.
 
 ## Finishing a task
 1. Review the diff: complexity, duplication, naming, error handling.

@@ -8,8 +8,9 @@ Adventure, exploration, puzzle and mystery in an original underwater world. The 
 ## Controls
 | Input | Action |
 |---|---|
-| Left click on open water | Swim there |
-| Left click on an object or NPC | Contextual action: talk, use or pick up |
+| Left click on open water | Nothing: there is no free swimming |
+| Left click on an object or NPC | Swim to it, then contextual action: talk, use or pick up |
+| Left click on an exit | Swim out to the next location |
 | Right click | Look |
 | Hover | Highlight and name |
 
@@ -46,7 +47,9 @@ Quests have objectives and tracked state. Puzzles are environmental and use item
 Reusable sequences can combine: character animation and movement, dialogue and subtitles, camera movement and transitions, scene transitions, sound and music, object animation, timed events, gameplay events, input lock and release. Build only what a real cutscene needs.
 
 ## Locations and NPCs
-Rooms are connected and can be locked or unlocked. No location or NPC is designed yet.
+Rooms are connected and can be locked or unlocked. The player swims in from an edge on entry.
+
+**Coral reef** (first location): bright shallow reef with a wooden shipwreck in the distance. The clam opens and closes when used. No NPC is designed yet.
 
 ## Progression and saves
 Tracked and saved: discovered objects, collected items and their states, completed quests, unlocked locations, dialogue choices, solved puzzles, story events, viewed cutscenes.
