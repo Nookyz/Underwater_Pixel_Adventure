@@ -1,0 +1,77 @@
+class_name Gatekeeper
+extends Interactable
+## Blocks the way until the player hands over enough of one item, then steps
+## aside to the "Aside" marker for good. Shows what it wants without words.
+
+const WALK_SPEED := 130.0
+## Time for the items to fly over before the guard is pleased.
+const RECEIVE_TIME := 1.7
+const JOY_TIME := 1.0
+
+@export var wanted_item: ItemData
+@export var wanted_count := 3
+## Unique flag that remembers the way is open.
+@export var paid_flag: StringName
+
+@onready var _sprite: AnimatedSprite2D = $Sprite
+@onready var _request: RequestBubble = $Request
+@onready var _sound: AudioStreamPlayer = $Sound
+@onready var _greeting: Timer = $Greeting
+@onready var _aside: Vector2 = position + ($Aside as Marker2D).position
+
+
+func _ready() -> void:
+	super()
+	_sprite.animation_finished.connect(_rest)
+	_greeting.timeout.connect(_ask)
+	_rest()
+	if is_paid():
+		position = _aside
+		needs_approach = false
+	else:
+		_greeting.start()
+
+
+func is_paid() -> bool:
+	return GameState.has_flag(paid_flag)
+
+
+func _interact() -> void:
+	_greeting.stop()
+	if is_paid():
+		_be_happy()
+	elif GameState.get_items().count(wanted_item.id) < wanted_count:
+		_ask()
+	else:
+		_accept()
+
+
+func _ask() -> void:
+	_sound.play()
+	_sprite.play(&"ask")
+	_request.popup(wanted_item, GameState.get_items().count(wanted_item.id), wanted_count)
+
+
+func _accept() -> void:
+	GameState.set_flag(paid_flag)
+	items_paid.emit(wanted_item, wanted_count, _sprite.global_position)
+	needs_approach = false
+	_request.hide()
+	input_pickable = false
+	var tween := create_tween()
+	tween.tween_interval(RECEIVE_TIME)
+	tween.tween_callback(_be_happy)
+	tween.tween_interval(JOY_TIME)
+	tween.tween_callback(_sprite.play.bind(&"walk"))
+	tween.tween_property(self, "position", _aside, position.distance_to(_aside) / WALK_SPEED)
+	tween.tween_callback(_rest)
+	tween.tween_callback(set_pickable.bind(true))
+
+
+func _be_happy() -> void:
+	_sound.play()
+	_sprite.play(&"happy")
+
+
+func _rest() -> void:
+	_sprite.play(&"calm" if is_paid() else &"idle")

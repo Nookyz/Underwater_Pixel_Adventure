@@ -4,6 +4,7 @@ shader_type canvas_item;
 uniform float floor_row = 948.0;
 uniform float strength = 0.34;
 uniform float speed = 0.5;
+uniform float center_x = 0.60; // where daylight lands, share of the width
 const float BLOCK = 3.0; // screen pixels per art pixel
 const float PATTERN = 1.5; // the net is tuned for a 1280 px wide view
 
@@ -16,6 +17,6 @@ void fragment() {
 	float light = (1.0 - step(0.13, net)) * 0.6 + (1.0 - step(0.32, net)) * 0.4;
 	float place = clamp((p.y - floor_row / PATTERN + 40.0) / 60.0, 0.0, 1.0);
 	// daylight only reaches the middle of the floor
-	place *= 1.0 - smoothstep(0.12, 0.34, abs(UV.x - 0.60));
+	place *= 1.0 - smoothstep(0.12, 0.34, abs(UV.x - center_x));
 	COLOR.rgb *= 1.0 + light * strength * place;
 }

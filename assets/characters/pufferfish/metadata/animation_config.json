@@ -104,6 +104,26 @@
       "total_duration_ms": 670,
       "notes": "Dart toward an object. The touch happens on frame 2.",
       "contact_frame": 2
+    },
+    "swim_away": {
+      "sheet": "spritesheets/swim_away.png",
+      "frame_count": 48,
+      "columns": 8,
+      "rows": 6,
+      "loop": false,
+      "first_size": 1,
+      "last_size": 0.333,
+      "notes": "Frame follows the distance, not time. First frame is near and full size."
+    },
+    "swim_closer": {
+      "sheet": "spritesheets/swim_closer.png",
+      "frame_count": 48,
+      "columns": 8,
+      "rows": 6,
+      "loop": false,
+      "first_size": 1,
+      "last_size": 0.333,
+      "notes": "Frame follows the distance, not time. First frame is near and full size."
     }
   }
 }

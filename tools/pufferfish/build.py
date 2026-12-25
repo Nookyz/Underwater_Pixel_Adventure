@@ -22,11 +22,31 @@ BLOCK = 3  # screen pixels per art pixel, the same as in the locations
 CONCEPT_SIZE = 128  # the approved concept sheet is drawn at this frame size
 
 
-def game_frame(pose):
+DEPTH_FRAMES = 48
+DEPTH_COLUMNS = 8
+FAR_SIZE = 1 / 3  # size in the last depth frame
+DEPTH_ANIMS = {  # name: yaw while far away; negative turns the back to the viewer
+    "swim_away": -50,
+    "swim_closer": 52,
+}
+
+
+def depth_frame(yaw, i):
+    """Frame i of a way into the distance: each one a bit smaller, drawn anew."""
+    turned = min(i / 11, 1)
+    turned = turned * turned * (3 - 2 * turned)
+    a = math.tau * i / 16
+    size = 1 - (1 - FAR_SIZE) * i / (DEPTH_FRAMES - 1)
+    pose = dict(yaw=30 + (yaw - 30) * turned, tail=11 * math.sin(a), tail_curl=8 * math.cos(a),
+                flap=math.sin(a + 1.6), fan=math.sin(a), squash=0.5 * math.cos(a), gaze=(0.6, 0))
+    return game_frame(pose, GAME_SCALE * size)
+
+
+def game_frame(pose, scale=GAME_SCALE):
     """Drawn small, then enlarged so that every art pixel is a clean block."""
     n = SIZE // BLOCK
     m = (SIZE - n) // 2
-    small = render(scale=GAME_SCALE, **pose).crop((m, m, m + n, m + n))
+    small = render(scale=scale, **pose).crop((m, m, m + n, m + n))
     return small.resize((SIZE, SIZE), Image.Resampling.NEAREST)
 
 
@@ -157,8 +177,30 @@ def save_gif(frames, ms, loop, path, k=1):
     )
 
 
+def save_depth_sheets(pool):
+    for name, yaw in DEPTH_ANIMS.items():
+        sheet = Image.new("RGBA", (SIZE * DEPTH_COLUMNS, SIZE * (DEPTH_FRAMES // DEPTH_COLUMNS)))
+        for i, frame in enumerate(pool.map(depth_frame, [yaw] * DEPTH_FRAMES, range(DEPTH_FRAMES))):
+            sheet.paste(frame, (i % DEPTH_COLUMNS * SIZE, i // DEPTH_COLUMNS * SIZE))
+        sheet.save(OUT / f"spritesheets/{name}.png", optimize=True)
+
+
 def godot_resource():
     ext, sub, anims = [], [], []
+    for name in DEPTH_ANIMS:  # the player picks the frame by its distance
+        ext.append(f'[ext_resource type="Texture2D" path="{RES}/spritesheets/{name}.png" id="d_{name}"]')
+        fr = []
+        for i in range(DEPTH_FRAMES):
+            sid = f"AtlasTexture_{name}_{i}"
+            x, y = i % DEPTH_COLUMNS * SIZE, i // DEPTH_COLUMNS * SIZE
+            sub.append(
+                f'[sub_resource type="AtlasTexture" id="{sid}"]\natlas = ExtResource("d_{name}")\n'
+                f"region = Rect2({x}, {y}, {SIZE}, {SIZE})\n"
+            )
+            fr.append(f'{{\n"duration": 1.0,\n"texture": SubResource("{sid}")\n}}')
+        anims.append(
+            '{\n"frames": [' + ", ".join(fr) + f'],\n"loop": false,\n"name": &"{name}",\n"speed": 24.0\n}}'
+        )
     for n, (name, (_, ms, loop, _)) in enumerate(ANIMS.items(), 1):
         ext.append(
             f'[ext_resource type="Texture2D" path="{RES}/spritesheets/{name}.png" id="{n}_{name}"]'
@@ -288,7 +330,7 @@ def main():
     for d in ("concept", "spritesheets", "metadata", "previews"):
         (OUT / d).mkdir(parents=True, exist_ok=True)
     frames, cfg = {}, {}
-    pool = ProcessPoolExecutor(8)
+    pool = ProcessPoolExecutor(14)
     for name, (poses, ms, loop, note) in ANIMS.items():
         fs = frames[name] = list(pool.map(game_frame, poses()))
         assert len(fs) == len(ms)
@@ -308,6 +350,14 @@ def main():
             total_duration_ms=sum(ms),
             notes=note,
         )
+    if "--no-depth" not in sys.argv:
+        save_depth_sheets(pool)
+    for name in DEPTH_ANIMS:
+        cfg[name] = dict(
+            sheet=f"spritesheets/{name}.png", frame_count=DEPTH_FRAMES, columns=DEPTH_COLUMNS,
+            rows=DEPTH_FRAMES // DEPTH_COLUMNS, loop=False, first_size=1, last_size=round(FAR_SIZE, 3),
+            notes="Frame follows the distance, not time. First frame is near and full size.",
+        )  # fmt: skip
     cfg["inflate"]["hold_frame"] = 3
     cfg["interact"]["contact_frame"] = 2
     meta = dict(

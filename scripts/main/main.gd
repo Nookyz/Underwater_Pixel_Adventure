@@ -1,15 +1,16 @@
 extends Node2D
-## Entry scene. Holds the current location and the display controls.
+## Entry scene. Joins the rooms with the inventory and holds the display controls.
 
 ## Share of the usable screen a window may take, leaving room for its title bar.
 const WINDOWED_SCREEN_SHARE := 0.9
 
-@onready var _room: Room = $CoralReef
+@onready var _rooms: RoomLoader = $Rooms
 @onready var _inventory: InventoryUI = $InventoryUI
 
 
 func _ready() -> void:
-	_room.item_given.connect(_inventory.collect)
+	_rooms.item_given.connect(_inventory.collect)
+	_rooms.items_paid.connect(_inventory.hand_over)
 
 
 func _unhandled_input(event: InputEvent) -> void:

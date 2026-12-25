@@ -17,6 +17,8 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 | turn | 4 | no |
 | inflate | 6 | no, frame 3 can be held |
 | interact | 6 | no, the touch is on frame 2 |
+| swim_away | 48 | no, seen from behind, full size down to 1/3; frame follows the distance |
+| swim_closer | 48 | the same facing the viewer, played backwards while approaching |
 
 ## Observed style
 - Warm orange and cream body with teal eyes, contrasting with blue water.

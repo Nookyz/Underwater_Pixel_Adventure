@@ -5,12 +5,16 @@ extends Node2D
 
 ## Forwarded from the objects in the room.
 signal item_given(item: ItemData, from: Vector2)
+signal items_paid(item: ItemData, count: int, to: Vector2)
+signal exit_used(target_room: String, target_entry: StringName)
+
+## Name of the marker where the player appears. Set before the room enters the tree.
+var entry := &"Entry"
 
 var _target: Interactable = null
 var _should_return := false
 
 @onready var _player: Player = $Player
-@onready var _entry: Marker2D = $Entry
 @onready var _start: Marker2D = $Start
 
 
@@ -19,11 +23,17 @@ func _ready() -> void:
 		var interactable := node as Interactable
 		if interactable:
 			interactable.clicked.connect(_on_interactable_clicked)
+			interactable.items_paid.connect(items_paid.emit)
 			interactable.item_given.connect(_on_item_given.bind(interactable))
+	_player.destination_neared.connect(_on_player_neared)
 	_player.destination_reached.connect(_on_player_arrived)
 	_player.object_touched.connect(_on_object_touched)
 	_player.interact_finished.connect(_on_player_interact_finished)
-	_player.position = _entry.position
+	var start_point := get_node_or_null(NodePath(entry)) as Marker2D
+	if start_point == null:
+		push_error("%s has no entry %s" % [name, entry])
+		start_point = _start
+	_player.appear(start_point.position, start_point.scale.x)
 	_swim_home()
 
 
@@ -36,12 +46,21 @@ func _on_interactable_clicked(interactable: Interactable) -> void:
 	_target = interactable
 	_should_return = false
 	_player.swim_to(
-		to_local(interactable.get_approach_point()), to_local(interactable.global_position)
+		to_local(interactable.get_approach_point()),
+		to_local(interactable.global_position),
+		interactable.get_approach_size()
 	)
 
 
+## The room starts to fade while the player is still swimming out.
+func _on_player_neared() -> void:
+	var exit := _target as RoomExit
+	if exit:
+		exit_used.emit(exit.target_room, exit.target_entry)
+
+
 func _on_player_arrived() -> void:
-	if _target:
+	if _target and not _target is RoomExit:
 		_player.play_interact()
 
 
@@ -51,6 +70,8 @@ func _on_object_touched() -> void:
 	var target := _target
 	_target = null
 	target.interact()
+	if target.sends_player_back:
+		_should_return = true
 
 
 func _on_item_given(item: ItemData, from: Vector2, source: Interactable) -> void:
