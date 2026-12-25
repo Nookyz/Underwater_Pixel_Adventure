@@ -2,6 +2,11 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-25: Swimming
+- Added the `Player` scene: left click to swim, turn animation, smooth start and stop. The main scene is an empty test area.
+- No collisions yet; add them when a location has obstacles.
+- Scripted checks must ignore the real mouse: clicks on the fullscreen test window reach the game.
+
 ## 2026-12-25: Godot project
 - Created the Godot 4.8 project: fullscreen, 640×360 base, integer scaling, F11 toggle, main scene with the pufferfish idling.
 - Windowed size is always a whole multiple of the base; otherwise the title bar pushed scaling down to 1×.

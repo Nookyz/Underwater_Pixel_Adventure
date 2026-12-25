@@ -1,13 +1,23 @@
 extends Node2D
-## Entry scene. For now it only shows the protagonist to verify display settings.
+## Entry scene. For now an empty test area for swimming.
 
 ## Share of the usable screen a window may take, leaving room for its title bar.
 const WINDOWED_SCREEN_SHARE := 0.9
+
+## Area the player's center may occupy, so the sprite stays on screen.
+@export var swim_area := Rect2(56, 48, 528, 264)
+
+@onready var _player: Player = $Player
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_fullscreen"):
 		_toggle_fullscreen()
+		return
+	var click := event as InputEventMouseButton
+	if click and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+		var point: Vector2 = make_input_local(click).position
+		_player.swim_to(point.clamp(swim_area.position, swim_area.end))
 
 
 func _toggle_fullscreen() -> void:
