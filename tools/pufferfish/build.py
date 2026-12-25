@@ -1,8 +1,11 @@
-"""Builds every pufferfish asset.   python tools/pufferfish/build.py   (needs pillow, numpy)"""
+"""Builds every pufferfish asset.   python tools/pufferfish/build.py   (needs pillow, numpy)
+
+Add --concept to redraw the concept sheet as well."""
 
 import json
 import math
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -14,6 +17,42 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets/characters/pufferfish"
 RES = "res://assets/characters/pufferfish"
 TAU = math.tau
+GAME_SCALE = 0.75  # size in art pixels relative to the concept art
+BLOCK = 3  # screen pixels per art pixel, the same as in the locations
+CONCEPT_SIZE = 128  # the approved concept sheet is drawn at this frame size
+
+
+DEPTH_FRAMES = 48
+DEPTH_COLUMNS = 8
+FAR_SIZE = 1 / 3  # size in the last depth frame
+DEPTH_ANIMS = {  # name: yaw while far away; negative turns the back to the viewer
+    "swim_away": -50,
+    "swim_closer": 52,
+}
+
+
+def depth_frame(yaw, i):
+    """Frame i of a way into the distance: each one a bit smaller, drawn anew."""
+    turned = min(i / 11, 1)
+    turned = turned * turned * (3 - 2 * turned)
+    a = math.tau * i / 16
+    size = 1 - (1 - FAR_SIZE) * i / (DEPTH_FRAMES - 1)
+    pose = dict(yaw=30 + (yaw - 30) * turned, tail=11 * math.sin(a), tail_curl=8 * math.cos(a),
+                flap=math.sin(a + 1.6), fan=math.sin(a), squash=0.5 * math.cos(a), gaze=(0.6, 0))
+    return game_frame(pose, GAME_SCALE * size)
+
+
+def game_frame(pose, scale=GAME_SCALE):
+    """Drawn small, then enlarged so that every art pixel is a clean block."""
+    n = SIZE // BLOCK
+    m = (SIZE - n) // 2
+    small = render(scale=scale, **pose).crop((m, m, m + n, m + n))
+    return small.resize((SIZE, SIZE), Image.Resampling.NEAREST)
+
+
+def concept_frame(pose):
+    m = (SIZE - CONCEPT_SIZE) // 2
+    return render(**pose).crop((m, m, m + CONCEPT_SIZE, m + CONCEPT_SIZE))
 sin, cos = math.sin, math.cos
 
 
@@ -69,6 +108,16 @@ def inflate():
     yield dict(mouth="relief", lid=1, flap=-0.3, tail=-2, squash=-0.5)
 
 
+def interact():
+    """Leans back, darts at the object, then settles with a happy squint."""
+    yield dict(dx=-2, pitch=5, tail=-5, flap=-0.5, gaze=(0.6, -0.2))
+    yield dict(dx=3, pitch=-5, tail=9, tail_curl=-5, flap=0.6, mouth="gulp", gaze=(0.8, -0.5))
+    yield dict(dx=7, dy=2, pitch=-9, tail=-9, tail_curl=6, flap=1, mouth="gulp", gaze=(0.8, -0.6))
+    yield dict(dx=5, dy=1, pitch=-4, tail=5, flap=0.3, lid=0.4)
+    yield dict(dx=2, dy=-2, pitch=5, tail=-6, flap=0.8, lid=1, squash=0.8)
+    yield dict(dy=-1, pitch=2, tail=3, flap=0.2, lid=0.3)
+
+
 ANIMS = {  # name: (poses, frame durations in ms, loop, note)
     "idle": (
         idle,
@@ -90,6 +139,12 @@ ANIMS = {  # name: (poses, frame durations in ms, loop, note)
         False,
         "Starts and ends at the normal body size. Pause on frame 3 to stay inflated.",
     ),
+    "interact": (
+        interact,
+        [110, 70, 120, 90, 170, 110],
+        False,
+        "Dart toward an object. The touch happens on frame 2.",
+    ),
 }
 WATER = ["#0d3b5c", "#11507a", "#17688f", "#2186a6"]
 
@@ -101,7 +156,7 @@ def save_strip(frames, path):
     s.save(path, optimize=True)
 
 
-def save_gif(frames, ms, loop, path, k=4):
+def save_gif(frames, ms, loop, path, k=1):
     out = []
     pal = [tuple(c) for c in RGB.tolist()] + [tuple(bytes.fromhex(WATER[2][1:]))]
     table = Image.new("P", (1, 1))
@@ -122,8 +177,30 @@ def save_gif(frames, ms, loop, path, k=4):
     )
 
 
+def save_depth_sheets(pool):
+    for name, yaw in DEPTH_ANIMS.items():
+        sheet = Image.new("RGBA", (SIZE * DEPTH_COLUMNS, SIZE * (DEPTH_FRAMES // DEPTH_COLUMNS)))
+        for i, frame in enumerate(pool.map(depth_frame, [yaw] * DEPTH_FRAMES, range(DEPTH_FRAMES))):
+            sheet.paste(frame, (i % DEPTH_COLUMNS * SIZE, i // DEPTH_COLUMNS * SIZE))
+        sheet.save(OUT / f"spritesheets/{name}.png", optimize=True)
+
+
 def godot_resource():
     ext, sub, anims = [], [], []
+    for name in DEPTH_ANIMS:  # the player picks the frame by its distance
+        ext.append(f'[ext_resource type="Texture2D" path="{RES}/spritesheets/{name}.png" id="d_{name}"]')
+        fr = []
+        for i in range(DEPTH_FRAMES):
+            sid = f"AtlasTexture_{name}_{i}"
+            x, y = i % DEPTH_COLUMNS * SIZE, i // DEPTH_COLUMNS * SIZE
+            sub.append(
+                f'[sub_resource type="AtlasTexture" id="{sid}"]\natlas = ExtResource("d_{name}")\n'
+                f"region = Rect2({x}, {y}, {SIZE}, {SIZE})\n"
+            )
+            fr.append(f'{{\n"duration": 1.0,\n"texture": SubResource("{sid}")\n}}')
+        anims.append(
+            '{\n"frames": [' + ", ".join(fr) + f'],\n"loop": false,\n"name": &"{name}",\n"speed": 24.0\n}}'
+        )
     for n, (name, (_, ms, loop, _)) in enumerate(ANIMS.items(), 1):
         ext.append(
             f'[ext_resource type="Texture2D" path="{RES}/spritesheets/{name}.png" id="{n}_{name}"]'
@@ -184,10 +261,10 @@ def concept(frames):
 
     text(40, 28, "PIP THE PUFFERFISH", 4)
     text(40, 78, "CONCEPT SHEET - 128 x 128 NATIVE PIXELS", 2, "#4fd6c4")
-    put(render(flap=0.4, tail=4), 20, 80, 5)
+    put(concept_frame(dict(flap=0.4, tail=4)), 20, 80, 5)
     text(700, 40, "TURNAROUND")
     for i, yaw in enumerate((0, 32, 90, 148)):
-        put(render(yaw=yaw), 690 + i * 145, 60, 1)
+        put(concept_frame(dict(yaw=yaw)), 690 + i * 145, 60, 1)
     text(700, 210, "EXPRESSIONS")
     ex = [
         ("HAPPY", dict()),
@@ -197,7 +274,7 @@ def concept(frames):
     ]
     for i, (n, p) in enumerate(ex):
         d.rectangle((700 + i * 142, 235, 831 + i * 142, 378), fill=WATER[2])
-        put(render(**p), 700 + i * 142, 235, 2, (50, 24, 116, 96))
+        put(concept_frame(dict(**p)), 700 + i * 142, 235, 2, (50, 24, 116, 96))
         text(700 + i * 142, 385, n, 1, "#4fd6c4")
     text(700, 425, "FULLY INFLATED - SAME SCALE")
     put(frames["idle"][0], 690, 450, 2)
@@ -214,7 +291,7 @@ def concept(frames):
         a[a[..., 3] > 0] = (253, 234, 194, 255)
         put(Image.fromarray(a), 190 + i * 128, 825, 1)
     im.convert("RGB").save(OUT / "concept/concept_sheet.png", optimize=True)
-    render(flap=0.4, tail=4).save(OUT / "concept/hero_pose.png", optimize=True)
+    concept_frame(dict(flap=0.4, tail=4)).save(OUT / "concept/hero_pose.png", optimize=True)
 
 
 def validate(frames):
@@ -253,8 +330,9 @@ def main():
     for d in ("concept", "spritesheets", "metadata", "previews"):
         (OUT / d).mkdir(parents=True, exist_ok=True)
     frames, cfg = {}, {}
+    pool = ProcessPoolExecutor(14)
     for name, (poses, ms, loop, note) in ANIMS.items():
-        fs = frames[name] = [render(**p) for p in poses()]
+        fs = frames[name] = list(pool.map(game_frame, poses()))
         assert len(fs) == len(ms)
         (OUT / "frames" / name).mkdir(parents=True, exist_ok=True)
         for i, f in enumerate(fs):
@@ -272,12 +350,21 @@ def main():
             total_duration_ms=sum(ms),
             notes=note,
         )
+    if "--no-depth" not in sys.argv:
+        save_depth_sheets(pool)
+    for name in DEPTH_ANIMS:
+        cfg[name] = dict(
+            sheet=f"spritesheets/{name}.png", frame_count=DEPTH_FRAMES, columns=DEPTH_COLUMNS,
+            rows=DEPTH_FRAMES // DEPTH_COLUMNS, loop=False, first_size=1, last_size=round(FAR_SIZE, 3),
+            notes="Frame follows the distance, not time. First frame is near and full size.",
+        )  # fmt: skip
     cfg["inflate"]["hold_frame"] = 3
+    cfg["interact"]["contact_frame"] = 2
     meta = dict(
         character="pufferfish",
         engine="Godot 4.x",
         frame_size=[SIZE, SIZE],
-        pivot=[64, 64],
+        pivot=[SIZE // 2, SIZE // 2],
         default_facing="right",
         flip_h_safe=True,
         texture_filter="nearest",
@@ -308,7 +395,8 @@ def main():
         [p["name"] for p in pal if tuple(p["rgb"]) not in used],
     )
     godot_resource()
-    concept(frames)
+    if "--concept" in sys.argv:
+        concept({n: [concept_frame(p) for p in a[0]()] for n, a in ANIMS.items()})
     sys.exit(0 if validate(frames) else 1)
 
 

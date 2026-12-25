@@ -1,0 +1,21 @@
+class_name ItemData
+extends Resource
+## An item the player can carry. One .tres per item in resources/items/.
+
+## Folder and file name pattern of every item resource.
+const PATH := "res://resources/items/%s.tres"
+
+## Unique and permanent: saves refer to it. Must match the file name.
+@export var id: StringName
+@export var icon: Texture2D
+## How many share one bubble. 1 means unique: it can never be collected twice.
+@export var max_stack := 1
+## Smaller picture for items that share a bubble.
+@export var stack_icon: Texture2D
+
+
+static func from_id(item_id: StringName) -> ItemData:
+	var item := load(PATH % item_id) as ItemData
+	if item == null:
+		push_error("Unknown item: %s" % item_id)
+	return item

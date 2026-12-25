@@ -1,24 +1,46 @@
 # Roadmap
 
-**Now:** user checks M1.2, M1.3 and M2.1 on screen. **Next:** M2.2, which needs a decision on the source of background art.
+**Now:** two locations are playable from the reef to the crab. **Next:** step 1 below. The location behind the crab waits for the user's idea.
+
+## To do, in proposed order
+Each step is a branch of its own and can be tested alone.
+
+| # | Step | Done when | Needs from the user |
+|---|---|---|---|
+| 1 | Inspect items | A click on an item in the inventory shows it large; the bottle opens and gives the map | What the map shows; a placeholder drawing works until then |
+| 2 | Names and looking | Hovering shows an object's name, right click gives the hero's short remark | Game languages; approval of a pixel font |
+| 3 | Saving | Progress survives closing the game; continue and new game work | – |
+| 4 | Menus | Title screen, pause, sound volume, quit | Game title |
+| 5 | Third location, behind the crab | The open passage leads there and back; it has its own finds | The idea for the place |
+| 6 | First conversation | A character speaks in bubbles and the player picks answers | Who it is and what it wants |
+| 7 | Trader | Pearls found after the crab can be exchanged for an item | Where the trader lives, what is for sale |
+| 8 | Music and ambience | Each location has its own calm loop and water sounds | Mood, or approval of samples |
+
+Can be done at any time: automated tests in the repository (framework to be chosen), a test build for Windows outside the editor.
+
+## Decisions waiting for the user
+- What lies behind the crab.
+- The main goal of the story: who or what the hero is looking for, and how the map and pearls lead there.
+- Game languages, the title and the hero's final name.
 
 ## Phase 1: Foundation
 | Milestone | Accepted when | Status |
 |---|---|---|
 | M1.1 Instructions, docs, git | Files split, repository initialized | Done |
-| M1.2 Godot project | Opens without errors; pixels are crisp in window and fullscreen | Done, awaiting user's visual check |
-| M1.3 Pufferfish in a test scene | Idle and swim play correctly; the user approves the look | Done in the main scene, awaiting user's visual check |
+| M1.2 Godot project | Opens without errors; pixels are crisp in window and fullscreen | Done |
+| M1.3 Pufferfish in a test scene | Idle and swim play correctly; the user approves the look | Done |
 
 ## Phase 2: First playable prototype
 | Milestone | Accepted when | Status |
 |---|---|---|
-| M2.1 Movement | Click to swim, with correct turning | Done, awaiting user's visual check |
-| M2.2 First location | Layers, light, bubbles and water shader; the user approves the look | Not started |
-| M2.3 Interaction | Contextual click and look work on test objects | Not started |
-| M2.4 Game state | State survives a `to_dict` / `from_dict` round trip in a test | Not started |
-| M2.5 Bubble inventory | Items show in bubbles, no duplicates | Not started |
-| M2.6 Bottle | Found, picked up with animation and sound, inspected, map discovered | Not started |
-| M2.7 NPC and puzzle | One conversation and one simple puzzle, playable start to finish | Not started |
+| M2.1 Movement | Swims to objects and on entry, with correct turning; no free swimming | Done |
+| M2.2 First location | Layers, light, bubbles and water shader; the user approves the look | Done |
+| M2.3 Interaction | Contextual click and look work on test objects | Left click, hover and exits work; object names and right-click look remain |
+| M2.4 Game state | State survives a `to_dict` / `from_dict` round trip in a test | Done; test is not in the repository until a framework is chosen |
+| M2.5 Bubble inventory | Items show in bubbles, no duplicates | Pickup, open and close work; selecting, names and inspecting remain |
+| M2.6 Bottle | Found, picked up with animation and sound, inspected, map discovered | Found and picked up; inspecting it and the map remain |
+| M2.7 NPC and puzzle | One conversation and one simple puzzle, playable start to finish | The crab puzzle works without words; a conversation remains |
+| M2.8 Second location | Swimming there and back without jerks; the user approves the look | Done |
 
 ## Phase 3: Core systems
 Item combinations, dialogue branching, quests, story progression, puzzle state, cutscenes, save/load, audio, settings.
@@ -32,6 +54,6 @@ Refine animation, lighting, effects and UI; performance; full test of transition
 Phases 3–5 are split into milestones when they get close.
 
 ## Blockers and risks
-- Missing assets: interact animation, first location, bottle, map, bubble UI, NPC, all audio.
-- Source of new art is undecided; matching the pufferfish's quality is the main visual risk.
+- Missing assets: map, music.
+- Object names need a pixel font with Cyrillic if the game is in Russian or Ukrainian.
 - Changing the base resolution after backgrounds are drawn means redrawing them.

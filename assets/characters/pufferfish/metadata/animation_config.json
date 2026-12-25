@@ -2,12 +2,12 @@
   "character": "pufferfish",
   "engine": "Godot 4.x",
   "frame_size": [
-    128,
-    128
+    384,
+    384
   ],
   "pivot": [
-    64,
-    64
+    192,
+    192
   ],
   "default_facing": "right",
   "flip_h_safe": true,
@@ -85,6 +85,45 @@
       "total_duration_ms": 1100,
       "notes": "Starts and ends at the normal body size. Pause on frame 3 to stay inflated.",
       "hold_frame": 3
+    },
+    "interact": {
+      "sheet": "spritesheets/interact.png",
+      "frames_dir": "frames/interact",
+      "frame_count": 6,
+      "columns": 6,
+      "rows": 1,
+      "loop": false,
+      "frame_durations_ms": [
+        110,
+        70,
+        120,
+        90,
+        170,
+        110
+      ],
+      "total_duration_ms": 670,
+      "notes": "Dart toward an object. The touch happens on frame 2.",
+      "contact_frame": 2
+    },
+    "swim_away": {
+      "sheet": "spritesheets/swim_away.png",
+      "frame_count": 48,
+      "columns": 8,
+      "rows": 6,
+      "loop": false,
+      "first_size": 1,
+      "last_size": 0.333,
+      "notes": "Frame follows the distance, not time. First frame is near and full size."
+    },
+    "swim_closer": {
+      "sheet": "spritesheets/swim_closer.png",
+      "frame_count": 48,
+      "columns": 8,
+      "rows": 6,
+      "loop": false,
+      "first_size": 1,
+      "last_size": 0.333,
+      "notes": "Frame follows the distance, not time. First frame is near and full size."
     }
   }
 }

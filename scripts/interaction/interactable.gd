@@ -1,0 +1,67 @@
+class_name Interactable
+extends Area2D
+## Something in a room the player can swim to and use.
+##
+## Needs a collision shape for the mouse, and a Marker2D child named "Approach"
+## where the player stops unless [member needs_approach] is off. Override [method _interact] for the result.
+
+signal clicked(interactable: Interactable)
+## The player receives [param item]; [param from] is where it was, in global coordinates.
+signal item_given(item: ItemData, from: Vector2)
+## The player hands over [param count] copies of [param item], flying to [param to].
+signal items_paid(item: ItemData, count: int, to: Vector2)
+
+const HOVER_TINT := Color(1.18, 1.18, 1.18)
+
+## Off for scenery that reacts at once while the player stays where it is.
+@export var needs_approach := true
+## On when there is nothing left to do here after one use, so the player
+## returns to its usual place. Taking an item always sends it back.
+@export var sends_player_back := false
+
+
+func _ready() -> void:
+	mouse_entered.connect(_set_hovered.bind(true))
+	mouse_exited.connect(_set_hovered.bind(false))
+
+
+func _exit_tree() -> void:
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+
+
+func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
+	var click := event as InputEventMouseButton
+	if click and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+		clicked.emit(self)
+
+
+## Where the player stops, in global coordinates.
+func get_approach_point() -> Vector2:
+	return ($Approach as Marker2D).global_position
+
+
+## How large the player is there; smaller for places in the distance.
+func get_approach_size() -> float:
+	return ($Approach as Marker2D).scale.x
+
+
+## Called by the room once the player has arrived.
+func interact() -> void:
+	_interact()
+
+
+## Stops reacting to the mouse for good.
+func disable() -> void:
+	input_pickable = false
+	_set_hovered(false)
+
+
+func _interact() -> void:
+	push_warning("%s has no interaction" % get_path())
+
+
+func _set_hovered(hovered: bool) -> void:
+	modulate = HOVER_TINT if hovered else Color.WHITE
+	Input.set_default_cursor_shape(
+		Input.CURSOR_POINTING_HAND if hovered else Input.CURSOR_ARROW
+	)

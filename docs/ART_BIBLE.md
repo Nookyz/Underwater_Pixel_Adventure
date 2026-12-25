@@ -5,7 +5,8 @@ Detailed, colorful, high-resolution pixel art. The existing pufferfish is approv
 ## Protagonist
 Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 
-- Frame 128×128, pivot 64,64, faces right, safe to flip horizontally.
+- Re-rendered at 0.75 of the concept size and saved ×3, so its pixels match the world (about 200×175 screen px). Never scaled in the engine.
+- Frame 384×384, pivot 192,192, faces right, safe to flip horizontally.
 - Exact colors: `metadata/palette.json`. Timings: `metadata/animation_config.json`.
 - Ready for Godot: `pufferfish_frames.tres`.
 
@@ -15,18 +16,31 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 | swim | 8 | yes |
 | turn | 4 | no |
 | inflate | 6 | no, frame 3 can be held |
-| interact | **missing** | – |
+| interact | 6 | no, the touch is on frame 2 |
+| swim_away | 48 | no, seen from behind, full size down to 1/3; frame follows the distance |
+| swim_closer | 48 | the same facing the viewer, played backwards while approaching |
 
 ## Observed style
 - Warm orange and cream body with teal eyes, contrasting with blue water.
+- **3D pixel art everywhere**, matching the pufferfish: every object is built as a solid shape with depth and surface direction, lit by daylight and by glowing creatures, throws shadows and is stepped into its color ramp. No flat drawings with a texture on top.
 - Dark outline, stepped shading, light from above, crisp pixels without blur.
 - Large expressive eyes, readable silhouette.
 
 ## Working rules
-- Base resolution 640×360. All art is drawn at 1:1 pixel density.
+- Base resolution 1920×1080. **One art pixel is a 3×3 block of screen pixels** (640×360 art pixels per screen, exactly 4×4 on 1440p). Shaders and effects move in the same blocks. This includes the pufferfish.
+- **Nothing floats.** Everything that grows or lies must touch its support, with a contact shadow and a crust or sand around the base. Place parts with `plant()` in `tools/locations/reef_parts.py`: it finds the support and stops the build if there is none.
 - Backgrounds stay cooler and lower in contrast than characters and interactive objects.
 - Rooms use several background layers, light from above, bubbles, particles and small ambient animation.
 - UI uses bubbles, soft highlights and the same pixel density.
 
-## To define with the first location
-Environment palette, NPC proportions, background detail level, UI font, animation timing for NPCs and objects.
+## Coral reef (approved dark look, the standard for other locations)
+- Mood: a dark grotto with one bright turquoise opening. Most of the picture is navy and indigo; light and saturated color mark what matters.
+- Accents: magenta, violet and orange corals, glowing orange jellyfish, tiny bright polyps on bare rock, hanging strands with light tips.
+- The user's reference picture sets the mood only; do not copy its content.
+- Palettes: ramps in `tools/locations/reef_parts.py`, dark to light, 6 steps; water ramp in `coral_reef.py`.
+- Depth: full color and dark outlines on the ground layer; middle layer slightly blue; far walls dissolve into the turquoise; almost black foreground rim.
+- Builders count in art pixels and save files three times larger (`SCALE` in `canvas.py`). Layers are 2016×1128 px to leave room for parallax.
+- Interactive objects sit on open sand, away from decoration, and brighten on hover.
+
+## Still to define
+NPC proportions, UI font, animation timing for NPCs and objects.

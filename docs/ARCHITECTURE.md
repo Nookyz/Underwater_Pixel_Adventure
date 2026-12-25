@@ -1,12 +1,12 @@
 # Architecture
 
-Status: accepted 2026-12-25; the user delegated architecture decisions to Claude. Only the project and display setup exist so far.
+Status: accepted 2026-12-25; the user delegated architecture decisions to Claude. Built so far: display setup, Player, Room, Interactable, the coral reef, GameState, ItemData, InventoryUI, RoomLoader, the shipwreck.
 
 ## Systems
 | System | Responsibility | Form | Phase |
 |---|---|---|---|
 | GameState | All persistent state; the only thing that is saved | Autoload | 2 |
-| RoomManager | Loads rooms, transitions, entry points | Autoload | 2 |
+| RoomLoader | Loads rooms, transitions, entry points | Node in the main scene | 2 |
 | Player | Movement and animation | Scene | 1–2 |
 | Interaction | Clickable objects, contextual action | Component on Area2D | 2 |
 | Inventory | Item rules on top of GameState, plus bubble UI | Script + UI scene | 2 |
@@ -28,10 +28,24 @@ click → Interactable → action → Inventory / Dialogue / Puzzle
 
 Rooms read GameState when they load, so a collected item stays gone.
 
+## Rooms
+- `Room` connects its `Interactables` children to the player: click → swim to the object's `Approach` marker → face it → interact animation → `interact()` on its touch frame. A new click before arrival replaces the target.
+- An object extends `Interactable` and overrides `_interact()`. With `needs_approach` off it reacts at once and the player stays.
+- `ItemSource` is the base for anything that gives an item once (`Openable` for the clam and the barrel, `Pickup`, `ShyFish`). `ReactingObject` covers scenery with sound, bubbles or an animation and needs no code.
+- `Sparkle` scene draws attention to items.
+- `RoomExit` names a target scene and an entry marker there. On arrival the room emits `exit_used`; `RoomLoader` fades out, swaps the room and fades in, blocking clicks meanwhile.
+- `Entry` (or another named marker) and `Start` define the swim-in. The scale of an entry or `Approach` marker sets the player's size there. The player node is never scaled: `swim_away` and `swim_closer` hold a drawn frame for each of 48 sizes, and the distance left picks the frame.
+- `destination_neared` starts the fade while the player is still swimming out.
+- `Gatekeeper` blocks a way until paid. It sets its flag and emits `items_paid` → Room → RoomLoader → Main → `InventoryUI.hand_over()`, which removes the items from GameState at once and plays the flight. `RequestBubble` shows wanted items as pictures.
+- Draw order: water, far, light rays, plants, ground, objects, plankton, player, foreground, vignette. The ground layer never shifts, so click areas stay put.
+
 ## Resources
-- `ItemData`: ID, name key, description key, icon, states, combinations, duplicates allowed.
+- `ItemData`: ID, icon, `max_stack` (1 = unique, more = share one growing bubble) with a smaller `stack_icon`. Name and description keys, states and combinations are added when first needed. File name = ID, in `resources/items/`.
 - `DialogueData`: lines, speakers, conditions, results.
 - `QuestData`: ID, objectives, completion flags.
+
+## Pickup flow
+Object checks `GameState.can_add_item()` and sets its own "taken" flag → emits `item_given` → Room → Main → `InventoryUI.collect()` adds the item to GameState at once and plays the flight. State never waits for animation.
 
 ## State and saves
 GameState holds only plain data keyed by stable IDs: story flags, items with their states, room, dialogue choices, viewed cutscenes. It has `to_dict()` / `from_dict()` and a version number from the first version, so save/load can be added without reworking the inventory.
@@ -43,8 +57,9 @@ State (which items, which state) is separate from presentation (bubbles). The UI
 Each cutscene is a scene with an AnimationPlayer and a small shared script for input locking, skipping and the completion flag.
 
 ## Rendering
-- Base resolution 640×360, fullscreen by default: scales by whole numbers to 720p, 1080p, 1440p and 4K.
-- Viewport stretch, keep aspect, integer scaling, nearest filtering.
+- Base resolution 1920×1080, fullscreen by default: ×1 on 1080p, ×1.33 on 1440p, ×2 on 4K.
+- Viewport stretch, keep aspect, fractional scaling allowed for 1440p.
+- Light is part baked (layers darker toward the sides, mist), part shaders: rays, caustics, vignette.
 - Fixed camera; background layers shift slightly with the cursor.
 
 ## Testing
@@ -55,5 +70,6 @@ Automated tests for state logic, headless loading checks for scenes, visual chec
 |---|---|
 | 2026-12-25 | Fixed camera, moves only in cutscenes |
 | 2026-12-25 | Contextual left click, look on right click |
-| 2026-12-25 | Fullscreen by default, 640×360 base |
+| 2026-12-25 | Fullscreen by default, 1920×1080 base (was 640×360, then 1280×720) for more detail |
+| 2026-12-25 | No free swimming; the player moves only to objects and exits |
 | 2026-12-25 | Serializable state from Phase 2 |
