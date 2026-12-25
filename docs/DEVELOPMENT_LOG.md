@@ -2,6 +2,16 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-25: Dark grotto look
+- From the user's reference: the reef became a dark grotto with a bright opening, neon corals, glowing jellyfish and larger 3×3 pixels. Branch `feature/dark-reef`.
+- Light comes from the opening and from small colored lamps instead of one sun. Same objects, positions and game logic.
+- UI, items and shaders use the same pixel size. A whole layer now builds in a few seconds.
+- The user approved the look and the larger pixels for the pufferfish too; its concept art is unchanged.
+
+## 2026-12-25: Hints and returning
+- The shy fish peeks out by itself until its pearl is taken; the fish itself is clickable too.
+- The player returns to its usual place after taking an item, but stays at the clam while the pearl is still inside.
+
 ## 2026-12-25: 3D pixel art
 - The user likes the pufferfish as 3D pixel art and wants the whole world in that look.
 - `canvas.py` now builds solid shapes with depth and lights the whole scene at once: sun, cast shadows, dark hollows. All reef layers, objects and icons re-rendered; faceted mossy rocks, rippled sand, a planked hull, small corals and distant rock towers added.

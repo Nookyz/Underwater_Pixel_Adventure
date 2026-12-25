@@ -17,14 +17,17 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets/characters/pufferfish"
 RES = "res://assets/characters/pufferfish"
 TAU = math.tau
-GAME_SCALE = 2.25  # size in the game relative to the concept art
+GAME_SCALE = 0.75  # size in art pixels relative to the concept art
+BLOCK = 3  # screen pixels per art pixel, the same as in the locations
 CONCEPT_SIZE = 128  # the approved concept sheet is drawn at this frame size
 
 
 def game_frame(pose):
-    """Offsets in poses are whole pixels of a 640x360 view, three game pixels each."""
-    moved = {k: v * 3 for k, v in pose.items() if k in ("dx", "dy")}
-    return render(scale=GAME_SCALE, **{**pose, **moved})
+    """Drawn small, then enlarged so that every art pixel is a clean block."""
+    n = SIZE // BLOCK
+    m = (SIZE - n) // 2
+    small = render(scale=GAME_SCALE, **pose).crop((m, m, m + n, m + n))
+    return small.resize((SIZE, SIZE), Image.Resampling.NEAREST)
 
 
 def concept_frame(pose):

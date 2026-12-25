@@ -15,7 +15,7 @@ Original 2D underwater point-and-click adventure for Windows PC. Gameplay inspir
 - Do not commit unless asked. After a task, suggest a commit message.
 
 ## Design decisions
-- **Display:** starts fullscreen, F11 toggles a window. Art is drawn at 1920×1080 and scaled to the screen (×1 on 1080p, ×1.33 on 1440p, ×2 on 4K).
+- **Display:** starts fullscreen, F11 toggles a window. Base 1920×1080, one art pixel is a 3×3 block, scaled to the screen (×1 on 1080p, ×1.33 on 1440p, ×2 on 4K).
 - **Camera:** fixed during play; moves only in cutscenes. Background layers shift slightly with the cursor for parallax.
 - **Input:** left click = contextual action (talk / use / pick up), right click = look. No verb menu.
 - **Movement:** no free swimming. The player swims only to an object it will use or when changing location; clicks on empty water do nothing.

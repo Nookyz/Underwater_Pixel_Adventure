@@ -1,4 +1,4 @@
-[gd_scene load_steps=60 format=3]
+[gd_scene load_steps=64 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/water.png" id="water"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/far.png" id="far"]
@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/bubble_small.png" id="bubble_small"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/bubble_large.png" id="bubble_large"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/small_fish.png" id="small_fish"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/tiny_fish.png" id="tiny_fish"]
+[ext_resource type="PackedScene" path="res://scenes/effects/jellyfish.tscn" id="jellyfish"]
 [ext_resource type="Shader" path="res://shaders/water_wobble.gdshader" id="water_wobble"]
 [ext_resource type="Shader" path="res://shaders/plant_sway.gdshader" id="plant_sway"]
 [ext_resource type="Shader" path="res://shaders/light_rays.gdshader" id="light_rays"]
@@ -66,9 +68,9 @@ spread = 180.0
 initial_velocity_min = 4.5
 initial_velocity_max = 15.0
 gravity = Vector3(0, 0, 0)
-scale_min = 1.0
+scale_min = 3.0
 scale_max = 3.0
-color = Color(0.85, 1, 0.95, 0.55)
+color = Color(0.62, 0.95, 1, 0.6)
 
 [sub_resource type="ShaderMaterial" id="m_ground"]
 shader = ExtResource("caustics")
@@ -125,6 +127,19 @@ initial_velocity_min = 27.0
 initial_velocity_max = 39.0
 gravity = Vector3(0, 0.0, 0)
 
+[sub_resource type="ParticleProcessMaterial" id="p_school"]
+emission_shape = 3
+emission_box_extents = Vector3(60, 90, 3)
+direction = Vector3(-1, 0, 0)
+spread = 3.0
+initial_velocity_min = 42.0
+initial_velocity_max = 54.0
+gravity = Vector3(0, 0, 0)
+turbulence_enabled = true
+turbulence_noise_strength = 0.4
+turbulence_influence_min = 0.01
+turbulence_influence_max = 0.03
+
 [sub_resource type="SpriteFrames" id="star_frames"]
 animations = [{
 "frames": [{
@@ -172,6 +187,9 @@ size = Vector2(150, 138)
 [sub_resource type="RectangleShape2D" id="s_coral"]
 size = Vector2(126, 72)
 
+[sub_resource type="RectangleShape2D" id="s_fish"]
+size = Vector2(90, 66)
+
 [sub_resource type="RectangleShape2D" id="s_star"]
 size = Vector2(84, 72)
 
@@ -217,11 +235,31 @@ centered = false
 script = ExtResource("parallax")
 max_shift = Vector2(9, 3)
 
+[node name="Jellyfish1" parent="." instance=ExtResource("jellyfish")]
+position = Vector2(774, 330)
+period = 9.0
+phase = 0.0
+
+[node name="Jellyfish2" parent="." instance=ExtResource("jellyfish")]
+position = Vector2(1008, 520)
+period = 11.0
+phase = 2.1
+
 [node name="LightRays" type="ColorRect" parent="."]
 material = SubResource("m_rays")
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
+
+[node name="School" type="GPUParticles2D" parent="."]
+position = Vector2(2040, 690)
+amount = 14
+texture = ExtResource("tiny_fish")
+lifetime = 48.0
+preprocess = 48.0
+randomness = 0.6
+visibility_rect = Rect2(-2400, -360, 2700, 720)
+process_material = SubResource("p_school")
 
 [node name="Kelp1" type="Sprite2D" parent="."]
 material = SubResource("m_kelp0")
@@ -326,11 +364,15 @@ taken_flag = &"coral_reef.shy_fish_pearl_taken"
 needs_approach = false
 
 [node name="Fish" type="Sprite2D" parent="Interactables/ShyFish"]
-position = Vector2(0, 6)
+position = Vector2(12, 6)
 texture = ExtResource("shy_fish")
 
 [node name="Item" type="Sprite2D" parent="Interactables/ShyFish/Fish"]
 position = Vector2(30, 12)
+
+[node name="Sparkle" parent="Interactables/ShyFish/Fish/Item" instance=ExtResource("sparkle")]
+points = PackedVector2Array(9, -9)
+interval = 0.8
 
 [node name="Coral" type="Sprite2D" parent="Interactables/ShyFish"]
 texture = ExtResource("brain_coral")
@@ -338,6 +380,15 @@ texture = ExtResource("brain_coral")
 [node name="Shape" type="CollisionShape2D" parent="Interactables/ShyFish"]
 position = Vector2(0, 0)
 shape = SubResource("s_coral")
+
+[node name="FishShape" type="CollisionShape2D" parent="Interactables/ShyFish"]
+position = Vector2(22, -60)
+shape = SubResource("s_fish")
+disabled = true
+
+[node name="HintTimer" type="Timer" parent="Interactables/ShyFish"]
+wait_time = 6.0
+one_shot = true
 
 [node name="Sound" type="AudioStreamPlayer" parent="Interactables/ShyFish"]
 stream = ExtResource("critter_sound")
