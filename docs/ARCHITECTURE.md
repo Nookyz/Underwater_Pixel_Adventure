@@ -30,7 +30,9 @@ Rooms read GameState when they load, so a collected item stays gone.
 
 ## Rooms
 - `Room` connects its `Interactables` children to the player: click → swim to the object's `Approach` marker → face it → interact animation → `interact()` on its touch frame. A new click before arrival replaces the target.
-- An object extends `Interactable` and overrides `_interact()`.
+- An object extends `Interactable` and overrides `_interact()`. With `needs_approach` off it reacts at once and the player stays.
+- `ItemSource` is the base for anything that gives an item once (`Clam`, `Pickup`, `ShyFish`). `ReactingObject` covers scenery with sound, bubbles or an animation and needs no code.
+- `Sparkle` scene draws attention to items.
 - `Entry` and `Start` markers define the swim-in.
 - Draw order: water, far, light rays, plants, ground, objects, player, foreground. The ground layer never shifts, so click areas stay put.
 

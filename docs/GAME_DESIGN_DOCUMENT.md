@@ -14,10 +14,10 @@ Adventure, exploration, puzzle and mystery in an original underwater world. The 
 | Right click | Look |
 | Hover | Highlight and name |
 
-The cursor shows which action a left click will perform.
+The cursor is a pointed spiral shell. Over anything clickable it turns gold with a sparkle. Every click releases a few small bubbles.
 
 ## Interaction
-Objects offer Look, Talk, Use and Pick Up. Each object defines in data which it supports and which is its default. The character swims to the object before acting.
+Objects offer Look, Talk, Use and Pick Up. Each object defines in data which it supports and which is its default. The character swims to the object before acting. Playful scenery reacts at once and does not move the character.
 
 ## Air bubble inventory
 A signature feature: each item floats inside its own bubble. Original art and UI only.
@@ -42,7 +42,7 @@ The clam on the coral reef teaches interaction without text: it hops and release
 All pearls share one bubble. It grows with each pearl, and the pearls float inside it slightly smaller. No number is shown. One bubble holds up to 10.
 
 ### First story item: bottle with a treasure map
-Found in the first location. It can be inspected, picked up, inspected again in the inventory, and used to discover the map. Example states, not final: unopened, opened, map removed, map discovered.
+Found in the first location, half buried in sand and sparkling. It can be inspected, picked up, inspected again in the inventory, and used to discover the map. Example states, not final: unopened, opened, map removed, map discovered.
 
 ## Dialogue
 NPC conversations with subtitles. Branching and remembered choices arrive in Phase 3.
@@ -56,7 +56,17 @@ Reusable sequences can combine: character animation and movement, dialogue and s
 ## Locations and NPCs
 Rooms are connected and can be locked or unlocked. The player swims in from an edge on entry.
 
-**Coral reef** (first location): bright shallow reef with a wooden shipwreck in the distance. The clam gives the pearl, then only opens and closes. No NPC is designed yet.
+**Coral reef** (first location): bright shallow reef with a wooden shipwreck in the distance.
+
+| Object | Reaction |
+|---|---|
+| Clam | Opens, gives a pearl, then only opens and closes |
+| Teal coral | A shy fish peeks out and gives a pearl the first time |
+| Bottle | Half buried and sparkling; picked up into its own bubble |
+| Yellow sponge | Puffs bubbles |
+| Starfish | Wakes up and waves |
+
+No NPC is designed yet.
 
 ## Progression and saves
 Tracked and saved: discovered objects, collected items and their states, completed quests, unlocked locations, dialogue choices, solved puzzles, story events, viewed cutscenes.

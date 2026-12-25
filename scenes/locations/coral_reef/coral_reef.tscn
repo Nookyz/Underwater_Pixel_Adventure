@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3]
+[gd_scene load_steps=57 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/water.png" id="water"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/far.png" id="far"]
@@ -16,9 +16,24 @@
 [ext_resource type="Shader" path="res://shaders/plant_sway.gdshader" id="plant_sway"]
 [ext_resource type="Shader" path="res://shaders/light_rays.gdshader" id="light_rays"]
 [ext_resource type="Shader" path="res://shaders/caustics.gdshader" id="caustics"]
-[ext_resource type="Texture2D" path="res://assets/ui/sparkle.png" id="sparkle"]
 [ext_resource type="Resource" path="res://resources/items/pearl.tres" id="pearl"]
 [ext_resource type="AudioStream" path="res://assets/audio/clam_open.wav" id="clam_sound"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/sponge.png" id="sponge"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/brain_coral.png" id="brain_coral"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/starfish_0.png" id="starfish_0"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/starfish_1.png" id="starfish_1"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/starfish_2.png" id="starfish_2"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/shy_fish.png" id="shy_fish"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/shy_fish_blink.png" id="shy_fish_blink"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/bottle.png" id="bottle"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/sand_mound.png" id="sand_mound"]
+[ext_resource type="PackedScene" path="res://scenes/effects/sparkle.tscn" id="sparkle"]
+[ext_resource type="Resource" path="res://resources/items/treasure_bottle.tres" id="bottle_item"]
+[ext_resource type="AudioStream" path="res://assets/audio/sponge.wav" id="sponge_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/critter.wav" id="critter_sound"]
+[ext_resource type="Script" path="res://scripts/interaction/reacting_object.gd" id="reacting_object"]
+[ext_resource type="Script" path="res://scripts/interaction/pickup.gd" id="pickup"]
+[ext_resource type="Script" path="res://scripts/interaction/shy_fish.gd" id="shy_fish_script"]
 [ext_resource type="Script" path="res://scripts/locations/room.gd" id="room"]
 [ext_resource type="Script" path="res://scripts/locations/parallax_layer.gd" id="parallax"]
 [ext_resource type="Script" path="res://scripts/interaction/clam.gd" id="clam"]
@@ -94,32 +109,58 @@ initial_velocity_min = 9.0
 initial_velocity_max = 13.0
 gravity = Vector3(0, 0.0, 0)
 
-[sub_resource type="Animation" id="a_sparkle"]
-length = 1.6
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/path = NodePath(".:visible")
-tracks/0/interp = 1
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.35, 0.8, 1.05),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [true, false, true, false]
-}
-tracks/1/type = "value"
-tracks/1/path = NodePath(".:position")
-tracks/1/interp = 0
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.8),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [Vector2(6, -6), Vector2(-6, -3)]
-}
+[sub_resource type="SpriteFrames" id="star_frames"]
+animations = [{
+"frames": [{
+"duration": 1.4,
+"texture": ExtResource("starfish_1")
+}, {
+"duration": 1.4,
+"texture": ExtResource("starfish_2")
+}, {
+"duration": 1.4,
+"texture": ExtResource("starfish_1")
+}, {
+"duration": 1.4,
+"texture": ExtResource("starfish_2")
+}, {
+"duration": 1.4,
+"texture": ExtResource("starfish_1")
+}, {
+"duration": 1.4,
+"texture": ExtResource("starfish_2")
+}, {
+"duration": 1.4,
+"texture": ExtResource("starfish_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("starfish_0")
+}],
+"loop": false,
+"name": &"react",
+"speed": 10.0
+}]
 
-[sub_resource type="AnimationLibrary" id="l_sparkle"]
-_data = {
-&"sparkle": SubResource("a_sparkle")
-}
+[sub_resource type="ParticleProcessMaterial" id="p_sponge"]
+emission_shape = 3
+emission_box_extents = Vector3(20, 5, 1)
+direction = Vector3(0, -1, 0)
+spread = 14.0
+initial_velocity_min = 34.0
+initial_velocity_max = 76.0
+gravity = Vector3(0, -12, 0)
+
+[sub_resource type="RectangleShape2D" id="s_sponge"]
+size = Vector2(50, 46)
+
+[sub_resource type="RectangleShape2D" id="s_coral"]
+size = Vector2(42, 24)
+
+[sub_resource type="RectangleShape2D" id="s_star"]
+size = Vector2(28, 24)
+
+[sub_resource type="RectangleShape2D" id="s_bottle"]
+size = Vector2(30, 32)
 
 [sub_resource type="RectangleShape2D" id="s_clam"]
 size = Vector2(44, 30)
@@ -232,6 +273,102 @@ process_material = SubResource("p_bub")
 
 [node name="Interactables" type="Node2D" parent="."]
 
+[node name="Sponge" type="Area2D" parent="Interactables"]
+position = Vector2(126, 311)
+script = ExtResource("reacting_object")
+needs_approach = false
+
+[node name="Picture" type="Sprite2D" parent="Interactables/Sponge"]
+texture = ExtResource("sponge")
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/Sponge"]
+position = Vector2(-3, 1)
+shape = SubResource("s_sponge")
+
+[node name="Bubbles" type="GPUParticles2D" parent="Interactables/Sponge"]
+position = Vector2(-3, -20)
+emitting = false
+amount = 26
+texture = ExtResource("bubble_small")
+lifetime = 4.5
+one_shot = true
+explosiveness = 0.75
+visibility_rect = Rect2(-140, -420, 280, 440)
+process_material = SubResource("p_sponge")
+
+[node name="Sound" type="AudioStreamPlayer" parent="Interactables/Sponge"]
+stream = ExtResource("sponge_sound")
+volume_db = -9.0
+
+[node name="ShyFish" type="Area2D" parent="Interactables"]
+position = Vector2(160, 335)
+script = ExtResource("shy_fish_script")
+open_eyes = ExtResource("shy_fish")
+closed_eyes = ExtResource("shy_fish_blink")
+item = ExtResource("pearl")
+taken_flag = &"coral_reef.shy_fish_pearl_taken"
+needs_approach = false
+
+[node name="Fish" type="Sprite2D" parent="Interactables/ShyFish"]
+position = Vector2(0, 2)
+texture = ExtResource("shy_fish")
+
+[node name="Item" type="Sprite2D" parent="Interactables/ShyFish/Fish"]
+position = Vector2(10, 4)
+
+[node name="Coral" type="Sprite2D" parent="Interactables/ShyFish"]
+texture = ExtResource("brain_coral")
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/ShyFish"]
+position = Vector2(0, 0)
+shape = SubResource("s_coral")
+
+[node name="Sound" type="AudioStreamPlayer" parent="Interactables/ShyFish"]
+stream = ExtResource("critter_sound")
+volume_db = -9.0
+
+[node name="Starfish" type="Area2D" parent="Interactables"]
+position = Vector2(268, 337)
+script = ExtResource("reacting_object")
+needs_approach = false
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Starfish"]
+sprite_frames = SubResource("star_frames")
+animation = &"react"
+frame = 7
+frame_progress = 1.0
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/Starfish"]
+position = Vector2(0, 0)
+shape = SubResource("s_star")
+
+[node name="Sound" type="AudioStreamPlayer" parent="Interactables/Starfish"]
+stream = ExtResource("critter_sound")
+volume_db = -9.0
+
+[node name="Bottle" type="Area2D" parent="Interactables"]
+position = Vector2(496, 328)
+script = ExtResource("pickup")
+item = ExtResource("bottle_item")
+taken_flag = &"coral_reef.bottle_taken"
+
+[node name="Sprite" type="Sprite2D" parent="Interactables/Bottle"]
+texture = ExtResource("bottle")
+
+[node name="Sparkle" parent="Interactables/Bottle/Sprite" instance=ExtResource("sparkle")]
+points = PackedVector2Array(7, -10, -3, 2, 3, -5)
+interval = 1.3
+
+[node name="Sand" type="Sprite2D" parent="Interactables/Bottle"]
+texture = ExtResource("sand_mound")
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/Bottle"]
+position = Vector2(0, 0)
+shape = SubResource("s_bottle")
+
+[node name="Approach" type="Marker2D" parent="Interactables/Bottle"]
+position = Vector2(-50, -36)
+
 [node name="Clam" type="Area2D" parent="Interactables"]
 position = Vector2(424, 318)
 script = ExtResource("clam")
@@ -247,14 +384,9 @@ texture = ExtResource("clam_closed")
 visible = false
 position = Vector2(0, 3)
 
-[node name="Sparkle" type="Sprite2D" parent="Interactables/Clam/Item"]
-visible = false
-texture = ExtResource("sparkle")
-
-[node name="Animation" type="AnimationPlayer" parent="Interactables/Clam/Item/Sparkle"]
-libraries = {
-&"": SubResource("l_sparkle")
-}
+[node name="Sparkle" parent="Interactables/Clam/Item" instance=ExtResource("sparkle")]
+points = PackedVector2Array(6, -6, -6, -3)
+interval = 0.9
 
 [node name="OpenSound" type="AudioStreamPlayer" parent="Interactables/Clam"]
 stream = ExtResource("clam_sound")

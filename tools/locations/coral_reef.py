@@ -148,8 +148,8 @@ def middle():
     return c.image()
 
 
-def ground():
-    """The playable layer: full color, outlined."""
+def ground_canvas():
+    """The playable layer: full color, outlined. Also returns IDs of its parts."""
     c = Canvas(W, H)
     c.new()
     line = 306 + MY + 9 * (fbm((1, W), 90, 77)[0] - 0.5) * 2
@@ -160,11 +160,13 @@ def ground():
     lum = 0.70 + 0.15 * ripple - depth / 300 + (fbm((H, W), 40, 8) - 0.5) * 0.35
     lum = np.where(depth < 2, 0.95, lum)
     c.put((slice(None), slice(None)), depth > 0, np.zeros((H, W)), lum, P.SAND, dither=0.45, dark=rgb("#a9805f"))
-    contact = []
+    contact, parts = [], {}
 
     def put(fn, x, y, *a, **k):
+        first = c.next_id + 1
         contact.append((x, y, k.pop("shadow", 0)))
         fn(c, *view(x, y), *a, **k)
+        parts[fn.__name__, x] = (first, c.next_id)
 
     # left group
     put(P.rock, 40, 352, 150, 84, 20, 12, shadow=80)
@@ -182,7 +184,6 @@ def ground():
     put(P.brain_coral, 604, 350, 24, P.PINK, 130, 8, shadow=28)
     put(P.grass, 520, 346, 28, P.GREEN, 100, 4, 5, shadow=11)
     # small things on the sand
-    put(P.starfish, 268, 340, 8, P.RED, 60)
     put(P.rock, 330, 326, 34, 13, 50, 31, shadow=20)
     P.pebbles(c, *(v + MX for v in (210, 520)), *(v + MY for v in (320, 352)), 13, 50, 6)
     sand = (c.id == 1) & (depth > 2)
@@ -193,7 +194,29 @@ def ground():
             m = sand & (q + c.dither * 0.5 < 1)
             c.rgb[m] = P.SAND[0]
     c.outline()
-    return c.image()
+    return c, parts
+
+
+def ground():
+    return ground_canvas()[0].image()
+
+
+def ground_part(name, x, box):
+    """One visible part of the ground cut out with its outline, as an overlay.
+
+    It sits exactly over the same pixels, so it can brighten or hide things."""
+    c, parts = ground_canvas()
+    first, last = parts[name, x]
+    m = (c.id >= first) & (c.id <= last)
+    grown = m.copy()
+    grown[1:] |= m[:-1]
+    grown[:-1] |= m[1:]
+    grown[:, 1:] |= m[:, :-1]
+    grown[:, :-1] |= m[:, 1:]
+    a = np.array(c.image())
+    a[~grown] = 0
+    x0, y0 = view(box[0], box[1])
+    return Image.fromarray(a).crop((x0, y0, x0 + box[2], y0 + box[3]))
 
 
 def foreground():
@@ -236,6 +259,80 @@ def clam(opened):
     return c.image()
 
 
+def starfish(frame):
+    """0 rests; 1 and 2 wake up and wave an arm."""
+    c = Canvas(33, 29)
+    c.new()
+    x, y, r = 16.5, 16, 12
+    for i in range(5):
+        a = math.pi / 2 + i * math.tau / 5
+        ln, sy = r, 0.80
+        if frame and i == 4:  # the waving arm, on the right
+            a += (0.30, 0.75)[frame - 1]
+            ln, sy = r * 1.12, 1.0
+        c.limb((x, y), (x + math.cos(a) * ln, y - math.sin(a) * ln * sy), r * 0.36, r * 0.15, i * 0.1, P.RED)
+    c.outline()
+    im = c.image()
+    for dx in (-3, 2):
+        px, py = int(x) + dx, int(y) - 2
+        if frame:
+            for j in range(3):
+                for i in range(2):
+                    im.putpixel((px + i, py + j - 1), (46, 21, 48, 255))
+            im.putpixel((px, py - 1), (255, 255, 255, 255))
+        else:
+            im.putpixel((px, py), (94, 26, 63, 255))
+            im.putpixel((px + 1, py), (94, 26, 63, 255))
+    if frame:
+        for i, j in ((-1, 0), (0, 1), (1, 0)):
+            im.putpixel((int(x) + i, int(y) + 2 + j), (94, 26, 63, 255))
+    return im
+
+
+def shy_fish(blink):
+    c = Canvas(29, 21)
+    c.new()
+    for dy in (-5, 5):
+        c.limb((8, 11), (2.5, 11 + dy), 2.4, 1.6, -2, P.PURPLE[1:5])
+    c.limb((12, 6), (17, 3.5), 2.4, 1.2, -1, P.PURPLE[1:5])
+    c.ball(16, 11, 0, 9.5, 7, P.YELLOW)
+    c.limb((12, 5.5), (12, 16.5), 1.3, 1.3, 9, P.PURPLE[1:4])
+    c.limb((14, 13), (10.5, 15), 1.6, 1.2, 14, P.YELLOW[1:4])
+    c.outline()
+    im = c.image()
+    dark = (46, 21, 48, 255)
+    for i in range(4):
+        for j in range(5):
+            if blink:
+                col = dark if j == 3 else None
+            else:
+                col = dark if i >= 1 and 1 <= j <= 3 else (255, 255, 255, 255)
+            if col:
+                im.putpixel((18 + i, 6 + j), col)
+    if not blink:
+        im.putpixel((19, 7), (255, 255, 255, 255))
+    im.putpixel((23, 14), dark)
+    im.putpixel((22, 14), dark)
+    return im
+
+
+def buried_bottle():
+    c = Canvas(41, 35)
+    P.bottle(c, (15, 27), (22, 16), (27, 7.5), 6.6)
+    c.outline()
+    im = c.image()
+    im.putalpha(Image.fromarray(np.where(np.arange(35)[:, None] < 30, np.array(im)[..., 3], 0).astype(np.uint8)))
+    return im
+
+
+def sand_mound():
+    c = Canvas(41, 35)
+    c.new()
+    c.ball(12, 32, 0, 11, 6, P.SAND, rough=0.12, seed=2, dither=0.5, floor=33)
+    c.ball(25, 32.5, 1, 13, 5, P.SAND, rough=0.12, seed=5, dither=0.5, floor=33)
+    return c.image()
+
+
 def bubble(r):
     n = r * 2 + 1
     a = np.zeros((n, n, 4), np.uint8)
@@ -268,6 +365,15 @@ PARTS = {
     "kelp_short": lambda: kelp(8, 60, P.TEAL, 5),
     "clam_closed": lambda: clam(False),
     "clam_open": lambda: clam(True),
+    "sponge": lambda: ground_part("tube_sponge", 124, (90, 278, 72, 66)),
+    "brain_coral": lambda: ground_part("brain_coral", 160, (134, 318, 52, 34)),
+    "starfish_0": lambda: starfish(0),
+    "starfish_1": lambda: starfish(1),
+    "starfish_2": lambda: starfish(2),
+    "shy_fish": lambda: shy_fish(False),
+    "shy_fish_blink": lambda: shy_fish(True),
+    "bottle": buried_bottle,
+    "sand_mound": sand_mound,
     "bubble_small": lambda: bubble(2),
     "bubble_large": lambda: bubble(4),
     "small_fish": small_fish,

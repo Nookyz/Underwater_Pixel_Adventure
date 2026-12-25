@@ -2,6 +2,11 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-25: Reef details, bottle, cursor
+- Sponge, starfish and a shy fish with a second pearl; the half-buried sparkling bottle; a shell cursor.
+- The cursor is a system cursor redrawn for the current pixel scale, so it has no lag.
+- Remaining: the open inventory row covers the lower left objects.
+
 ## 2026-12-25: Growing pearl bubble
 - Equal items share one bubble that grows, drawn at each size instead of scaled. The user chose this over a counter.
 - Added the pufferfish interact animation; objects react on its touch frame.
