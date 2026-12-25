@@ -8,15 +8,16 @@ Adventure, exploration, puzzle and mystery in an original underwater world. The 
 ## Controls
 | Input | Action |
 |---|---|
-| Left click on open water | Swim there |
-| Left click on an object or NPC | Contextual action: talk, use or pick up |
+| Left click on open water | Nothing: there is no free swimming |
+| Left click on an object or NPC | Swim to it, then contextual action: talk, use or pick up |
+| Left click on an exit | Swim out to the next location |
 | Right click | Look |
 | Hover | Highlight and name |
 
-The cursor shows which action a left click will perform.
+The cursor is a pointed spiral shell. Over anything clickable it turns gold with a sparkle. Every click releases a few small bubbles.
 
 ## Interaction
-Objects offer Look, Talk, Use and Pick Up. Each object defines in data which it supports and which is its default. The character swims to the object before acting.
+Objects offer Look, Talk, Use and Pick Up. Each object defines in data which it supports and which is its default. The character swims to the object before acting and returns to its usual place after taking an item. Playful scenery reacts at once and does not move the character.
 
 ## Air bubble inventory
 A signature feature: each item floats inside its own bubble. Original art and UI only.
@@ -33,8 +34,15 @@ A signature feature: each item floats inside its own bubble. Original art and UI
 
 **Item data:** unique ID, name, description, icon, states, combinations.
 
-### First item: bottle with a treasure map
-Found in the first location. It can be inspected, picked up, inspected again in the inventory, and used to discover the map. Example states, not final: unopened, opened, map removed, map discovered.
+**Layout:** a shell button in the top left corner opens a row of 6 bubbles beside it, over open water, so it never covers objects. The row opens by itself on a pickup and then closes, unless the player opened it.
+
+### Tutorial item: pearl
+The clam on the coral reef teaches interaction without text: it hops and releases bubbles every few seconds until clicked → opens and shows a sparkling pearl → a second click sends the pearl flying into a bubble. The first three pearls pay the crab in the shipwreck; later ones are for a trader in a later location.
+
+All pearls share one bubble. It grows with each pearl, and the pearls float inside it slightly smaller. No number is shown. One bubble holds up to 10.
+
+### First story item: bottle with a treasure map
+Found in the first location, half buried in sand and sparkling. It can be inspected, picked up, inspected again in the inventory, and used to discover the map. Example states, not final: unopened, opened, map removed, map discovered.
 
 ## Dialogue
 NPC conversations with subtitles. Branching and remembered choices arrive in Phase 3.
@@ -46,7 +54,36 @@ Quests have objectives and tracked state. Puzzles are environmental and use item
 Reusable sequences can combine: character animation and movement, dialogue and subtitles, camera movement and transitions, scene transitions, sound and music, object animation, timed events, gameplay events, input lock and release. Build only what a real cutscene needs.
 
 ## Locations and NPCs
-Rooms are connected and can be locked or unlocked. No location or NPC is designed yet.
+Rooms are connected and can be locked or unlocked. The player swims in from an edge on entry.
+
+**Coral reef** (first location): dark grotto with a bright opening and a broken wooden shipwreck in the distance. A warm glow in the ship hints that it can be entered.
+
+| Object | Reaction |
+|---|---|
+| Clam | Opens, gives a pearl, then only opens and closes |
+| Teal coral | A shy fish peeks out and gives a pearl the first time; until then it shows itself with the pearl every few seconds |
+| Bottle | Half buried and sparkling; picked up into its own bubble |
+| Yellow sponge | Puffs bubbles |
+| Starfish | Wakes up and waves |
+| Shipwreck | Exit: the player swims into the distance, getting smaller |
+
+**Shipwreck** (second location): inside of the hull, deck gone, light falling through.
+
+| Object | Reaction |
+|---|---|
+| Hole in the left side | Exit back to the reef |
+| Crab | Guards the passage at the far end; see below |
+| Barrel | Opens like the clam and gives the third pearl |
+| Ship's bell | Swings and rings |
+| Standing barrel | An octopus lifts the lid, looks around and waves |
+| Hermit crab | Hides in its shell, then looks out again |
+| Large scallop on the wall | Opens and lets out bubbles |
+
+The wheel, half buried in the sand, is scenery only.
+
+**Crab, the first puzzle.** No words: a bubble over the crab shows three pearls, bright for those the player has and dark for the missing ones. It appears once on arrival and on every click. With three pearls a click hands them over; the crab is pleased and steps aside for good. There are exactly three pearls so far: clam, shy fish, barrel, and nothing else takes them, so there is no dead end.
+
+**Not built:** the location behind the crab. The passage is open but not clickable yet.
 
 ## Progression and saves
 Tracked and saved: discovered objects, collected items and their states, completed quests, unlocked locations, dialogue choices, solved puzzles, story events, viewed cutscenes.

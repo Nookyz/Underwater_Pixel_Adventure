@@ -1,6 +1,6 @@
 """Pixel-art rig for the pufferfish protagonist.
 
-One 3D-anchored character model, sampled once per pixel at native 128x128 and
+One 3D-anchored character model, sampled once per pixel at native size and
 snapped to a fixed palette. Every frame is a new pose of the SAME model, so
 eyes, spots, spines and fins can never drift between frames.
 
@@ -13,8 +13,8 @@ from dataclasses import dataclass
 import numpy as np
 from PIL import Image
 
-SIZE = 128
-CENTER = 64
+SIZE = 384
+CENTER = 192
 
 # --------------------------------------------------------------- palette
 PALETTE = {
@@ -89,6 +89,7 @@ class Pose:
     pupil: float = 1.0  # pupil/iris size multiplier
     gaze: tuple = (0.0, 0.0)  # forward, up
     mouth: str = "smile"  # smile | gulp | puff | relief
+    scale: float = 1.0  # model size; the pixel grid and canvas stay the same
 
 
 def _n(v):
@@ -178,7 +179,12 @@ class Rig:
 
     def px(self, q):
         v = self.view(q)
-        return CENTER + self.p.dx + v[..., 0], CENTER + self.p.dy - v[..., 1], v[..., 2]
+        k = self.p.scale
+        return (
+            CENTER + self.p.dx + v[..., 0] * k,
+            CENTER + self.p.dy - v[..., 1] * k,
+            v[..., 2],
+        )
 
     # ----------------------------------------------------------- geometry
     def sdf_body(self, q):
@@ -224,7 +230,12 @@ class Rig:
         p = self.p
         gx, gy = np.meshgrid(np.arange(SIZE) + 0.5, np.arange(SIZE) + 0.5)
         o = np.stack(
-            [gx - CENTER - p.dx, CENTER + p.dy - gy, np.full_like(gx, 80.0)], -1
+            [
+                (gx - CENTER - p.dx) / p.scale,
+                (CENTER + p.dy - gy) / p.scale,
+                np.full_like(gx, 80.0),
+            ],
+            -1,
         )
         t = np.zeros((SIZE, SIZE))
         for _ in range(70):
@@ -328,8 +339,9 @@ class Rig:
             return
         x, y = int(np.floor(x)), int(np.floor(y))
         s = self.side
-        for _ in range(6):  # keep the sparkle below a lowered lid
-            if vis[y - 6, x - 3 * s]:
+        q = max(1, int(self.p.scale))
+        for _ in range(6 * q):  # keep the sparkle below a lowered lid
+            if vis[y - 6 * q, x - 3 * s * q]:
                 break
             y += 1
         big = [
@@ -342,12 +354,25 @@ class Rig:
             big = [(1, 0), (1, 1), (1, 2), (2, 1)]
         k = 1 if self.p.pupil > 0.7 else 0
         for i, j in big:
-            self._dot(
-                x + s * (i - 5 + (1 - k) * 2), y + j - 6 + (1 - k), "eye_white", vis
+            self._block(
+                x, y, s * (i - 5 + (1 - k) * 2), j - 6 + (1 - k), "eye_white", vis
             )
         if c >= 0.62:
             for i, j in ((2, 3), (3, 3), (3, 2)):
-                self._dot(x + s * i, y + j, "iris_3" if k else "eye_white", vis)
+                self._block(x, y, s * i, j, "iris_3" if k else "eye_white", vis)
+
+    def _block(self, x, y, i, j, name, vis=None, part=None, new_id=None):
+        """One concept pixel at offset (i, j), as a square that fits the scale."""
+        k = max(1, int(self.p.scale))
+        sx = 1 if i >= 0 else -1
+        for a in range(k):
+            for b in range(k):
+                xx, yy = x + i * k + sx * a, y + j * k + b
+                if part is not None and self.id[yy, xx] != part:
+                    continue
+                self._dot(xx, yy, name, vis)
+                if new_id is not None:
+                    self.id[yy, xx] = new_id
 
     def _dot(self, x, y, name, vis=None):
         if 0 <= x < SIZE and 0 <= y < SIZE and (vis is None or vis[y, x]):
@@ -427,17 +452,14 @@ class Rig:
     def _tooth(self, q):
         x, y, z = self.px(q)
         x, y = int(np.floor(x)), int(np.floor(y))
-        if z < self.z[min(max(y, 0), 127), min(max(x, 0), 127)] - 4:
+        if z < self.z[min(max(y, 0), SIZE - 1), min(max(x, 0), SIZE - 1)] - 4:
             return
         for j, i in [(j, i) for j in (1, 2, 3, 4) for i in (0, 1, 2)]:
-            xx, yy = x - self.side * i, y + j
-            if self.id[yy, xx] == P_BODY:
-                self._dot(xx, yy, "eye_white" if j < 4 else "mouth")
+            name = "eye_white" if j < 4 else "mouth"
+            self._block(x, y, -self.side * i, j, name, part=P_BODY)
         for i in (-1, 3):
             for j in (1, 2, 3):
-                xx, yy = x - self.side * i, y + j
-                if self.id[yy, xx] == P_BODY:
-                    self._dot(xx, yy, "mouth")
+                self._block(x, y, -self.side * i, j, "mouth", part=P_BODY)
 
     def _o_mouth(self, q, r):
         """Pursed-lip ring, foreshortened by the angle of the muzzle."""
@@ -445,13 +467,15 @@ class Rig:
         x, y, z = self.px(q)
         if n[2] < -0.1:
             return
+        k0 = self.p.scale
+        r, lip, m = r * k0, 1.8 * k0, int(7 * k0)
         rx = max(1.0, r * max(0.45, n[2]))
-        for yy in range(int(y) - 7, int(y) + 8):
-            for xx in range(int(x) - 7, int(x) + 8):
+        for yy in range(int(y) - m, int(y) + m + 1):
+            for xx in range(int(x) - m, int(x) + m + 1):
                 if not (0 <= xx < SIZE and 0 <= yy < SIZE) or self.id[yy, xx] != P_BODY:
                     continue
                 k = np.hypot((xx + 0.5 - x) / rx, (yy + 0.5 - y) / r)
-                k2 = np.hypot((xx + 0.5 - x) / (rx + 1.8), (yy + 0.5 - y) / (r + 1.8))
+                k2 = np.hypot((xx + 0.5 - x) / (rx + lip), (yy + 0.5 - y) / (r + lip))
                 if k <= 1:
                     self._dot(xx, yy, "mouth")
                 elif k2 <= 1:
@@ -591,7 +615,7 @@ class Rig:
                 q + dr * ln,
                 n,
                 P_SPINE + k,
-                (1.55 if scale == 1 else 1.9) + 0.65 * f,
+                ((1.55 if scale == 1 else 1.9) + 0.65 * f) * self.p.scale,
                 d[1] < -0.2,
             )
             k += 1
@@ -604,7 +628,7 @@ class Rig:
         if nz < -0.45:
             return
         X, Y = np.meshgrid(np.arange(SIZE) + 0.5, np.arange(SIZE) + 0.5)
-        if L < 3.2:  # pointing at the camera: a small lit stud
+        if L < 3.2 * self.p.scale:  # pointing at the camera: a small lit stud
             if nz < 0:
                 return
             x, y = int(np.floor((bx + tx) / 2)), int(np.floor((by + ty) / 2))
@@ -629,9 +653,7 @@ class Rig:
                     (2, 1, "belly_1" if on_belly else "body_2"),
                 )
             for i, j, c in stud:
-                if self.id[y + j, x + i] == P_BODY:
-                    self._dot(x + i, y + j, c)
-                    self.id[y + j, x + i] = pid
+                self._block(x, y, i, j, c, part=P_BODY, new_id=pid)
             return
         ux, uy = (tx - bx) / L, (ty - by) / L
         s = (X - bx) * ux + (Y - by) * uy

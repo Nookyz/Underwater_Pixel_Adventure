@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/inventory_ui.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_toggle.png" id="toggle"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/shell_icon.png" id="shell"]
+[ext_resource type="AudioStream" path="res://assets/audio/bubble_pop.wav" id="pop"]
+[ext_resource type="AudioStream" path="res://assets/audio/item_pickup.wav" id="pickup"]
+
+[node name="InventoryUI" type="CanvasLayer"]
+script = ExtResource("script")
+
+[node name="Row" type="Control" parent="."]
+offset_left = 171.0
+offset_top = 36.0
+offset_right = 840.0
+offset_bottom = 135.0
+mouse_filter = 2
+
+[node name="Toggle" type="TextureButton" parent="."]
+offset_left = 27.0
+offset_top = 24.0
+offset_right = 150.0
+offset_bottom = 147.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("toggle")
+
+[node name="Icon" type="TextureRect" parent="Toggle"]
+offset_left = 21.0
+offset_top = 24.0
+offset_right = 102.0
+offset_bottom = 99.0
+mouse_filter = 2
+texture = ExtResource("shell")
+
+[node name="PopSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("pop")
+volume_db = -8.0
+
+[node name="PickupSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("pickup")
+volume_db = -6.0
+
+[node name="AutoClose" type="Timer" parent="."]
+one_shot = true

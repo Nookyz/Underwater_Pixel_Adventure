@@ -1,0 +1,86 @@
+extends Node
+## Everything that must survive leaving a room or saving the game.
+## Holds plain data only, keyed by stable IDs.
+
+signal items_changed
+
+const VERSION := 1
+## Number of bubbles. Stacked items share one.
+const CAPACITY := 6
+
+var _items: Array[StringName] = []
+var _flags: Dictionary[StringName, bool] = {}
+
+
+func get_items() -> Array[StringName]:
+	return _items.duplicate()
+
+
+## Items grouped by bubble, in the order they were found.
+## [param skip_newest] leaves out that many of the latest items.
+func get_stacks(skip_newest := 0) -> Array[ItemStack]:
+	var stacks: Array[ItemStack] = []
+	for id in _items.slice(0, _items.size() - skip_newest):
+		var open_stack: ItemStack = null
+		for stack in stacks:
+			if stack.item.id == id and stack.count < stack.item.max_stack:
+				open_stack = stack
+		if open_stack:
+			open_stack.count += 1
+		else:
+			stacks.append(ItemStack.new(ItemData.from_id(id)))
+	return stacks
+
+
+func can_add_item(item: ItemData) -> bool:
+	var owned := _items.count(item.id)
+	if item.max_stack == 1 and owned > 0:
+		return false
+	var fits_in_stack := owned % item.max_stack != 0
+	return fits_in_stack or get_stacks().size() < CAPACITY
+
+
+func add_item(item: ItemData) -> bool:
+	if not can_add_item(item):
+		return false
+	_items.append(item.id)
+	items_changed.emit()
+	return true
+
+
+## Removes one copy.
+func remove_item(item_id: StringName) -> bool:
+	if item_id not in _items:
+		return false
+	_items.erase(item_id)
+	items_changed.emit()
+	return true
+
+
+func has_flag(flag: StringName) -> bool:
+	return _flags.get(flag, false)
+
+
+func set_flag(flag: StringName) -> void:
+	_flags[flag] = true
+
+
+func to_dict() -> Dictionary:
+	return {
+		"version": VERSION,
+		"items": _items.map(func(id: StringName) -> String: return String(id)),
+		"flags": _flags.keys().map(func(id: StringName) -> String: return String(id)),
+	}
+
+
+func from_dict(data: Dictionary) -> void:
+	if data.get("version") != VERSION:
+		push_error("Unsupported save version: %s" % data.get("version"))
+		return
+	_items.clear()
+	for id: String in data.get("items", []):
+		_items.append(StringName(id))
+	_flags.clear()
+	for flag: String in data.get("flags", []):
+		_flags[StringName(flag)] = true
+	items_changed.emit()

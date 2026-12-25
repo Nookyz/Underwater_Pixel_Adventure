@@ -15,4 +15,5 @@ paths:
 - Import pixel art with nearest filtering, lossless compression and no mipmaps.
 - Keep one pixel density: never scale sprites by fractions or mix pixel sizes.
 - All animations of a character share one frame size and pivot.
+- New location: reuse `tools/locations/canvas.py` and the shared parts; render to `assets/locations/<name>/`.
 - To save tokens, view a sprite sheet or preview, not every frame. Take sizes and timings from `metadata/animation_config.json`.
