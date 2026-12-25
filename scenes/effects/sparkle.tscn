@@ -1,0 +1,10 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/sparkle.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/effects/sparkle_small.png" id="s"]
+[ext_resource type="Texture2D" path="res://assets/effects/sparkle_medium.png" id="m"]
+[ext_resource type="Texture2D" path="res://assets/effects/sparkle_large.png" id="l"]
+
+[node name="Sparkle" type="Sprite2D"]
+script = ExtResource("script")
+frames = Array[Texture2D]([ExtResource("s"), ExtResource("m"), ExtResource("l"), ExtResource("m"), ExtResource("s")])

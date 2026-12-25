@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/game_cursor.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/cursor/default.png" id="default"]
+[ext_resource type="Texture2D" path="res://assets/ui/cursor/active.png" id="active"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/bubble_small.png" id="bubble"]
+
+[sub_resource type="ParticleProcessMaterial" id="puff"]
+direction = Vector3(0, -1, 0)
+spread = 60.0
+initial_velocity_min = 14.0
+initial_velocity_max = 34.0
+gravity = Vector3(0, -30, 0)
+
+[node name="GameCursor" type="Node2D"]
+script = ExtResource("script")
+default_texture = ExtResource("default")
+active_texture = ExtResource("active")
+
+[node name="Bubbles" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 4
+texture = ExtResource("bubble")
+lifetime = 0.55
+one_shot = true
+explosiveness = 0.9
+process_material = SubResource("puff")

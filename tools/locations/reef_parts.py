@@ -173,3 +173,24 @@ def pebbles(c, x0, x1, y0, y1, n, z, seed, colors=ROCK):
         c.new()
         r = rng.uniform(1.8, 5)
         c.ball(rng.uniform(x0, x1), rng.uniform(y0, y1), z, r * 1.3, r * 0.8, colors)
+
+
+GLASS = ramp("#0f4a52", "#17695f", "#2a9474", "#5cc48c", "#a8ecb4", "#ecfff0")
+CORK = ramp("#6b3f2c", "#a06a40", "#d09a5e", "#efc88c")
+PAPER = ramp("#a37a4c", "#d9b478", "#f7e3ad", "#fff6d8")
+
+
+def bottle(c, base, shoulder, mouth, r):
+    """Corked green bottle with a rolled map inside."""
+    lerp = lambda a, b, t: (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+    c.new()
+    c.limb(base, shoulder, r, r, 0, GLASS)
+    c.limb(shoulder, mouth, r * 0.85, r * 0.42, 1, GLASS)
+    c.limb(lerp(shoulder, mouth, 0.80), mouth, r * 0.52, r * 0.52, 8, GLASS[1:5])
+    c.limb(lerp(base, shoulder, 0.05), lerp(base, shoulder, 0.95), r * 0.48, r * 0.48, 12, PAPER)
+    k = lerp(base, shoulder, 0.5)
+    c.limb((k[0] - r * 0.25, k[1] - r * 0.3), (k[0] + r * 0.3, k[1] + r * 0.25), 0.7, 0.7, 24, RED[2:4])
+    c.limb(mouth, lerp(shoulder, mouth, 1.38), r * 0.36, r * 0.36, 2, CORK)
+    # reflection along the lit side
+    a, b = lerp(base, shoulder, 0.0), lerp(base, shoulder, 0.8)
+    c.limb((a[0] - r * 0.52, a[1] - r * 0.52), (b[0] - r * 0.52, b[1] - r * 0.52), 0.6, 0.6, 30, GLASS[-1:])

@@ -1,6 +1,6 @@
 # Roadmap
 
-**Now:** user reviews the growing pearl bubble and interact animation. **Next:** finish M2.3.
+**Now:** user reviews reef details, the bottle and the cursor. **Next:** second location with a transition, then inspecting the bottle and map.
 
 ## Phase 1: Foundation
 | Milestone | Accepted when | Status |
@@ -17,7 +17,7 @@
 | M2.3 Interaction | Contextual click and look work on test objects | Left click and hover work on the clam; object names, right-click look and exits remain |
 | M2.4 Game state | State survives a `to_dict` / `from_dict` round trip in a test | Done; test is not in the repository until a framework is chosen |
 | M2.5 Bubble inventory | Items show in bubbles, no duplicates | Pickup, open and close work; selecting, names and inspecting remain |
-| M2.6 Bottle | Found, picked up with animation and sound, inspected, map discovered | Not started |
+| M2.6 Bottle | Found, picked up with animation and sound, inspected, map discovered | Found and picked up; inspecting it and the map remain |
 | M2.7 NPC and puzzle | One conversation and one simple puzzle, playable start to finish | Not started |
 
 ## Phase 3: Core systems
@@ -32,6 +32,6 @@ Refine animation, lighting, effects and UI; performance; full test of transition
 Phases 3–5 are split into milestones when they get close.
 
 ## Blockers and risks
-- Missing assets: bottle, map, NPC, music.
+- Missing assets: map, NPC, music.
 - Object names need a pixel font with Cyrillic, and the game languages are undecided.
 - Changing the base resolution after backgrounds are drawn means redrawing them.

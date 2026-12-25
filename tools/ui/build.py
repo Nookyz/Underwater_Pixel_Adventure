@@ -1,4 +1,4 @@
-"""Builds inventory bubbles and item icons.   python tools/ui/build.py"""
+"""Builds inventory bubbles, item icons, cursors and sparkles.   python tools/ui/build.py"""
 
 import sys
 from pathlib import Path
@@ -54,13 +54,42 @@ def shell_icon():
     return c.image()
 
 
-def sparkle():
-    n = 9
+def sparkle(n):
     a = np.zeros((n, n, 4), np.uint8)
     Y, X = np.abs(np.mgrid[:n, :n] - n // 2)
-    a[(X + Y <= 4) & ((X == 0) | (Y == 0))] = (255, 246, 196, 255)
-    a[X + Y <= 1] = (255, 255, 255, 255)
+    a[(X == 0) | (Y == 0)] = (255, 246, 196, 255)
+    a[X + Y <= n // 5] = (255, 255, 255, 255)
     return Image.fromarray(a)
+
+
+def bottle_icon():
+    c = Canvas(27, 27)
+    P.bottle(c, (8, 19), (16, 11), (22, 5), 5.6)
+    c.outline()
+    return c.image()
+
+
+def cursor(active):
+    """Pointed spiral shell. The tip is the hot spot; it turns gold over objects."""
+    c = Canvas(25, 25)
+    c.new()
+    body, band = (P.YELLOW[1:], P.RED[3:5]) if active else (P.CREAM, P.PINK[2:4])
+    c.limb((1.9, 1.9), (7, 7), 0.75, 2.4, 0, body)
+    whorls = 6
+    for i in range(whorls):  # each turn of the spiral is a bit wider
+        t = i / (whorls - 1)
+        x = 2.6 + 13.5 * t**0.85
+        r = 1.1 + 4.6 * t
+        c.ball(x, x, i * 3, r, r, body)
+        if i == 0:
+            continue
+        c.limb((x + r * 0.55, x - r * 0.62), (x - r * 0.62, x + r * 0.55), 0.55, 0.55, i * 3 + 9, band)
+    c.ball(18.4, 17.0, 30, 2.6, 3.4, P.RED[:2] if active else P.PINK[:2])
+    c.outline()
+    im = c.image()
+    if active:
+        im.alpha_composite(sparkle(7), (17, 1))
+    return im
 
 
 for path, image in {
@@ -69,7 +98,12 @@ for path, image in {
     **{f"ui/inventory/bubble_{s}": bubble(s, False) for s in range(33, 53, 2)},
     "ui/inventory/bubble_toggle": bubble(41, False),
     "ui/inventory/shell_icon": shell_icon(),
-    "ui/sparkle": sparkle(),
+    "ui/cursor/default": cursor(False),
+    "ui/cursor/active": cursor(True),
+    "effects/sparkle_small": sparkle(5),
+    "effects/sparkle_medium": sparkle(9),
+    "effects/sparkle_large": sparkle(13),
+    "items/treasure_bottle": bottle_icon(),
     "items/pearl": pearl(15),
     "items/pearl_small": pearl(11),
 }.items():

@@ -26,6 +26,9 @@ func _ready() -> void:
 
 
 func _on_interactable_clicked(interactable: Interactable) -> void:
+	if not interactable.needs_approach:
+		interactable.interact()
+		return
 	if interactable == _target:
 		return
 	_target = interactable

@@ -2,8 +2,8 @@ class_name Interactable
 extends Area2D
 ## Something in a room the player can swim to and use.
 ##
-## Needs a collision shape for the mouse and a Marker2D child named "Approach"
-## where the player stops. Override [method _interact] for the result.
+## Needs a collision shape for the mouse, and a Marker2D child named "Approach"
+## where the player stops unless [member needs_approach] is off. Override [method _interact] for the result.
 
 signal clicked(interactable: Interactable)
 ## The player receives [param item]; [param from] is where it was, in global coordinates.
@@ -11,7 +11,8 @@ signal item_given(item: ItemData, from: Vector2)
 
 const HOVER_TINT := Color(1.18, 1.18, 1.18)
 
-@onready var _approach: Marker2D = $Approach
+## Off for scenery that reacts at once while the player stays where it is.
+@export var needs_approach := true
 
 
 func _ready() -> void:
@@ -31,12 +32,18 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 
 ## Where the player stops, in global coordinates.
 func get_approach_point() -> Vector2:
-	return _approach.global_position
+	return ($Approach as Marker2D).global_position
 
 
 ## Called by the room once the player has arrived.
 func interact() -> void:
 	_interact()
+
+
+## Stops reacting to the mouse for good.
+func disable() -> void:
+	input_pickable = false
+	_set_hovered(false)
 
 
 func _interact() -> void:

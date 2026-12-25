@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cv0fd4epp3nl5"
-path="res://.godot/imported/sparkle.png-5056e8e0639791234eca7bccccc99bd9.ctex"
+uid="uid://bjikgmkq57be"
+path="res://.godot/imported/default.png-c0d9118d5d68a3ec17a119e1a9bb4146.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/sparkle.png"
-dest_files=["res://.godot/imported/sparkle.png-5056e8e0639791234eca7bccccc99bd9.ctex"]
+source_file="res://assets/ui/cursor/default.png"
+dest_files=["res://.godot/imported/default.png-c0d9118d5d68a3ec17a119e1a9bb4146.ctex"]
 
 [params]
 

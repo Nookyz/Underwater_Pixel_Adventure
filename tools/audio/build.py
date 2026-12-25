@@ -33,6 +33,10 @@ SOUNDS = {
     "clam_open": mix(
         *(tone(180 + i * 45, 480 + i * 90, 0.12, 26, i * 0.055) for i in range(5))
     ),
+    "sponge": mix(
+        *(tone(240 + i % 4 * 70, 620 + i * 60, 0.09, 30, i * 0.06) for i in range(9))
+    ),
+    "critter": mix(tone(700, 1150, 0.11, 18), tone(900, 1500, 0.13, 16, 0.12)),
     "item_pickup": mix(
         *(tone(f, f, 0.6, 7, i * 0.075, 0.25) for i, f in enumerate((659, 880, 1109, 1319)))
     ),
