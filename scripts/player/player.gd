@@ -6,6 +6,8 @@ extends Node2D
 signal destination_reached
 ## Emitted at the moment the player touches an object, see [method play_interact].
 signal object_touched
+## Emitted when the dart at the object has played to the end.
+signal interact_finished
 
 ## Horizontal distance below which the player does not bother to turn around.
 const TURN_DEAD_ZONE := 18.0
@@ -92,6 +94,7 @@ func _turn_toward(point: Vector2) -> void:
 func _on_animation_finished() -> void:
 	if _sprite.animation == &"interact":
 		_sprite.play(&"idle")
+		interact_finished.emit()
 		return
 	if _sprite.animation != &"turn":
 		return

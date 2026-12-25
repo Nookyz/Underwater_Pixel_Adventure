@@ -17,7 +17,7 @@ Adventure, exploration, puzzle and mystery in an original underwater world. The 
 The cursor is a pointed spiral shell. Over anything clickable it turns gold with a sparkle. Every click releases a few small bubbles.
 
 ## Interaction
-Objects offer Look, Talk, Use and Pick Up. Each object defines in data which it supports and which is its default. The character swims to the object before acting. Playful scenery reacts at once and does not move the character.
+Objects offer Look, Talk, Use and Pick Up. Each object defines in data which it supports and which is its default. The character swims to the object before acting and returns to its usual place after taking an item. Playful scenery reacts at once and does not move the character.
 
 ## Air bubble inventory
 A signature feature: each item floats inside its own bubble. Original art and UI only.
@@ -61,7 +61,7 @@ Rooms are connected and can be locked or unlocked. The player swims in from an e
 | Object | Reaction |
 |---|---|
 | Clam | Opens, gives a pearl, then only opens and closes |
-| Teal coral | A shy fish peeks out and gives a pearl the first time |
+| Teal coral | A shy fish peeks out and gives a pearl the first time; until then it shows itself with the pearl every few seconds |
 | Bottle | Half buried and sparkling; picked up into its own bubble |
 | Yellow sponge | Puffs bubbles |
 | Starfish | Wakes up and waves |
