@@ -46,5 +46,5 @@ func _play_hint() -> void:
 	_bubbles.restart()
 	var tween := create_tween()
 	for i in 2:
-		tween.tween_property(_sprite, "position:y", -3.0, 0.09)
+		tween.tween_property(_sprite, "position:y", -9.0, 0.09)
 		tween.tween_property(_sprite, "position:y", 0.0, 0.09)

@@ -2,12 +2,12 @@
   "character": "pufferfish",
   "engine": "Godot 4.x",
   "frame_size": [
-    128,
-    128
+    384,
+    384
   ],
   "pivot": [
-    64,
-    64
+    192,
+    192
   ],
   "default_facing": "right",
   "flip_h_safe": true,

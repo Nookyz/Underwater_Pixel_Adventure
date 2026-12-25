@@ -1,6 +1,6 @@
 # Roadmap
 
-**Now:** user reviews reef details, the bottle and the cursor. **Next:** second location with a transition, then inspecting the bottle and map.
+**Now:** user reviews the Full HD graphics. **Next:** second location with a transition, then inspecting the bottle and map.
 
 ## Phase 1: Foundation
 | Milestone | Accepted when | Status |

@@ -2,12 +2,12 @@ class_name BubbleSlot
 extends Control
 ## One inventory bubble. Floats gently, and grows as equal items gather inside.
 
-const BOB_PX := 1.6
+const BOB_PX := 4.8
 const BOB_SPEED := 1.8
 const HOVER_TINT := Color(1.2, 1.2, 1.2)
 ## Distance between touching items in a stack, as a share of their width.
 const PACKING := 0.95
-const DRIFT_PX := 0.9
+const DRIFT_PX := 2.7
 const POP_TIME := 0.12
 
 @export var empty_texture: Texture2D

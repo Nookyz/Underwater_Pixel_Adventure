@@ -1,6 +1,7 @@
 """Builds the coral reef location.   python tools/locations/coral_reef.py
 
-Layers are larger than the 640x360 view so they can shift for parallax.
+Coordinates are in units of 3 pixels: the view is 640x360 units.
+Layers are larger than the view so they can shift for parallax.
 """
 
 import math
@@ -8,18 +9,18 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 import reef_parts as P
-from canvas import BAYER, Canvas, fbm, haze, noise, ramp, rgb
+from canvas import BAYER, K, Canvas, dense, fbm, haze, noise, ramp, rgb
 
 MX, MY = 16, 8  # margin around the view
 W, H = 640 + MX * 2, 360 + MY * 2
 OUT = Path(__file__).resolve().parents[2] / "assets/locations/coral_reef"
 
-WATER = ramp(
-    "#b4f5e6", "#8debe0", "#66dcda", "#46c9d3", "#31b3cb", "#2599bd", "#2183ac", "#1f709a",
-)  # fmt: skip
+WATER = dense(
+    dense(ramp("#a6f0e2", "#62d6d8", "#2fb4cc", "#1c8fb8", "#17709f", "#155a88"))
+)
 FAR = "#3fbccb"
 MID = "#2fa3bf"
 
@@ -29,14 +30,27 @@ def view(x, y):
     return x + MX, y + MY
 
 
+def lit(image, light):
+    """Multiply colors by a light map (height x width)."""
+    a = np.array(image).astype(float)
+    a[..., :3] = np.clip(a[..., :3] * light[..., None], 0, 255)
+    return Image.fromarray(a.astype(np.uint8))
+
+
+def center_light(low, high):
+    """Brighter in the middle of the view, darker toward the sides."""
+    x = (np.arange(W * K) / K - W / 2) / 260
+    return np.tile(low + (high - low) * np.exp(-x * x), (H * K, 1))
+
+
 def water():
-    y = np.linspace(0, 1, H)[:, None]
-    x = np.linspace(-1, 1, W)[None]
+    y = np.linspace(0, 1, H * K)[:, None]
+    x = np.linspace(-1, 1, W * K)[None]
     glow = 0.16 * np.exp(-(((x + 0.25) / 0.55) ** 2))  # brighter below the sun
-    v = np.clip((y**0.85) * 1.02 - glow + (noise((H, W), 90, 3, 30) - 0.5) * 0.10, 0, 0.999)
-    d = np.tile(BAYER, (H // 4 + 1, W // 4 + 1))[:H, :W]
+    v = np.clip((y**0.85) * 1.02 - glow + (noise((H * K, W * K), 90, 3, 30) - 0.5) * 0.10, 0, 0.999)
+    d = np.tile(BAYER, (H * K // 4 + 1, W * K // 4 + 1))[: H * K, : W * K]
     k = np.clip(np.floor(v * len(WATER) + d * 0.55), 0, len(WATER) - 1).astype(int)
-    a = np.full((H, W, 4), 255, np.uint8)
+    a = np.full((H * K, W * K, 4), 255, np.uint8)
     a[..., :3] = WATER[k]
     return Image.fromarray(a)
 
@@ -44,11 +58,11 @@ def water():
 def ridge(c, base, amp, seed, z, colors, cell=70):
     """Distant hills with a soft lit crest."""
     c.new()
-    line = base - amp * fbm((1, W), cell, seed)[0] * 2 + amp
+    line = base - amp * fbm((1, W * K), cell, seed)[0] * 2 + amp
     depth = c.Y - line[None]
-    f = fbm((H, W), 16, seed + 9)
+    f = fbm((H * K, W * K), 16, seed + 9)
     lum = 0.95 - depth / 46 + (f - 0.5) * 0.9
-    c.put((slice(None), slice(None)), depth > 0, np.full((H, W), float(z)), lum, colors, dither=0.7)
+    c.put((slice(None), slice(None)), depth > 0, np.full((H * K, W * K), float(z)), lum, colors, dither=0.7)
     return line
 
 
@@ -110,95 +124,103 @@ def wreck(c, x, y, z):
 def far():
     c = Canvas(W, H)
     ridge(c, 236, 34, 11, 0, ramp("#42bfce", "#4cc8d3", "#59d0d7"))
-    wreck(c, *view(452, 236), 50)
-    line = ridge(c, 262, 16, 23, 120, ramp("#2b9cba", "#33a8c2", "#40b7ca", "#55c7d2"), 46)
+    wreck(c, *view(452, 243), 50)
+    sand = ramp("#2b9cba", "#33a8c2", "#40b7ca", "#55c7d2")
+    ridge(c, 262, 16, 23, 120, sand, 46)
+    # sand drifted over the keel, so the ship lies in the bottom
+    for i, (x, y, rx, ry) in enumerate(((388, 259, 62, 13), (452, 268, 84, 15), (522, 258, 56, 13))):
+        c.ball(*view(x, y), 125, rx, ry, sand[1:], dither=0.3)
     tint = lambda r: haze(r, "#36acc4", 0.80)
-    for i, (x, kind, s) in enumerate(((40, "b", 44), (96, "f", 40), (168, "b", 34), (300, "f", 34), (345, "b", 30), (565, "b", 40), (622, "f", 48))):
-        px, _ = view(x, 0)
-        y = line[int(px)] + 5
-        if kind == "b":
-            P.branch_coral(c, px, y, s, tint(P.PURPLE), 110, i, thick=0.06)
-        else:
-            P.fan_coral(c, px, y, s, tint(P.TEAL), 110, i)
-    return c.image()
+    items = (
+        (P.branch_coral, 40, 44, P.PURPLE), (P.fan_coral, 96, 40, P.TEAL),
+        (P.branch_coral, 168, 34, P.PURPLE), (P.fan_coral, 296, 34, P.TEAL),
+        (P.branch_coral, 345, 30, P.PURPLE), (P.branch_coral, 575, 36, P.PURPLE),
+        (P.fan_coral, 622, 48, P.TEAL),
+    )  # fmt: skip
+    for i, (fn, x, size, colors) in enumerate(items):
+        P.plant(c, fn, *view(x, 225), size, tint(colors), seed=i)
+    a = np.array(lit(c.image(), np.full((H * K, W * K), 0.94)))
+    # mist rising from the bottom, also over the water behind
+    y = np.arange(H * K)[:, None] / K
+    d = np.tile(BAYER, (H * K // 4 + 1, W * K // 4 + 1))[: H * K, : W * K]
+    k = np.round(np.clip((y - 200) / 120, 0, 1) * 8 + d * 0.8) / 8 * 0.30
+    solid = a[..., 3] > 0
+    mist = np.array([78, 196, 214])
+    a[..., :3] = np.where(solid[..., None], a[..., :3] * (1 - k[..., None]) + mist * k[..., None], mist)
+    a[..., 3] = np.where(solid, 255, np.clip(k * 255, 0, 255))
+    return Image.fromarray(a)
 
 
 def middle():
     c = Canvas(W, H)
-    t = lambda r, k=0.50: haze(r, MID, k)
-    ground = ridge(c, 292, 12, 41, 40, t(P.SAND, 0.52), 80)
-    # left rise, framing the scene
-    P.rock(c, *view(52, 318), 190, 150, 60, 5, t(P.ROCK), t(P.MOSS))
-    P.rock(c, *view(182, 312), 90, 52, 66, 6, t(P.ROCK), t(P.MOSS))
-    P.rock(c, *view(612, 318), 150, 120, 60, 7, t(P.ROCK), t(P.MOSS))
-    P.rock(c, *view(520, 310), 74, 34, 66, 8, t(P.ROCK), t(P.MOSS))
+    t = lambda r, k=0.42: haze(r, MID, k)
+    ridge(c, 292, 12, 41, 0, t(P.SAND, 0.48), 80)
+    for x, y, w, h, seed in ((52, 322, 190, 154, 5), (182, 318, 90, 58, 6), (612, 322, 150, 124, 7), (520, 316, 74, 40, 8)):
+        P.rock(c, *view(x, y), w, h, 60, seed, t(P.ROCK), t(P.MOSS))
     items = (
-        (P.fan_coral, 30, 208, 62, P.PURPLE), (P.branch_coral, 88, 222, 46, P.PINK),
-        (P.tube_sponge, 135, 268, 40, P.YELLOW), (P.brain_coral, 176, 276, 19, P.TEAL),
-        (P.branch_coral, 226, 300, 42, P.RED), (P.fan_coral, 590, 232, 52, P.RED),
-        (P.tube_sponge, 640, 232, 46, P.PURPLE), (P.branch_coral, 545, 292, 44, P.YELLOW),
-        (P.brain_coral, 500, 298, 16, P.PINK), (P.fan_coral, 300, 304, 34, P.PINK),
-        (P.brain_coral, 418, 304, 13, P.YELLOW),
+        (P.fan_coral, 34, 196, 62, P.PURPLE), (P.branch_coral, 92, 214, 46, P.PINK),
+        (P.tube_sponge, 142, 262, 40, P.YELLOW), (P.brain_coral, 182, 270, 17, P.TEAL),
+        (P.branch_coral, 232, 292, 40, P.RED), (P.fan_coral, 588, 222, 52, P.RED),
+        (P.tube_sponge, 632, 222, 44, P.PURPLE), (P.branch_coral, 546, 284, 42, P.YELLOW),
+        (P.brain_coral, 512, 284, 14, P.PINK), (P.fan_coral, 300, 296, 34, P.PINK),
+        (P.brain_coral, 418, 296, 13, P.YELLOW),
     )  # fmt: skip
-    for i, (fn, x, y, s, r) in enumerate(items):
-        fn(c, *view(x, y), s, t(r, 0.42), 130 + i, i + 3)
+    for i, (fn, x, y, size, colors) in enumerate(items):
+        P.plant(c, fn, *view(x, y), size, t(colors, 0.36), seed=i + 3)
     for i, x in enumerate((262, 338, 372, 460)):
-        P.grass(c, *view(x, 306), 26, t(P.GREEN), 120, i, 5, 1.5)
+        P.plant(c, P.grass, *view(x, 296), 26, t(P.GREEN), seed=i, n=5, width=1.5)
     c.outline(outer=False)
-    return c.image()
+    return lit(c.image(), center_light(0.74, 1.02))
 
 
 def ground_canvas():
     """The playable layer: full color, outlined. Also returns IDs of its parts."""
     c = Canvas(W, H)
     c.new()
-    line = 306 + MY + 9 * (fbm((1, W), 90, 77)[0] - 0.5) * 2
+    line = 306 + MY + 9 * (fbm((1, W * K), 90, 77)[0] - 0.5) * 2
     depth = c.Y - line[None]
     persp = np.clip(depth, 0, None) ** 0.72
-    warp = noise((H, W), 60, 5, 14) * 7
+    warp = noise((H * K, W * K), 60, 5, 14) * 7
     ripple = np.sin(persp * 1.55 + warp + np.sin(c.X / 37) * 0.8)
-    lum = 0.70 + 0.15 * ripple - depth / 300 + (fbm((H, W), 40, 8) - 0.5) * 0.35
+    lum = 0.70 + 0.15 * ripple - depth / 300 + (fbm((H * K, W * K), 40, 8) - 0.5) * 0.35
     lum = np.where(depth < 2, 0.95, lum)
-    c.put((slice(None), slice(None)), depth > 0, np.zeros((H, W)), lum, P.SAND, dither=0.45, dark=rgb("#a9805f"))
-    contact, parts = [], {}
+    c.put((slice(None), slice(None)), depth > 0, np.zeros((H * K, W * K)), lum, P.SAND, dither=0.45, dark=rgb("#a9805f"))
+    parts = {}
 
-    def put(fn, x, y, *a, **k):
-        first = c.next_id + 1
-        contact.append((x, y, k.pop("shadow", 0)))
-        fn(c, *view(x, y), *a, **k)
-        parts[fn.__name__, x] = (first, c.next_id)
+    def rock(x, y, w, h, seed):
+        c.contact_shadow(*view(x, y - 3), w * 0.36)
+        P.rock(c, *view(x, y), w, h, 20, seed)
 
+    def put(fn, x, y, size, *a, **k):
+        parts[fn.__name__, x] = P.plant(c, fn, *view(x, y), size, *a, **k)
+
+    rock(40, 358, 150, 90, 12)
+    rock(606, 358, 130, 96, 15)
     # left group
-    put(P.rock, 40, 352, 150, 84, 20, 12, shadow=80)
-    put(P.fan_coral, 20, 290, 70, P.PURPLE, 18, 3)
-    put(P.branch_coral, 78, 296, 58, P.PINK, 40, 4)
-    put(P.tube_sponge, 124, 338, 50, P.YELLOW, 90, 2, shadow=26)
-    put(P.brain_coral, 160, 346, 22, P.TEAL, 120, 6, shadow=26)
-    put(P.anemone, 40, 322, 32, P.RED, 110, 7)
-    put(P.grass, 190, 344, 34, P.GREEN, 100, 9, 6, shadow=12)
+    put(P.fan_coral, 20, 284, 70, P.PURPLE, seed=3, front=False)
+    put(P.branch_coral, 74, 290, 56, P.PINK, seed=4)
+    put(P.anemone, 40, 318, 32, P.RED, seed=7)
+    put(P.tube_sponge, 124, 336, 50, P.YELLOW, seed=2)
+    put(P.brain_coral, 160, 345, 22, P.TEAL, seed=6)
+    put(P.grass, 192, 344, 34, P.GREEN, seed=9, n=6)
     # right group
-    put(P.rock, 606, 354, 130, 92, 20, 15, shadow=74)
-    put(P.branch_coral, 628, 282, 54, P.YELLOW, 18, 21)
-    put(P.table_coral, 578, 320, 62, 36, P.TEAL, 95, 3)
-    put(P.fan_coral, 548, 342, 46, P.RED, 85, 13, shadow=16)
-    put(P.brain_coral, 604, 350, 24, P.PINK, 130, 8, shadow=28)
-    put(P.grass, 520, 346, 28, P.GREEN, 100, 4, 5, shadow=11)
+    put(P.branch_coral, 626, 274, 52, P.YELLOW, seed=21)
+    put(P.table_coral, 576, 316, 62, 36, P.TEAL, seed=3)
+    put(P.fan_coral, 546, 342, 46, P.RED, seed=13)
+    put(P.brain_coral, 602, 338, 20, P.PINK, seed=8)
+    put(P.grass, 520, 346, 28, P.GREEN, seed=4, n=5)
     # small things on the sand
-    put(P.rock, 330, 326, 34, 13, 50, 31, shadow=20)
+    rock(330, 327, 34, 14, 31)
     P.pebbles(c, *(v + MX for v in (210, 520)), *(v + MY for v in (320, 352)), 13, 50, 6)
-    sand = (c.id == 1) & (depth > 2)
-    for x, y, r in contact:  # soft shadow where something touches the sand
-        if r:
-            px, py = view(x, y)
-            q = ((c.X - px) / r) ** 2 + ((c.Y - py) / (r * 0.16 + 2)) ** 2
-            m = sand & (q + c.dither * 0.5 < 1)
-            c.rgb[m] = P.SAND[0]
     c.outline()
     return c, parts
 
 
+GROUND_LIGHT = center_light(0.80, 1.06)
+
+
 def ground():
-    return ground_canvas()[0].image()
+    return lit(ground_canvas()[0].image(), GROUND_LIGHT)
 
 
 def ground_part(name, x, box):
@@ -213,21 +235,24 @@ def ground_part(name, x, box):
     grown[:-1] |= m[1:]
     grown[:, 1:] |= m[:, :-1]
     grown[:, :-1] |= m[:, 1:]
-    a = np.array(c.image())
+    a = np.array(lit(c.image(), GROUND_LIGHT))
     a[~grown] = 0
     x0, y0 = view(box[0], box[1])
-    return Image.fromarray(a).crop((x0, y0, x0 + box[2], y0 + box[3]))
+    x1, y1 = x0 + box[2], y0 + box[3]
+    return Image.fromarray(a).crop((x0 * K, y0 * K, x1 * K, y1 * K))
 
 
 def foreground():
-    """Dark shapes close to the viewer, only in the corners."""
+    """Dark blurred shapes close to the viewer, only in the corners."""
     c = Canvas(W, H)
-    dark = ramp("#10284a", "#14355a", "#1a466c", "#205a7e")
-    P.rock(c, 6, H + 26, 120, 66, 0, 51, dark, None)
-    P.rock(c, W - 6, H + 24, 130, 60, 0, 52, dark, None)
-    P.branch_coral(c, 26, H - 14, 60, dark, 40, 53, thick=0.09)
-    P.fan_coral(c, W - 34, H - 12, 58, dark, 40, 54)
-    return c.image()
+    dark = ramp("#0c2140", "#102c4e", "#153a5e", "#1b4a6e")
+    P.rock(c, 6, H + 20, 130, 72, 0, 51, dark, None)
+    P.rock(c, W - 6, H + 18, 140, 66, 0, 52, dark, None)
+    P.plant(c, P.branch_coral, 30, H - 40, 56, dark, seed=53, thick=0.09)
+    P.plant(c, P.fan_coral, W - 34, H - 40, 56, dark, seed=54)
+    a = np.array(c.image()).astype(float)
+    a[..., :3][a[..., 3] == 0] = dark[1]  # no light fringe after the blur
+    return Image.fromarray(a.astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7 * K))
 
 
 def kelp(seed, h, colors, n):
@@ -271,22 +296,18 @@ def starfish(frame):
             a += (0.30, 0.75)[frame - 1]
             ln, sy = r * 1.12, 1.0
         c.limb((x, y), (x + math.cos(a) * ln, y - math.sin(a) * ln * sy), r * 0.36, r * 0.15, i * 0.1, P.RED)
-    c.outline()
-    im = c.image()
-    for dx in (-3, 2):
-        px, py = int(x) + dx, int(y) - 2
+    ink = "#2e1530"
+    for dx in (-3, 3):
         if frame:
-            for j in range(3):
-                for i in range(2):
-                    im.putpixel((px + i, py + j - 1), (46, 21, 48, 255))
-            im.putpixel((px, py - 1), (255, 255, 255, 255))
-        else:
-            im.putpixel((px, py), (94, 26, 63, 255))
-            im.putpixel((px + 1, py), (94, 26, 63, 255))
+            c.dot(x + dx, y - 2, 1.6, ink, ry=2.1)
+            c.dot(x + dx - 0.4, y - 3, 0.7, "#ffffff", z=905)
+        else:  # asleep
+            c.limb((x + dx - 1.4, y - 1.5), (x + dx + 1.4, y - 1.5), 0.45, 0.45, 900, ramp(ink))
     if frame:
-        for i, j in ((-1, 0), (0, 1), (1, 0)):
-            im.putpixel((int(x) + i, int(y) + 2 + j), (94, 26, 63, 255))
-    return im
+        c.dot(x, y + 2.2, 1.5, "#7a1f3a", ry=1.2)
+        c.dot(x, y + 2.8, 0.9, "#ff9a6b", z=905, ry=0.6)
+    c.outline()
+    return c.image()
 
 
 def shy_fish(blink):
@@ -298,31 +319,25 @@ def shy_fish(blink):
     c.ball(16, 11, 0, 9.5, 7, P.YELLOW)
     c.limb((12, 5.5), (12, 16.5), 1.3, 1.3, 9, P.PURPLE[1:4])
     c.limb((14, 13), (10.5, 15), 1.6, 1.2, 14, P.YELLOW[1:4])
+    ink = "#2e1530"
+    if blink:
+        c.limb((18, 9.6), (22, 9.6), 0.5, 0.5, 900, ramp(ink))
+    else:
+        c.dot(20, 8.6, 3.0, "#ffffff")
+        c.dot(20.7, 8.7, 1.9, ink, z=905)
+        c.dot(20.0, 7.8, 0.7, "#ffffff", z=910)
+    c.limb((22.5, 14), (24.3, 13.2), 0.45, 0.45, 900, ramp(ink))
     c.outline()
-    im = c.image()
-    dark = (46, 21, 48, 255)
-    for i in range(4):
-        for j in range(5):
-            if blink:
-                col = dark if j == 3 else None
-            else:
-                col = dark if i >= 1 and 1 <= j <= 3 else (255, 255, 255, 255)
-            if col:
-                im.putpixel((18 + i, 6 + j), col)
-    if not blink:
-        im.putpixel((19, 7), (255, 255, 255, 255))
-    im.putpixel((23, 14), dark)
-    im.putpixel((22, 14), dark)
-    return im
+    return c.image()
 
 
 def buried_bottle():
     c = Canvas(41, 35)
     P.bottle(c, (15, 27), (22, 16), (27, 7.5), 6.6)
     c.outline()
-    im = c.image()
-    im.putalpha(Image.fromarray(np.where(np.arange(35)[:, None] < 30, np.array(im)[..., 3], 0).astype(np.uint8)))
-    return im
+    a = np.array(c.image())
+    a[30 * K :] = 0  # below the sand
+    return Image.fromarray(a)
 
 
 def sand_mound():
@@ -334,25 +349,26 @@ def sand_mound():
 
 
 def bubble(r):
+    """Radius in pixels."""
     n = r * 2 + 1
     a = np.zeros((n, n, 4), np.uint8)
     Y, X = np.mgrid[:n, :n] - r
     d = np.hypot(X, Y)
-    a[d <= r + 0.3] = (190, 246, 246, 60)
-    a[(d <= r + 0.3) & (d > r - 0.7)] = (214, 252, 248, 200)
-    a[(np.hypot(X + r * 0.4, Y + r * 0.4) < max(r * 0.28, 0.6))] = (255, 255, 255, 255)
+    a[d <= r + 0.3] = (190, 246, 246, 46)
+    a[(d <= r + 0.3) & (d > r - 0.6 * K)] = (214, 252, 248, 190)
+    a[(d < r - 0.75 * K) & (d > r * 0.55) & (X > 0) & (Y > 0)] = (170, 236, 240, 90)
+    a[np.hypot(X + r * 0.38, Y + r * 0.38) < max(r * 0.26, 0.8)] = (255, 255, 255, 255)
     return Image.fromarray(a)
 
 
 def small_fish():
-    rows = ["..aaa...b", ".aaaaa.bb", "aeaaaaabb", ".ccccc.bb", "..ccc...b"]
-    col = dict(a="#2a86ac", b="#2478a0", c="#4bb3c8", e="#175a80")
-    im = Image.new("RGBA", (9, 5))
-    for y, r in enumerate(rows):
-        for x, ch in enumerate(r):
-            if ch != ".":
-                im.putpixel((x, y), tuple(rgb(col[ch]).astype(int)) + (255,))
-    return im
+    c = Canvas(12, 8)
+    c.new()
+    c.ball(5, 4, 0, 4, 2.3, ramp("#1f6f96", "#2a86ac", "#4bb3c8"))
+    for dy in (-1.6, 1.6):
+        c.limb((8.5, 4), (10.8, 4 + dy), 0.9, 0.6, -1, ramp("#1f6f96", "#2478a0", "#2a86ac"))
+    c.dot(2.8, 3.5, 0.5, "#123f58")
+    return c.image()
 
 
 PARTS = {
@@ -374,8 +390,8 @@ PARTS = {
     "shy_fish_blink": lambda: shy_fish(True),
     "bottle": buried_bottle,
     "sand_mound": sand_mound,
-    "bubble_small": lambda: bubble(2),
-    "bubble_large": lambda: bubble(4),
+    "bubble_small": lambda: bubble(2 * K),
+    "bubble_large": lambda: bubble(4 * K),
     "small_fish": small_fish,
 }
 

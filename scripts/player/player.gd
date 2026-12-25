@@ -8,15 +8,15 @@ signal destination_reached
 signal object_touched
 
 ## Horizontal distance below which the player does not bother to turn around.
-const TURN_DEAD_ZONE := 6.0
-const ARRIVAL_DISTANCE := 1.0
+const TURN_DEAD_ZONE := 18.0
+const ARRIVAL_DISTANCE := 3.0
 ## Frame of the interact animation where the touch happens.
 const TOUCH_FRAME := 2
 
-@export var max_speed := 150.0
+@export var max_speed := 450.0
 ## Must stay above [member braking], or the player overshoots the destination.
-@export var acceleration := 500.0
-@export var braking := 220.0
+@export var acceleration := 1500.0
+@export var braking := 660.0
 ## Share of the full speed allowed while the turn animation plays.
 @export_range(0.0, 1.0) var turning_speed_share := 0.35
 

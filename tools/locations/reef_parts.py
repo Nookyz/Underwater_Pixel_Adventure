@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 
-from canvas import Canvas, fbm, noise, ramp
+from canvas import K, cells, fbm, noise, ramp
 
 ROCK = ramp("#2b2350", "#3c3569", "#524f86", "#6c74a3", "#8fa0bd", "#b9cdd3")
 MOSS = ramp("#1f4a55", "#2a6b63", "#3d9170", "#6bb878", "#a9da86")
@@ -22,12 +22,13 @@ def rock(c, x, y, w, h, z=0, seed=0, colors=ROCK, moss=MOSS):
     c.new()
     rng = np.random.default_rng(seed)
     n = 5 + int(w / 28)
+    mossy = np.zeros(c.id.shape, bool)
     for i in range(n):
         t = (i + 0.5) / n * 2 - 1
         bw = w * rng.uniform(0.20, 0.30)
         bh = h * (1 - 0.55 * t * t) * rng.uniform(0.55, 0.72)
         bx, by = x + t * w * 0.34, y - bh * 0.62
-        zz = z + rng.uniform(-3, 6)
+        zz = z  # equal depth: the lumps melt together without straight seams
         S = seed * 31 + i * 7
         before = c.z.copy()
         c.ball(bx, by, zz, bw, bh, colors, rough=0.20, seed=S, dither=0.5)
@@ -40,6 +41,15 @@ def rock(c, x, y, w, h, z=0, seed=0, colors=ROCK, moss=MOSS):
             lum = np.clip(-v * 0.80 + (f - 0.5) * 0.5, 0, 0.99)
             k = np.clip((lum * len(moss)).astype(int), 0, len(moss) - 1)
             c.rgb[s][grow] = moss[k][grow]
+            mossy[s] |= grow
+            mossy[s] &= grow | (c.z[s] == before[s])
+    # broken faces with thin cracks, one pattern across the whole rock
+    s = c.box(x - w * 0.8, y - h * 1.3, x + w * 0.8, y + h)
+    edge, face = cells(c.X[s].shape, 12, seed * 31 + 40)
+    tone = np.round((face - 0.5) * 4) / 4 * 0.30 + 1.0
+    tone = np.where(edge < 0.05, 0.72, np.where(edge < 0.11, tone * 1.10, tone))
+    bare = (c.id[s] == c.next_id) & ~mossy[s]
+    c.rgb[s][bare] *= tone[bare][:, None]
 
 
 def branch_coral(c, x, y, size, colors, z=0, seed=0, spread=1.0, thick=0.075):
@@ -60,11 +70,11 @@ def branch_coral(c, x, y, size, colors, z=0, seed=0, spread=1.0, thick=0.075):
         for sgn in (-1, 1) if rng.random() < 0.8 else (-1, 0, 1):
             na = a + sgn * rng.uniform(0.28, 0.55) * spread
             na = np.clip(na, 0.25, math.pi - 0.25)
-            grow(*q, na, ln * rng.uniform(0.68, 0.90), r2, d - 1, zz + rng.uniform(-3, 3))
+            grow(*q, na, ln * rng.uniform(0.62, 0.84), r2, d - 1, zz + rng.uniform(-3, 3))
 
     for a in (2.15, 1.75, 1.35, 0.95):
         a = math.pi / 2 + (a - math.pi / 2 + rng.uniform(-0.1, 0.1)) * spread
-        grow(x + math.cos(a) * size * 0.10, y, a, size * 0.30, size * thick, 3, z + rng.uniform(-3, 3))
+        grow(x + math.cos(a) * size * 0.10, y, a, size * 0.30, size * thick, 4, z + rng.uniform(-3, 3))
 
 
 def brain_coral(c, x, y, r, colors, z=0, seed=0):
@@ -87,7 +97,7 @@ def fan_coral(c, x, y, size, colors, z=0, seed=0, lean=0.0):
 
     def grow(px, py, a, ln, d):
         q = px + math.cos(a) * ln, py - math.sin(a) * ln
-        r = 0.62 + d * 0.27
+        r = 0.36 + d * 0.24
         c.limb((px, py), q, r + 0.2, r, z, colors, tex=lambda t: 0.36 - d * 0.10)
         if d == 0:
             return
@@ -95,7 +105,7 @@ def fan_coral(c, x, y, size, colors, z=0, seed=0, lean=0.0):
             grow(*q, a + sgn * rng.uniform(0.13, 0.33), ln * rng.uniform(0.76, 0.96), d - 1)
 
     for a in (0.62, 0.95, 1.3, 1.65, 2.0, 2.35):
-        grow(x, y, a + lean, size * 0.245, 5)
+        grow(x, y, a + lean, size * 0.205, 6)
 
 
 def tube_sponge(c, x, y, h, colors, z=0, seed=0, n=5):
@@ -167,6 +177,34 @@ def starfish(c, x, y, r, colors, z=0):
         c.limb((x, y), (x + math.cos(a) * r, y - math.sin(a) * r * 0.62), r * 0.32, r * 0.13, z, colors)
 
 
+def plant(c, fn, x, y, size, *args, front=True, half=None, **kw):
+    """Draws a part so that it always grows out of what is already there.
+
+    The base is lowered onto solid matter, shadowed and wrapped in a crust.
+    With front off the part stands behind its support, which hides the base."""
+    half = half or size * BASE[fn]
+    y = c.seat(x, y, half)
+    colors = next(a for a in args if isinstance(a, np.ndarray))
+    c.lift = getattr(c, "lift", 300) + 60
+    z = c.lift if front else 1
+    if front:
+        c.contact_shadow(x, y, half)
+    support = c.id > 0
+    first = c.next_id + 1
+    fn(c, x, y + 1, size, *args, z=z, **kw)
+    if front and fn not in (brain_coral, grass):
+        rng = np.random.default_rng(int(x * 7 + y))
+        for i in range(9):  # crust spreading over the support, thinner outward
+            t = (i - 4) / 4
+            r = (1.15 - abs(t)) * rng.uniform(0.75, 1.25)
+            fx, fy = x + t * half * 1.05, y + 1.6 + abs(t) * rng.uniform(0, 2.2)
+            px, py = np.clip([int(fx * K + np.sign(t) * 3), int(fy * K)], 0, [c.w - 1, c.h - 1])
+            if not support[py, px]:  # never past the edge of the support
+                continue
+            c.ball(fx, fy, z + 12 - abs(t) * 9, half * 0.26 * r + 0.9, 1.7 * r + 0.5, colors[1:5])
+    return first, c.next_id
+
+
 def pebbles(c, x0, x1, y0, y1, n, z, seed, colors=ROCK):
     rng = np.random.default_rng(seed)
     for _ in range(n):
@@ -194,3 +232,15 @@ def bottle(c, base, shoulder, mouth, r):
     # reflection along the lit side
     a, b = lerp(base, shoulder, 0.0), lerp(base, shoulder, 0.8)
     c.limb((a[0] - r * 0.52, a[1] - r * 0.52), (b[0] - r * 0.52, b[1] - r * 0.52), 0.6, 0.6, 30, GLASS[-1:])
+
+
+# half width of the foot as a share of the size
+BASE = {
+    branch_coral: 0.17,
+    brain_coral: 0.92,
+    fan_coral: 0.09,
+    tube_sponge: 0.26,
+    table_coral: 0.12,
+    anemone: 0.32,
+    grass: 0.15,
+}

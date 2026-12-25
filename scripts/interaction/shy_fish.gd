@@ -3,7 +3,7 @@ extends ItemSource
 ## A small fish behind a coral. Peeks out when clicked and gives its item
 ## the first time.
 
-const RISE_PX := 23.0
+const RISE_PX := 69.0
 const RISE_TIME := 0.28
 const LOOK_TIME := 0.45
 

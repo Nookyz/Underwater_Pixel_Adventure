@@ -1,8 +1,11 @@
-"""Builds every pufferfish asset.   python tools/pufferfish/build.py   (needs pillow, numpy)"""
+"""Builds every pufferfish asset.   python tools/pufferfish/build.py   (needs pillow, numpy)
+
+Add --concept to redraw the concept sheet as well."""
 
 import json
 import math
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -14,7 +17,19 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets/characters/pufferfish"
 RES = "res://assets/characters/pufferfish"
 TAU = math.tau
-GAME_SCALE = 0.75  # size in the game relative to the concept art
+GAME_SCALE = 2.25  # size in the game relative to the concept art
+CONCEPT_SIZE = 128  # the approved concept sheet is drawn at this frame size
+
+
+def game_frame(pose):
+    """Offsets in poses are whole pixels of a 640x360 view, three game pixels each."""
+    moved = {k: v * 3 for k, v in pose.items() if k in ("dx", "dy")}
+    return render(scale=GAME_SCALE, **{**pose, **moved})
+
+
+def concept_frame(pose):
+    m = (SIZE - CONCEPT_SIZE) // 2
+    return render(**pose).crop((m, m, m + CONCEPT_SIZE, m + CONCEPT_SIZE))
 sin, cos = math.sin, math.cos
 
 
@@ -118,7 +133,7 @@ def save_strip(frames, path):
     s.save(path, optimize=True)
 
 
-def save_gif(frames, ms, loop, path, k=4):
+def save_gif(frames, ms, loop, path, k=1):
     out = []
     pal = [tuple(c) for c in RGB.tolist()] + [tuple(bytes.fromhex(WATER[2][1:]))]
     table = Image.new("P", (1, 1))
@@ -201,10 +216,10 @@ def concept(frames):
 
     text(40, 28, "PIP THE PUFFERFISH", 4)
     text(40, 78, "CONCEPT SHEET - 128 x 128 NATIVE PIXELS", 2, "#4fd6c4")
-    put(render(flap=0.4, tail=4), 20, 80, 5)
+    put(concept_frame(dict(flap=0.4, tail=4)), 20, 80, 5)
     text(700, 40, "TURNAROUND")
     for i, yaw in enumerate((0, 32, 90, 148)):
-        put(render(yaw=yaw), 690 + i * 145, 60, 1)
+        put(concept_frame(dict(yaw=yaw)), 690 + i * 145, 60, 1)
     text(700, 210, "EXPRESSIONS")
     ex = [
         ("HAPPY", dict()),
@@ -214,7 +229,7 @@ def concept(frames):
     ]
     for i, (n, p) in enumerate(ex):
         d.rectangle((700 + i * 142, 235, 831 + i * 142, 378), fill=WATER[2])
-        put(render(**p), 700 + i * 142, 235, 2, (50, 24, 116, 96))
+        put(concept_frame(dict(**p)), 700 + i * 142, 235, 2, (50, 24, 116, 96))
         text(700 + i * 142, 385, n, 1, "#4fd6c4")
     text(700, 425, "FULLY INFLATED - SAME SCALE")
     put(frames["idle"][0], 690, 450, 2)
@@ -231,7 +246,7 @@ def concept(frames):
         a[a[..., 3] > 0] = (253, 234, 194, 255)
         put(Image.fromarray(a), 190 + i * 128, 825, 1)
     im.convert("RGB").save(OUT / "concept/concept_sheet.png", optimize=True)
-    render(flap=0.4, tail=4).save(OUT / "concept/hero_pose.png", optimize=True)
+    concept_frame(dict(flap=0.4, tail=4)).save(OUT / "concept/hero_pose.png", optimize=True)
 
 
 def validate(frames):
@@ -270,8 +285,9 @@ def main():
     for d in ("concept", "spritesheets", "metadata", "previews"):
         (OUT / d).mkdir(parents=True, exist_ok=True)
     frames, cfg = {}, {}
+    pool = ProcessPoolExecutor(8)
     for name, (poses, ms, loop, note) in ANIMS.items():
-        fs = frames[name] = [render(scale=GAME_SCALE, **p) for p in poses()]
+        fs = frames[name] = list(pool.map(game_frame, poses()))
         assert len(fs) == len(ms)
         (OUT / "frames" / name).mkdir(parents=True, exist_ok=True)
         for i, f in enumerate(fs):
@@ -295,7 +311,7 @@ def main():
         character="pufferfish",
         engine="Godot 4.x",
         frame_size=[SIZE, SIZE],
-        pivot=[64, 64],
+        pivot=[SIZE // 2, SIZE // 2],
         default_facing="right",
         flip_h_safe=True,
         texture_filter="nearest",
@@ -326,7 +342,8 @@ def main():
         [p["name"] for p in pal if tuple(p["rgb"]) not in used],
     )
     godot_resource()
-    concept({n: [render(**p) for p in a[0]()] for n, a in ANIMS.items()})
+    if "--concept" in sys.argv:
+        concept({n: [concept_frame(p) for p in a[0]()] for n, a in ANIMS.items()})
     sys.exit(0 if validate(frames) else 1)
 
 
