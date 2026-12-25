@@ -1,12 +1,12 @@
 # Architecture
 
-Status: accepted 2026-12-25; the user delegated architecture decisions to Claude. Built so far: display setup, Player, Room, Interactable, the coral reef, GameState, ItemData, InventoryUI.
+Status: accepted 2026-12-25; the user delegated architecture decisions to Claude. Built so far: display setup, Player, Room, Interactable, the coral reef, GameState, ItemData, InventoryUI, RoomLoader, the shipwreck.
 
 ## Systems
 | System | Responsibility | Form | Phase |
 |---|---|---|---|
 | GameState | All persistent state; the only thing that is saved | Autoload | 2 |
-| RoomManager | Loads rooms, transitions, entry points | Autoload | 2 |
+| RoomLoader | Loads rooms, transitions, entry points | Node in the main scene | 2 |
 | Player | Movement and animation | Scene | 1–2 |
 | Interaction | Clickable objects, contextual action | Component on Area2D | 2 |
 | Inventory | Item rules on top of GameState, plus bubble UI | Script + UI scene | 2 |
@@ -31,9 +31,12 @@ Rooms read GameState when they load, so a collected item stays gone.
 ## Rooms
 - `Room` connects its `Interactables` children to the player: click → swim to the object's `Approach` marker → face it → interact animation → `interact()` on its touch frame. A new click before arrival replaces the target.
 - An object extends `Interactable` and overrides `_interact()`. With `needs_approach` off it reacts at once and the player stays.
-- `ItemSource` is the base for anything that gives an item once (`Clam`, `Pickup`, `ShyFish`). `ReactingObject` covers scenery with sound, bubbles or an animation and needs no code.
+- `ItemSource` is the base for anything that gives an item once (`Openable` for the clam and the barrel, `Pickup`, `ShyFish`). `ReactingObject` covers scenery with sound, bubbles or an animation and needs no code.
 - `Sparkle` scene draws attention to items.
-- `Entry` and `Start` markers define the swim-in.
+- `RoomExit` names a target scene and an entry marker there. On arrival the room emits `exit_used`; `RoomLoader` fades out, swaps the room and fades in, blocking clicks meanwhile.
+- `Entry` (or another named marker) and `Start` define the swim-in. The scale of an entry or `Approach` marker sets the player's size there. The player node is never scaled: `swim_away` and `swim_closer` hold a drawn frame for each of 48 sizes, and the distance left picks the frame.
+- `destination_neared` starts the fade while the player is still swimming out.
+- `Gatekeeper` blocks a way until paid. It sets its flag and emits `items_paid` → Room → RoomLoader → Main → `InventoryUI.hand_over()`, which removes the items from GameState at once and plays the flight. `RequestBubble` shows wanted items as pictures.
 - Draw order: water, far, light rays, plants, ground, objects, plankton, player, foreground, vignette. The ground layer never shifts, so click areas stay put.
 
 ## Resources

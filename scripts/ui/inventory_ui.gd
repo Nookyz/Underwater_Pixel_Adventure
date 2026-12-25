@@ -9,11 +9,16 @@ const HIDDEN_OFFSET := -210.0
 const FLIGHT_TIME := 0.75
 const FLIGHT_ARC := 210.0
 const AUTO_CLOSE_DELAY := 2.2
+## Pause before items leave, so the player sees them in their bubble first.
+const HAND_OVER_DELAY := 0.55
+const HAND_OVER_GAP := 0.16
 
 var _is_open := false
 var _slots: Array[BubbleSlot] = []
 ## Newest items still flying toward their bubbles; not drawn in them yet.
 var _in_flight := 0
+## Keeps the bubbles unchanged while the row opens to hand items over.
+var _is_frozen := false
 var _row_tween: Tween
 
 @onready var _toggle: TextureButton = $Toggle
@@ -67,17 +72,7 @@ func collect(item: ItemData, from: Vector2) -> void:
 	_pickup_sound.play()
 	var slot := _slots[_find_newest_slot(item)]
 	var target := _row.position + Vector2(slot.position.x, 0.0) + slot.size / 2.0
-	var flying := Sprite2D.new()
-	flying.texture = item.icon
-	flying.position = from
-	add_child(flying)
-	var path := func(t: float) -> void:
-		var arc := Vector2.UP * FLIGHT_ARC * 4.0 * t * (1.0 - t)
-		flying.position = (from.lerp(target, t) + arc).round()
-	var tween := create_tween()
-	tween.tween_method(path, 0.0, 1.0, FLIGHT_TIME).set_trans(Tween.TRANS_SINE)
-	await tween.finished
-	flying.queue_free()
+	await _fly(item.icon, from, target)
 	_in_flight -= 1
 	_pop_sound.play()
 	_refresh()
@@ -86,7 +81,43 @@ func collect(item: ItemData, from: Vector2) -> void:
 		_auto_close.start(AUTO_CLOSE_DELAY)
 
 
+## Removes [param count] copies and shows them flying to [param to].
+func hand_over(item: ItemData, count: int, to: Vector2) -> void:
+	var opened_here := not _is_open or not _auto_close.is_stopped()
+	var slot := _slots[_find_newest_slot(item)]
+	_is_frozen = true
+	for i in count:
+		GameState.remove_item(item.id)
+	set_open(true)
+	await get_tree().create_timer(HAND_OVER_DELAY).timeout
+	var from := _row.position + slot.position + slot.size / 2.0
+	_is_frozen = false
+	_refresh()
+	for i in count:
+		_pop_sound.play()
+		_fly(item.icon, from, to)
+		await get_tree().create_timer(HAND_OVER_GAP).timeout
+	if opened_here:
+		_auto_close.start(AUTO_CLOSE_DELAY)
+
+
+func _fly(texture: Texture2D, from: Vector2, to: Vector2) -> void:
+	var flying := Sprite2D.new()
+	flying.texture = texture
+	flying.position = from
+	add_child(flying)
+	var path := func(t: float) -> void:
+		var arc := Vector2.UP * FLIGHT_ARC * 4.0 * t * (1.0 - t)
+		flying.position = (from.lerp(to, t) + arc).round()
+	var tween := create_tween()
+	tween.tween_method(path, 0.0, 1.0, FLIGHT_TIME).set_trans(Tween.TRANS_SINE)
+	await tween.finished
+	flying.queue_free()
+
+
 func _refresh() -> void:
+	if _is_frozen:
+		return
 	var stacks := GameState.get_stacks(_in_flight)
 	for i in _slots.size():
 		_slots[i].show_stack(stacks[i] if i < stacks.size() else null)

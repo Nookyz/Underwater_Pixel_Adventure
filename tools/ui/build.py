@@ -36,6 +36,21 @@ def bubble(size, empty):
     return Image.fromarray(a)
 
 
+def request_bubble():
+    """Cloud of water for wordless speech, with a small tail below."""
+    w, h, r = 72, 42, 14
+    Y, X = np.mgrid[:h, :w] + 0.5
+    body = np.hypot(np.maximum(np.abs(X - w / 2) - (w / 2 - r - 1), 0), np.maximum(np.abs(Y - 16) - 1, 0)) - r
+    tail = np.minimum(np.hypot(X - 30, Y - 34) - 3.6, np.hypot(X - 26, Y - 39.5) - 2)
+    d = np.minimum(body, tail)
+    a = np.zeros((h, w, 4), np.uint8)
+    a[d < 0] = (22, 70, 124, 215)
+    a[(d < 0) & (d > -4) & (Y > 18)] = (44, 140, 176, 215)
+    a[(d < 0) & (d > -1.2)] = (206, 250, 244, 255)
+    a[(np.abs(Y - 6) < 1) & (X > 14) & (X < 26)] = (255, 255, 255, 235)
+    return Image.fromarray(a)
+
+
 def pearl(size):
     c = Canvas(size, size)
     c.new()
@@ -106,6 +121,7 @@ for path, image in {
     "ui/inventory/shell_icon": shell_icon(),
     "ui/cursor/default": cursor(False),
     "ui/cursor/active": cursor(True),
+    "ui/request_bubble": request_bubble(),
     "effects/sparkle_small": sparkle(5),
     "effects/sparkle_medium": sparkle(9),
     "effects/sparkle_large": sparkle(13),

@@ -1,16 +1,33 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/main/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/locations/coral_reef/coral_reef.tscn" id="2_reef"]
 [ext_resource type="PackedScene" path="res://scenes/ui/inventory_ui.tscn" id="3_inventory"]
 [ext_resource type="PackedScene" path="res://scenes/ui/game_cursor.tscn" id="4_cursor"]
+[ext_resource type="Script" path="res://scripts/locations/room_loader.gd" id="5_loader"]
+[ext_resource type="Shader" path="res://shaders/room_fade.gdshader" id="6_fade"]
+
+[sub_resource type="ShaderMaterial" id="m_fade"]
+shader = ExtResource("6_fade")
+shader_parameter/amount = 0.0
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
 
-[node name="CoralReef" parent="." instance=ExtResource("2_reef")]
+[node name="Rooms" type="Node2D" parent="."]
+script = ExtResource("5_loader")
+first_room = ExtResource("2_reef")
+
+[node name="FadeLayer" type="CanvasLayer" parent="Rooms"]
+
+[node name="Fade" type="ColorRect" parent="Rooms/FadeLayer"]
+visible = false
+material = SubResource("m_fade")
+offset_right = 1920.0
+offset_bottom = 1080.0
 
 [node name="InventoryUI" parent="." instance=ExtResource("3_inventory")]
+layer = 2
 
 [node name="CursorLayer" type="CanvasLayer" parent="."]
 layer = 10

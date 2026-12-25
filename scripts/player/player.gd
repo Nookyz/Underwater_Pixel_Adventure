@@ -4,6 +4,8 @@ extends Node2D
 
 ## Emitted when the player has reached the requested point and faces the right way.
 signal destination_reached
+## Emitted once per route, shortly before the end.
+signal destination_neared
 ## Emitted at the moment the player touches an object, see [method play_interact].
 signal object_touched
 ## Emitted when the dart at the object has played to the end.
@@ -14,6 +16,11 @@ const TURN_DEAD_ZONE := 18.0
 const ARRIVAL_DISTANCE := 3.0
 ## Frame of the interact animation where the touch happens.
 const TOUCH_FRAME := 2
+const NEAR_DISTANCE := 150.0
+## Size in the last frame of the "swim_away" and "swim_closer" animations.
+const FAR_SIZE := 1.0 / 3.0
+## Distant things seem to move slower, but never slower than this share.
+const FAR_SPEED_SHARE := 0.5
 
 @export var max_speed := 450.0
 ## Must stay above [member braking], or the player overshoots the destination.
@@ -25,6 +32,11 @@ const TOUCH_FRAME := 2
 var _destination := Vector2.ZERO
 var _look_at := Vector2.ZERO
 var _velocity := Vector2.ZERO
+var _size := 1.0
+var _start_size := 1.0
+var _end_size := 1.0
+var _route_length := 0.0
+var _has_neared := false
 var _is_swimming := false
 var _is_turning := false
 
@@ -45,17 +57,29 @@ func _physics_process(delta: float) -> void:
 		_move(delta)
 		return
 	position = _destination
+	_size = _end_size
 	_velocity = Vector2.ZERO
 	_turn_toward(_look_at)
 	if not _is_turning:
 		_arrive()
 
 
+## Puts the player somewhere at once. [param size] below 1 means far away.
+func appear(point: Vector2, size: float) -> void:
+	position = point
+	_size = size
+
+
 ## Starts swimming to [param point], given in the parent's coordinates, and
 ## faces [param look_at] on arrival. Calling it again changes the destination.
-func swim_to(point: Vector2, look_at := point) -> void:
+## [param end_size] below 1 means swimming away into the distance.
+func swim_to(point: Vector2, look_at := point, end_size := 1.0) -> void:
 	_destination = point
 	_look_at = look_at
+	_start_size = _size
+	_end_size = end_size
+	_route_length = position.distance_to(point)
+	_has_neared = false
 	_is_swimming = true
 
 
@@ -66,16 +90,41 @@ func play_interact() -> void:
 
 func _move(delta: float) -> void:
 	var speed_limit := max_speed * (turning_speed_share if _is_turning else 1.0)
+	speed_limit *= maxf(_size, FAR_SPEED_SHARE)
 	var distance := position.distance_to(_destination)
 	var speed := minf(speed_limit, sqrt(2.0 * braking * distance))
 	var desired := position.direction_to(_destination) * speed
 	_velocity = _velocity.move_toward(desired, acceleration * delta)
 	position += _velocity * delta
+	distance = position.distance_to(_destination)
+	if _is_turning:
+		_route_length = distance  # the size changes only after the turn
+		return
+	if _changes_size():
+		var left := clampf(distance / maxf(_route_length, 1.0), 0.0, 1.0)
+		_size = lerpf(_end_size, _start_size, left)
+		_show_size()
+	if distance < NEAR_DISTANCE and not _has_neared:
+		_has_neared = true
+		destination_neared.emit()
+
+
+func _changes_size() -> bool:
+	return not is_equal_approx(_start_size, _end_size)
+
+
+## Every size is a drawn frame, so pixels stay even and the change is smooth.
+func _show_size() -> void:
+	_sprite.animation = &"swim_away" if _end_size < _start_size else &"swim_closer"
+	_sprite.pause()
+	var last := _sprite.sprite_frames.get_frame_count(_sprite.animation) - 1
+	_sprite.frame = roundi((1.0 - _size) / (1.0 - FAR_SIZE) * last)
 
 
 func _arrive() -> void:
 	_is_swimming = false
-	_sprite.play(&"idle")
+	if _size == 1.0:
+		_sprite.play(&"idle")
 	destination_reached.emit()
 
 
@@ -83,11 +132,14 @@ func _turn_toward(point: Vector2) -> void:
 	if _is_turning:
 		return
 	var offset_x := point.x - position.x
-	var faces_left := _sprite.flip_h
-	if absf(offset_x) > TURN_DEAD_ZONE and (offset_x < 0.0) != faces_left:
+	var needs_turn := absf(offset_x) > TURN_DEAD_ZONE and (offset_x < 0.0) != _sprite.flip_h
+	if _size < 1.0:  # the turn is drawn only for the full size
+		if needs_turn:
+			_sprite.flip_h = not _sprite.flip_h
+	elif needs_turn:
 		_is_turning = true
 		_sprite.play(&"turn")
-	elif _sprite.animation != &"swim":
+	elif not _changes_size() and _sprite.animation != &"swim":
 		_sprite.play(&"swim")
 
 

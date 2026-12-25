@@ -1,6 +1,6 @@
-class_name Clam
+class_name Openable
 extends ItemSource
-## Opens to show an item, gives it on the next use, then opens and closes freely.
+## A clam, a barrel: opens to show an item, gives it on the next use, then opens and closes freely.
 ## Hops now and then while closed until used once, to teach the player to click.
 
 @export var closed_texture: Texture2D

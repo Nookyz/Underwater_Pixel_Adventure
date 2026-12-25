@@ -85,7 +85,12 @@ def wreck(c, x, y, z, tone):
     deck_y = -38 - 20 * a**2.2 - np.where(lx < -52, 13, 0)
     keel_y = 16 - 30 * np.abs((lx + 5) / 100) ** 3.2
     t = (ly - deck_y) / np.maximum(keel_y - deck_y, 1)
-    hull = (np.abs(lx - 3) < 96) & (t > 0) & (t < 1)
+    # the deck and the upper boards amidships are gone, as seen from inside
+    board = np.clip(((ly - deck_y) / 5).astype(int), 0, 9)
+    left = np.array([-14, -9, -17, -6, 2, 9, 0, 0, 0, 0])[board]
+    right = np.array([71, 64, 73, 60, 52, 47, 0, 0, 0, 0])[board]
+    crushed = (board < 6) & (lx > left) & (lx < right)
+    hull = (np.abs(lx - 3) < 96) & (t > 0) & (t < 1) & ~crushed
     bulge = np.sqrt(np.clip(1 - (t * 1.25 - 0.45) ** 2, 0, 1)) * (1 - 0.45 * a**2.5)
     row = np.clip(t, 0, 1) * 9
     seam = np.abs(row % 1 - 0.5) > 0.42
@@ -108,22 +113,30 @@ def wreck(c, x, y, z, tone):
     c.new()
     for off, r in ((-1, 2.3), (11, 1.7)):  # rail and wale
         for p, q in zip(xs, xs[1:]):
-            if off > 0 and 16 < p < 58:
+            if -19 < p < 72:
                 continue
             c.limb(T(p, top(p) + off), T(q, top(q) + off), r, r, front(p) - (3 if off < 0 else 1), tone, z2=front(q) - (3 if off < 0 else 1))
     c.new()
     for p in (24, 32, 41, 50):  # ribs in the hole
-        c.limb(T(p, -36), T(p - 2, 4), 1.5, 1.5, z + 8, tone)
+        c.limb(T(p, -12), T(p - 2, 4), 1.5, 1.5, z + 8, tone)
+    for i, p in enumerate((-8, 4, 16, 28, 40, 52, 64)):  # bare frames above the broken boards
+        rise = (4, 13, 2, 9, 16, 3, 7)[i]
+        low = (-22, -14, -8, -6, -8, -12, -22)[i]
+        q = T(p, low)
+        for k in range(1, 7):
+            f = k / 6
+            nxt = T(p - 1.2 * f + 2.2 * f * f, low + (-40 - rise - low) * f)
+            c.limb(q, nxt, 1.9 - 0.5 * f, 1.8 - 0.5 * f, z + 27 - 14 * f * f, tone, tex=lambda _: 0.05)
+            q = nxt
     c.new()
     deck_z = z + 6
     for a0, b0, r0, r1 in (
         ((-28, -36), (-20, -128), 3.2, 1.9), ((-50, -101), (6, -93), 1.6, 1.3),
-        ((-42, -76), (0, -70), 1.5, 1.2), ((40, -38), (46, -84), 3.2, 2.5),
-        ((46, -84), (76, -66), 2.1, 1.4), ((92, -52), (126, -74), 2.3, 1.1),
+        ((-42, -76), (0, -70), 1.5, 1.2), ((92, -52), (126, -74), 2.3, 1.1),
     ):  # fmt: skip
         c.limb(T(*a0), T(*b0), r0, r1, deck_z + (4 if r0 < 2 else 0), tone)
     c.new()
-    for a0, b0 in (((-20, -126), (-80, -60)), ((-20, -126), (40, -48)), ((-24, -98), (12, -44)), ((44, -82), (92, -56))):
+    for a0, b0 in (((-20, -126), (-80, -60)), ((-20, -126), (28, -58)), ((-24, -98), (5, -52))):
         c.limb(T(*a0), T(*b0), 0.45, 0.45, deck_z - 4, tone[:4])
     # torn sail hanging in folds
     c.new()

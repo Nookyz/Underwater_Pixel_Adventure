@@ -8,11 +8,16 @@ extends Area2D
 signal clicked(interactable: Interactable)
 ## The player receives [param item]; [param from] is where it was, in global coordinates.
 signal item_given(item: ItemData, from: Vector2)
+## The player hands over [param count] copies of [param item], flying to [param to].
+signal items_paid(item: ItemData, count: int, to: Vector2)
 
 const HOVER_TINT := Color(1.18, 1.18, 1.18)
 
 ## Off for scenery that reacts at once while the player stays where it is.
 @export var needs_approach := true
+## On when there is nothing left to do here after one use, so the player
+## returns to its usual place. Taking an item always sends it back.
+@export var sends_player_back := false
 
 
 func _ready() -> void:
@@ -33,6 +38,11 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 ## Where the player stops, in global coordinates.
 func get_approach_point() -> Vector2:
 	return ($Approach as Marker2D).global_position
+
+
+## How large the player is there; smaller for places in the distance.
+func get_approach_size() -> float:
+	return ($Approach as Marker2D).scale.x
 
 
 ## Called by the room once the player has arrived.

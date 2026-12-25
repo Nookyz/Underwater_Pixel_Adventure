@@ -2,6 +2,14 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-25: Shipwreck and the crab
+- Second location: the ship's hold, after the user's reference, without its treasure chest. Drawn by `tools/locations/shipwreck.py` as a real tunnel in perspective.
+- Rooms change with `RoomExit` and `RoomLoader` behind a dithered fade. The reef ship was redrawn with a broken deck to match the inside.
+- The crab wants three pearls; the reef has two, so a barrel in the ship holds the third.
+- After feedback: the wheel became half-buried scenery; plants grow only from sand, barnacles and shells on the wood; added a bell, an octopus in a barrel, a hermit crab and a scallop.
+- The player no longer shrinks in three steps between rooms: 48 sizes are drawn from the 3D rig, turned away or toward the viewer.
+- Open: nothing lies behind the crab yet. The trader now needs pearls from later locations.
+
 ## 2026-12-25: Dark grotto look
 - From the user's reference: the reef became a dark grotto with a bright opening, neon corals, glowing jellyfish and larger 3×3 pixels. Branch `feature/dark-reef`.
 - Light comes from the opening and from small colored lamps instead of one sun. Same objects, positions and game logic.
