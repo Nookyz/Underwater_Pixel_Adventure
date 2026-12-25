@@ -34,7 +34,12 @@ A signature feature: each item floats inside its own bubble. Original art and UI
 
 **Item data:** unique ID, name, description, icon, states, combinations.
 
-### First item: bottle with a treasure map
+**Layout:** a shell button in the bottom left corner opens a row of 6 bubbles. The row opens by itself on a pickup and then closes, unless the player opened it.
+
+### Tutorial item: pearl
+The clam on the coral reef teaches interaction without text: it hops and releases bubbles every few seconds until clicked → opens and shows a sparkling pearl → a second click sends the pearl flying into a bubble. Pearls are exchanged with a trader in a later location. Several can be carried.
+
+### First story item: bottle with a treasure map
 Found in the first location. It can be inspected, picked up, inspected again in the inventory, and used to discover the map. Example states, not final: unopened, opened, map removed, map discovered.
 
 ## Dialogue
@@ -49,7 +54,7 @@ Reusable sequences can combine: character animation and movement, dialogue and s
 ## Locations and NPCs
 Rooms are connected and can be locked or unlocked. The player swims in from an edge on entry.
 
-**Coral reef** (first location): bright shallow reef with a wooden shipwreck in the distance. The clam opens and closes when used. No NPC is designed yet.
+**Coral reef** (first location): bright shallow reef with a wooden shipwreck in the distance. The clam gives the pearl, then only opens and closes. No NPC is designed yet.
 
 ## Progression and saves
 Tracked and saved: discovered objects, collected items and their states, completed quests, unlocked locations, dialogue choices, solved puzzles, story events, viewed cutscenes.

@@ -4,6 +4,13 @@ extends Node2D
 ## Share of the usable screen a window may take, leaving room for its title bar.
 const WINDOWED_SCREEN_SHARE := 0.9
 
+@onready var _room: Room = $CoralReef
+@onready var _inventory: InventoryUI = $InventoryUI
+
+
+func _ready() -> void:
+	_room.item_given.connect(_inventory.collect)
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_fullscreen"):

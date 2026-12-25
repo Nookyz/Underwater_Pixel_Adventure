@@ -6,6 +6,8 @@ extends Area2D
 ## where the player stops. Override [method _interact] for the result.
 
 signal clicked(interactable: Interactable)
+## The player receives [param item]; [param from] is where it was, in global coordinates.
+signal item_given(item: ItemData, from: Vector2)
 
 const HOVER_TINT := Color(1.18, 1.18, 1.18)
 

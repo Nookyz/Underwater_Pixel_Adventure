@@ -16,6 +16,9 @@
 [ext_resource type="Shader" path="res://shaders/plant_sway.gdshader" id="plant_sway"]
 [ext_resource type="Shader" path="res://shaders/light_rays.gdshader" id="light_rays"]
 [ext_resource type="Shader" path="res://shaders/caustics.gdshader" id="caustics"]
+[ext_resource type="Texture2D" path="res://assets/ui/sparkle.png" id="sparkle"]
+[ext_resource type="Resource" path="res://resources/items/pearl.tres" id="pearl"]
+[ext_resource type="AudioStream" path="res://assets/audio/clam_open.wav" id="clam_sound"]
 [ext_resource type="Script" path="res://scripts/locations/room.gd" id="room"]
 [ext_resource type="Script" path="res://scripts/locations/parallax_layer.gd" id="parallax"]
 [ext_resource type="Script" path="res://scripts/interaction/clam.gd" id="clam"]
@@ -90,6 +93,33 @@ spread = 2.0
 initial_velocity_min = 9.0
 initial_velocity_max = 13.0
 gravity = Vector3(0, 0.0, 0)
+
+[sub_resource type="Animation" id="a_sparkle"]
+length = 1.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.8, 1.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 0
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(6, -6), Vector2(-6, -3)]
+}
+
+[sub_resource type="AnimationLibrary" id="l_sparkle"]
+_data = {
+&"sparkle": SubResource("a_sparkle")
+}
 
 [sub_resource type="RectangleShape2D" id="s_clam"]
 size = Vector2(44, 30)
@@ -207,9 +237,31 @@ position = Vector2(424, 318)
 script = ExtResource("clam")
 closed_texture = ExtResource("clam_closed")
 open_texture = ExtResource("clam_open")
+item = ExtResource("pearl")
+taken_flag = &"coral_reef.clam_pearl_taken"
 
 [node name="Sprite" type="Sprite2D" parent="Interactables/Clam"]
 texture = ExtResource("clam_closed")
+
+[node name="Item" type="Sprite2D" parent="Interactables/Clam"]
+visible = false
+position = Vector2(0, 3)
+
+[node name="Sparkle" type="Sprite2D" parent="Interactables/Clam/Item"]
+visible = false
+texture = ExtResource("sparkle")
+
+[node name="Animation" type="AnimationPlayer" parent="Interactables/Clam/Item/Sparkle"]
+libraries = {
+&"": SubResource("l_sparkle")
+}
+
+[node name="OpenSound" type="AudioStreamPlayer" parent="Interactables/Clam"]
+stream = ExtResource("clam_sound")
+volume_db = -8.0
+
+[node name="HintTimer" type="Timer" parent="Interactables/Clam"]
+wait_time = 5.0
 
 [node name="Shape" type="CollisionShape2D" parent="Interactables/Clam"]
 position = Vector2(0, 5)

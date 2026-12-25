@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/bubble_slot.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_empty.png" id="empty"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_full.png" id="full"]
+
+[node name="BubbleSlot" type="Control"]
+custom_minimum_size = Vector2(33, 33)
+offset_right = 33.0
+offset_bottom = 33.0
+script = ExtResource("script")
+empty_texture = ExtResource("empty")
+full_texture = ExtResource("full")
+
+[node name="Body" type="Control" parent="."]
+offset_right = 33.0
+offset_bottom = 33.0
+mouse_filter = 2
+
+[node name="Bubble" type="TextureRect" parent="Body"]
+offset_right = 33.0
+offset_bottom = 33.0
+mouse_filter = 2
+texture = ExtResource("empty")
+
+[node name="Icon" type="TextureRect" parent="Body"]
+offset_right = 33.0
+offset_bottom = 33.0
+mouse_filter = 2
+stretch_mode = 3

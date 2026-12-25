@@ -223,15 +223,13 @@ def clam(opened):
         c.new()
         c.ball(x, y - 12, 0, 20, 15, P.PURPLE, tex=ribs)
         c.ball(x, y - 9, 10, 16, 10, P.PINK[1:5], tex=lambda u, v: v * 0.55)
-        c.new()
-        c.ball(x, y - 6, 40, 5, 5, P.CREAM[1:], tex=lambda u, v: 0.12)
     else:
         c.new()
         c.ball(x, y - 6, 0, 20, 11, P.PURPLE, tex=ribs)
     c.new()
     s = c.box(0, y - 2, 48, 40)
     c.ball(x, y - 1, 30, 20.5, 8.5, P.PURPLE, tex=lambda u, v: ribs(u, v) - 0.06)
-    if opened:  # keep the lower shell below the pearl
+    if opened:  # soft lip where the pearl rests
         lip = (c.id == c.next_id) & (c.Y < y - 4)
         c.rgb[lip] = P.PINK[4]
     c.outline()
