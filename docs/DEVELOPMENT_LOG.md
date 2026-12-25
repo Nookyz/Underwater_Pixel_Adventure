@@ -2,6 +2,12 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-25: Coral reef
+- First location, drawn by code: layers with cursor parallax, light rays, caustics, swaying plants, bubbles, distant fish.
+- Removed free swimming. The player swims in on entry and swims to an object to use it; the clam is the first object.
+- Pufferfish re-rendered at 0.75 size; the concept sheet is unchanged.
+- Branches: `dev` for work, `feature/...` per task, `main` only for finished stages.
+
 ## 2026-12-25: Swimming
 - Added the `Player` scene: left click to swim, turn animation, smooth start and stop. The main scene is an empty test area.
 - No collisions yet; add them when a location has obstacles.

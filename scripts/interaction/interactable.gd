@@ -1,0 +1,48 @@
+class_name Interactable
+extends Area2D
+## Something in a room the player can swim to and use.
+##
+## Needs a collision shape for the mouse and a Marker2D child named "Approach"
+## where the player stops. Override [method _interact] for the result.
+
+signal clicked(interactable: Interactable)
+
+const HOVER_TINT := Color(1.18, 1.18, 1.18)
+
+@onready var _approach: Marker2D = $Approach
+
+
+func _ready() -> void:
+	mouse_entered.connect(_set_hovered.bind(true))
+	mouse_exited.connect(_set_hovered.bind(false))
+
+
+func _exit_tree() -> void:
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+
+
+func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
+	var click := event as InputEventMouseButton
+	if click and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+		clicked.emit(self)
+
+
+## Where the player stops, in global coordinates.
+func get_approach_point() -> Vector2:
+	return _approach.global_position
+
+
+## Called by the room once the player has arrived.
+func interact() -> void:
+	_interact()
+
+
+func _interact() -> void:
+	push_warning("%s has no interaction" % get_path())
+
+
+func _set_hovered(hovered: bool) -> void:
+	modulate = HOVER_TINT if hovered else Color.WHITE
+	Input.set_default_cursor_shape(
+		Input.CURSOR_POINTING_HAND if hovered else Input.CURSOR_ARROW
+	)

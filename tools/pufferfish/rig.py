@@ -89,6 +89,7 @@ class Pose:
     pupil: float = 1.0  # pupil/iris size multiplier
     gaze: tuple = (0.0, 0.0)  # forward, up
     mouth: str = "smile"  # smile | gulp | puff | relief
+    scale: float = 1.0  # model size; the pixel grid and canvas stay the same
 
 
 def _n(v):
@@ -178,7 +179,12 @@ class Rig:
 
     def px(self, q):
         v = self.view(q)
-        return CENTER + self.p.dx + v[..., 0], CENTER + self.p.dy - v[..., 1], v[..., 2]
+        k = self.p.scale
+        return (
+            CENTER + self.p.dx + v[..., 0] * k,
+            CENTER + self.p.dy - v[..., 1] * k,
+            v[..., 2],
+        )
 
     # ----------------------------------------------------------- geometry
     def sdf_body(self, q):
@@ -224,7 +230,12 @@ class Rig:
         p = self.p
         gx, gy = np.meshgrid(np.arange(SIZE) + 0.5, np.arange(SIZE) + 0.5)
         o = np.stack(
-            [gx - CENTER - p.dx, CENTER + p.dy - gy, np.full_like(gx, 80.0)], -1
+            [
+                (gx - CENTER - p.dx) / p.scale,
+                (CENTER + p.dy - gy) / p.scale,
+                np.full_like(gx, 80.0),
+            ],
+            -1,
         )
         t = np.zeros((SIZE, SIZE))
         for _ in range(70):
@@ -591,7 +602,7 @@ class Rig:
                 q + dr * ln,
                 n,
                 P_SPINE + k,
-                (1.55 if scale == 1 else 1.9) + 0.65 * f,
+                ((1.55 if scale == 1 else 1.9) + 0.65 * f) * self.p.scale,
                 d[1] < -0.2,
             )
             k += 1
