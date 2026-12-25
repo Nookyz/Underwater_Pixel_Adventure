@@ -1,0 +1,246 @@
+[gd_scene load_steps=33 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/water.png" id="water"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/far.png" id="far"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/middle.png" id="middle"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/ground.png" id="ground"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/foreground.png" id="foreground"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/kelp_tall.png" id="kelp_tall"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/kelp_short.png" id="kelp_short"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/clam_closed.png" id="clam_closed"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/clam_open.png" id="clam_open"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/bubble_small.png" id="bubble_small"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/bubble_large.png" id="bubble_large"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/small_fish.png" id="small_fish"]
+[ext_resource type="Shader" path="res://shaders/water_wobble.gdshader" id="water_wobble"]
+[ext_resource type="Shader" path="res://shaders/plant_sway.gdshader" id="plant_sway"]
+[ext_resource type="Shader" path="res://shaders/light_rays.gdshader" id="light_rays"]
+[ext_resource type="Shader" path="res://shaders/caustics.gdshader" id="caustics"]
+[ext_resource type="Script" path="res://scripts/locations/room.gd" id="room"]
+[ext_resource type="Script" path="res://scripts/locations/parallax_layer.gd" id="parallax"]
+[ext_resource type="Script" path="res://scripts/interaction/clam.gd" id="clam"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+
+[sub_resource type="ShaderMaterial" id="m_water"]
+shader = ExtResource("water_wobble")
+shader_parameter/amplitude_px = 2.0
+shader_parameter/wave_length_px = 90.0
+shader_parameter/speed = 0.5
+
+[sub_resource type="ShaderMaterial" id="m_far"]
+shader = ExtResource("water_wobble")
+shader_parameter/amplitude_px = 0.8
+shader_parameter/wave_length_px = 70.0
+shader_parameter/speed = 0.7
+
+[sub_resource type="ShaderMaterial" id="m_rays"]
+shader = ExtResource("light_rays")
+
+[sub_resource type="ShaderMaterial" id="m_ground"]
+shader = ExtResource("caustics")
+
+[sub_resource type="ShaderMaterial" id="m_kelp0"]
+shader = ExtResource("plant_sway")
+shader_parameter/phase = 0.0
+shader_parameter/amplitude_px = 6.0
+
+[sub_resource type="ShaderMaterial" id="m_kelp1"]
+shader = ExtResource("plant_sway")
+shader_parameter/phase = 1.7
+shader_parameter/amplitude_px = 5.0
+
+[sub_resource type="ShaderMaterial" id="m_kelp2"]
+shader = ExtResource("plant_sway")
+shader_parameter/phase = 3.1
+shader_parameter/amplitude_px = 6.0
+
+[sub_resource type="ShaderMaterial" id="m_kelp3"]
+shader = ExtResource("plant_sway")
+shader_parameter/phase = 4.4
+shader_parameter/amplitude_px = 4.0
+
+[sub_resource type="ParticleProcessMaterial" id="p_bub"]
+emission_shape = 3
+emission_box_extents = Vector3(5, 1, 1)
+direction = Vector3(0, -1, 0)
+spread = 6.0
+initial_velocity_min = 26.0
+initial_velocity_max = 40.0
+gravity = Vector3(0, -4.0, 0)
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+turbulence_noise_scale = 2.0
+turbulence_influence_min = 0.02
+turbulence_influence_max = 0.06
+
+[sub_resource type="ParticleProcessMaterial" id="p_burst"]
+emission_shape = 3
+emission_box_extents = Vector3(9, 3, 1)
+direction = Vector3(0, -1, 0)
+spread = 24.0
+initial_velocity_min = 30.0
+initial_velocity_max = 62.0
+gravity = Vector3(0, -14.0, 0)
+
+[sub_resource type="ParticleProcessMaterial" id="p_fish"]
+emission_shape = 3
+emission_box_extents = Vector3(30, 34, 1)
+direction = Vector3(-1, 0, 0)
+spread = 2.0
+initial_velocity_min = 9.0
+initial_velocity_max = 13.0
+gravity = Vector3(0, 0.0, 0)
+
+[sub_resource type="RectangleShape2D" id="s_clam"]
+size = Vector2(44, 30)
+
+[node name="CoralReef" type="Node2D"]
+script = ExtResource("room")
+
+[node name="Water" type="Sprite2D" parent="."]
+material = SubResource("m_water")
+position = Vector2(-16, -8)
+texture = ExtResource("water")
+centered = false
+script = ExtResource("parallax")
+max_shift = Vector2(8, 2)
+
+[node name="Far" type="Sprite2D" parent="."]
+material = SubResource("m_far")
+position = Vector2(-16, -8)
+texture = ExtResource("far")
+centered = false
+script = ExtResource("parallax")
+max_shift = Vector2(6, 2)
+
+[node name="SmallFish" type="GPUParticles2D" parent="Far"]
+position = Vector2(700, 130)
+amount = 9
+texture = ExtResource("small_fish")
+lifetime = 70.0
+preprocess = 70.0
+randomness = 1.0
+visibility_rect = Rect2(-900, -120, 1000, 240)
+process_material = SubResource("p_fish")
+
+[node name="Middle" type="Sprite2D" parent="."]
+position = Vector2(-16, -8)
+texture = ExtResource("middle")
+centered = false
+script = ExtResource("parallax")
+max_shift = Vector2(3, 1)
+
+[node name="LightRays" type="ColorRect" parent="."]
+material = SubResource("m_rays")
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Kelp1" type="Sprite2D" parent="."]
+material = SubResource("m_kelp0")
+position = Vector2(208, 326)
+texture = ExtResource("kelp_tall")
+centered = false
+offset = Vector2(-24, -102)
+
+[node name="Kelp2" type="Sprite2D" parent="."]
+material = SubResource("m_kelp1")
+position = Vector2(236, 326)
+texture = ExtResource("kelp_short")
+centered = false
+offset = Vector2(-24, -66)
+
+[node name="Kelp3" type="Sprite2D" parent="."]
+material = SubResource("m_kelp2")
+position = Vector2(500, 330)
+texture = ExtResource("kelp_tall")
+centered = false
+offset = Vector2(-24, -102)
+
+[node name="Kelp4" type="Sprite2D" parent="."]
+material = SubResource("m_kelp3")
+position = Vector2(474, 326)
+texture = ExtResource("kelp_short")
+centered = false
+offset = Vector2(-24, -66)
+
+[node name="Ground" type="Sprite2D" parent="."]
+material = SubResource("m_ground")
+position = Vector2(-16, -8)
+texture = ExtResource("ground")
+centered = false
+
+[node name="Bubbles1" type="GPUParticles2D" parent="."]
+position = Vector2(128, 284)
+amount = 5
+texture = ExtResource("bubble_small")
+lifetime = 9.0
+preprocess = 9.0
+randomness = 1.0
+visibility_rect = Rect2(-60, -420, 120, 440)
+process_material = SubResource("p_bub")
+
+[node name="Bubbles2" type="GPUParticles2D" parent="."]
+position = Vector2(330, 312)
+amount = 3
+texture = ExtResource("bubble_small")
+lifetime = 10.0
+preprocess = 10.0
+randomness = 1.0
+visibility_rect = Rect2(-60, -420, 120, 440)
+process_material = SubResource("p_bub")
+
+[node name="Bubbles3" type="GPUParticles2D" parent="."]
+position = Vector2(580, 300)
+amount = 3
+texture = ExtResource("bubble_large")
+lifetime = 11.0
+preprocess = 11.0
+randomness = 1.0
+visibility_rect = Rect2(-60, -420, 120, 440)
+process_material = SubResource("p_bub")
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Clam" type="Area2D" parent="Interactables"]
+position = Vector2(424, 318)
+script = ExtResource("clam")
+closed_texture = ExtResource("clam_closed")
+open_texture = ExtResource("clam_open")
+
+[node name="Sprite" type="Sprite2D" parent="Interactables/Clam"]
+texture = ExtResource("clam_closed")
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/Clam"]
+position = Vector2(0, 5)
+shape = SubResource("s_clam")
+
+[node name="Approach" type="Marker2D" parent="Interactables/Clam"]
+position = Vector2(-62, -34)
+
+[node name="Bubbles" type="GPUParticles2D" parent="Interactables/Clam"]
+position = Vector2(0, -4)
+emitting = false
+amount = 12
+texture = ExtResource("bubble_small")
+lifetime = 5.0
+one_shot = true
+explosiveness = 0.8
+visibility_rect = Rect2(-120, -400, 240, 420)
+process_material = SubResource("p_burst")
+
+[node name="Entry" type="Marker2D" parent="."]
+position = Vector2(-60, 170)
+
+[node name="Start" type="Marker2D" parent="."]
+position = Vector2(214, 190)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(214, 190)
+
+[node name="Foreground" type="Sprite2D" parent="."]
+position = Vector2(-16, -8)
+texture = ExtResource("foreground")
+centered = false
+script = ExtResource("parallax")
+max_shift = Vector2(-6, -3)

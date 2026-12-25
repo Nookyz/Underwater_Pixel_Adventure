@@ -2,7 +2,7 @@ class_name Player
 extends Node2D
 ## The protagonist. Swims to a requested point, turning first when needed.
 
-## Emitted when the player reaches the requested point.
+## Emitted when the player has reached the requested point and faces the right way.
 signal destination_reached
 
 ## Horizontal distance below which the player does not bother to turn around.
@@ -17,6 +17,7 @@ const ARRIVAL_DISTANCE := 1.0
 @export_range(0.0, 1.0) var turning_speed_share := 0.35
 
 var _destination := Vector2.ZERO
+var _look_at := Vector2.ZERO
 var _velocity := Vector2.ZERO
 var _is_swimming := false
 var _is_turning := false
@@ -32,23 +33,28 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not _is_swimming:
 		return
-	_update_facing()
-	_move(delta)
+	if position.distance_to(_destination) > ARRIVAL_DISTANCE:
+		_turn_toward(_destination)
+		_move(delta)
+		return
+	position = _destination
+	_velocity = Vector2.ZERO
+	_turn_toward(_look_at)
+	if not _is_turning:
+		_arrive()
 
 
-## Starts swimming to [param point], given in the parent's coordinates.
-## Calling it again while swimming changes the destination.
-func swim_to(point: Vector2) -> void:
+## Starts swimming to [param point], given in the parent's coordinates, and
+## faces [param look_at] on arrival. Calling it again changes the destination.
+func swim_to(point: Vector2, look_at := point) -> void:
 	_destination = point
+	_look_at = look_at
 	_is_swimming = true
 
 
 func _move(delta: float) -> void:
-	var distance := position.distance_to(_destination)
-	if distance <= ARRIVAL_DISTANCE:
-		_arrive()
-		return
 	var speed_limit := max_speed * (turning_speed_share if _is_turning else 1.0)
+	var distance := position.distance_to(_destination)
 	var speed := minf(speed_limit, sqrt(2.0 * braking * distance))
 	var desired := position.direction_to(_destination) * speed
 	_velocity = _velocity.move_toward(desired, acceleration * delta)
@@ -56,18 +62,15 @@ func _move(delta: float) -> void:
 
 
 func _arrive() -> void:
-	position = _destination
-	_velocity = Vector2.ZERO
 	_is_swimming = false
-	if not _is_turning:
-		_sprite.play(&"idle")
+	_sprite.play(&"idle")
 	destination_reached.emit()
 
 
-func _update_facing() -> void:
+func _turn_toward(point: Vector2) -> void:
 	if _is_turning:
 		return
-	var offset_x := _destination.x - position.x
+	var offset_x := point.x - position.x
 	var faces_left := _sprite.flip_h
 	if absf(offset_x) > TURN_DEAD_ZONE and (offset_x < 0.0) != faces_left:
 		_is_turning = true
@@ -82,4 +85,4 @@ func _on_animation_finished() -> void:
 	# The turn is drawn from the current side to the opposite one.
 	_sprite.flip_h = not _sprite.flip_h
 	_is_turning = false
-	_sprite.play(&"swim" if _is_swimming else &"idle")
+	_sprite.play(&"swim")
