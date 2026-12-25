@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets/characters/pufferfish"
 RES = "res://assets/characters/pufferfish"
 TAU = math.tau
+GAME_SCALE = 0.75  # size in the game relative to the concept art
 sin, cos = math.sin, math.cos
 
 
@@ -254,7 +255,7 @@ def main():
         (OUT / d).mkdir(parents=True, exist_ok=True)
     frames, cfg = {}, {}
     for name, (poses, ms, loop, note) in ANIMS.items():
-        fs = frames[name] = [render(**p) for p in poses()]
+        fs = frames[name] = [render(scale=GAME_SCALE, **p) for p in poses()]
         assert len(fs) == len(ms)
         (OUT / "frames" / name).mkdir(parents=True, exist_ok=True)
         for i, f in enumerate(fs):
@@ -308,7 +309,7 @@ def main():
         [p["name"] for p in pal if tuple(p["rgb"]) not in used],
     )
     godot_resource()
-    concept(frames)
+    concept({n: [render(**p) for p in a[0]()] for n, a in ANIMS.items()})
     sys.exit(0 if validate(frames) else 1)
 
 
