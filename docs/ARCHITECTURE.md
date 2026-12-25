@@ -1,6 +1,6 @@
 # Architecture
 
-Status: accepted 2026-12-25; the user delegated architecture decisions to Claude. Built so far: display setup, Player, Room, Interactable, the coral reef.
+Status: accepted 2026-12-25; the user delegated architecture decisions to Claude. Built so far: display setup, Player, Room, Interactable, the coral reef, GameState, ItemData, InventoryUI.
 
 ## Systems
 | System | Responsibility | Form | Phase |
@@ -35,9 +35,12 @@ Rooms read GameState when they load, so a collected item stays gone.
 - Draw order: water, far, light rays, plants, ground, objects, player, foreground. The ground layer never shifts, so click areas stay put.
 
 ## Resources
-- `ItemData`: ID, name key, description key, icon, states, combinations, duplicates allowed.
+- `ItemData`: ID, icon, duplicates allowed. Name and description keys, states and combinations are added when first needed. File name = ID, in `resources/items/`.
 - `DialogueData`: lines, speakers, conditions, results.
 - `QuestData`: ID, objectives, completion flags.
+
+## Pickup flow
+Object checks `GameState.can_add_item()` and sets its own "taken" flag → emits `item_given` → Room → Main → `InventoryUI.collect()` adds the item to GameState at once and plays the flight. State never waits for animation.
 
 ## State and saves
 GameState holds only plain data keyed by stable IDs: story flags, items with their states, room, dialogue choices, viewed cutscenes. It has `to_dict()` / `from_dict()` and a version number from the first version, so save/load can be added without reworking the inventory.

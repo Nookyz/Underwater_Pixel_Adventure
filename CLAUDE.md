@@ -59,6 +59,7 @@ GODOT="D:/Godot_v4.8-stable/Godot_v4.8-stable_win64_console.exe"
 Art tools need pillow and numpy; use the project venv (`python -m venv .venv`, not in git):
 - `.venv/Scripts/python tools/pufferfish/build.py` overwrites the protagonist's assets. Run it only with approval.
 - `.venv/Scripts/python tools/locations/coral_reef.py [layer ...]` rebuilds reef layers; name only the layers that changed.
+- `tools/ui/build.py` rebuilds UI and item icons, `tools/audio/build.py` the sounds.
 
 ## Finishing a task
 1. Review the diff: complexity, duplication, naming, error handling.

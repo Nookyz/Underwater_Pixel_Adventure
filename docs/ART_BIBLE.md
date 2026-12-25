@@ -29,7 +29,7 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 - Rooms use several background layers, light from above, bubbles, particles and small ambient animation.
 - UI uses bubbles, soft highlights and the same pixel density.
 
-## Coral reef (awaiting approval)
+## Coral reef (approved, the standard for other locations)
 - Palettes: ramps in `tools/locations/reef_parts.py`, dark to light, 5–6 steps; water ramp in `coral_reef.py`.
 - Depth: full color and dark outlines on the ground layer; middle layer mixed about 50% with the water color; far layer nearly all water color; dark blue foreground corners.
 - Layers are 672×376 to leave room for parallax.

@@ -2,6 +2,12 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-25: Pearl and bubble inventory
+- User approved the reef. The clam now holds a pearl and serves as a wordless tutorial.
+- Added GameState (items, flags, dictionary round trip), ItemData and the bubble inventory.
+- First sounds, synthesized by `tools/audio/build.py`.
+- Remaining: item names and look need a font and languages; no pickup animation for the pufferfish yet.
+
 ## 2026-12-25: Coral reef
 - First location, drawn by code: layers with cursor parallax, light rays, caustics, swaying plants, bubbles, distant fish.
 - Removed free swimming. The player swims in on entry and swims to an object to use it; the clam is the first object.
