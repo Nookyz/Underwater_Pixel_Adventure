@@ -1,6 +1,6 @@
 # Roadmap
 
-**Now:** user reviews the Full HD graphics. **Next:** second location with a transition, then inspecting the bottle and map.
+**Now:** user reviews the 3D pixel art graphics. **Next:** second location with a transition, then inspecting the bottle and map.
 
 ## Phase 1: Foundation
 | Milestone | Accepted when | Status |

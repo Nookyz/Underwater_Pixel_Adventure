@@ -20,6 +20,7 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 
 ## Observed style
 - Warm orange and cream body with teal eyes, contrasting with blue water.
+- **3D pixel art everywhere**, matching the pufferfish: every object is built as a solid shape with depth and surface direction, lit by one sun from the upper left, throws shadows and is stepped into its color ramp. No flat drawings with a texture on top.
 - Dark outline, stepped shading, light from above, crisp pixels without blur.
 - Large expressive eyes, readable silhouette.
 

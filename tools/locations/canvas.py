@@ -1,12 +1,12 @@
 """Pixel canvas with simple lit 3D primitives, shared by all location builders.
 
-Shapes are shaded per pixel at native resolution and snapped to color ramps
-(dark to light), so everything keeps one pixel density. Builders work in units
+Shapes are solid: per pixel at native resolution they have depth and a surface
+direction, are lit together and snapped to color ramps (dark to light). Builders work in units
 of K pixels: a 640x360 unit scene is drawn as 1920x1080 pixels.
 """
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 BAYER = (
     np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) + 0.5
@@ -84,18 +84,106 @@ def cells(shape, cell, seed):
     return d2 - d1, v
 
 
+def facets(shape, cell, seed):
+    """Relief of flat, randomly tilted faces, like broken stone. About -1..1."""
+    h, w = shape
+    size = cell * K
+    rng = np.random.default_rng(seed)
+    ny, nx = int(h / size) + 3, int(w / size) + 3
+    jy, jx = rng.random((ny, nx)), rng.random((ny, nx))
+    ty, tx, level = (rng.uniform(-1, 1, (ny, nx)) for _ in range(3))
+    y, x = np.mgrid[:h, :w] / size
+    iy, ix = y.astype(int), x.astype(int)
+    best, out = np.full(shape, 9.0), np.zeros(shape)
+    for oy in (-1, 0, 1):
+        for ox in (-1, 0, 1):
+            cy, cx = np.clip(iy + oy, 0, ny - 1), np.clip(ix + ox, 0, nx - 1)
+            dy, dx = y - (iy + oy + jy[cy, cx]), x - (ix + ox + jx[cy, cx])
+            d = np.hypot(dy, dx)
+            near = d < best
+            out = np.where(near, tx[cy, cx] * dx + ty[cy, cx] * dy + level[cy, cx] * 0.45, out)
+            best = np.minimum(best, d)
+    return out
+
+
+def unit(n):
+    return n / np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-6)
+
+
+def normals(z):
+    """Surface directions of a depth map given in units."""
+    gy, gx = np.gradient(z)
+    return unit(np.stack([-gx * K, -gy * K, np.ones(z.shape)], -1))
+
+
+def tilt(n, relief):
+    """Bend surface directions by a small relief."""
+    if not np.any(relief) or min(relief.shape) < 2:
+        return n
+    gy, gx = np.gradient(relief)
+    return unit(n - np.stack([gx * K, gy * K, np.zeros(gx.shape)], -1))
+
+
+def shift(a, dx, dy, fill):
+    out = np.full_like(a, fill)
+    h, w = a.shape[:2]
+    if abs(dx) < w and abs(dy) < h:
+        out[max(dy, 0) : h + min(dy, 0), max(dx, 0) : w + min(dx, 0)] = a[
+            max(-dy, 0) : h + min(-dy, 0), max(-dx, 0) : w + min(-dx, 0)
+        ]
+    return out
+
+
+def blur(a, radius):
+    """Box blur of a float map."""
+    r = max(int(radius), 1)
+    for axis in (0, 1):
+        pad = [(0, 0), (0, 0)]
+        pad[axis] = (r + 1, r)
+        c = np.cumsum(np.pad(a, pad, "edge"), axis)
+        n = a.shape[axis]
+        hi, lo = np.arange(2 * r + 1, 2 * r + 1 + n), np.arange(n)
+        a = (np.take(c, hi, axis) - np.take(c, lo, axis)) / (2 * r + 1)
+    return a
+
+
+def one_piece(mask, x, y):
+    """Drop fragments of a mask that are not joined to the pixel (x, y)."""
+    small = Image.fromarray(mask[::K, ::K].astype(np.uint8)).copy()
+    seed = min(max(int(x) // K, 0), small.width - 1), min(max(int(y) // K, 0), small.height - 1)
+    if not small.getpixel(seed):
+        return mask
+    ImageDraw.floodfill(small, seed, 2)
+    # one step wider, so the fine edge of the mask itself is kept
+    joined = np.array(small.point(lambda v: 255 * (v == 2)).filter(ImageFilter.MaxFilter(3))) > 0
+    joined = joined.repeat(K, 0).repeat(K, 1)[: mask.shape[0], : mask.shape[1]]
+    return mask & joined
+
+
 class Canvas:
+    """Scene of solid shapes. Each pixel keeps depth, surface direction and
+    material; light, shadows and color steps are computed for the whole scene
+    at once in shade(), so everything is lit like one 3D model."""
+
+    # direction to the sun: from above, a little left and toward the viewer
+    SUN = np.array([-0.52, -0.78, 0.35])
+
     def __init__(self, w, h):
         w, h = w * K, h * K
         self.w, self.h = w, h
-        self.grain = noise((h, w), 1.1, 991) * 0.6 + noise((h, w), 2.6, 992) * 0.4 - 0.5
         self.rgb = np.zeros((h, w, 3))
         self.dark = np.zeros((h, w, 3))  # outline color of whatever is drawn there
         self.id = np.zeros((h, w), int)
         self.z = np.full((h, w), -1e9)
+        self.n = np.zeros((h, w, 3))
+        self.n[..., 2] = 1
+        self.tex = np.zeros((h, w))  # painted brightness offset
+        self.mat = np.zeros((h, w), int)
+        self.ramps = []
         self.X, self.Y = np.meshgrid((np.arange(w) + 0.5) / K, (np.arange(h) + 0.5) / K)
-        self.dither = np.tile(BAYER, (h // 4 + 1, w // 4 + 1))[:h, :w]
+        self.floor = np.zeros((h, w), bool)  # sand, which takes shadows of what stands on it
         self.next_id = 0
+        self.shaded = False
 
     def new(self):
         """Start a new object; outlines appear between objects."""
@@ -107,77 +195,71 @@ class Canvas:
         y0, y1 = np.clip([int(y0 * K) - 1, int(y1 * K) + 2], 0, self.h)
         return slice(y0, y1), slice(x0, x1)
 
-    def put(self, s, mask, z, lum, colors, dither=0.0, dark=None):
-        """lum 0..1 picks a ramp step."""
-        colors = dense(colors)
-        n = len(colors)
-        lum = lum + self.grain[s] * 0.09
-        k = np.clip(np.floor(lum * n + self.dither[s] * dither), 0, n - 1).astype(int)
+    def material(self, colors):
+        self.ramps.append(dense(colors))
+        return len(self.ramps) - 1
+
+    def put(self, s, mask, z, normal, colors, tex=0.0, dark=None):
         m = mask & (z > self.z[s])
-        self.rgb[s][m] = colors[k][m]
-        self.dark[s][m] = colors[0] * 0.62 if dark is None else dark
+        self.z[s][m] = z[m]
+        self.floor[s][m] = False
+        self.n[s][m] = normal[m]
+        self.tex[s][m] = np.broadcast_to(tex, m.shape)[m]
+        self.mat[s][m] = self.material(colors)
+        self.dark[s][m] = colors[0] * 0.55 if dark is None else dark
         self.id[s][m] = self.next_id
-        self.z[s][m] = z[m] if np.ndim(z) else z
+        return m
 
-    def ball(self, x, y, z, rx, ry, colors, tex=None, rough=0.0, seed=0, floor=None, **kw):
-        """Ellipsoid lit from above. tex(u, v) returns a brightness offset.
-
-        floor cuts the shape with a slightly curved base line."""
+    def ball(self, x, y, z, rx, ry, colors, tex=None, bump=None, rough=0.0, seed=0, floor=None, rz=None, **kw):
+        """Ellipsoid. tex(u, v) paints brightness, bump(u, v) carves relief in
+        units, floor cuts the shape with a slightly curved base line."""
         pad = 1 + rough
         s = self.box(x - rx * pad, y - ry * pad, x + rx * pad, y + ry * pad)
         u, v = (self.X[s] - x) / rx, (self.Y[s] - y) / ry
         if u.size == 0:
             return
-        bump, relief = 0, 0
+        rz = rz or min(rx, ry)
+        relief = np.zeros(u.shape)
         if rough:
-            cell = max(min(rx, ry) * 0.55, 3)
-            f = noise(u.shape, cell, seed) * 0.65 + noise(u.shape, cell / 2, seed + 1) * 0.35 - 0.5
+            f = fbm(u.shape, max(min(rx, ry) * 0.55, 3), seed) - 0.5
             k = 1 + f * 2 * rough
-            relief = f * min(rx, ry) * 1.1  # lumps meet along a ragged line
             u, v = u / k, v / k
-            gy, gx = np.gradient(f)
-            bump = gy * K * 1.5 * min(rx, ry) ** 0.5
+            relief = f * rz * rough * 4
+        if bump is not None:
+            relief = relief + bump(u, v)
         r2 = u * u + v * v
         inside = r2 < 1
         if floor is not None:
             inside &= self.Y[s] < floor + ry * 0.14 * (1 - u * u)
         nz = np.sqrt(np.clip(1 - r2, 0, 1))
-        lum = 0.40 - 0.46 * v + 0.20 * nz - 0.08 * u + bump
-        if tex is not None:
-            lum = lum + tex(u, v)
-        self.put(s, inside, z + nz * min(rx, ry) + relief, lum, colors, **kw)
+        n = np.stack([u / rx, v / ry, nz / rz + 1e-6], -1) * rz
+        n = tilt(unit(n), relief)
+        t = tex(u, v) if tex is not None else 0.0
+        self.put(s, inside, z + nz * rz + relief, n, colors, t, **kw)
 
-    def limb(self, a, b, ra, rb, z, colors, tex=None, **kw):
-        """Tapered round branch from a to b."""
+    def limb(self, a, b, ra, rb, z, colors, tex=None, z2=None, **kw):
+        """Tapered round branch from a to b, depth going from z to z2."""
         (ax, ay), (bx, by), r = a, b, max(ra, rb)
-        s = self.box(
-            min(ax, bx) - r, min(ay, by) - r, max(ax, bx) + r, max(ay, by) + r
-        )
+        s = self.box(min(ax, bx) - r, min(ay, by) - r, max(ax, bx) + r, max(ay, by) + r)
         X, Y = self.X[s], self.Y[s]
         if X.size == 0:
             return
         dx, dy = bx - ax, by - ay
-        t = np.clip(
-            ((X - ax) * dx + (Y - ay) * dy) / max(dx * dx + dy * dy, 1e-6), 0, 1
-        )
+        t = np.clip(((X - ax) * dx + (Y - ay) * dy) / max(dx * dx + dy * dy, 1e-6), 0, 1)
         rr = ra + (rb - ra) * t
-        ox, oy = X - ax - dx * t, Y - ay - dy * t
-        d = np.hypot(ox, oy) / rr
-        nz = np.sqrt(np.clip(1 - d * d, 0, 1))
-        lum = 0.42 - 0.32 * oy / rr - 0.20 * ox / rr + 0.14 * nz
-        if tex is not None:
-            lum = lum + tex(t)
-        if r > 1.5:
+        ox, oy = (X - ax - dx * t) / rr, (Y - ay - dy * t) / rr
+        d2 = ox * ox + oy * oy
+        nz = np.sqrt(np.clip(1 - d2, 0, 1))
+        zz = z + ((z if z2 is None else z2) - z) * t
+        tt = np.broadcast_to(tex(t) if tex is not None else 0.0, t.shape)
+        if r > 1.5:  # small pores
             q = np.hypot((X * 0.9 + Y * 0.35) % 2.6 - 1.3, (Y * 0.95 - X * 0.3) % 2.4 - 1.2)
-            lum = lum + np.where(q < 0.62, 0.15, 0) - np.where((q > 0.62) & (q < 1.0), 0.05, 0)
-        self.put(s, d < 1, z + nz * rr, lum, colors, **kw)
+            tt = tt + np.where(q < 0.62, 0.07, 0.0)
+        self.put(s, d2 < 1, zz + nz * rr, np.stack([ox, oy, nz + 1e-6], -1), colors, tt, **kw)
 
-    def poly(self, points, z, color, dark=None):
-        im = Image.new("1", (self.w, self.h))
-        ImageDraw.Draw(im).polygon([(p[0] * K, p[1] * K) for p in points], fill=1)
-        m = np.array(im) & (z > self.z)
-        self.rgb[m], self.id[m], self.z[m] = color, self.next_id, z
-        self.dark[m] = color * 0.62 if dark is None else dark
+    def surface(self, s, mask, z, colors, tex=0.0, **kw):
+        """Any relief given directly as depth in units."""
+        return self.put(s, mask, z, normals(z), colors, tex, **kw)
 
     def dot(self, x, y, r, color, z=900, ry=None):
         """Flat spot on top of everything, for eyes and small marks."""
@@ -185,35 +267,73 @@ class Canvas:
 
     def seat(self, x, y, half):
         """Lower y until solid matter lies under the whole base, then sink in."""
-        x0, x1 = int((x - half) * K), int((x + half) * K) + 1
-        x0, x1 = max(x0, 0), min(x1, self.w)
+        x0, x1 = max(int((x - half) * K), 0), min(int((x + half) * K) + 1, self.w)
         solid = (self.id[:, x0:x1] > 0).all(1)
         row = int(y * K)
         while row < self.h and not solid[row : row + 3 * K].all():
             row += 1
         assert row < self.h - 1, f"nothing to stand on at x={x}, y={y}"
-        return row / K
+        depth = np.median(self.z[row : row + 2 * K, x0:x1])
+        return row / K, float(depth)
 
-    def contact_shadow(self, x, y, half):
-        """Darken the support around a base. Call before drawing the object."""
-        q = ((self.X - x) / (half * 1.55)) ** 2 + ((self.Y - y - 1) / (half * 0.42 + 1.5)) ** 2
-        m = self.id > 0
-        self.rgb[m & (q < 1)] *= 0.78
-        self.rgb[m & (q < 0.45)] *= 0.80
+    # --------------------------------------------------------------- light
+    def shade(self):
+        """Sun from above plus soft light from the viewer, cast shadows,
+        darkening in hollows, then clean steps of each material's ramp."""
+        if self.shaded:
+            return
+        self.shaded = True
+        solid = self.id > 0
+        z = np.where(solid, self.z, -60.0)
+        n = self.n
+        v = (0.66 * -n[..., 1] + 0.46 * n[..., 2] - 0.14 * n[..., 0] + 0.60) / 1.40
+        v = v - 0.21 * self._shadow(z) - 0.30 * self._hollows(z, solid)
+        v = v + self.tex
+        # smooth away single stray pixels before stepping
+        im = Image.fromarray(np.clip(v * 255, 0, 255).astype(np.uint8))
+        smooth = np.array(im.filter(ImageFilter.MedianFilter(3))) / 255
+        v = np.where(np.abs(self.tex) > 0.02, np.clip(v, 0, 1), smooth)
+        step = np.zeros(z.shape, int)
+        for i, colors in enumerate(self.ramps):
+            m = solid & (self.mat == i)
+            if m.any():
+                k = np.clip((v[m] * len(colors)).astype(int), 0, len(colors) - 1)
+                self.rgb[m], step[m] = colors[k], k
+
+    def _shadow(self, z):
+        dark = np.zeros(z.shape)
+        for soft in (0.85, 1.15):  # two sun rays give a softer edge
+            sx, sy, sz = self.SUN * [soft, 1, 1]
+            hit = np.zeros(z.shape, bool)
+            for t in np.arange(2.0, 64.0, 1.0 + 1.0 / K):
+                dx, dy = int(round(sx * t * K)), int(round(sy * t * K))
+                over = shift(z, -dx, -dy, -1e9) - (z + sz * t)
+                # sand rises in depth steeply, so without this lean things
+                # standing on it would never throw a shadow
+                over = over + self.floor * 0.85 * t * abs(sy)
+                hit |= (over > 1.2) & (over < 46) & (~self.floor | (t < 24))
+            dark += hit * 0.5
+        im = Image.fromarray((dark * 255).astype(np.uint8))
+        return np.array(im.filter(ImageFilter.MedianFilter(5))) / 255
+
+    def _hollows(self, z, solid):
+        total = np.zeros(z.shape)
+        for r in (3.0, 9.0):
+            around = blur(np.where(solid, np.minimum(z, 1e4), 0), r * K)
+            weight = np.maximum(blur(solid.astype(float), r * K), 1e-3)
+            total += np.clip((around / weight - z) / (r * 1.5), 0, 1) * 0.6
+        return np.clip(total, 0, 1)
 
     def outline(self, inner=True, outer=True):
         """Dark line where an object ends or passes in front of another one."""
-        def P(a, dy, dx):  # neighbor lookup; the border repeats instead of wrapping
-            pad = np.pad(a, [(1, 1), (1, 1)] + [(0, 0)] * (a.ndim - 2), "edge")
-            return pad[1 - dy : 1 - dy + self.h, 1 - dx : 1 - dx + self.w]
-
+        self.shade()
         edge = np.zeros_like(self.id, bool)
         rim, col = np.zeros_like(edge), self.dark.copy()
-        for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
-            ni, nz, nd = P(self.id, dy, dx), P(self.z, dy, dx), P(self.dark, dy, dx)
-            edge |= (self.id > 0) & (ni > 0) & (ni != self.id) & (nz > self.z + 1)
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            ni, nz = shift(self.id, dx, dy, 0), shift(self.z, dx, dy, -1e9)
+            edge |= (self.id > 0) & (ni > 0) & (ni != self.id) & (nz > self.z + 2)
             new = (self.id == 0) & (ni > 0) & ~rim
-            col[new] = nd[new]
+            col[new] = shift(self.dark, dx, dy, 0)[new]
             rim |= new
         if inner:
             self.rgb[edge] = self.dark[edge]
@@ -221,6 +341,7 @@ class Canvas:
             self.rgb[rim], self.id[rim] = col[rim], 9999
 
     def image(self):
+        self.shade()
         a = np.zeros((self.h, self.w, 4), np.uint8)
         m = self.id > 0
         a[m, :3] = np.clip(self.rgb[m], 0, 255)
