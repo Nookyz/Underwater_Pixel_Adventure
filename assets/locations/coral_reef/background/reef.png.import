@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://con37rn1mt2o0"
-path="res://.godot/imported/ground.png-4fc80794bb1b0e3e5d84a484bd4a4f68.ctex"
+uid="uid://t7hup55jsgvd"
+path="res://.godot/imported/reef.png-897ea4a1f0be40eb4a3e3a9300652f5f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/locations/coral_reef/background/ground.png"
-dest_files=["res://.godot/imported/ground.png-4fc80794bb1b0e3e5d84a484bd4a4f68.ctex"]
+source_file="res://assets/locations/coral_reef/background/reef.png"
+dest_files=["res://.godot/imported/reef.png-897ea4a1f0be40eb4a3e3a9300652f5f.ctex"]
 
 [params]
 
