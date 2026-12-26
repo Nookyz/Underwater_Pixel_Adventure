@@ -19,6 +19,8 @@ var _should_return := false
 
 @onready var _player: Player = $Player
 @onready var _start: Marker2D = $Start
+## Optional.
+@onready var _curious_fish := get_node_or_null(^"CuriousFish") as CuriousFish
 
 
 func _ready() -> void:
@@ -34,6 +36,9 @@ func _ready() -> void:
 		var scenery := node as ReactingObject
 		if scenery:
 			scenery.player_startled.connect(_player.startle)
+	if _curious_fish:
+		_player.fell_asleep.connect(func() -> void: _curious_fish.gather(_player.position))
+		_player.woke_up.connect(_curious_fish.scatter)
 	add_child(GlanceHint.new($Interactables, _player))
 	_player.destination_neared.connect(_on_player_neared)
 	_player.destination_reached.connect(_on_player_arrived)

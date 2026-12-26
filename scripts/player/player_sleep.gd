@@ -3,9 +3,13 @@ extends Node2D
 ## Lets the hero fall asleep when nobody has touched the mouse for a while. Any click wakes it;
 ## a click on an object sends it swimming at once. A bubble at its mouth grows with every breath.
 
+signal fell_asleep
+signal woke_up
+
 const PATIENCE := 50.0
 
 var _quiet := 0.0
+var _is_asleep := false
 ## Where the bubble is when the hero faces right.
 var _mouth := Vector2.ZERO
 
@@ -42,12 +46,16 @@ func _input(event: InputEvent) -> void:
 func _on_animation_finished() -> void:
 	if _body.animation == &"doze":
 		_body.play(&"sleep")
+		_is_asleep = true
+		fell_asleep.emit()
 	elif _body.animation == &"wake":
 		_body.play(&"idle")
 
 
 func _on_animation_changed() -> void:
-	if _bubble.visible and _body.animation != &"sleep":
+	if _is_asleep and _body.animation != &"sleep":
+		_is_asleep = false
+		woke_up.emit()
 		_bubble.hide()
 		_burst.position = _bubble.position
 		_burst.restart()

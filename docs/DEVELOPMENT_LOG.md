@@ -2,6 +2,9 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-26: Curious fish
+- A school of small fish gathers around the sleeping hero and scatters when it wakes. The user chose the small background fish over larger ones.
+
 ## 2026-12-26: The hero falls asleep
 - New animations `doze`, `sleep`, `wake` from the same rig; the approved ones are unchanged. `build.py` can draw single animations.
 - Checks that wait for a long time run headless: in a window the user's own mouse disturbs them.

@@ -13,7 +13,6 @@ The story is written gradually and is incomplete. Only the user confirms facts.
 - The second location is the inside of the sunken ship. A crab there guards the way to the next location and lets the player pass for three pearls.
 - The chest on the reef is locked. Its key is found later in the game, beyond the second location; until that place exists, a temporary key lies in the shipwreck. There will be an item in the chest.
 - The map is stained with ink. Only the reef, the ship and a mark at the far edge can be made out; the ink over a place clears when the hero gets there. One stain is shaped like an octopus, a hint at who spilled the ink.
-- The eel in the reef's amphora trades a sea urchin for a find.
 
 ## PROPOSED
 - The protagonist's working name is Pip. The user may change it, so keep it out of code, IDs and file names.
@@ -24,7 +23,8 @@ The story is written gradually and is incomplete. Only the user confirms facts.
 ## UNDECIDED
 - What lies behind the crab, and why it guards the way and wants pearls.
 - What is in the reef chest and where its key finally lies.
-- What the eel gives for a sea urchin.
+- Whether the eel in the reef's amphora trades a sea urchin for a find. Postponed, may not be needed.
+- What the sea urchins are for.
 - Who the trader is, where they are and what they offer.
 - Protagonist's personality and background.
 - Which octopus spilled the ink on the map, why, and whether it is the one from the ship's barrel.

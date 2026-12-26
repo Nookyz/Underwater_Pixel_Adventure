@@ -10,6 +10,9 @@ signal destination_neared
 signal object_touched
 ## Emitted when the dart at the object has played to the end.
 signal interact_finished
+## At [member position], after a while without the mouse.
+signal fell_asleep
+signal woke_up
 
 ## Horizontal distance below which the player does not bother to turn around.
 const TURN_DEAD_ZONE := 18.0
@@ -42,12 +45,15 @@ var _is_turning := false
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
 @onready var _eyes: PlayerEyes = $Eyes
+@onready var _sleep: PlayerSleep = $Sleep
 @onready var _puff_sound: AudioStreamPlayer = $PuffSound
 
 
 func _ready() -> void:
 	_sprite.animation_finished.connect(_on_animation_finished)
 	_sprite.frame_changed.connect(_on_frame_changed)
+	_sleep.fell_asleep.connect(fell_asleep.emit)
+	_sleep.woke_up.connect(woke_up.emit)
 	_sprite.play(&"idle")
 
 
