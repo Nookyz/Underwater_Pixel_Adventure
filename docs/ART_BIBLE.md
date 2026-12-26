@@ -33,10 +33,13 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 - Rooms use several background layers, light from above, bubbles, particles and small ambient animation.
 - UI uses bubbles, soft highlights and the same pixel density.
 
-## Coral reef (approved dark look, the standard for other locations)
-- Mood: a dark grotto with one bright turquoise opening. Most of the picture is navy and indigo; light and saturated color mark what matters.
-- Accents: magenta, violet and orange corals, glowing orange jellyfish, tiny bright polyps on bare rock, hanging strands with light tips.
-- The user's reference picture sets the mood only; do not copy its content.
+## Coral reef (the user's own picture)
+- The background is the user's picture itself, reduced to our pixel grid: `tools/locations/reference/coral_reef.png`. `reef_reference.py` cuts it into `reef.png`, `front.png` (what animals swim behind) and the live clam and brain coral.
+- Mood: teal water, painted sun shafts, light sand, pink, violet and orange corals between dark rocks.
+- New objects for the reef take their colors from this picture.
+
+## Shipwreck (dark look)
+- Mood: mostly navy and indigo, one bright turquoise opening; light and saturated color mark what matters.
 - Palettes: ramps in `tools/locations/reef_parts.py`, dark to light, 6 steps; water ramp in `coral_reef.py`.
 - Depth: full color and dark outlines on the ground layer; middle layer slightly blue; far walls dissolve into the turquoise; almost black foreground rim.
 - Builders count in art pixels and save files three times larger (`SCALE` in `canvas.py`). Layers are 2016×1128 px, placed at −48,−24; the margin is never seen.
