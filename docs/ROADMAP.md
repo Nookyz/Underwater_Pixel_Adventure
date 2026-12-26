@@ -8,10 +8,14 @@ Each one is a branch of its own.
 | Step | Status |
 |---|---|
 | Ambient sound: water, bubbles, whale song | Done |
-| The hero looks around: eyes follow the cursor and the whale, it puffs up at the eel | Built, waits for the user's approval |
-| Small things answer a click: fish, jellyfish, shells, the second amphora | To do |
+| The hero looks around: eyes follow the cursor and the whale, it puffs up at the eel | Done |
+| Small things answer a click: fish, jellyfish, shells, the second amphora, the whale | Built, waits for the user's approval |
 | Locked chest, temporary key in the shipwreck | To do; the item inside is undecided |
-| Bottle opens and shows the map (step 1 below) | Waits for the purpose of the map |
+| Bottle opens and shows the map, stained with ink that clears over visited places (step 1 below) | Next |
+| Hint by glance: after a while without clicks the hero looks at something not found yet | To do |
+| The hero falls asleep when left alone, a click wakes it | To do |
+| The eel trades a sea urchin for a find | To do; the find is undecided |
+| Puffing up as an ability for puzzles | Later |
 | Right click to look (step 2 below) | Waits for languages and a font |
 
 ## To do, in proposed order
@@ -32,7 +36,7 @@ Can be done at any time: automated tests in the repository (framework to be chos
 
 ## Decisions waiting for the user
 - What lies behind the crab.
-- What the sea urchins are for.
+- What the eel gives for a sea urchin.
 - What lies in the reef chest.
 - The main goal of the story: who or what the hero is looking for, and how the map and pearls lead there.
 - Game languages, the title and the hero's final name.

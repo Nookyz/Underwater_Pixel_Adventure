@@ -19,6 +19,9 @@ var _should_return := false
 
 
 func _ready() -> void:
+	# A click goes only to the topmost object, not to a fish behind it as well.
+	get_viewport().physics_object_picking_sort = true
+	get_viewport().physics_object_picking_first_only = true
 	for node in $Interactables.get_children():
 		var interactable := node as Interactable
 		if interactable:

@@ -69,7 +69,19 @@ def whale_song():
     return mix(wet)
 
 
+def swish(length=0.38):
+    """Quick rush of water."""
+    n = int(RATE * length)
+    freq = np.fft.rfftfreq(n, 1 / RATE)
+    noise = np.fft.irfft(np.fft.rfft(np.random.default_rng(9).normal(0, 1, n)) / (1 + ((freq - 900) / 500) ** 2), n)
+    return noise * np.sin(np.pi * np.linspace(0, 1, n) ** 0.5) ** 2
+
+
 SOUNDS = {
+    "swish": mix(swish()),
+    "jellyfish": mix(*(tone(f, f * 1.01, 1.3, 3.5, i * 0.09, 0.2) for i, f in enumerate((587, 784, 988, 1175)))),
+    "amphora": mix(*(tone(150 + (i * 53) % 90, 300 + i * 38, 0.13, 20, i * 0.085, 0.5) for i in range(8))),
+    "shell": mix(knock(620, 0.08, 60), knock(520, 0.08, 60, 0.26, 2), tone(520, 860, 0.12, 22, 0.02) * 0.6),
     "underwater": underwater(),
     "whale_song": whale_song(),
     "bubbles_far": mix(*(tone(260 + (i * 97) % 220, 520 + (i * 131) % 380, 0.10, 30, 0.11 * i + 0.05 * (i % 3)) * (1 - i * 0.09) for i in range(8))),

@@ -65,7 +65,12 @@ Rooms are connected and can be locked or unlocked. The player swims in from an e
 | Bottle | Half buried and sparkling; picked up into its own bubble |
 | Two sea urchins | Collected into one shared bubble, like pearls; their use is undecided |
 | Chest | Opens with bubbles and closes by itself; empty. Planned: locked, see the roadmap |
-| Left amphora | An eel peeks out and hides again |
+| Left amphora | An eel peeks out and hides again; the hero puffs up |
+| Right amphora | Lets out bubbles |
+| Two shells on the sand | Hop |
+| Fish | Dart ahead |
+| Jellyfish | Light up |
+| Whale | Sings |
 | Starfish | Wakes up and waves |
 | Shipwreck | Exit: the player swims into the distance, getting smaller |
 

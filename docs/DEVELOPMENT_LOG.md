@@ -2,6 +2,10 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-26: Small things answer a click
+- Fish dart away, jellyfish light up, the whale sings, two shells hop, the right amphora bubbles.
+- The user approved the ink map, the eel's trade, hints by glance and the sleeping hero.
+
 ## 2026-12-26: The hero looks around
 - At rest the eyes follow the cursor in 8 directions; when the cursor stays still they follow the whale. The eel makes the hero puff up.
 
