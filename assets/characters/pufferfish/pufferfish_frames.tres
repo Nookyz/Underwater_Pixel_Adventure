@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" path="res://assets/characters/pufferfish/spritesheets/interact.png" id="5_interact"]
 [ext_resource type="Texture2D" path="res://assets/characters/pufferfish/spritesheets/wake.png" id="10_jewa8"]
 [ext_resource type="Texture2D" path="res://assets/characters/pufferfish/spritesheets/swim_away.png" id="d_swim_away"]
+[ext_resource type="Texture2D" path="res://assets/characters/pufferfish/spritesheets/refuse.png" id="11_refuse"]
 [ext_resource type="Texture2D" path="res://assets/characters/pufferfish/spritesheets/swim_closer.png" id="d_swim_closer"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cqgs4"]
@@ -583,6 +584,42 @@ region = Rect2(768, 0, 384, 384)
 atlas = ExtResource("10_jewa8")
 region = Rect2(1152, 0, 384, 384)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_refuse_0"]
+atlas = ExtResource("11_refuse")
+region = Rect2(0, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_refuse_1"]
+atlas = ExtResource("11_refuse")
+region = Rect2(384, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_refuse_2"]
+atlas = ExtResource("11_refuse")
+region = Rect2(768, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_refuse_3"]
+atlas = ExtResource("11_refuse")
+region = Rect2(1152, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_refuse_4"]
+atlas = ExtResource("11_refuse")
+region = Rect2(1536, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_refuse_5"]
+atlas = ExtResource("11_refuse")
+region = Rect2(1920, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_refuse_6"]
+atlas = ExtResource("11_refuse")
+region = Rect2(2304, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_refuse_7"]
+atlas = ExtResource("11_refuse")
+region = Rect2(2688, 0, 384, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_refuse_8"]
+atlas = ExtResource("11_refuse")
+region = Rect2(3072, 0, 384, 384)
+
 [resource]
 animations = [{
 "frames": [{
@@ -1062,5 +1099,37 @@ animations = [{
 }],
 "loop": 0,
 "name": &"wake",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 0.9,
+"texture": SubResource("AtlasTexture_refuse_0")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_refuse_1")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_refuse_2")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_refuse_3")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_refuse_4")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_refuse_5")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_refuse_6")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_refuse_7")
+}, {
+"duration": 2.6,
+"texture": SubResource("AtlasTexture_refuse_8")
+}],
+"loop": 0,
+"name": &"refuse",
 "speed": 10.0
 }]

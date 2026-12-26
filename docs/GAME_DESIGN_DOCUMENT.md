@@ -21,6 +21,8 @@ Objects offer Look, Talk, Use and Pick Up. Each object defines in data which it 
 
 **Puffing up:** a click on the resting hero, or Space, makes it puff up and push the water around. Corals and seaweed around sway. It also blows loose sand away and scares fish, but only nearby, so the player first has to bring the hero close. A scare works the same way.
 
+**Wrong item:** if an object wants an item and the player uses a different one, the hero shakes its head. The item stays in the inventory.
+
 **Hints:** after 20 seconds without clicks the hero looks twice at a find that is still hidden in the room; the next time at another one. No text or arrows.
 
 **Left alone:** after 50 seconds without the mouse the hero falls asleep with a bubble at its mouth. A school of small fish gathers around it. A click wakes it with a start, and the fish rush off.

@@ -16,6 +16,7 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 | swim | 8 | yes |
 | turn | 4 | no |
 | inflate | 6 | no, frame 3 can be held |
+| refuse | 9 | no, follows the touch of interact |
 | interact | 6 | no, the touch is on frame 2 |
 | swim_away | 48 | no, seen from behind, full size down to 1/3; frame follows the distance |
 | swim_closer | 48 | the same facing the viewer, played backwards while approaching |

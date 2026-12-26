@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/pufferfish/pufferfish_frames.tres" id="2_frames"]
@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/bubble_pop.wav" id="9_pop"]
 [ext_resource type="Script" path="res://scripts/interaction/touch_area.gd" id="10_touch"]
 [ext_resource type="Script" path="res://scripts/effects/puff_wave.gd" id="11_wave"]
+[ext_resource type="AudioStream" path="res://assets/audio/refuse.wav" id="12_refuse"]
 
 [sub_resource type="CircleShape2D" id="body"]
 radius = 84.0
@@ -38,6 +39,10 @@ script = ExtResource("3_eyes")
 
 [node name="PuffSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("5_puff")
+volume_db = -10.0
+
+[node name="RefuseSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_refuse")
 volume_db = -10.0
 
 [node name="Sleep" type="Node2D" parent="."]

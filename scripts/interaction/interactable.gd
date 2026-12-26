@@ -11,9 +11,10 @@ signal clicked(interactable: Interactable)
 signal item_given(item: ItemData, from: Vector2)
 ## The player hands over [param count] copies of [param item], flying to [param to].
 signal items_paid(item: ItemData, count: int, to: Vector2)
-
 ## The player owns [param item], which works here, but has not chosen it.
 signal item_suggested(item: ItemData)
+## An item is wanted here, but not the one the player has chosen.
+signal item_refused
 
 const HOVER_TINT := Color(1.18, 1.18, 1.18)
 

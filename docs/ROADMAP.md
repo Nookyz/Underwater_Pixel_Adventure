@@ -17,6 +17,7 @@ Each one is a branch of its own.
 | Small fish gather around the sleeping hero and scatter when it wakes | Done |
 | The eel trades a sea urchin for a find | Postponed by the user, may not be needed |
 | Puffing up as an ability (click or Space); a heap of sand on the reef teaches it, corals and seaweed sway | Done |
+| The hero shakes its head at an item that does not fit | Done |
 | Right click to look (step 2 below) | Waits for languages and a font |
 
 ## To do, in proposed order

@@ -47,7 +47,10 @@ func _interact() -> void:
 
 
 func _use_item(held_item: ItemData) -> bool:
-	if is_paid() or held_item.id != wanted_item.id:
+	if is_paid():
+		return false
+	if held_item.id != wanted_item.id:
+		item_refused.emit()
 		return false
 	if GameState.get_items().count(wanted_item.id) < wanted_count:
 		return false

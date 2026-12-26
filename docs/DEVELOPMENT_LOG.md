@@ -2,6 +2,9 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-26: Wrong item
+- New animation `refuse` and a sound: the hero shakes its head when the chosen item does not fit the locked chest or the crab.
+
 ## 2026-12-26: Swaying reef
 - Corals and seaweed sway when the hero puffs up; Space does the same as a click on it.
 - At the user's wish the heap of sand moved to the foreground and hides a sea urchin instead of a pearl, and the bottle was redrawn to match the background. Its inventory icon and large view are unchanged.

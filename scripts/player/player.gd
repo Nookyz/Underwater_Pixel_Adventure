@@ -8,7 +8,7 @@ signal destination_reached
 signal destination_neared
 ## Emitted at the moment the player touches an object, see [method play_interact].
 signal object_touched
-## Emitted when the dart at the object has played to the end.
+## Emitted when the dart at the object, or shaking the head at it, has played to the end.
 signal interact_finished
 ## At [member position], after a while without the mouse.
 signal fell_asleep
@@ -54,6 +54,7 @@ var _is_turning := false
 @onready var _eyes: PlayerEyes = $Eyes
 @onready var _sleep: PlayerSleep = $Sleep
 @onready var _puff_sound: AudioStreamPlayer = $PuffSound
+@onready var _refuse_sound: AudioStreamPlayer = $RefuseSound
 
 
 func _ready() -> void:
@@ -107,6 +108,14 @@ func swim_to(point: Vector2, look_at := point, end_size := 1.0) -> void:
 ## Darts at the object in front. Swimming away cancels it.
 func play_interact() -> void:
 	_sprite.play(&"interact")
+
+
+## Shakes the head: the chosen item does not fit. Takes the place of the rest of the interact animation.
+func refuse() -> void:
+	if _is_swimming:
+		return
+	_sprite.play(&"refuse")
+	_refuse_sound.play()
 
 
 ## Puffs up for a moment and pushes the water around. Only at rest, so it never gets in the way of a task.
@@ -186,7 +195,7 @@ func _turn_toward(point: Vector2) -> void:
 
 
 func _on_animation_finished() -> void:
-	if _sprite.animation == &"interact":
+	if _sprite.animation in [&"interact", &"refuse"]:
 		_sprite.play(&"idle")
 		interact_finished.emit()
 		return

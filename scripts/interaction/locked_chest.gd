@@ -42,7 +42,10 @@ func _interact() -> void:
 
 
 func _use_item(held_item: ItemData) -> bool:
-	if is_unlocked() or held_item.id != key_item.id:
+	if is_unlocked():
+		return false
+	if held_item.id != key_item.id:
+		item_refused.emit()
 		return false
 	GameState.set_flag(unlocked_flag)
 	sends_player_back = false
