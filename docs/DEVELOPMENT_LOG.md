@@ -2,6 +2,10 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-26: Puffing up
+- A click on the hero puffs it up; the water it pushes blows away a heap of sand on the reef. This is the first puzzle that needs an idea and not only a click.
+- The user will rework the shipwreck, so new things go to the reef for now.
+
 ## 2026-12-26: Items used by hand, locked chest
 - The user wants the player to choose an item and then use it, so the crab no longer takes pearls by itself. An emptied bubble bursts and grows anew.
 - The reef chest is locked; a temporary key lies in the coil of rope in the shipwreck. The pearl inside is a stand-in.

@@ -47,6 +47,7 @@ func _ready() -> void:
 		_player.fell_asleep.connect(func() -> void: _curious_fish.gather(_player.position))
 		_player.woke_up.connect(_curious_fish.scatter)
 	add_child(GlanceHint.new($Interactables, _player))
+	_player.puffed_up.connect(_on_player_puffed_up)
 	_player.destination_neared.connect(_on_player_neared)
 	_player.destination_reached.connect(_on_player_arrived)
 	_player.object_touched.connect(_on_object_touched)
@@ -94,6 +95,11 @@ func _on_object_touched() -> void:
 	_use(target)
 	if target.sends_player_back:
 		_should_return = true
+
+
+## Everything in the group "feels_puff" answers with feel_puff(center, radius).
+func _on_player_puffed_up(center: Vector2, radius: float) -> void:
+	get_tree().call_group(&"feels_puff", &"feel_puff", center, radius)
 
 
 func _use(interactable: Interactable) -> void:

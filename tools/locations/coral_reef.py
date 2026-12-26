@@ -95,6 +95,31 @@ def sand_mound():
     return c.image()
 
 
+FAR_SAND = ramp("#1f5668", "#2a6d86", "#36829a", "#4795ab", "#66aebd", "#93cbd0")
+
+
+def buried(stage):
+    """Heap of sand in the middle of the reef: 0 whole, 1 half blown away, 2 a hollow with a low rim."""
+    c = Canvas(44, 20)
+    flat = lambda u, v: -0.06
+    c.new()
+    if stage < 2:
+        high = (8.5, 5.0)[stage]
+        c.ball(21, 15.5, 0, (17, 18)[stage], high, FAR_SAND, tex=flat, rough=0.10, seed=4, floor=16)
+        c.ball(30, 15.8, 1, 10, high * 0.6, FAR_SAND, tex=flat, rough=0.10, seed=9, floor=16)
+        return c.image()
+    c.ball(22, 13, 0, 19, 5.2, FAR_SAND, tex=flat, rough=0.10, seed=4)
+    c.ball(22, 12.4, 6, 13.5, 3.1, FAR_SAND[:3], tex=lambda u, v: v * 0.25 - 0.1, rough=0.06, seed=6)
+    return c.image()
+
+
+def sand_grain():
+    a = np.zeros((2, 2, 4), np.uint8)
+    a[:] = (120, 178, 186, 255)
+    a[1, 1] = (71, 149, 171, 255)
+    return Image.fromarray(a)
+
+
 def bubble(r):
     """Radius in pixels."""
     n = r * 2 + 1
@@ -223,12 +248,14 @@ def sleep_bubble():
 FOLDERS = {
     f"{REEF}/shy_fish": {"shy_fish": lambda: shy_fish(False), "shy_fish_blink": lambda: shy_fish(True)},
     f"{REEF}/starfish": {f"starfish_{i}": lambda i=i: starfish(i) for i in range(3)},
+    f"{REEF}/buried": {f"buried_{i}": lambda i=i: buried(i) for i in range(3)},
     f"{REEF}/bottle": {"bottle": buried_bottle, "sand_mound": sand_mound},
     # shared by all locations
     "effects": {
         "bubble_small": lambda: bubble(2 * K),
         "bubble_large": lambda: bubble(4 * K),
         "sleep_bubble": sleep_bubble,
+        "sand_grain": sand_grain,
         "glow": glow,
         "glow_pale": lambda: glow((196, 170, 255)),
     },

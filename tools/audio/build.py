@@ -101,6 +101,7 @@ SOUNDS = {
     "locked": mix(*(knock(f, 0.10, 55, d, i) for i, (f, d) in enumerate(((430, 0), (360, 0.11), (430, 0.22), (300, 0.36))))),
     "unlock": mix(knock(900, 0.05, 90), knock(520, 0.10, 50, 0.13, 3), tone(1320, 1320, 0.5, 9, 0.15, 0.3) * 0.35),
     "bubble_grow": mix(tone(210, 620, 0.32, 5, 0, 0.2)),
+    "sand": mix(swish(0.75) * np.linspace(1, 0.4, int(RATE * 0.75)), tone(150, 70, 0.4, 9) * 0.25),
     "critter": mix(tone(700, 1150, 0.11, 18), tone(900, 1500, 0.13, 16, 0.12)),
     "crab": mix(*(knock(f, 0.09, 60, d, i) for i, (f, d) in enumerate(((1250, 0), (980, 0.09), (1250, 0.26), (980, 0.35))))),
     "barrel_open": mix(knock(150, 0.25, 22), knock(110, 0.3, 16, 0.12, 1), tone(200, 520, 0.12, 24, 0.24), tone(260, 640, 0.12, 24, 0.32)),

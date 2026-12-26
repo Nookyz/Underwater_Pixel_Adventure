@@ -80,6 +80,14 @@ func dart() -> void:
 	_dart = 1.0
 
 
+## The hero has puffed up: fish that are near rush away.
+func feel_puff(center: Vector2, radius: float) -> void:
+	for child: Node2D in get_children():
+		if is_crossing() and child.global_position.distance_to(center) <= radius:
+			dart()
+			return
+
+
 func is_crossing() -> bool:
 	return _pause <= 0.0
 

@@ -12,6 +12,8 @@ signal object_touched
 signal interact_finished
 ## At [member position], after a while without the mouse.
 signal fell_asleep
+## The water moves for [param radius] pixels around [param center], in global coordinates.
+signal puffed_up(center: Vector2, radius: float)
 signal woke_up
 
 ## Horizontal distance below which the player does not bother to turn around.
@@ -19,6 +21,9 @@ const TURN_DEAD_ZONE := 18.0
 const ARRIVAL_DISTANCE := 3.0
 ## Frame of the interact animation where the touch happens.
 const TOUCH_FRAME := 2
+## Frame of the inflate animation where the body is large and pushes the water.
+const PUFF_FRAME := 2
+const PUFF_RADIUS := 330.0
 const NEAR_DISTANCE := 150.0
 ## Size in the last frame of the "swim_away" and "swim_closer" animations.
 const FAR_SIZE := 1.0 / 3.0
@@ -44,6 +49,8 @@ var _is_swimming := false
 var _is_turning := false
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
+@onready var _touch: TouchArea = $Touch
+@onready var _wave: PuffWave = $PuffWave
 @onready var _eyes: PlayerEyes = $Eyes
 @onready var _sleep: PlayerSleep = $Sleep
 @onready var _puff_sound: AudioStreamPlayer = $PuffSound
@@ -52,6 +59,7 @@ var _is_turning := false
 func _ready() -> void:
 	_sprite.animation_finished.connect(_on_animation_finished)
 	_sprite.frame_changed.connect(_on_frame_changed)
+	_touch.touched.connect(puff_up)
 	_sleep.fell_asleep.connect(fell_asleep.emit)
 	_sleep.woke_up.connect(woke_up.emit)
 	_sprite.play(&"idle")
@@ -96,12 +104,19 @@ func play_interact() -> void:
 	_sprite.play(&"interact")
 
 
-## Puffs up for a moment. Only at rest, so it never gets in the way of a task.
-func startle() -> void:
-	if _is_swimming or _sprite.animation not in [&"idle", &"wake"]:
+## Puffs up for a moment and pushes the water around. Only at rest, so it never gets in the way of a task.
+func puff_up() -> void:
+	if _is_swimming or _sprite.animation != &"idle":
 		return
 	_sprite.play(&"inflate")
 	_puff_sound.play()
+
+
+## Puffs up in fear, even when it has only just woken.
+func startle() -> void:
+	if _sprite.animation == &"wake":
+		_sprite.play(&"idle")
+	puff_up()
 
 
 ## Looks at something in the room for a while, whatever the cursor does. Only at rest.
@@ -184,3 +199,6 @@ func _on_animation_finished() -> void:
 func _on_frame_changed() -> void:
 	if _sprite.animation == &"interact" and _sprite.frame == TOUCH_FRAME:
 		object_touched.emit()
+	if _sprite.animation == &"inflate" and _sprite.frame == PUFF_FRAME:
+		_wave.spread(PUFF_RADIUS)
+		puffed_up.emit(global_position, PUFF_RADIUS)

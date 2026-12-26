@@ -19,6 +19,8 @@ The cursor is a pointed spiral shell. Over anything clickable it turns gold with
 ## Interaction
 Objects offer Look, Talk, Use and Pick Up. Each object defines in data which it supports and which is its default. The character swims to the object before acting and returns to its usual place after taking an item. Playful scenery reacts at once and does not move the character.
 
+**Puffing up:** a click on the resting hero makes it puff up and push the water around. This blows loose sand away and scares fish, but only nearby, so the player first has to bring the hero close. A scare works the same way.
+
 **Hints:** after 20 seconds without clicks the hero looks twice at a find that is still hidden in the room; the next time at another one. No text or arrows.
 
 **Left alone:** after 50 seconds without the mouse the hero falls asleep with a bubble at its mouth. A school of small fish gathers around it. A click wakes it with a start, and the fish rush off.
@@ -71,6 +73,7 @@ Rooms are connected and can be locked or unlocked. The player swims in from an e
 | Clam | Opens, gives a pearl, then only opens and closes |
 | Brain coral | A shy fish peeks out and gives a pearl the first time; until then it shows itself with the pearl every few seconds |
 | Bottle | Half buried and sparkling; picked up into its own bubble |
+| Heap of sand | Lets out bubbles now and then; a click only stirs it, and the hero stays beside it. When the hero puffs up there, the sand flies off and a pearl appears |
 | Two sea urchins | Collected into one shared bubble, like pearls; their use is undecided |
 | Chest | Locked: only rattles. The key opens it with bubbles; inside is a pearl for now |
 | Left amphora | An eel peeks out and hides again; the hero puffs up |
@@ -99,7 +102,7 @@ Life in the background: fish, jellyfish, and now and then a whale far behind the
 
 The wheel, half buried in the sand, is scenery only.
 
-**Crab, the first puzzle.** No words: a bubble over the crab shows three pearls, bright for those the player has and dark for the missing ones. It appears once on arrival and on every click. If the player has enough pearls but an empty hand, the inventory opens and the pearl bubble hops. The player chooses the pearls in the inventory and then clicks the crab; it is pleased and steps aside for good. There are four pearls so far: clam, shy fish, barrel, chest. Nothing else takes them, so there is no dead end.
+**Crab, the first puzzle.** No words: a bubble over the crab shows three pearls, bright for those the player has and dark for the missing ones. It appears once on arrival and on every click. If the player has enough pearls but an empty hand, the inventory opens and the pearl bubble hops. The player chooses the pearls in the inventory and then clicks the crab; it is pleased and steps aside for good. There are five pearls so far: clam, shy fish, barrel, chest, sand. Nothing else takes them, so there is no dead end.
 
 **Not built:** the location behind the crab. The passage is open but not clickable yet.
 

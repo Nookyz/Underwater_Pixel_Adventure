@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/pufferfish/pufferfish_frames.tres" id="2_frames"]
@@ -9,6 +9,11 @@
 [ext_resource type="Texture2D" path="res://assets/effects/sleep_bubble.png" id="7_bubble"]
 [ext_resource type="Texture2D" path="res://assets/effects/bubble_small.png" id="8_drop"]
 [ext_resource type="AudioStream" path="res://assets/audio/bubble_pop.wav" id="9_pop"]
+[ext_resource type="Script" path="res://scripts/interaction/touch_area.gd" id="10_touch"]
+[ext_resource type="Script" path="res://scripts/effects/puff_wave.gd" id="11_wave"]
+
+[sub_resource type="CircleShape2D" id="body"]
+radius = 84.0
 
 [sub_resource type="ParticleProcessMaterial" id="burst"]
 direction = Vector3(0, -1, 0)
@@ -56,3 +61,14 @@ process_material = SubResource("burst")
 [node name="PopSound" type="AudioStreamPlayer" parent="Sleep"]
 stream = ExtResource("9_pop")
 volume_db = -8.0
+
+[node name="PuffWave" type="Node2D" parent="."]
+script = ExtResource("11_wave")
+
+[node name="Touch" type="Area2D" parent="."]
+script = ExtResource("10_touch")
+needs_approach = false
+
+[node name="Shape" type="CollisionShape2D" parent="Touch"]
+position = Vector2(0, 6)
+shape = SubResource("body")
