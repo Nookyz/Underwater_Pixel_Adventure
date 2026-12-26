@@ -1,5 +1,23 @@
-[gd_scene load_steps=59 format=3]
+[gd_scene load_steps=84 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/chest/chest_0.png" id="chest_0"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/chest/chest_1.png" id="chest_1"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/chest/chest_2.png" id="chest_2"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/chest/chest_3.png" id="chest_3"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/amphora/amphora.png" id="amphora"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/amphora/eel_0.png" id="eel_0"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/amphora/eel_1.png" id="eel_1"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/amphora/eel_2.png" id="eel_2"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/amphora/eel_3.png" id="eel_3"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/amphora/eel_4.png" id="eel_4"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/amphora/eel_5.png" id="eel_5"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/amphora/eel_6.png" id="eel_6"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/amphora/eel_blink.png" id="eel_blink"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/urchin/urchin_near.png" id="urchin_near"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/urchin/urchin_far.png" id="urchin_far"]
+[ext_resource type="Resource" path="res://resources/items/sea_urchin.tres" id="urchin_item"]
+[ext_resource type="AudioStream" path="res://assets/audio/chest_open.wav" id="chest_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/eel.wav" id="eel_sound"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/background/wall.png" id="wall"]
 [ext_resource type="SpriteFrames" path="res://assets/creatures/reef_animals.tres" id="animals"]
 [ext_resource type="Script" path="res://scripts/effects/swimmer.gd" id="swimmer"]
@@ -40,6 +58,115 @@
 [ext_resource type="Script" path="res://scripts/locations/room.gd" id="room"]
 [ext_resource type="Script" path="res://scripts/interaction/openable.gd" id="clam"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+
+[sub_resource type="SpriteFrames" id="chest_frames"]
+animations = [{
+"frames": [{
+"duration": 0.9,
+"texture": ExtResource("chest_1")
+}, {
+"duration": 0.9,
+"texture": ExtResource("chest_2")
+}, {
+"duration": 28.0,
+"texture": ExtResource("chest_3")
+}, {
+"duration": 0.9,
+"texture": ExtResource("chest_2")
+}, {
+"duration": 0.9,
+"texture": ExtResource("chest_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("chest_0")
+}],
+"loop": false,
+"name": &"react",
+"speed": 10.0
+}]
+
+[sub_resource type="SpriteFrames" id="eel_frames"]
+animations = [{
+"frames": [{
+"duration": 3.0,
+"texture": ExtResource("eel_1")
+}, {
+"duration": 2.5,
+"texture": ExtResource("eel_2")
+}, {
+"duration": 4.0,
+"texture": ExtResource("eel_1")
+}, {
+"duration": 2.0,
+"texture": ExtResource("eel_2")
+}, {
+"duration": 2.0,
+"texture": ExtResource("eel_3")
+}, {
+"duration": 2.0,
+"texture": ExtResource("eel_4")
+}, {
+"duration": 2.0,
+"texture": ExtResource("eel_5")
+}, {
+"duration": 9.0,
+"texture": ExtResource("eel_6")
+}, {
+"duration": 1.5,
+"texture": ExtResource("eel_blink")
+}, {
+"duration": 6.0,
+"texture": ExtResource("eel_6")
+}, {
+"duration": 1.2,
+"texture": ExtResource("eel_blink")
+}, {
+"duration": 4.0,
+"texture": ExtResource("eel_6")
+}, {
+"duration": 0.8,
+"texture": ExtResource("eel_5")
+}, {
+"duration": 0.8,
+"texture": ExtResource("eel_4")
+}, {
+"duration": 0.8,
+"texture": ExtResource("eel_3")
+}, {
+"duration": 0.8,
+"texture": ExtResource("eel_2")
+}, {
+"duration": 0.8,
+"texture": ExtResource("eel_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("eel_0")
+}],
+"loop": false,
+"name": &"react",
+"speed": 10.0
+}]
+
+[sub_resource type="ParticleProcessMaterial" id="p_chest"]
+emission_shape = 3
+emission_box_extents = Vector3(48, 9, 3)
+direction = Vector3(0, -1, 0)
+spread = 14.0
+initial_velocity_min = 102.0
+initial_velocity_max = 228.0
+gravity = Vector3(0, -36, 0)
+
+[sub_resource type="RectangleShape2D" id="s_chest"]
+size = Vector2(162, 120)
+
+[sub_resource type="RectangleShape2D" id="s_amphora"]
+size = Vector2(108, 69)
+
+[sub_resource type="RectangleShape2D" id="s_urchin_near"]
+size = Vector2(84, 78)
+
+[sub_resource type="RectangleShape2D" id="s_urchin_far"]
+size = Vector2(66, 60)
 
 [sub_resource type="ShaderMaterial" id="m_kelp_front"]
 shader = ExtResource("plant_sway")
@@ -611,6 +738,96 @@ one_shot = true
 explosiveness = 0.8
 visibility_rect = Rect2(-360, -1200, 720, 1260)
 process_material = SubResource("p_burst")
+
+[node name="Chest" type="Area2D" parent="Interactables"]
+position = Vector2(1353, 948)
+script = ExtResource("reacting_object")
+needs_approach = false
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Chest"]
+sprite_frames = SubResource("chest_frames")
+animation = &"react"
+frame = 5
+frame_progress = 1.0
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/Chest"]
+position = Vector2(-12, 27)
+shape = SubResource("s_chest")
+
+[node name="Bubbles" type="GPUParticles2D" parent="Interactables/Chest"]
+position = Vector2(0, 6)
+emitting = false
+amount = 26
+texture = ExtResource("bubble_small")
+lifetime = 4.5
+one_shot = true
+explosiveness = 0.75
+visibility_rect = Rect2(-420, -1260, 840, 1320)
+process_material = SubResource("p_chest")
+
+[node name="Sound" type="AudioStreamPlayer" parent="Interactables/Chest"]
+stream = ExtResource("chest_sound")
+volume_db = -9.0
+
+[node name="Amphora" type="Area2D" parent="Interactables"]
+position = Vector2(768, 1026)
+script = ExtResource("reacting_object")
+needs_approach = false
+
+[node name="Picture" type="Sprite2D" parent="Interactables/Amphora"]
+texture = ExtResource("amphora")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Amphora"]
+sprite_frames = SubResource("eel_frames")
+animation = &"react"
+frame = 17
+frame_progress = 1.0
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/Amphora"]
+position = Vector2(24, 18)
+shape = SubResource("s_amphora")
+
+[node name="Sound" type="AudioStreamPlayer" parent="Interactables/Amphora"]
+stream = ExtResource("eel_sound")
+volume_db = -10.0
+
+[node name="UrchinFar" type="Area2D" parent="Interactables"]
+position = Vector2(1062, 831)
+script = ExtResource("pickup")
+item = ExtResource("urchin_item")
+taken_flag = &"coral_reef.urchin_1_taken"
+
+[node name="Sprite" type="Sprite2D" parent="Interactables/UrchinFar"]
+texture = ExtResource("urchin_far")
+
+[node name="Sparkle" parent="Interactables/UrchinFar/Sprite" instance=ExtResource("sparkle")]
+points = PackedVector2Array(12, -12, -15, 3)
+interval = 2.1
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/UrchinFar"]
+shape = SubResource("s_urchin_far")
+
+[node name="Approach" type="Marker2D" parent="Interactables/UrchinFar"]
+position = Vector2(-159, -90)
+
+[node name="UrchinNear" type="Area2D" parent="Interactables"]
+position = Vector2(1509, 1041)
+script = ExtResource("pickup")
+item = ExtResource("urchin_item")
+taken_flag = &"coral_reef.urchin_2_taken"
+
+[node name="Sprite" type="Sprite2D" parent="Interactables/UrchinNear"]
+texture = ExtResource("urchin_near")
+
+[node name="Sparkle" parent="Interactables/UrchinNear/Sprite" instance=ExtResource("sparkle")]
+points = PackedVector2Array(12, -12, -15, 3)
+interval = 1.7
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/UrchinNear"]
+shape = SubResource("s_urchin_near")
+
+[node name="Approach" type="Marker2D" parent="Interactables/UrchinNear"]
+position = Vector2(-171, -141)
 
 [node name="Entry" type="Marker2D" parent="."]
 position = Vector2(-180, 510)
