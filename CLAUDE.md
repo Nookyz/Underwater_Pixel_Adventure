@@ -57,7 +57,7 @@ GODOT="D:/Godot_v4.8-stable/Godot_v4.8-stable_win64_console.exe"
 ```
 
 Art tools need pillow and numpy; use the project venv (`python -m venv .venv`, not in git):
-- `.venv/Scripts/python tools/pufferfish/build.py` overwrites the protagonist's assets. Run it only with approval; `--no-depth` skips the slow `swim_away` and `swim_closer` sheets. `look.py` draws only the overlay with the eyes; rerun it after any change to idle.
+- `.venv/Scripts/python tools/pufferfish/build.py` overwrites the protagonist's assets. Run it only with approval; `--no-depth` skips the slow `swim_away` and `swim_closer` sheets; naming animations (`build.py sleep`) draws only those. `look.py` draws only the overlay with the eyes; rerun it after any change to idle.
 - `.venv/Scripts/python tools/locations/reef_reference.py [part ...]` cuts the reef background, clam and brain coral out of the user's picture; `coral_reef.py [part ...]` draws small reef objects and shared animals. Both overwrite manual edits, so name only the parts that changed.
 - `.venv/Scripts/python tools/locations/shipwreck.py [part ...]` does the same for the shipwreck and its crab.
 - `tools/ui/map.py [part ...]` draws the map, its ink, the large bottle and the map icon. `tools/ui/build.py` rebuilds other UI and item icons, `tools/audio/build.py` the sounds.

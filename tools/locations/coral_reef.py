@@ -203,6 +203,23 @@ def whale(frame):
 
 
 REEF = "locations/coral_reef"
+def sleep_bubble():
+    """Strip for the sleeping hero: grows at the mouth while he breathes out. One frame per frame of "sleep"."""
+    side = 24
+    strip = Image.new("RGBA", (side * 8, side))
+    for i, size in enumerate((10, 7, 5, 8, 11, 14, 16, 13)):
+        Y, X = np.mgrid[:size, :size] + 0.5 - size / 2
+        d, r = np.hypot(X, Y), size / 2
+        a = np.zeros((size, size, 4), np.uint8)
+        a[d < r] = (120, 214, 232, 70)
+        a[(d < r) & (d > r * 0.55) & (X + Y > 0)] = (120, 230, 232, 120)
+        a[(d < r) & (d > r - 1.1)] = (214, 250, 246, 235)
+        a[np.hypot(X + r * 0.36, Y + r * 0.36) < max(size * 0.11, 0.8)] = (255, 255, 255, 255)
+        breath = round(1.4 * math.sin(math.tau * i / 8))
+        strip.paste(Image.fromarray(a), (i * side, (side - size) // 2 - breath))
+    return strip
+
+
 FOLDERS = {
     f"{REEF}/shy_fish": {"shy_fish": lambda: shy_fish(False), "shy_fish_blink": lambda: shy_fish(True)},
     f"{REEF}/starfish": {f"starfish_{i}": lambda i=i: starfish(i) for i in range(3)},
@@ -211,6 +228,7 @@ FOLDERS = {
     "effects": {
         "bubble_small": lambda: bubble(2 * K),
         "bubble_large": lambda: bubble(4 * K),
+        "sleep_bubble": sleep_bubble,
         "glow": glow,
         "glow_pale": lambda: glow((196, 170, 255)),
     },

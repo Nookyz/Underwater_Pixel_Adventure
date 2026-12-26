@@ -13,7 +13,7 @@ Each one is a branch of its own.
 | Locked chest, temporary key in the shipwreck | To do; the item inside is undecided |
 | Bottle opens and shows the map, stained with ink that clears over visited places (step 1 below) | Done |
 | Hint by glance: after a while without clicks the hero looks at something not found yet | Done |
-| The hero falls asleep when left alone, a click wakes it | To do |
+| The hero falls asleep when left alone, a click wakes it | Done |
 | The eel trades a sea urchin for a find | To do; the find is undecided |
 | Puffing up as an ability for puzzles | Later |
 | Right click to look (step 2 below) | Waits for languages and a font |
