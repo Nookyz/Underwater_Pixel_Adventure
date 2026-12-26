@@ -333,6 +333,7 @@ visibility_rect = Rect2(-1200, -750, 2400, 1500)
 process_material = SubResource("p_plankton")
 
 [node name="Player" parent="." instance=ExtResource("player")]
+is_playful = false
 position = Vector2(477, 510)
 
 [node name="WayOut" type="Marker2D" parent="."]

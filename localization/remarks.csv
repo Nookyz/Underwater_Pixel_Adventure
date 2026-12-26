@@ -1,26 +1,52 @@
 keys,en,ru
+SAY_NEW_GAME,"Wow, what a reef! I wonder what is hidden here.","Ого, какой риф! Интересно, что тут спрятано?"
 LOOK_ITEM_PEARL,Smooth and shiny. Somebody would like this.,Гладкая и блестит. Кому-нибудь точно понравится.
+LOOK_ITEM_PEARL_2,It feels warm in the fin.,Так приятно держать её в плавнике.
 LOOK_ITEM_REEF_CHEST_KEY,An old key with a shell on it. What does it open?,Старый ключ с ракушкой. Что же он открывает?
+LOOK_ITEM_REEF_CHEST_KEY_2,There must be a lock for it somewhere.,Где-то должен быть замок для него.
 LOOK_ITEM_SEA_URCHIN,Prickly. A bit like me.,Колючий. Почти как я.
+LOOK_ITEM_SEA_URCHIN_2,"Do not worry, I will be careful.","Не бойся, я осторожно."
 LOOK_ITEM_TREASURE_BOTTLE,There is a paper rolled up inside!,Внутри свёрнутая бумага!
+LOOK_ITEM_TREASURE_BOTTLE_2,How do I get it out of there?,Как бы её оттуда достать?
 LOOK_ITEM_TREASURE_MAP,Covered in ink. It clears wherever I have been.,"Вся в чернилах. Они сходят там, где я бываю."
+LOOK_ITEM_TREASURE_MAP_2,That stain looks like an octopus.,А это пятно похоже на осьминога.
 LOOK_REEF_SHIPWRECK,Something glows inside. I should take a look.,Внутри что-то светится. Надо заглянуть.
+LOOK_REEF_SHIPWRECK_2,How long has it been lying here?,Сколько же он тут лежит?
 LOOK_REEF_SHY_FISH,Somebody is peeking out from behind the coral.,Кто-то выглядывает из-за коралла.
+LOOK_REEF_SHY_FISH_2,"Do not be afraid, I do not bite!","Не бойся, я не кусаюсь!"
 LOOK_REEF_SHY_FISH_EMPTY,"So shy, and still it shared with me.","Такая робкая, а всё-таки поделилась."
+LOOK_REEF_SHY_FISH_EMPTY_2,"Thank you, little one!","Спасибо, кроха!"
 LOOK_REEF_STARFISH,"Five arms, and every one is ticklish.","Пять лучей, и все боятся щекотки."
+LOOK_REEF_STARFISH_2,"A star, and not in the sky at all.","Звезда, а живёт совсем не на небе."
 LOOK_REEF_CLAM,There must be something hidden inside.,Внутри точно что-то спрятано.
+LOOK_REEF_CLAM_2,"Knock, knock! Anybody home?",Тук-тук! Есть кто дома?
 LOOK_REEF_CLAM_EMPTY,Empty. The pearl is mine now.,Пусто. Жемчужина уже у меня.
+LOOK_REEF_CLAM_EMPTY_2,Now it just likes to clap.,Теперь она просто любит хлопать.
 LOOK_REEF_CHEST,Unlocked! There is something in it.,Замок открыт! Там что-то лежит.
+LOOK_REEF_CHEST_2,Let us see what is in there.,"Посмотрим, что там."
 LOOK_REEF_CHEST_LOCKED,Locked. I need a key.,Заперт. Нужен ключ.
+LOOK_REEF_CHEST_LOCKED_2,Even my spines cannot open this lock.,Даже мои колючки не открывают этот замок.
 LOOK_REEF_CHEST_EMPTY,Nothing left in it.,Больше там ничего нет.
+LOOK_REEF_CHEST_EMPTY_2,"A fine chest, though.",Зато сундук красивый.
 LOOK_REEF_AMPHORA,It is dark in there. And something is breathing.,"Там темно. И, кажется, кто-то дышит."
+LOOK_REEF_AMPHORA_2,Hello in there! It echoes.,"Эй, кто там? Какое эхо!"
 LOOK_REEF_AMPHORA_RIGHT,Nobody home. Only bubbles.,Никого нет дома. Одни пузырьки.
+LOOK_REEF_AMPHORA_RIGHT_2,You could keep a lot of bubbles in it.,Сколько пузырьков туда поместится!
 LOOK_REEF_SHELL_FAN,It hops when you touch it!,"Если его тронуть, он прыгает!"
+LOOK_REEF_SHELL_FAN_2,I wonder who taught it to jump.,"Интересно, кто научил его прыгать?"
 LOOK_REEF_SHELL_RIBBED,So small and so bouncy.,Такая маленькая и такая прыгучая.
+LOOK_REEF_SHELL_RIBBED_2,"If you listen closely, you can hear the sea.","Если прислушаться, в ней шумит море."
 LOOK_REEF_SAND_HEAP,Somebody is breathing under there. If only the sand would blow away!,Под песком кто-то дышит. Вот бы сдуть этот песок!
+LOOK_REEF_SAND_HEAP_2,I could puff up right next to it...,А если надуться прямо рядом с ним?
 LOOK_VINE,Touch it and it rings. Each one in its own way.,"Если её задеть, она звенит. Каждая по-своему."
+LOOK_VINE_2,You could play a whole song on them.,На них можно сыграть целую песню.
 LOOK_WHALE,So big and so far away. How it sings!,Такой большой и такой далёкий. А как поёт!
+LOOK_WHALE_2,"Hello, whale! No, it cannot hear me.","Привет, кит! Нет, не слышит."
 LOOK_FISH_SCHOOL,Always in a hurry.,Вечно куда-то спешат.
+LOOK_FISH_SCHOOL_2,"Hey, wait for me!","Эй, подождите меня!"
 LOOK_FISH_STRIPED,I would like stripes too.,Мне бы тоже пошли полоски.
+LOOK_FISH_STRIPED_2,Who painted them so neatly?,Кто же их так ровно раскрасил?
 LOOK_JELLYFISH,It glows. Better not to touch it.,Светится. Лучше её не трогать.
+LOOK_JELLYFISH_2,Like a lamp that can swim.,"Как лампа, которая умеет плавать."
 LOOK_HERO,That is me! Round and prickly.,Это же я! Кругляш с колючками.
+LOOK_HERO_2,Click me and see how I can puff up!,"Нажми на меня, и я надуюсь!"

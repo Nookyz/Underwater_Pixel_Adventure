@@ -88,7 +88,7 @@ func _on_interactable_clicked(interactable: Interactable) -> void:
 
 
 func _on_looked_at(interactable: Interactable) -> void:
-	var remark := interactable.get_remark()
+	var remark := interactable.tell_remark()
 	if remark:
 		_player.glance_at(interactable.global_position, REMARK_GLANCE_TIME)
 		remark_made.emit(remark)
@@ -122,7 +122,7 @@ func _on_player_puffed_up(center: Vector2, radius: float) -> void:
 
 
 func _use(interactable: Interactable) -> void:
-	var comment := interactable.get_remark() if held_item == null and interactable.needs_comment() else ""
+	var comment := interactable.tell_remark() if held_item == null and interactable.needs_comment() else ""
 	interactable.interact(held_item)
 	if comment:
 		remark_made.emit(comment)

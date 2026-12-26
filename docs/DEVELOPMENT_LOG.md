@@ -2,6 +2,10 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-26: Talking hero
+- The hero opens its mouth while it speaks: new overlays, approved by the user; the old frames are unchanged. It greets the reef in a new game and has a second remark about everything.
+- In the main menu the hero only moves its eyes, as the user asked.
+
 ## 2026-12-26: Remarks and controls page
 - The hero says short remarks with a bubbling voice, on a right click and by itself at important moments. Texts are proposals.
 - Names at the cursor were tried and removed: the user wants it as in Freddi Fish.

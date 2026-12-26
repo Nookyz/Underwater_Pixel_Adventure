@@ -244,7 +244,7 @@ func _hold(item: ItemData) -> void:
 func _on_slot_looked_at(slot: BubbleSlot) -> void:
 	if slot.stack == null:
 		return
-	var remark := slot.stack.item.get_remark()
+	var remark := slot.stack.item.tell_remark()
 	if remark:
 		remark_made.emit(remark)
 

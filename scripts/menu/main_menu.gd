@@ -1,6 +1,6 @@
 extends Node2D
-## The first screen: title, start, settings and quit over a living sea. The hero waits here too
-## and swims off into the game.
+## The first screen: title, start, settings and quit over a living sea. The hero waits here too,
+## follows the cursor with its eyes and swims off into the game.
 
 const GAME_SCENE := "res://scenes/main/main.tscn"
 const APPEAR_TIME := 0.45
@@ -26,7 +26,6 @@ var _is_leaving := false
 
 func _ready() -> void:
 	ResourceLoader.load_threaded_request(GAME_SCENE)
-	_player.puffed_up.connect(_on_player_puffed_up)
 	_continue.visible = SaveGame.load_progress()
 	if _continue.visible:
 		_play.text = "MENU_NEW_GAME"
@@ -73,7 +72,3 @@ func _start() -> void:
 	await get_tree().create_timer(LEAVE_TIME - HIDE_TIME).timeout
 	await _fade.close()
 	get_tree().change_scene_to_packed(ResourceLoader.load_threaded_get(GAME_SCENE))
-
-
-func _on_player_puffed_up(center: Vector2, radius: float) -> void:
-	get_tree().call_group(&"feels_puff", &"feel_puff", center, radius)

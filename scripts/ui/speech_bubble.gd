@@ -3,6 +3,9 @@ extends Control
 ## A short remark in a bubble over the speaker's head, written letter by letter to a quiet bubbling.
 ## Goes away by itself or on a left click.
 
+## The voice has sounded once: time to move the mouth.
+signal syllable_spoken
+
 const MAX_LINE_WIDTH := 510.0
 const LETTER_TIME := 0.035
 ## The voice bubbles once for so many letters.
@@ -21,6 +24,7 @@ var _progress := 0:
 	set(value):
 		if value / LETTERS_PER_SOUND > _progress / LETTERS_PER_SOUND:
 			_voice.play()
+			syllable_spoken.emit()
 		_progress = value
 		_label.visible_characters = value
 var _tween: Tween = null

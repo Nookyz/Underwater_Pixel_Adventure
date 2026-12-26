@@ -30,6 +30,8 @@ const FAR_SIZE := 1.0 / 3.0
 ## Distant things seem to move slower, but never slower than this share.
 const FAR_SPEED_SHARE := 0.5
 
+## Off where it only waits and looks around: no puffing up, no falling asleep.
+@export var is_playful := true
 @export var max_speed := 450.0
 ## Must stay above [member braking], or the player overshoots the destination.
 @export var acceleration := 1500.0
@@ -52,6 +54,7 @@ var _is_turning := false
 @onready var _touch: TouchArea = $Touch
 @onready var _wave: PuffWave = $PuffWave
 @onready var _eyes: PlayerEyes = $Eyes
+@onready var _mouth: PlayerMouth = $Mouth
 @onready var _sleep: PlayerSleep = $Sleep
 @onready var _puff_sound: AudioStreamPlayer = $PuffSound
 @onready var _refuse_sound: AudioStreamPlayer = $RefuseSound
@@ -64,6 +67,10 @@ func _ready() -> void:
 	_sleep.fell_asleep.connect(fell_asleep.emit)
 	_sleep.woke_up.connect(woke_up.emit)
 	_sprite.play(&"idle")
+	if not is_playful:
+		_touch.disable()
+		_sleep.process_mode = PROCESS_MODE_DISABLED
+		set_process_unhandled_input(false)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -153,6 +160,11 @@ func startle() -> void:
 func glance_at(point: Vector2, duration: float) -> void:
 	if not _is_swimming:
 		_eyes.glance_at(point, duration)
+
+
+## Moves the mouth once, with a sound of its voice.
+func say_syllable() -> void:
+	_mouth.say_syllable()
 
 
 func _move(delta: float) -> void:

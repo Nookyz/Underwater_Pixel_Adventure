@@ -32,5 +32,5 @@ func get_text_id() -> String:
 	return "ITEM_" + String(id).to_upper()
 
 
-func get_remark() -> String:
-	return Remarks.find(get_text_id())
+func tell_remark() -> String:
+	return Remarks.tell(get_text_id())

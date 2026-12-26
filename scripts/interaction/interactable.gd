@@ -48,9 +48,9 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 		looked_at.emit(self)
 
 
-## What the hero says about it, or an empty string.
-func get_remark() -> String:
-	return Remarks.find(_get_text_id(), _get_text_state())
+## What the hero says about it now, or an empty string; see [method Remarks.tell].
+func tell_remark() -> String:
+	return Remarks.tell(_get_text_id(), _get_text_state())
 
 
 ## Whether the hero says it by itself when used with an empty hand: the player is stuck here.

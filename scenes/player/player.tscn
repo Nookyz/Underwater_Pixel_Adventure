@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/pufferfish/pufferfish_frames.tres" id="2_frames"]
@@ -12,6 +12,9 @@
 [ext_resource type="Script" path="res://scripts/interaction/touch_area.gd" id="10_touch"]
 [ext_resource type="Script" path="res://scripts/effects/puff_wave.gd" id="11_wave"]
 [ext_resource type="AudioStream" path="res://assets/audio/refuse.wav" id="12_refuse"]
+[ext_resource type="Script" path="res://scripts/player/player_mouth.gd" id="13_mouth"]
+[ext_resource type="Texture2D" path="res://assets/characters/pufferfish/spritesheets/idle_talk.png" id="14_idle_talk"]
+[ext_resource type="Texture2D" path="res://assets/characters/pufferfish/spritesheets/swim_talk.png" id="15_swim_talk"]
 
 [sub_resource type="CircleShape2D" id="body"]
 radius = 84.0
@@ -36,6 +39,14 @@ texture = ExtResource("4_look")
 hframes = 6
 vframes = 8
 script = ExtResource("3_eyes")
+
+[node name="Mouth" type="Sprite2D" parent="."]
+visible = false
+script = ExtResource("13_mouth")
+sheets = Dictionary[StringName, Texture2D]({
+&"idle": ExtResource("14_idle_talk"),
+&"swim": ExtResource("15_swim_talk")
+})
 
 [node name="PuffSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("5_puff")

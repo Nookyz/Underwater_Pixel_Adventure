@@ -7,12 +7,19 @@ const MAP_ITEM := &"treasure_map"
 ## Followed by the ID of an item: the hero has already spoken about it.
 const REMARKED_FLAG := "remarked.%s"
 
+var _is_new_game := false
+
 @onready var _rooms: RoomLoader = $Rooms
 @onready var _inventory: InventoryUI = $InventoryUI
 @onready var _viewer: ItemViewer = $ItemViewer
 @onready var _pause: PauseMenu = $PauseMenu
 @onready var _save_bubble: SaveBubble = $Hud/SaveBubble
 @onready var _speech: SpeechBubble = $Hud/SpeechBubble
+
+
+## Before the first room is entered and the game stops being new.
+func _enter_tree() -> void:
+	_is_new_game = GameState.current_room == &""
 
 
 func _ready() -> void:
@@ -23,6 +30,7 @@ func _ready() -> void:
 	_rooms.remark_made.connect(_say)
 	_rooms.room_left.connect(_speech.stop)
 	_inventory.remark_made.connect(_say)
+	_speech.syllable_spoken.connect(func() -> void: _rooms.get_player().say_syllable())
 	_inventory.held_item_changed.connect(_rooms.hold_item)
 	_inventory.view_requested.connect(_viewer.open)
 	_viewer.closed.connect(_inventory.resume_auto_close)
@@ -30,6 +38,8 @@ func _ready() -> void:
 	# Deferred: taking an item sets a flag and fills a bubble, and both belong in one save.
 	GameState.changed.connect(_save, CONNECT_DEFERRED)
 	SaveGame.save_progress()
+	if _is_new_game:  # the first words, once the hero has swum in
+		_rooms.get_player().destination_reached.connect(func() -> void: _say(tr("SAY_NEW_GAME")), CONNECT_ONE_SHOT)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -51,8 +61,9 @@ func _on_item_given(item: ItemData, from: Vector2) -> void:
 	var flag := StringName(REMARKED_FLAG % item.id)
 	if not GameState.has_flag(flag):
 		GameState.set_flag(flag)
-		if item.get_remark():
-			_say(item.get_remark())
+		var remark := item.tell_remark()
+		if remark:
+			_say(remark)
 
 
 func _say(text: String) -> void:

@@ -89,6 +89,7 @@ class Pose:
     pupil: float = 1.0  # pupil/iris size multiplier
     gaze: tuple = (0.0, 0.0)  # forward, up
     mouth: str = "smile"  # smile | gulp | puff | relief
+    talk: float = 0.0  # how far the smile opens, 0..1
     scale: float = 1.0  # model size; the pixel grid and canvas stay the same
 
 
@@ -433,6 +434,8 @@ class Rig:
                 # the tooth slides to the centre while the fish turns
                 ta = 13 * np.clip(np.cos(np.radians(p.yaw)) / 0.5, 0, 1)
                 te = my - 1.4 + 9 * (ta / w) ** 2
+                if p.talk > 0:
+                    self._open_smile(S, my, w, p.talk)
                 self._tooth(S(np.array([ta]), np.array([te]))[0])
         else:
             q = S(np.array([4.0]), np.array([my + 1]))[0]
@@ -448,6 +451,19 @@ class Rig:
                     [np.cos(el) * np.cos(k), np.sin(el), np.cos(el) * np.sin(k)], -1
                 )
                 self.line(e + pts * (self.eye_r + 0.2), "outline", 2.0)
+
+    def _open_smile(self, S, my, w, talk):
+        """The lower jaw drops: a dark opening under the line of the smile, with a tongue."""
+        middle, half = 5.0, 15.0
+        for az in np.linspace(middle - half, middle + half, 90):
+            top = my - 1 + 9 * (az / w) ** 2
+            depth = 20 * talk * np.sqrt(max(0.0, 1 - ((az - middle) / half) ** 2))
+            for t in np.linspace(0, 1, 40):
+                x, y, z = self.px(S(np.array([az]), np.array([top - depth * t]))[0])
+                x, y = int(np.floor(x)), int(np.floor(y))
+                if self.id[y, x] == P_BODY and z > self.z[y, x] - 4:
+                    tongue = talk > 0.6 and t > 0.62 and abs(az - middle) < half * 0.62 and depth * (1 - t) > 2.2
+                    self._dot(x, y, "fin_2" if tongue else "mouth")
 
     def _tooth(self, q):
         x, y, z = self.px(q)
