@@ -2,6 +2,9 @@ class_name InventoryUI
 extends CanvasLayer
 ## Row of floating bubbles that mirrors the items in GameState.
 
+## A click on an item that can be shown large.
+signal item_clicked(item: ItemData)
+
 const SLOT_SCENE := preload("res://scenes/ui/bubble_slot.tscn")
 const SLOT_GAP := 15.0
 ## Far enough up to hide the largest bubble.
@@ -32,6 +35,7 @@ func _ready() -> void:
 	for i in GameState.CAPACITY:
 		var slot: BubbleSlot = SLOT_SCENE.instantiate()
 		slot.phase = i * 0.9
+		slot.clicked.connect(_on_slot_clicked.bind(slot))
 		_row.add_child(slot)
 		_slots.append(slot)
 	_row.hide()
@@ -59,6 +63,11 @@ func set_open(open: bool) -> void:
 		).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT if open else Tween.EASE_IN)
 	if not open:
 		_row_tween.chain().tween_callback(_row.hide)
+
+
+## Lets the row close by itself again, after it waited for a clicked item.
+func resume_auto_close() -> void:
+	_auto_close.paused = false
 
 
 ## Adds the item and shows it flying from [param from] into its bubble.
@@ -143,6 +152,13 @@ func _find_newest_slot(item: ItemData) -> int:
 		if stacks[i].item.id == item.id:
 			return i
 	return 0
+
+
+func _on_slot_clicked(slot: BubbleSlot) -> void:
+	if slot.stack and slot.stack.item.view_scene:
+		_auto_close.paused = true
+		_pop_sound.play()
+		item_clicked.emit(slot.stack.item)
 
 
 func _on_toggle_pressed() -> void:

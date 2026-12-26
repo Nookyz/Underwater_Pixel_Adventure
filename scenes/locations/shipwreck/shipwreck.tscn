@@ -404,6 +404,7 @@ size = Vector2(300, 225)
 
 [node name="Shipwreck" type="Node2D"]
 script = ExtResource("room")
+id = &"shipwreck"
 
 [node name="Outside" type="Sprite2D" parent="."]
 material = SubResource("m_outside")

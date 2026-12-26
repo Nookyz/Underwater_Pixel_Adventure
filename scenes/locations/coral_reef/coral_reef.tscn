@@ -314,6 +314,7 @@ size = Vector2(138, 114)
 
 [node name="CoralReef" type="Node2D"]
 script = ExtResource("room")
+id = &"coral_reef"
 
 [node name="Background" type="Sprite2D" parent="."]
 material = SubResource("m_reef")

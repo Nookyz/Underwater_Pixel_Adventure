@@ -12,6 +12,8 @@ const PATH := "res://resources/items/%s.tres"
 @export var max_stack := 1
 ## Smaller picture for items that share a bubble.
 @export var stack_icon: Texture2D
+## An ItemView that shows the item large. Empty: a click in the inventory does nothing.
+@export var view_scene: PackedScene
 
 
 static func from_id(item_id: StringName) -> ItemData:

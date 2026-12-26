@@ -1,6 +1,6 @@
 # Roadmap
 
-**Now:** two locations are playable from the reef to the crab. **Next:** step 1 below. The location behind the crab waits for the user's idea.
+**Now:** two locations are playable from the reef to the crab. **Next:** the remaining reef improvements. The location behind the crab waits for the user's idea.
 
 ## Reef improvements, approved 2026-12-26
 Each one is a branch of its own.
@@ -9,9 +9,9 @@ Each one is a branch of its own.
 |---|---|
 | Ambient sound: water, bubbles, whale song | Done |
 | The hero looks around: eyes follow the cursor and the whale, it puffs up at the eel | Done |
-| Small things answer a click: fish, jellyfish, shells, the second amphora, the whale | Built, waits for the user's approval |
+| Small things answer a click: fish, jellyfish, shells, the second amphora, the whale | Done |
 | Locked chest, temporary key in the shipwreck | To do; the item inside is undecided |
-| Bottle opens and shows the map, stained with ink that clears over visited places (step 1 below) | Next |
+| Bottle opens and shows the map, stained with ink that clears over visited places (step 1 below) | Done |
 | Hint by glance: after a while without clicks the hero looks at something not found yet | To do |
 | The hero falls asleep when left alone, a click wakes it | To do |
 | The eel trades a sea urchin for a find | To do; the find is undecided |
@@ -23,7 +23,7 @@ Each step is a branch of its own and can be tested alone.
 
 | # | Step | Done when | Needs from the user |
 |---|---|---|---|
-| 1 | Inspect items | A click on an item in the inventory shows it large; the bottle opens and gives the map | What the map shows; a placeholder drawing works until then |
+| 1 | Inspect items | A click on an item in the inventory shows it large; the bottle opens and gives the map | Done |
 | 2 | Names and looking | Hovering shows an object's name, right click gives the hero's short remark | Game languages; approval of a pixel font |
 | 3 | Saving | Progress survives closing the game; continue and new game work | – |
 | 4 | Menus | Title screen, pause, sound volume, quit | Game title |
@@ -55,8 +55,8 @@ Can be done at any time: automated tests in the repository (framework to be chos
 | M2.2 First location | Layers, light, bubbles and water shader; the user approves the look | Done |
 | M2.3 Interaction | Contextual click and look work on test objects | Left click, hover and exits work; object names and right-click look remain |
 | M2.4 Game state | State survives a `to_dict` / `from_dict` round trip in a test | Done; test is not in the repository until a framework is chosen |
-| M2.5 Bubble inventory | Items show in bubbles, no duplicates | Pickup, open and close work; selecting, names and inspecting remain |
-| M2.6 Bottle | Found, picked up with animation and sound, inspected, map discovered | Found and picked up; inspecting it and the map remain |
+| M2.5 Bubble inventory | Items show in bubbles, no duplicates | Pickup, open and close work; inspecting works for the bottle and the map; selecting and names remain |
+| M2.6 Bottle | Found, picked up with animation and sound, inspected, map discovered | Done |
 | M2.7 NPC and puzzle | One conversation and one simple puzzle, playable start to finish | The crab puzzle works without words; a conversation remains |
 | M2.8 Second location | Swimming there and back without jerks; the user approves the look | Done |
 
@@ -72,6 +72,6 @@ Refine animation, lighting, effects and UI; performance; full test of transition
 Phases 3–5 are split into milestones when they get close.
 
 ## Blockers and risks
-- Missing assets: map, music.
+- Missing assets: music.
 - Object names need a pixel font with Cyrillic if the game is in Russian or Ukrainian.
 - Changing the base resolution after backgrounds are drawn means redrawing them.

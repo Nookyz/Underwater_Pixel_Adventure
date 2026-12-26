@@ -4,9 +4,14 @@ extends Node
 
 signal items_changed
 
+## Followed by the ID of a room.
+const VISITED_FLAG := "visited.%s"
 const VERSION := 1
 ## Number of bubbles. Stacked items share one.
 const CAPACITY := 6
+
+## ID of the room the player is in.
+var current_room := &""
 
 var _items: Array[StringName] = []
 var _flags: Dictionary[StringName, bool] = {}
@@ -57,6 +62,25 @@ func remove_item(item_id: StringName) -> bool:
 	return true
 
 
+## Puts another item in the same place, when one thing turns into another.
+func replace_item(old_id: StringName, new_item: ItemData) -> bool:
+	var index := _items.find(old_id)
+	if index < 0:
+		return false
+	_items[index] = new_item.id
+	items_changed.emit()
+	return true
+
+
+func enter_room(room_id: StringName) -> void:
+	current_room = room_id
+	set_flag(VISITED_FLAG % room_id)
+
+
+func has_visited(room_id: StringName) -> bool:
+	return has_flag(VISITED_FLAG % room_id)
+
+
 func has_flag(flag: StringName) -> bool:
 	return _flags.get(flag, false)
 
@@ -68,6 +92,7 @@ func set_flag(flag: StringName) -> void:
 func to_dict() -> Dictionary:
 	return {
 		"version": VERSION,
+		"room": String(current_room),
 		"items": _items.map(func(id: StringName) -> String: return String(id)),
 		"flags": _flags.keys().map(func(id: StringName) -> String: return String(id)),
 	}
@@ -77,6 +102,7 @@ func from_dict(data: Dictionary) -> void:
 	if data.get("version") != VERSION:
 		push_error("Unsupported save version: %s" % data.get("version"))
 		return
+	current_room = StringName(str(data.get("room", "")))
 	_items.clear()
 	for id: String in data.get("items", []):
 		_items.append(StringName(id))

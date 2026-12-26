@@ -12,6 +12,7 @@ Status: accepted 2026-12-25; the user delegated architecture decisions to Claude
 | Inventory | Item rules on top of GameState, plus bubble UI | Script + UI scene | 2 |
 | Dialogue | Plays dialogue data | Script + UI scene | 2 |
 | Puzzle | Local puzzle logic, result stored in GameState | Per-room scenes | 2 |
+| ItemViewer | Shows one item large, blocks the room behind it | UI scene | 2 |
 | Quest | Objectives driven by story flags | Script + Resources | 3 |
 | Cutscene | Plays sequences, locks input | Scene base | 3 |
 | Save / Load | Writes GameState to disk | Script | 3 |
@@ -50,11 +51,16 @@ Rooms read GameState when they load, so a collected item stays gone.
 ## Pickup flow
 Object checks `GameState.can_add_item()` and sets its own "taken" flag → emits `item_given` → Room → Main → `InventoryUI.collect()` adds the item to GameState at once and plays the flight. State never waits for animation.
 
+## Item views and the map
+- `ItemData.view_scene` names an `ItemView` scene. A click on such an item: `InventoryUI.item_clicked` → Main → `ItemViewer.open()`. A click outside or Esc closes it. A view that turns its item into another one calls `GameState.replace_item()` at once and emits `replaced` after its animation.
+- `Room.id` is the stable ID of a location. `GameState.enter_room()` stores it as `current_room` and sets `visited.<id>`.
+- The map scene holds one `MapPlace` per location: drawing, ink stain, `Here` marker, `room_id`, and `hinted_by`, the room after which the place shows faintly through its ink. The ink melts at the first look after a visit and sets `map_cleared.<id>`. A new location needs two pictures from `tools/ui/map.py` and one more `MapPlace`, no code.
+
 ## State and saves
 GameState holds only plain data keyed by stable IDs: story flags, items with their states, room, dialogue choices, viewed cutscenes. It has `to_dict()` / `from_dict()` and a version number from the first version, so save/load can be added without reworking the inventory.
 
 ## Inventory
-State (which items, which state) is separate from presentation (bubbles). The UI redraws from signals and knows nothing about specific items. The bottle is ordinary `ItemData` with states.
+State (which items, which state) is separate from presentation (bubbles). The UI redraws from signals and knows nothing about specific items. The bottle and the map are two ordinary items; opening replaces one with the other.
 
 ## Cutscenes
 Each cutscene is a scene with an AnimationPlayer and a small shared script for input locking, skipping and the completion flag.
@@ -63,7 +69,7 @@ Each cutscene is a scene with an AnimationPlayer and a small shared script for i
 - Base resolution 1920×1080, fullscreen by default: ×1 on 1080p, ×1.33 on 1440p, ×2 on 4K.
 - Viewport stretch, keep aspect, fractional scaling allowed for 1440p.
 - Light is part baked (layers darker toward the sides, mist), part shaders: rays, caustics, vignette.
-- Fixed camera; background layers shift slightly with the cursor.
+- Fixed camera; background layers stay still.
 
 ## Testing
 Automated tests for state logic, headless loading checks for scenes, visual checks in the running game.

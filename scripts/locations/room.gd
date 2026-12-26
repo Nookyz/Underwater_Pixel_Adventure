@@ -8,6 +8,9 @@ signal item_given(item: ItemData, from: Vector2)
 signal items_paid(item: ItemData, count: int, to: Vector2)
 signal exit_used(target_room: String, target_entry: StringName)
 
+## Unique and permanent: saves and the map refer to it.
+@export var id: StringName
+
 ## Name of the marker where the player appears. Set before the room enters the tree.
 var entry := &"Entry"
 

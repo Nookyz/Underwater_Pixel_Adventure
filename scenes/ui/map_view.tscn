@@ -1,0 +1,128 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/map_view.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/ui/map_place.gd" id="place"]
+[ext_resource type="Shader" path="res://shaders/ink.gdshader" id="ink"]
+[ext_resource type="Texture2D" path="res://assets/ui/map/sheet.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/ui/map/roll.png" id="roll"]
+[ext_resource type="Texture2D" path="res://assets/ui/map/coral_reef.png" id="coral_reef"]
+[ext_resource type="Texture2D" path="res://assets/ui/map/coral_reef_ink.png" id="coral_reef_ink"]
+[ext_resource type="Texture2D" path="res://assets/ui/map/shipwreck.png" id="shipwreck"]
+[ext_resource type="Texture2D" path="res://assets/ui/map/shipwreck_ink.png" id="shipwreck_ink"]
+[ext_resource type="Texture2D" path="res://assets/ui/map/octopus_ink.png" id="octopus_ink"]
+[ext_resource type="Texture2D" path="res://assets/ui/map/here_00.png" id="here_00"]
+[ext_resource type="Texture2D" path="res://assets/ui/map/here_01.png" id="here_01"]
+[ext_resource type="AudioStream" path="res://assets/audio/paper.wav" id="paper_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/ink_clear.wav" id="clear_sound"]
+
+[sub_resource type="ShaderMaterial" id="ink_coral_reef"]
+resource_local_to_scene = true
+shader = ExtResource("ink")
+shader_parameter/drawing = ExtResource("coral_reef")
+shader_parameter/hint = 0.0
+shader_parameter/melted = 0.0
+
+[sub_resource type="ShaderMaterial" id="ink_shipwreck"]
+resource_local_to_scene = true
+shader = ExtResource("ink")
+shader_parameter/drawing = ExtResource("shipwreck")
+shader_parameter/hint = 0.0
+shader_parameter/melted = 0.0
+
+[sub_resource type="SpriteFrames" id="fish"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("here_00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("here_01")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="MapView" type="Control"]
+offset_left = 60.0
+offset_top = 63.0
+offset_right = 1860.0
+offset_bottom = 1017.0
+script = ExtResource("script")
+
+[node name="Paper" type="Control" parent="."]
+clip_contents = true
+offset_left = 60.0
+offset_top = 18.0
+offset_right = 1740.0
+offset_bottom = 936.0
+mouse_filter = 2
+
+[node name="Content" type="Node2D" parent="Paper"]
+
+[node name="Sheet" type="Sprite2D" parent="Paper/Content"]
+texture = ExtResource("sheet")
+centered = false
+
+[node name="Places" type="Node2D" parent="Paper/Content"]
+
+[node name="CoralReef" type="Node2D" parent="Paper/Content/Places"]
+position = Vector2(60, 450)
+script = ExtResource("place")
+room_id = &"coral_reef"
+
+[node name="Drawing" type="Sprite2D" parent="Paper/Content/Places/CoralReef"]
+texture = ExtResource("coral_reef")
+centered = false
+
+[node name="Ink" type="Sprite2D" parent="Paper/Content/Places/CoralReef"]
+material = SubResource("ink_coral_reef")
+texture = ExtResource("coral_reef_ink")
+centered = false
+
+[node name="Here" type="Marker2D" parent="Paper/Content/Places/CoralReef"]
+position = Vector2(225, 60)
+
+[node name="Shipwreck" type="Node2D" parent="Paper/Content/Places"]
+position = Vector2(480, 180)
+script = ExtResource("place")
+room_id = &"shipwreck"
+hinted_by = &"coral_reef"
+
+[node name="Drawing" type="Sprite2D" parent="Paper/Content/Places/Shipwreck"]
+texture = ExtResource("shipwreck")
+centered = false
+
+[node name="Ink" type="Sprite2D" parent="Paper/Content/Places/Shipwreck"]
+material = SubResource("ink_shipwreck")
+texture = ExtResource("shipwreck_ink")
+centered = false
+
+[node name="Here" type="Marker2D" parent="Paper/Content/Places/Shipwreck"]
+position = Vector2(222, 228)
+
+[node name="OctopusInk" type="Sprite2D" parent="Paper/Content"]
+position = Vector2(918, 114)
+texture = ExtResource("octopus_ink")
+centered = false
+
+[node name="Fish" type="AnimatedSprite2D" parent="Paper/Content"]
+sprite_frames = SubResource("fish")
+autoplay = "default"
+
+[node name="LeftRoll" type="Sprite2D" parent="."]
+position = Vector2(60, 477)
+texture = ExtResource("roll")
+
+[node name="RightRoll" type="Sprite2D" parent="."]
+position = Vector2(1740, 477)
+texture = ExtResource("roll")
+
+[node name="PaperSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("paper_sound")
+volume_db = -8.0
+autoplay = true
+
+[node name="ClearSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("clear_sound")
+volume_db = -7.0

@@ -1,0 +1,56 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/bottle_view.gd" id="script"]
+[ext_resource type="Resource" path="res://resources/items/treasure_map.tres" id="map"]
+[ext_resource type="Texture2D" path="res://assets/ui/bottle/bottle_full.png" id="full"]
+[ext_resource type="Texture2D" path="res://assets/ui/bottle/bottle_empty.png" id="empty"]
+[ext_resource type="Texture2D" path="res://assets/ui/bottle/cork.png" id="cork"]
+[ext_resource type="Texture2D" path="res://assets/ui/bottle/scroll.png" id="scroll"]
+[ext_resource type="Texture2D" path="res://assets/effects/bubble_small.png" id="bubble"]
+[ext_resource type="AudioStream" path="res://assets/audio/cork.wav" id="sound"]
+
+[sub_resource type="ParticleProcessMaterial" id="burst"]
+direction = Vector3(1, -0.6, 0)
+spread = 35.0
+initial_velocity_min = 120.0
+initial_velocity_max = 330.0
+gravity = Vector3(0, -260, 0)
+
+[node name="BottleView" type="Control"]
+offset_left = 639.0
+offset_top = 354.0
+offset_right = 1281.0
+offset_bottom = 726.0
+mouse_default_cursor_shape = 2
+script = ExtResource("script")
+contents = ExtResource("map")
+empty_texture = ExtResource("empty")
+
+[node name="Float" type="Node2D" parent="."]
+
+[node name="Scroll" type="Sprite2D" parent="Float"]
+visible = false
+position = Vector2(219, 219)
+texture = ExtResource("scroll")
+
+[node name="Cork" type="Sprite2D" parent="Float"]
+position = Vector2(558, 90)
+texture = ExtResource("cork")
+
+[node name="Bottle" type="Sprite2D" parent="Float"]
+texture = ExtResource("full")
+centered = false
+
+[node name="Bubbles" type="GPUParticles2D" parent="Float"]
+position = Vector2(561, 87)
+emitting = false
+amount = 14
+texture = ExtResource("bubble")
+lifetime = 1.1
+one_shot = true
+explosiveness = 0.85
+process_material = SubResource("burst")
+
+[node name="CorkSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("sound")
+volume_db = -5.0
