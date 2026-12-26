@@ -42,7 +42,9 @@ The clam on the coral reef teaches interaction without text: it hops and release
 All pearls share one bubble. It grows with each pearl, and the pearls float inside it slightly smaller. No number is shown. One bubble holds up to 10.
 
 ### First story item: bottle with a treasure map
-Found in the first location, half buried in sand and sparkling. It can be inspected, picked up, inspected again in the inventory, and used to discover the map. Example states, not final: unopened, opened, map removed, map discovered.
+Found in the first location, half buried in sand and sparkling. A click on it in the inventory shows it large; a second click pulls the cork, the map comes out and takes the bottle's place in the inventory.
+
+**The map:** fullscreen parchment, closed by a click outside it or Esc. Every place lies under its own ink stain, which melts when the player looks at the map after the first visit. The next place shows faintly through its ink, a little fish marks where the hero is, and a red cross marks the far edge. The rest is blank under an octopus-shaped stain until new locations exist.
 
 ## Dialogue
 NPC conversations with subtitles. Branching and remembered choices arrive in Phase 3.

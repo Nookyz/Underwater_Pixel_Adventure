@@ -2,6 +2,8 @@ class_name BubbleSlot
 extends Control
 ## One inventory bubble. Floats gently, and grows as equal items gather inside.
 
+signal clicked
+
 const BOB_PX := 4.8
 const BOB_SPEED := 1.8
 const HOVER_TINT := Color(1.2, 1.2, 1.2)
@@ -25,6 +27,12 @@ func _ready() -> void:
 	mouse_entered.connect(func() -> void: modulate = HOVER_TINT)
 	mouse_exited.connect(func() -> void: modulate = Color.WHITE)
 	show_stack(null)
+
+
+func _gui_input(event: InputEvent) -> void:
+	var click := event as InputEventMouseButton
+	if click and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+		clicked.emit()
 
 
 func _process(_delta: float) -> void:
@@ -53,6 +61,8 @@ func _draw() -> void:
 func show_stack(new_stack: ItemStack) -> void:
 	stack = new_stack
 	size = _get_bubble().get_size()
+	var opens := stack != null and stack.item.view_scene != null
+	mouse_default_cursor_shape = CURSOR_POINTING_HAND if opens else CURSOR_ARROW
 
 
 ## Swells for a moment, when something lands inside.

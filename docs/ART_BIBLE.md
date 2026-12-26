@@ -34,6 +34,7 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 - Backgrounds stay cooler and lower in contrast than characters and interactive objects.
 - Rooms use several background layers, light from above, bubbles, particles and small ambient animation.
 - UI uses bubbles, soft highlights and the same pixel density.
+- The map is warm parchment with sepia lines; places on it are small faded drawings, ink is dark blue-violet.
 
 ## Coral reef (the user's own picture)
 - The background is the user's picture itself, reduced to our pixel grid: `tools/locations/reference/coral_reef.png`. `reef_reference.py` cuts it into `reef.png`, `front.png` (what animals swim behind) and the live clam and brain coral.

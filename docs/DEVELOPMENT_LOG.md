@@ -2,6 +2,11 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-26: Bottle and ink map
+- The bottle opens from the inventory and turns into the map; places clear of ink after a visit. Art: `tools/ui/map.py`.
+- Rooms now have IDs, and the state remembers the current and visited rooms.
+- Open: what is under the rest of the ink, and whose octopus it is.
+
 ## 2026-12-26: Small things answer a click
 - Fish dart away, jellyfish light up, the whale sings, two shells hop, the right amphora bubbles.
 - The user approved the ink map, the eel's trade, hints by glance and the sleeping hero.

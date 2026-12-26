@@ -33,6 +33,7 @@ func _enter(scene: PackedScene, entry: StringName) -> void:
 	_room.items_paid.connect(items_paid.emit)
 	_room.exit_used.connect(_on_exit_used)
 	add_child(_room)
+	GameState.enter_room(_room.id)
 
 
 func _on_exit_used(target_room: String, target_entry: StringName) -> void:
