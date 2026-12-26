@@ -2,6 +2,10 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-26: The hero falls asleep
+- New animations `doze`, `sleep`, `wake` from the same rig; the approved ones are unchanged. `build.py` can draw single animations.
+- Checks that wait for a long time run headless: in a window the user's own mouse disturbs them.
+
 ## 2026-12-26: Hint by glance
 - After 20 seconds without clicks the hero looks at something not found yet, going through the finds in turn.
 

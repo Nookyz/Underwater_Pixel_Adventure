@@ -92,7 +92,7 @@ func play_interact() -> void:
 
 ## Puffs up for a moment. Only at rest, so it never gets in the way of a task.
 func startle() -> void:
-	if _is_swimming or _sprite.animation != &"idle":
+	if _is_swimming or _sprite.animation not in [&"idle", &"wake"]:
 		return
 	_sprite.play(&"inflate")
 	_puff_sound.play()
