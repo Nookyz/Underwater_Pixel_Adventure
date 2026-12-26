@@ -14,6 +14,8 @@ const POP_TIME := 0.12
 const FRAME_TIME := 0.06
 ## Between a burst and the new bubble.
 const EMPTY_TIME := 0.22
+const HOPS: Array[float] = [24.0, 15.0, 9.0]
+const HOP_TIME := 0.14
 const HELD_TINT := Color(1.35, 1.35, 1.2)
 ## The item itself is at the cursor; its bubble keeps a shadow of it.
 const HELD_ICON_TINT := Color(1, 1, 1, 0.3)
@@ -34,6 +36,7 @@ var is_held := false
 var _is_popping := false
 var _is_bursting := false
 var _burst_frame: Texture2D = null
+var _hop_height := 0.0
 
 @onready var _grow_sound: AudioStreamPlayer = $GrowSound
 
@@ -58,6 +61,7 @@ func _draw() -> void:
 	var time := Time.get_ticks_msec() / 1000.0
 	var center := size / 2.0
 	center.y += roundf(sin(time * BOB_SPEED + phase) * BOB_PX)
+	center.y += roundf(_hop_height / 3.0) * 3.0
 	if _is_bursting:
 		if _burst_frame:
 			_draw_centered(_burst_frame, center)
@@ -89,6 +93,18 @@ func pop() -> void:
 	_is_popping = true
 	await get_tree().create_timer(POP_TIME).timeout
 	_is_popping = false
+
+
+## Draws attention to the item. Downward: the row hangs near the top of the screen.
+func hop() -> void:
+	var tween := create_tween()
+	for height in HOPS:
+		tween.tween_property(self, "_hop_height", height, HOP_TIME).set_trans(
+			Tween.TRANS_QUAD
+		).set_ease(Tween.EASE_OUT)
+		tween.tween_property(self, "_hop_height", 0.0, HOP_TIME).set_trans(
+			Tween.TRANS_QUAD
+		).set_ease(Tween.EASE_IN)
 
 
 ## The last item has left: the bubble bursts, and a new empty one grows in its place.

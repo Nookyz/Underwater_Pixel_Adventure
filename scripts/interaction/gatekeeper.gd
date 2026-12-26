@@ -42,6 +42,8 @@ func _interact() -> void:
 		_be_happy()
 	else:
 		_ask()
+		if GameState.get_items().count(wanted_item.id) >= wanted_count:
+			item_suggested.emit(wanted_item)
 
 
 func _use_item(held_item: ItemData) -> bool:

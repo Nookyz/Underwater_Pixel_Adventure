@@ -99,7 +99,7 @@ Life in the background: fish, jellyfish, and now and then a whale far behind the
 
 The wheel, half buried in the sand, is scenery only.
 
-**Crab, the first puzzle.** No words: a bubble over the crab shows three pearls, bright for those the player has and dark for the missing ones. It appears once on arrival and on every click. The player chooses the pearls in the inventory and then clicks the crab; it is pleased and steps aside for good. There are four pearls so far: clam, shy fish, barrel, chest. Nothing else takes them, so there is no dead end.
+**Crab, the first puzzle.** No words: a bubble over the crab shows three pearls, bright for those the player has and dark for the missing ones. It appears once on arrival and on every click. If the player has enough pearls but an empty hand, the inventory opens and the pearl bubble hops. The player chooses the pearls in the inventory and then clicks the crab; it is pleased and steps aside for good. There are four pearls so far: clam, shy fish, barrel, chest. Nothing else takes them, so there is no dead end.
 
 **Not built:** the location behind the crab. The passage is open but not clickable yet.
 

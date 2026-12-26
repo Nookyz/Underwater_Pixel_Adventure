@@ -7,6 +7,7 @@ extends Node2D
 signal item_given(item: ItemData, from: Vector2)
 signal items_paid(item: ItemData, count: int, to: Vector2)
 ## The player has used an object, with or without a held item.
+signal item_suggested(item: ItemData)
 signal object_used
 signal exit_used(target_room: String, target_entry: StringName)
 
@@ -37,6 +38,7 @@ func _ready() -> void:
 		if interactable:
 			interactable.clicked.connect(_on_interactable_clicked)
 			interactable.items_paid.connect(items_paid.emit)
+			interactable.item_suggested.connect(item_suggested.emit)
 			interactable.item_given.connect(_on_item_given.bind(interactable))
 		var scenery := node as ReactingObject
 		if scenery:

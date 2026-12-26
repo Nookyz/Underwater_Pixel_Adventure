@@ -12,6 +12,9 @@ signal item_given(item: ItemData, from: Vector2)
 ## The player hands over [param count] copies of [param item], flying to [param to].
 signal items_paid(item: ItemData, count: int, to: Vector2)
 
+## The player owns [param item], which works here, but has not chosen it.
+signal item_suggested(item: ItemData)
+
 const HOVER_TINT := Color(1.18, 1.18, 1.18)
 
 ## Off for scenery that reacts at once while the player stays where it is.

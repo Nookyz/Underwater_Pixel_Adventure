@@ -15,6 +15,8 @@ const HIDDEN_OFFSET := -210.0
 const FLIGHT_TIME := 0.75
 const FLIGHT_ARC := 210.0
 const AUTO_CLOSE_DELAY := 2.2
+## Longer than after a pickup: the player has to see the hint and react.
+const SUGGESTION_TIME := 6.0
 ## From the tip of the cursor to the middle of the held item.
 const HELD_OFFSET := Vector2(48, 51)
 const HAND_OVER_GAP := 0.16
@@ -116,6 +118,18 @@ func collect(item: ItemData, from: Vector2) -> void:
 	slot.pop()
 	if opened_here:
 		_auto_close.start(AUTO_CLOSE_DELAY)
+
+
+## Opens the row and lets the bubble of [param item] hop: this one could be used here.
+func suggest(item: ItemData) -> void:
+	var opened_here := not _is_open or not _auto_close.is_stopped()
+	set_open(true)
+	if _row_tween and _row_tween.is_running():
+		await _row_tween.finished
+	_slots[_find_newest_slot(item)].hop()
+	_pop_sound.play()
+	if opened_here:
+		_auto_close.start(SUGGESTION_TIME)
 
 
 ## Removes [param count] copies and shows them flying to [param to]. If nothing is

@@ -57,6 +57,7 @@ Object checks `GameState.can_add_item()` and sets its own "taken" flag → emits
 ## Using items
 - A click on a bubble takes the item in hand (`InventoryUI`, icon at the cursor). `held_item_changed` → Main → RoomLoader → `Room.held_item`; the next room gets it too.
 - When the player touches an object, Room calls `interact(held_item)`. An object that accepts items overrides `_use_item()` and returns true; otherwise it reacts as usual. Afterwards `object_used` puts the item back. Nothing is ever taken from the inventory without the player choosing it.
+- `item_suggested` from an object makes the inventory open and the item's bubble hop (`InventoryUI.suggest()`). It never chooses the item for the player.
 - `LockedChest` is an `Openable` that needs a key. `ItemSource.can_be_found()` keeps the glance hint away from things that cannot be reached yet.
 - Every stack keeps its bubble while others leave. When a stack runs out, `BubbleSlot.burst()` pops the bubble and a new one grows there.
 
