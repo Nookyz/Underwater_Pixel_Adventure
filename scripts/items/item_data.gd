@@ -16,6 +16,10 @@ const PATH := "res://resources/items/%s.tres"
 @export var view_scene: PackedScene
 
 
+static func exists(item_id: StringName) -> bool:
+	return ResourceLoader.exists(PATH % item_id)
+
+
 static func from_id(item_id: StringName) -> ItemData:
 	var item := load(PATH % item_id) as ItemData
 	if item == null:

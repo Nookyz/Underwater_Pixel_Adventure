@@ -28,8 +28,8 @@ Each step is a branch of its own and can be tested alone.
 |---|---|---|---|
 | 1 | Inspect items | A click on an item in the inventory shows it large; the bottle opens and gives the map | Done |
 | 2 | Names and looking | Hovering shows an object's name, right click gives the hero's short remark | Game languages; approval of the pixel font made for the menu |
-| 3 | Saving | Progress survives closing the game; continue and new game work | – |
-| 4 | Menus | Title screen, pause, sound volume, quit | Title screen, volume, fullscreen, language and quit are built; pause and the way back to the menu remain. Game title (a working one is shown) |
+| 3 | Saving | Progress survives closing the game; continue and new game work | Done |
+| 4 | Menus | Title screen, pause, sound volume, quit | Done, except the game title (a working one is shown) |
 | 5 | Behind the crab: a short passage in the rocks, then the hero's home | The open passage leads there and back; the map shows the fish on the dashed line while in the passage | How the home looks |
 | 6 | First conversation | A character speaks in bubbles and the player picks answers | Who it is and what it wants |
 | 7 | Trader | Pearls found after the crab can be exchanged for an item | Where the trader lives, what is for sale |

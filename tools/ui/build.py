@@ -105,6 +105,24 @@ def shell_icon():
     return c.image()
 
 
+def gear(step):
+    """Shell-colored gear with eight teeth; three steps of a turn from tooth to tooth."""
+    n = 21
+    Y, X = np.mgrid[:n, :n] + 0.5 - n / 2
+    d = np.hypot(X, Y)
+    turn = (np.degrees(np.arctan2(Y, X)) + 22.5 - step * 15) % 45
+    solid = ((d < 6.9) | ((d < 9.4) & (np.abs(turn - 22.5) < 11))) & (d > 2.8)
+    a = np.zeros((n, n, 4), np.uint8)
+    edge = solid.copy()
+    for shift, axis in ((1, 0), (-1, 0), (1, 1), (-1, 1)):
+        edge |= np.roll(solid, shift, axis)
+    a[edge] = (44, 24, 52, 255)
+    light = -(X + Y) / 13  # from the upper left, like everywhere
+    shade = np.clip(np.round(3 + light * 1.6 - (d < 4.4) * 1.0), 1, 5).astype(int)
+    a[solid, :3] = P.CREAM[np.minimum(shade, 4)][solid]
+    return Image.fromarray(a)
+
+
 def sparkle(n):
     """Four-pointed star with soft edges."""
     a = np.zeros((n, n, 4), np.uint8)
@@ -168,6 +186,7 @@ for path, image in {
     **{f"ui/inventory/bubble_burst_{i}": burst(i) for i in range(2)},
     "ui/inventory/bubble_toggle": bubble(41 * K, False),
     "ui/inventory/shell_icon": shell_icon(),
+    **{f"ui/gear/gear_{i}": gear(i) for i in range(3)},
     "ui/cursor/default": cursor(False),
     "ui/cursor/active": cursor(True),
     "ui/cursor/exit_left": exit_cursor(-1, 0),

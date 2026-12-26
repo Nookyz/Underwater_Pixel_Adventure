@@ -27,6 +27,7 @@ var _is_loading := true
 
 
 func _ready() -> void:
+	process_mode = PROCESS_MODE_ALWAYS  # the keys work in the pause too
 	var file := ConfigFile.new()
 	file.load(PATH)  # without a file the defaults below apply
 	volume = int(file.get_value(SECTION, "volume", MAX_VOLUME))

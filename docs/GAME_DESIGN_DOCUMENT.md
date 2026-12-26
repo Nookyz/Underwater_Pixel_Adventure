@@ -114,8 +114,13 @@ The wheel, half buried in the sand, is scenery only.
 ## Progression and saves
 Tracked and saved: discovered objects, collected items and their states, completed quests, unlocked locations, dialogue choices, solved puzzles, story events, viewed cutscenes.
 
+The game saves itself after every change; there is one save. The hero returns to the location where the player stopped.
+
+## Pause
+The gear bubble under the inventory shell or Esc stops the game: continue, settings, main menu. Esc first empties the hand or closes the map.
+
 ## Main menu
-The title and the buttons Play, Settings and Quit stand in the center over a living sea made from the user's picture. The hero waits there, reacts as in the game and swims off when the game starts. "Continue" comes with saving. The title shown is a working one.
+The title and the buttons Play, Settings and Quit stand in the center over a living sea made from the user's picture. The hero waits there, reacts as in the game and swims off when the game starts. With saved progress the first button is "Continue", and a new game asks before it erases the old one. The title shown is a working one.
 
 ## Settings and accessibility
 Built in the menu: volume, fullscreen, language (English and Russian, PROPOSED). Planned: subtitles. Further accessibility options: undecided.

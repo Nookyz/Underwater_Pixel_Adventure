@@ -8,6 +8,9 @@ signal items_paid(item: ItemData, count: int, to: Vector2)
 signal item_suggested(item: ItemData)
 signal object_used
 
+## The folder and the scene of a room have the name of its ID.
+const ROOM_PATH := "res://scenes/locations/%s/%s.tscn"
+
 @export var first_room: PackedScene
 
 var _room: Room = null
@@ -17,7 +20,7 @@ var _held_item: ItemData = null
 
 
 func _ready() -> void:
-	_enter(first_room, &"Entry")
+	_enter(_get_saved_room(), &"Entry")
 	_fade.open()
 
 
@@ -41,6 +44,17 @@ func _enter(scene: PackedScene, entry: StringName) -> void:
 	_room.exit_used.connect(_on_exit_used)
 	add_child(_room)
 	GameState.enter_room(_room.id)
+
+
+## The room where the player stopped last time, or the first one.
+func _get_saved_room() -> PackedScene:
+	if GameState.current_room == &"":
+		return first_room
+	var path := ROOM_PATH % [GameState.current_room, GameState.current_room]
+	if ResourceLoader.exists(path):
+		return load(path) as PackedScene
+	push_error("The saved room does not exist: %s" % path)
+	return first_room
 
 
 func _on_exit_used(target_room: String, target_entry: StringName) -> void:

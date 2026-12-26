@@ -1,5 +1,12 @@
 keys,en,ru
 MENU_PLAY,Play,Играть
+MENU_CONTINUE,Continue,Продолжить
+MENU_NEW_GAME,New game,Новая игра
+NEW_GAME_QUESTION,Your progress will be lost,Весь прогресс пропадёт
+NEW_GAME_CONFIRM,Start over,Начать заново
+PAUSE_TITLE,Pause,Пауза
+PAUSE_LEAVE,Main menu,Главное меню
+PAUSE_NOTE,The game saves itself,Игра сохраняется сама
 MENU_SETTINGS,Settings,Настройки
 MENU_QUIT,Quit,Выход
 MENU_BACK,Back,Назад

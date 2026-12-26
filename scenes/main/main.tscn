@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://blfh8k7723meo" path="res://scripts/locations/room_loader.gd" id="5_loader"]
 [ext_resource type="PackedScene" path="res://scenes/ui/screen_fade.tscn" id="6_fade"]
 [ext_resource type="PackedScene" path="res://scenes/ui/item_viewer.tscn" id="7_viewer"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="8_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/gear_button.tscn" id="9_gear"]
 
 [node name="Main" type="Node2D" unique_id=1063200538]
 script = ExtResource("1_main")
@@ -20,10 +22,23 @@ first_room = ExtResource("2_reef")
 [node name="InventoryUI" parent="." unique_id=1542958575 instance=ExtResource("3_inventory")]
 layer = 2
 
+[node name="GearLayer" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="GearButton" parent="GearLayer" instance=ExtResource("9_gear")]
+offset_left = 39.0
+offset_top = 162.0
+offset_right = 138.0
+offset_bottom = 261.0
+
 [node name="ItemViewer" parent="." instance=ExtResource("7_viewer")]
 layer = 3
 
+[node name="PauseMenu" parent="." instance=ExtResource("8_pause")]
+layer = 4
+
 [node name="CursorLayer" type="CanvasLayer" parent="." unique_id=1387852615]
+process_mode = 3
 layer = 10
 
 [node name="GameCursor" parent="CursorLayer" unique_id=749472246 instance=ExtResource("4_cursor")]

@@ -1,10 +1,10 @@
-[gd_scene load_steps=33 format=3]
+[gd_scene load_steps=31 format=3]
 
 [ext_resource type="Script" path="res://scripts/menu/main_menu.gd" id="script"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu/background.png" id="background"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu/front.png" id="front"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu/title.png" id="title"]
-[ext_resource type="Theme" path="res://resources/ui/menu_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_pages.tscn" id="pages"]
 [ext_resource type="Shader" path="res://shaders/caustics.gdshader" id="caustics"]
 [ext_resource type="Shader" path="res://shaders/ray_shimmer.gdshader" id="rays"]
 [ext_resource type="Shader" path="res://shaders/wave_sway.gdshader" id="sway"]
@@ -24,8 +24,6 @@
 [ext_resource type="AudioStream" path="res://assets/audio/bubbles_far.wav" id="bubbles_far"]
 [ext_resource type="AudioStream" path="res://assets/audio/whale_song.wav" id="whale_song"]
 [ext_resource type="AudioStream" path="res://assets/audio/swish.wav" id="swish"]
-[ext_resource type="AudioStream" path="res://assets/audio/bubble_pop.wav" id="pop"]
-[ext_resource type="AudioStream" path="res://assets/audio/bubble_grow.wav" id="press"]
 
 [sub_resource type="ShaderMaterial" id="m_floor"]
 shader = ExtResource("caustics")
@@ -350,14 +348,6 @@ mouse_filter = 2
 stream = ExtResource("swish")
 volume_db = -16.0
 
-[node name="MoveSound" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("pop")
-volume_db = -20.0
-
-[node name="PressSound" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("press")
-volume_db = -12.0
-
 [node name="Ambience" type="Node" parent="."]
 
 [node name="Water" type="AudioStreamPlayer" parent="Ambience"]
@@ -388,72 +378,58 @@ period = 6.0
 [node name="Picture" type="Sprite2D" parent="UI/Title"]
 texture = ExtResource("title")
 
-[node name="Main" type="VBoxContainer" parent="UI"]
-offset_left = 750.0
-offset_top = 438.0
-offset_right = 1170.0
-offset_bottom = 838.0
-mouse_filter = 2
-theme = ExtResource("theme")
+[node name="Pages" parent="UI" instance=ExtResource("pages")]
 
-[node name="Play" type="Button" parent="UI/Main"]
+[node name="Main" type="VBoxContainer" parent="UI/Pages"]
+offset_left = 720.0
+offset_top = 438.0
+offset_right = 1200.0
+offset_bottom = 838.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Continue" type="Button" parent="UI/Pages/Main"]
+custom_minimum_size = Vector2(0, 78)
+mouse_default_cursor_shape = 2
+text = "MENU_CONTINUE"
+
+[node name="Play" type="Button" parent="UI/Pages/Main"]
 custom_minimum_size = Vector2(0, 78)
 mouse_default_cursor_shape = 2
 text = "MENU_PLAY"
 
-[node name="Settings" type="Button" parent="UI/Main"]
+[node name="Settings" type="Button" parent="UI/Pages/Main"]
 custom_minimum_size = Vector2(0, 78)
 mouse_default_cursor_shape = 2
 text = "MENU_SETTINGS"
 
-[node name="Quit" type="Button" parent="UI/Main"]
+[node name="Quit" type="Button" parent="UI/Pages/Main"]
 custom_minimum_size = Vector2(0, 78)
 mouse_default_cursor_shape = 2
 text = "MENU_QUIT"
 
-[node name="Settings" type="VBoxContainer" parent="UI"]
-offset_left = 630.0
+[node name="NewGame" type="VBoxContainer" parent="UI/Pages"]
+visible = false
+offset_left = 720.0
 offset_top = 438.0
-offset_right = 1290.0
+offset_right = 1200.0
 offset_bottom = 838.0
+grow_horizontal = 2
 mouse_filter = 2
-theme = ExtResource("theme")
 
-[node name="Volume" type="HBoxContainer" parent="UI/Settings"]
+[node name="Question" type="Label" parent="UI/Pages/NewGame"]
+text = "NEW_GAME_QUESTION"
+horizontal_alignment = 1
 
-[node name="Less" type="Button" parent="UI/Settings/Volume"]
-custom_minimum_size = Vector2(0, 78)
-mouse_default_cursor_shape = 2
-text = "-"
-auto_translate_mode = 2
-
-[node name="Value" type="Button" parent="UI/Settings/Volume"]
-custom_minimum_size = Vector2(0, 78)
-mouse_default_cursor_shape = 2
-text = "SETTING_VOLUME"
-size_flags_horizontal = 3
-auto_translate_mode = 2
-
-[node name="More" type="Button" parent="UI/Settings/Volume"]
-custom_minimum_size = Vector2(0, 78)
-mouse_default_cursor_shape = 2
-text = "+"
-auto_translate_mode = 2
-
-[node name="Fullscreen" type="Button" parent="UI/Settings"]
-custom_minimum_size = Vector2(0, 78)
-mouse_default_cursor_shape = 2
-text = "SETTING_FULLSCREEN_ON"
-
-[node name="Language" type="Button" parent="UI/Settings"]
-custom_minimum_size = Vector2(0, 78)
-mouse_default_cursor_shape = 2
-text = "SETTING_LANGUAGE"
-
-[node name="Back" type="Button" parent="UI/Settings"]
+[node name="Cancel" type="Button" parent="UI/Pages/NewGame"]
 custom_minimum_size = Vector2(0, 78)
 mouse_default_cursor_shape = 2
 text = "MENU_BACK"
+
+[node name="Confirm" type="Button" parent="UI/Pages/NewGame"]
+custom_minimum_size = Vector2(0, 78)
+mouse_default_cursor_shape = 2
+text = "NEW_GAME_CONFIRM"
 
 [node name="FadeLayer" parent="." instance=ExtResource("fade")]
 layer = 5

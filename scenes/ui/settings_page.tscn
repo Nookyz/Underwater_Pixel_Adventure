@@ -1,0 +1,49 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/settings_page.gd" id="script"]
+[ext_resource type="Theme" path="res://resources/ui/menu_theme.tres" id="theme"]
+
+[node name="SettingsPage" type="VBoxContainer"]
+script = ExtResource("script")
+offset_left = 630.0
+offset_top = 438.0
+offset_right = 1290.0
+offset_bottom = 838.0
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="Volume" type="HBoxContainer" parent="."]
+
+[node name="Less" type="Button" parent="Volume"]
+custom_minimum_size = Vector2(0, 78)
+mouse_default_cursor_shape = 2
+text = "-"
+auto_translate_mode = 2
+
+[node name="Value" type="Button" parent="Volume"]
+custom_minimum_size = Vector2(0, 78)
+mouse_default_cursor_shape = 2
+text = "SETTING_VOLUME"
+size_flags_horizontal = 3
+auto_translate_mode = 2
+
+[node name="More" type="Button" parent="Volume"]
+custom_minimum_size = Vector2(0, 78)
+mouse_default_cursor_shape = 2
+text = "+"
+auto_translate_mode = 2
+
+[node name="Fullscreen" type="Button" parent="."]
+custom_minimum_size = Vector2(0, 78)
+mouse_default_cursor_shape = 2
+text = "SETTING_FULLSCREEN_ON"
+
+[node name="Language" type="Button" parent="."]
+custom_minimum_size = Vector2(0, 78)
+mouse_default_cursor_shape = 2
+text = "SETTING_LANGUAGE"
+
+[node name="Back" type="Button" parent="."]
+custom_minimum_size = Vector2(0, 78)
+mouse_default_cursor_shape = 2
+text = "MENU_BACK"

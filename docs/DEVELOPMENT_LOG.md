@@ -2,6 +2,10 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-26: Saving and pause
+- The game saves itself after every change into one file; the menu offers "Continue" and "New game" with a warning.
+- A gear bubble under the inventory shell and Esc open the pause with settings and the way to the menu.
+
 ## 2026-12-26: Main menu
 - The game starts with an animated menu: the user's picture as background, everything centered. Settings hold volume, fullscreen and language and are remembered.
 - Provisional: the title, the font, English and Russian. Open: pause, the way back to the menu, "Continue" (needs saving).

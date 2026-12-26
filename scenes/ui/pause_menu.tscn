@@ -1,0 +1,55 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_pages.tscn" id="pages"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screen_fade.tscn" id="fade"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("script")
+
+[node name="Screen" type="Control" parent="."]
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="Screen"]
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.02, 0.03, 0.12, 0.72)
+
+[node name="Pages" parent="Screen" instance=ExtResource("pages")]
+
+[node name="Main" type="VBoxContainer" parent="Screen/Pages"]
+offset_left = 720.0
+offset_top = 342.0
+offset_right = 1200.0
+offset_bottom = 742.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Screen/Pages/Main"]
+text = "PAUSE_TITLE"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="Screen/Pages/Main"]
+custom_minimum_size = Vector2(0, 78)
+mouse_default_cursor_shape = 2
+text = "MENU_CONTINUE"
+
+[node name="Settings" type="Button" parent="Screen/Pages/Main"]
+custom_minimum_size = Vector2(0, 78)
+mouse_default_cursor_shape = 2
+text = "MENU_SETTINGS"
+
+[node name="Leave" type="Button" parent="Screen/Pages/Main"]
+custom_minimum_size = Vector2(0, 78)
+mouse_default_cursor_shape = 2
+text = "PAUSE_LEAVE"
+
+[node name="Note" type="Label" parent="Screen/Pages/Main"]
+text = "PAUSE_NOTE"
+horizontal_alignment = 1
+
+[node name="FadeLayer" parent="." instance=ExtResource("fade")]
+layer = 5
