@@ -2,14 +2,18 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-26: Living reef
+- Fish, a school and pale jellyfish from the user's picture swim in the reef; five plants sway again. On the user's idea a whale's silhouette sometimes passes far behind the ship, left to right.
+- The shipwreck keeps its old fish and orange jellyfish.
+
 ## 2026-12-26: The user's picture as the reef background
 - The reef now uses the user's picture; the old drawn layers, swaying kelp and the sponge are gone (still in git history). Objects moved to free sand; the clam and the brain coral are cut out of the picture.
-- Fish and jellyfish are still the old ones; the shipwreck keeps its dark look.
+- The shipwreck keeps its dark look.
 
 ## 2026-12-26: No parallax, art in folders
 - The user dropped the cursor parallax; layers are now still in both locations and `parallax_layer.gd` is gone.
 - Location art is grouped by object; fish, jellyfish, bubbles and glow moved to shared folders. The pictures themselves are unchanged.
-- Next: animated animals, sea urchins to collect, a chest that opens with bubbles and an eel in an amphora.
+- Next: sea urchins to collect, a chest that opens with bubbles and an eel in an amphora.
 
 ## 2026-12-25: Shipwreck and the crab
 - Second location: the ship's hold, after the user's reference, without its treasure chest. Drawn by `tools/locations/shipwreck.py` as a real tunnel in perspective.

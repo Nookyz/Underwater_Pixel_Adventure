@@ -10,7 +10,7 @@ import math
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 import reef_parts as P
 from canvas import BAYER, K, Canvas, ramp, save_parts
@@ -161,6 +161,47 @@ def small_fish():
     return c.image()
 
 
+WHALE_FRAMES = 12
+
+
+def whale(frame):
+    """Dark shape of a humpback far away, facing right. The body beats up and down, most at the tail."""
+    fine = 4  # drawn larger, then reduced to hard pixels
+    turn = frame / WHALE_FRAMES * math.tau
+    image = Image.new("L", (132 * fine, 52 * fine))
+    draw = ImageDraw.Draw(image)
+
+    def spine(u):  # 0 at the tail, 1 at the nose
+        return 18 + 104 * u, 25 + 6.5 * (1 - u) ** 1.8 * math.sin(turn + u * 2.6) + 0.8 * math.sin(turn + 2.6)
+
+    def shape(points):
+        draw.polygon([(x * fine, y * fine) for x, y in points], fill=255)
+
+    def along(profile, u):
+        return float(np.interp(u, *zip(*profile)))
+
+    back = ((0, 1.2), (0.15, 2.2), (0.30, 4.0), (0.36, 6.6), (0.41, 5.6), (0.6, 8.2), (0.8, 7.6), (0.93, 4.6), (1, 0.8))
+    belly = ((0, 1.2), (0.15, 2.4), (0.35, 5.4), (0.6, 10.2), (0.8, 10.4), (0.92, 7.4), (1, 1.2))
+    steps = np.linspace(0, 1, 60)
+    top = [(spine(u)[0], spine(u)[1] - along(back, u)) for u in steps]
+    bottom = [(spine(u)[0], spine(u)[1] + along(belly, u)) for u in steps]
+    shape(top + bottom[::-1])
+    x, y = spine(0)
+    lift = 4.5 * math.cos(turn - 0.5)  # the flukes trail behind the beat
+    shape([(x + 3, y - 1.4), (x - 5, y - 5 + lift * 0.6), (x - 13, y - 8 + lift), (x - 8, y - 1 + lift * 0.5),
+           (x - 11, y + 5 + lift), (x - 4, y + 3 + lift * 0.4), (x + 3, y + 1.4)])  # fmt: skip
+    x, y = spine(0.70)
+    sweep = 3 * math.sin(turn + 0.8)  # the long flipper
+    shape([(x + 5, y + 7), (x - 2, y + 14 + sweep * 0.4), (x - 14, y + 20 + sweep), (x - 16, y + 19 + sweep),
+           (x - 9, y + 12 + sweep * 0.4), (x - 4, y + 7)])  # fmt: skip
+    solid = np.array(image.resize((106, 42), Image.Resampling.BOX)) > 127
+    a = np.zeros((42, 106, 4), np.uint8)
+    a[solid] = (12, 52, 100, 255)
+    lit = solid & ~np.roll(solid, 1, axis=0)  # daylight on the back
+    a[lit] = (24, 84, 136, 255)
+    return Image.fromarray(a)
+
+
 REEF = "locations/coral_reef"
 FOLDERS = {
     f"{REEF}/shy_fish": {"shy_fish": lambda: shy_fish(False), "shy_fish_blink": lambda: shy_fish(True)},
@@ -172,6 +213,7 @@ FOLDERS = {
         "bubble_large": lambda: bubble(4 * K),
         "glow": glow,
     },
+    "creatures/whale": {f"whale_{i}": lambda i=i: whale(i) for i in range(WHALE_FRAMES)},
     "creatures/fish": {"small_fish": small_fish, "tiny_fish": tiny_fish},
     "creatures/jellyfish": {f"jellyfish_{i}": lambda i=i: jellyfish(i) for i in range(3)},
 }

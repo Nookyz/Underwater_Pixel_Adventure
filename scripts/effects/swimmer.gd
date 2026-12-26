@@ -1,0 +1,66 @@
+class_name Swimmer
+extends Node2D
+## Animals crossing the room in the background, again and again with a pause between.
+## Moves all its children together; each of them also bobs a little on its own.
+## The art faces right and is turned around when the way leads left.
+
+const BLOCK := 3.0  ## screen pixels per art pixel
+
+@export var from_x := -100.0
+@export var to_x := 2020.0
+## Pixels per second.
+@export var speed := 30.0
+@export var pause_min := 1.0
+@export var pause_max := 6.0
+## How far up or down each crossing may differ from the first one.
+@export var height_spread := 30.0
+@export var bob := 6.0
+@export var bob_period := 5.0
+## Share of the way already done when the room opens.
+@export_range(0.0, 1.0) var start_at := 0.0
+## Seconds before the very first crossing.
+@export var first_pause := 0.0
+
+var _x := 0.0
+var _time := 0.0
+var _pause := 0.0
+var _child_origins: Array[Vector2] = []
+
+@onready var _origin_y := position.y
+
+
+func _ready() -> void:
+	_x = lerpf(from_x, to_x, start_at)
+	_pause = first_pause
+	position.x = _snap(_x)
+	if to_x < from_x:
+		scale.x = -1.0
+	for child: Node2D in get_children():
+		_child_origins.append(child.position)
+		var sprite := child as AnimatedSprite2D
+		if sprite:
+			sprite.set_frame_and_progress(randi() % sprite.sprite_frames.get_frame_count(sprite.animation), 0.0)
+
+
+func _process(delta: float) -> void:
+	if _pause > 0.0:
+		_pause -= delta
+		return
+	_time += delta
+	_x = move_toward(_x, to_x, speed * delta)
+	position.x = _snap(_x)
+	for i in _child_origins.size():
+		var child := get_child(i) as Node2D
+		child.position.y = _child_origins[i].y + _snap(sin(_time / bob_period * TAU + i * 1.9) * bob)
+	if is_equal_approx(_x, to_x):
+		_start_over()
+
+
+func _start_over() -> void:
+	_x = from_x
+	_pause = randf_range(pause_min, pause_max)
+	position = Vector2(_snap(_x), _snap(_origin_y + randf_range(-height_spread, height_spread)))
+
+
+func _snap(value: float) -> float:
+	return roundf(value / BLOCK) * BLOCK
