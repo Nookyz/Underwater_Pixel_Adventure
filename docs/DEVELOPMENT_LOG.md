@@ -2,11 +2,14 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-27: Moods
+- While speaking the hero squints in thought, opens its eyes wide or beams. New overlays for idle and swim, waiting for approval; the approved frames are unchanged. Which remark has which mood is a proposal.
+
 ## 2026-12-27: Cursor between neighbouring objects
 - Fixed: moving the mouse straight from one object to another could leave the plain arrow. Only the object under the cursor may reset it now.
 
 ## 2026-12-27: Remarks about the background
-- A right click on the anchor, crates, lost things, corals, seaweed, stones or any part of the ship on the reef brings a remark, two for each kind. Texts are proposals.
+- A right click on the anchor, crates, lost things, corals, seaweed, stones or any part of the ship on the reef brings a remark, two for each kind except the crates. Texts are proposals.
 
 ## 2026-12-26: Talking hero
 - The hero opens its mouth while it speaks: new overlays, approved by the user; the old frames are unchanged. It greets the reef in a new game and has a second remark about everything.

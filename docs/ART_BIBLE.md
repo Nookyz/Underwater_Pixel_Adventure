@@ -21,7 +21,7 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 | swim_away | 48 | no, seen from behind, full size down to 1/3; frame follows the distance |
 | swim_closer | 48 | the same facing the viewer, played backwards while approaching |
 
-`idle_look.png` is an overlay for idle: the eyes in 8 directions (rows) for its 6 frames (columns), made by `tools/pufferfish/look.py`. `idle_talk.png` and `swim_talk.png` do the same for the half open and the open mouth (`talk.py`). The approved frames are unchanged.
+`idle_look.png` is an overlay for idle: the eyes in 8 directions (rows) for its 6 frames (columns), made by `tools/pufferfish/look.py`. `idle_talk.png` and `swim_talk.png` do the same for the half open and the open mouth (`talk.py`). `idle_mood.png` and `swim_mood.png` hold thoughtful, surprised and happy eyes (`mood.py`). The approved frames are unchanged.
 
 ## Observed style
 - Warm orange and cream body with teal eyes, contrasting with blue water.

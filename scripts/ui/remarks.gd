@@ -8,7 +8,8 @@ extends RefCounted
 static var _asked: Dictionary[String, int] = {}
 
 
-## Returns an empty string if the hero has nothing to say. Asked again, it says the next remark.
+## Returns the key of the text, or an empty string if the hero has nothing to say.
+## Asked again, it gives the next remark.
 static func tell(id: String, state := "") -> String:
 	if id == "":
 		return ""
@@ -23,7 +24,7 @@ static func tell(id: String, state := "") -> String:
 	var turn: int = _asked.get(key, 0)
 	_asked[key] = turn + 1
 	var number := turn % count + 1
-	return TranslationServer.translate(key if number == 1 else "%s_%d" % [key, number])
+	return key if number == 1 else "%s_%d" % [key, number]
 
 
 static func _has_text(key: String) -> bool:

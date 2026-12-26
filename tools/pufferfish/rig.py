@@ -86,6 +86,8 @@ class Pose:
     flap: float = 0.0  # pectoral fins, -1 (back) .. 1 (forward/up)
     fan: float = 0.0  # dorsal/anal ripple, -1..1
     lid: float = 0.0  # 0 open .. 1 closed
+    cheek: float = 0.0  # how far the lower lid is raised, 0..1
+    glad: float = 0.0  # height of the arch that closed eyes make when the fish beams, degrees; 0: asleep
     pupil: float = 1.0  # pupil/iris size multiplier
     gaze: tuple = (0.0, 0.0)  # forward, up
     mouth: str = "smile"  # smile | gulp | puff | relief
@@ -326,7 +328,7 @@ class Rig:
             lat = n @ out
             arch = p.lid * (0.75 * lat**2 + 0.30 * lat - 0.12)
             lidm = mine & (n[..., 1] - 0.06 * n[..., 0] > cut - arch)
-            low = mine & (n[..., 1] < -0.93 + 0.33 * p.lid)
+            low = mine & (n[..., 1] < -0.93 + 0.33 * p.lid + p.cheek * (1.0 - 0.7 * lat**2))
             lum = 0.66 * self.view(n)[..., 1] + 0.46 * self.view(n)[..., 2]
             lc = np.array(BODY)[np.digitize(lum, [-0.3, 0.02, 0.32, 0.60, 0.80])]
             self.col = np.where(mine, np.where(lidm | low, lc, col), self.col)
@@ -446,11 +448,12 @@ class Rig:
                 az = np.linspace(-62, 62, 21)
                 base = np.arctan2(e[2], e[0])
                 k = np.radians(az) + base
-                el = np.radians(-20 - 16 * np.cos(np.radians(az * 1.3)))
+                bow = np.cos(np.radians(az * 1.3))
+                el = np.radians(p.glad * (bow - 0.5) if p.glad else -20 - 16 * bow)
                 pts = np.stack(
                     [np.cos(el) * np.cos(k), np.sin(el), np.cos(el) * np.sin(k)], -1
                 )
-                self.line(e + pts * (self.eye_r + 0.2), "outline", 2.0)
+                self.line(e + pts * (self.eye_r + 0.2), "outline", 3.0 if p.glad else 2.0)
 
     def _open_smile(self, S, my, w, talk):
         """The lower jaw drops: a dark opening under the line of the smile, with a tongue."""

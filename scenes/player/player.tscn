@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/pufferfish/pufferfish_frames.tres" id="2_frames"]
@@ -15,6 +15,8 @@
 [ext_resource type="Script" path="res://scripts/player/player_mouth.gd" id="13_mouth"]
 [ext_resource type="Texture2D" path="res://assets/characters/pufferfish/spritesheets/idle_talk.png" id="14_idle_talk"]
 [ext_resource type="Texture2D" path="res://assets/characters/pufferfish/spritesheets/swim_talk.png" id="15_swim_talk"]
+[ext_resource type="Texture2D" path="res://assets/characters/pufferfish/spritesheets/idle_mood.png" id="16_idle_mood"]
+[ext_resource type="Texture2D" path="res://assets/characters/pufferfish/spritesheets/swim_mood.png" id="17_swim_mood"]
 
 [sub_resource type="CircleShape2D" id="body"]
 radius = 84.0
@@ -35,10 +37,10 @@ animation = &"idle"
 
 [node name="Eyes" type="Sprite2D" parent="."]
 visible = false
-texture = ExtResource("4_look")
-hframes = 6
-vframes = 8
 script = ExtResource("3_eyes")
+idle_calm = ExtResource("4_look")
+idle_moods = ExtResource("16_idle_mood")
+swim_moods = ExtResource("17_swim_mood")
 
 [node name="Mouth" type="Sprite2D" parent="."]
 visible = false

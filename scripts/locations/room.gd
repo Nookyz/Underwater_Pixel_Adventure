@@ -9,8 +9,8 @@ signal items_paid(item: ItemData, count: int, to: Vector2)
 signal item_suggested(item: ItemData)
 ## The player has used an object, with or without a held item.
 signal object_used
-## The hero has something to say.
-signal remark_made(text: String)
+## The hero has something to say: a key of localization/remarks.csv.
+signal remark_made(key: String)
 signal exit_used(target_room: String, target_entry: StringName)
 
 ## How long the hero looks at what it talks about.

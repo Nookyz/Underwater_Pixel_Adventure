@@ -16,15 +16,17 @@ def save_overlay(animation, poses, changes, box, name):
     with ProcessPoolExecutor(8) as pool:
         frames = list(pool.map(game_frame, [dict(pose, **change) for change in changes for pose in poses]))
     approved = Image.open(OUT / f"spritesheets/{animation}.png").convert("RGBA")
+    reach = []  # the changed part of each frame: left, top, right, bottom
     for i, image in enumerate(frames):
         frame = np.array(image.convert("RGBA"))
         column, row = i % len(poses), i // len(poses)
         base = np.array(approved.crop((column * SIZE, 0, (column + 1) * SIZE, SIZE)))
         changed = (frame != base).any(axis=2)
-        inside = np.zeros_like(changed)
-        inside[y : y + h, x : x + w] = True
-        if (changed & ~inside).any():
-            raise SystemExit(f"{name}: the changed pixels do not fit into the box")
+        reach.append(Image.fromarray(changed).getbbox())
         frame[~changed] = 0
         sheet.paste(Image.fromarray(frame).crop((x, y, x + w, y + h)), (column * w, row * h))
+    left, top, right, bottom = zip(*filter(None, reach))
+    needed = min(left), min(top), max(right), max(bottom)
+    if needed[0] < x or needed[1] < y or needed[2] > x + w or needed[3] > y + h:
+        raise SystemExit(f"{name}: the changed pixels {needed} do not fit into the box {x, y, x + w, y + h}")
     sheet.save(OUT / f"spritesheets/{name}.png", optimize=True)

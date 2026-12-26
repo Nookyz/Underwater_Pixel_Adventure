@@ -7,7 +7,7 @@ signal item_given(item: ItemData, from: Vector2)
 signal items_paid(item: ItemData, count: int, to: Vector2)
 signal item_suggested(item: ItemData)
 signal object_used
-signal remark_made(text: String)
+signal remark_made(key: String)
 ## The player leaves the room, it starts to fade.
 signal room_left
 

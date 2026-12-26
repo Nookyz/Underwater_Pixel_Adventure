@@ -3,10 +3,15 @@ extends Sprite2D
 ## Lets the resting player look around: at the cursor, or at something passing by
 ## (a Swimmer in the group "eye_catchers") once the cursor has not moved for a while.
 ## The room can also direct them with [method glance_at].
-## Lies over the idle animation; rows of the sheet are directions, columns its frames.
+## Also shows its mood, in the swim animation as well.
+## Lies over the body: rows of a sheet are moods and directions, columns the frames of the animation.
 
 const EYE_CATCHERS := &"eye_catchers"
 const DIRECTIONS := 8
+## Rows of [member swim_moods].
+const SWIM_ROWS := 3
+## Rows of [member idle_moods]: a set of directions for each mood, then happy eyes, which are closed.
+const HAPPY_ROW := DIRECTIONS * 2
 ## Closer than this the player just looks ahead.
 const NEAR_PX := 130.0
 const REST_TIME := 1.5
@@ -15,6 +20,11 @@ const GLANCE_TIME := 0.12
 
 ## Where the eyes are in the frame, seen from its center and facing right.
 @export var eye_center := Vector2(45, -30)
+@export var idle_calm: Texture2D
+@export var idle_moods: Texture2D
+@export var swim_moods: Texture2D
+
+var mood := RemarkMoods.Mood.CALM
 
 var _cursor := Vector2.ZERO
 var _rest := 0.0
@@ -37,17 +47,41 @@ func _process(delta: float) -> void:
 		if row != _row:
 			_row = row
 			_hold = GLANCE_TIME
-	visible = _body.animation == &"idle" and _row >= 0
-	if visible:
-		flip_h = _body.flip_h
-		offset = Vector2(-eye_center.x if flip_h else eye_center.x, eye_center.y)
-		frame_coords = Vector2i(_body.frame, _row)
+	_show()
 
 
 ## [param point] is in global coordinates.
 func glance_at(point: Vector2, duration: float) -> void:
 	_glance_point = point
 	_glance_left = duration
+
+
+func _show() -> void:
+	var is_calm := mood == RemarkMoods.Mood.CALM
+	if _body.animation == &"idle":
+		visible = not is_calm or _row >= 0
+		if is_calm:
+			_show_row(idle_calm, DIRECTIONS, _row)
+		elif mood == RemarkMoods.Mood.HAPPY:
+			_show_row(idle_moods, HAPPY_ROW + 1, HAPPY_ROW)
+		else:
+			_show_row(idle_moods, HAPPY_ROW + 1, (mood - 1) * DIRECTIONS + maxi(_row, 0))
+	else:
+		visible = not is_calm and _body.animation == &"swim"
+		_show_row(swim_moods, SWIM_ROWS, mood - 1)
+
+
+func _show_row(sheet: Texture2D, row_count: int, row: int) -> void:
+	if not visible:
+		return
+	# First to a frame that exists in every sheet: the new one may have fewer.
+	frame = 0
+	texture = sheet
+	hframes = _body.sprite_frames.get_frame_count(_body.animation)
+	vframes = row_count
+	frame_coords = Vector2i(_body.frame, row)
+	flip_h = _body.flip_h
+	offset = Vector2(-eye_center.x if flip_h else eye_center.x, eye_center.y)
 
 
 func _get_target() -> Vector2:

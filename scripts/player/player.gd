@@ -162,6 +162,11 @@ func glance_at(point: Vector2, duration: float) -> void:
 		_eyes.glance_at(point, duration)
 
 
+## Makes a face until it is told to make another one.
+func show_mood(mood: RemarkMoods.Mood) -> void:
+	_eyes.mood = mood
+
+
 ## Moves the mouth once, with a sound of its voice.
 func say_syllable() -> void:
 	_mouth.say_syllable()

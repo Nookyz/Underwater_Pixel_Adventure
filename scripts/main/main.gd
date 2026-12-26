@@ -7,6 +7,9 @@ const MAP_ITEM := &"treasure_map"
 ## Followed by the ID of an item: the hero has already spoken about it.
 const REMARKED_FLAG := "remarked.%s"
 
+## The face the hero makes for each remark.
+@export var moods: RemarkMoods
+
 var _is_new_game := false
 
 @onready var _rooms: RoomLoader = $Rooms
@@ -31,6 +34,7 @@ func _ready() -> void:
 	_rooms.room_left.connect(_speech.stop)
 	_inventory.remark_made.connect(_say)
 	_speech.syllable_spoken.connect(func() -> void: _rooms.get_player().say_syllable())
+	_speech.hidden.connect(func() -> void: _rooms.get_player().show_mood(RemarkMoods.Mood.CALM))
 	_inventory.held_item_changed.connect(_rooms.hold_item)
 	_inventory.view_requested.connect(_viewer.open)
 	_viewer.closed.connect(_inventory.resume_auto_close)
@@ -39,7 +43,7 @@ func _ready() -> void:
 	GameState.changed.connect(_save, CONNECT_DEFERRED)
 	SaveGame.save_progress()
 	if _is_new_game:  # the first words, once the hero has swum in
-		_rooms.get_player().destination_reached.connect(func() -> void: _say(tr("SAY_NEW_GAME")), CONNECT_ONE_SHOT)
+		_rooms.get_player().destination_reached.connect(func() -> void: _say("SAY_NEW_GAME"), CONNECT_ONE_SHOT)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -66,8 +70,11 @@ func _on_item_given(item: ItemData, from: Vector2) -> void:
 			_say(remark)
 
 
-func _say(text: String) -> void:
-	_speech.say(text, _rooms.get_player())
+## [param key] is one of localization/remarks.csv.
+func _say(key: String) -> void:
+	var player := _rooms.get_player()
+	_speech.say(tr(key), player)
+	player.show_mood(moods.get_mood(key))
 
 
 func _open_pause() -> void:

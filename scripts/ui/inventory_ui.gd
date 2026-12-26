@@ -8,7 +8,7 @@ signal view_requested(item: ItemData)
 ## Null when the hand is empty again.
 signal held_item_changed(item: ItemData)
 ## The hero has something to say about an item.
-signal remark_made(text: String)
+signal remark_made(key: String)
 
 const SLOT_SCENE := preload("res://scenes/ui/bubble_slot.tscn")
 const SLOT_GAP := 15.0

@@ -11,9 +11,11 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/gear_button.tscn" id="9_gear"]
 [ext_resource type="PackedScene" path="res://scenes/ui/save_bubble.tscn" id="10_save"]
 [ext_resource type="PackedScene" path="res://scenes/ui/speech_bubble.tscn" id="11_speech"]
+[ext_resource type="Resource" path="res://resources/ui/remark_moods.tres" id="12_moods"]
 
 [node name="Main" type="Node2D" unique_id=1063200538]
 script = ExtResource("1_main")
+moods = ExtResource("12_moods")
 
 [node name="Rooms" type="Node2D" parent="." unique_id=950997232]
 script = ExtResource("5_loader")
