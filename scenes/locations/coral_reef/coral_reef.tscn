@@ -1,5 +1,9 @@
-[gd_scene load_steps=84 format=3]
+[gd_scene load_steps=88 format=3]
 
+[ext_resource type="AudioStream" path="res://assets/audio/underwater.wav" id="underwater_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/bubbles_far.wav" id="bubbles_sound"]
+[ext_resource type="Script" path="res://scripts/effects/random_sound.gd" id="random_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/whale_song.wav" id="whale_sound"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/chest/chest_0.png" id="chest_0"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/chest/chest_1.png" id="chest_1"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/chest/chest_2.png" id="chest_2"]
@@ -851,8 +855,29 @@ process_material = SubResource("p_plankton")
 [node name="Player" parent="." instance=ExtResource("player")]
 position = Vector2(642, 570)
 
+[node name="Ambience" type="Node" parent="."]
+
+[node name="Water" type="AudioStreamPlayer" parent="Ambience"]
+stream = ExtResource("underwater_sound")
+volume_db = -15.0
+autoplay = true
+bus = &"Ambience"
+
+[node name="Bubbles" type="AudioStreamPlayer" parent="Ambience"]
+stream = ExtResource("bubbles_sound")
+volume_db = -24.0
+bus = &"Ambience"
+script = ExtResource("random_sound")
+
+[node name="WhaleSong" type="AudioStreamPlayer" parent="Ambience"]
+stream = ExtResource("whale_sound")
+volume_db = -20.0
+bus = &"Ambience"
+
 [node name="Vignette" type="ColorRect" parent="."]
 material = SubResource("m_vignette")
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
+
+[connection signal="crossing_started" from="Whale" to="Ambience/WhaleSong" method="play"]

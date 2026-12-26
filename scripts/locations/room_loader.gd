@@ -1,12 +1,14 @@
 class_name RoomLoader
 extends Node2D
-## Holds the current room and changes it behind a short fade.
+## Holds the current room and changes it behind a short fade. Ambient sounds fade along.
 
 ## Forwarded from the current room.
 signal item_given(item: ItemData, from: Vector2)
 signal items_paid(item: ItemData, count: int, to: Vector2)
 
 const FADE_TIME := 0.55
+const AMBIENCE_START_TIME := 2.5
+const AMBIENCE_BUS := &"Ambience"
 
 @export var first_room: PackedScene
 
@@ -18,6 +20,7 @@ var _room: Room = null
 func _ready() -> void:
 	_fade.hide()
 	_enter(first_room, &"Entry")
+	create_tween().tween_method(_set_ambience, 0.0, 1.0, AMBIENCE_START_TIME)
 
 
 func _enter(scene: PackedScene, entry: StringName) -> void:
@@ -49,6 +52,11 @@ func _fade_between(from: float, to: float) -> void:
 	var fade_material := _fade.material as ShaderMaterial
 	var set_amount := func(amount: float) -> void:
 		fade_material.set_shader_parameter(&"amount", amount)
+		_set_ambience(1.0 - amount)
 	var tween := create_tween()
 	tween.tween_method(set_amount, from, to, FADE_TIME)
 	await tween.finished
+
+
+func _set_ambience(level: float) -> void:
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index(AMBIENCE_BUS), level)

@@ -1,5 +1,8 @@
-[gd_scene load_steps=80 format=3]
+[gd_scene load_steps=83 format=3]
 
+[ext_resource type="AudioStream" path="res://assets/audio/underwater.wav" id="underwater_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/bubbles_far.wav" id="bubbles_sound"]
+[ext_resource type="Script" path="res://scripts/effects/random_sound.gd" id="random_sound"]
 [ext_resource type="Texture2D" path="res://assets/locations/shipwreck/bell/bell_0.png" id="bell_0"]
 [ext_resource type="Texture2D" path="res://assets/locations/shipwreck/bell/bell_1.png" id="bell_1"]
 [ext_resource type="Texture2D" path="res://assets/locations/shipwreck/bell/bell_2.png" id="bell_2"]
@@ -688,6 +691,21 @@ position = Vector2(615, 480)
 position = Vector2(-48, -24)
 texture = ExtResource("foreground")
 centered = false
+
+[node name="Ambience" type="Node" parent="."]
+
+[node name="Water" type="AudioStreamPlayer" parent="Ambience"]
+stream = ExtResource("underwater_sound")
+volume_db = -14.0
+pitch_scale = 0.75
+autoplay = true
+bus = &"Ambience"
+
+[node name="Bubbles" type="AudioStreamPlayer" parent="Ambience"]
+stream = ExtResource("bubbles_sound")
+volume_db = -24.0
+bus = &"Ambience"
+script = ExtResource("random_sound")
 
 [node name="Vignette" type="ColorRect" parent="."]
 material = SubResource("m_vignette")

@@ -4,6 +4,9 @@ extends Node2D
 ## Moves all its children together; each of them also bobs a little on its own.
 ## The art faces right and is turned around when the way leads left.
 
+## A new crossing begins after a pause.
+signal crossing_started
+
 const BLOCK := 3.0  ## screen pixels per art pixel
 
 @export var from_x := -100.0
@@ -45,6 +48,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _pause > 0.0:
 		_pause -= delta
+		if _pause <= 0.0:
+			crossing_started.emit()
 		return
 	_time += delta
 	_x = move_toward(_x, to_x, speed * delta)
