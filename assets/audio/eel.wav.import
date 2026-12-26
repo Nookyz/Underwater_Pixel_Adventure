@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://bqklsainnoqiy"
-path="res://.godot/imported/sponge.wav-24ce253e7c76cf2e8984467856e9b5a7.sample"
+uid="uid://c4c8satljnpil"
+path="res://.godot/imported/eel.wav-005d0ca6b9d6efa58191ac9d42502a6c.sample"
 
 [deps]
 
-source_file="res://assets/audio/sponge.wav"
-dest_files=["res://.godot/imported/sponge.wav-24ce253e7c76cf2e8984467856e9b5a7.sample"]
+source_file="res://assets/audio/eel.wav"
+dest_files=["res://.godot/imported/eel.wav-005d0ca6b9d6efa58191ac9d42502a6c.sample"]
 
 [params]
 

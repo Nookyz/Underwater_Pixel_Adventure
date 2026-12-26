@@ -8,13 +8,14 @@ Coordinates are pixels of the picture; the view starts at 16, 8.
 The results are meant to be touched up by hand: rebuilding overwrites such edits.
 """
 
+import math
 import sys
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
 
-from canvas import save_parts
+from canvas import Canvas, ramp, save_parts
 
 REFERENCE = Path(__file__).parent / "reference"
 PICTURE = np.array(Image.open(REFERENCE / "coral_reef.png").convert("RGB"))
@@ -26,6 +27,8 @@ Y, X = np.mgrid[:H, :W]
 
 CLAM = 377, 303, 60, 66  # left, top, width, height; leaves room for the raised shell
 CORAL = 150, 327, 54, 34
+CHEST = 430, 292, 74, 64
+AMPHORA = 240, 330, 64, 40
 PLANTS = {  # outlines of the plants that sway
     "kelp_front": ((503, 330), (512, 311), (518, 304), (524, 295), (528, 296), (534, 312), (532, 328), (530, 343), (526, 353), (518, 353), (512, 338), (504, 338)),
     "kelp_cliff": ((162, 172), (170, 164), (184, 161), (185, 208), (172, 217), (162, 212)),
@@ -106,6 +109,7 @@ def background():
     for x, y, r in ((413, 323, 5), (419.5, 318.5, 3), (420, 334, 2.5), (423, 337, 3.5), (425.5, 330.5, 2), (428, 341, 2)):
         bubbles |= np.hypot(X - x, Y - y) < r
     healed = heal(heal(PICTURE, bubbles), grow(upper | lower))
+    healed = heal(healed, grow(chest_masks()[0]) & ~chest_masks()[1])
     for name in PLANTS:
         healed = heal(healed, grow(plant_mask(name)))
     return Image.fromarray(healed)
@@ -193,6 +197,133 @@ def clam_open():
     return crop(Image.fromarray(cut(whole, out)), CLAM)
 
 
+def chest_masks():
+    """The lid and the box under it."""
+    whole = polygon(
+        (436, 326), (438, 320), (441, 316), (446, 312), (452, 312), (456, 313), (462, 315), (469, 317), (477, 319),
+        (482, 319), (486, 321), (489, 325), (490, 330), (490, 343), (486, 347), (482, 349), (475, 352), (470, 353),
+        (463, 353), (456, 352), (449, 349), (441, 348), (435, 346), (435, 341), (437, 338),
+    )  # fmt: skip
+    seam = np.where(X < 471, 328 + (X - 436) * 0.2, 335 - (X - 471) * 0.25)
+    return whole & (Y < seam), whole & (Y >= seam)
+
+
+def chest(angle):
+    """The lid turned back by `angle` degrees around the far edge of the box; 0 is the picture itself."""
+    lid, box = chest_masks()
+    if angle == 0:
+        return crop(Image.fromarray(cut(lid | box)), CHEST)
+    left, right = np.array([455.0, 321.0]), np.array([489.0, 329.0])  # the far edge
+    forward, up = np.array([-19.0, 6.0]), np.array([0.0, -23.0])
+    cos, sin = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+    reach, bulge = forward * cos + up * sin, up * 0.42 * cos - forward * 0.42 * sin
+    image = Image.fromarray(cut(box))
+    draw = ImageDraw.Draw(image)
+    ink, iron, light, wood = (24, 26, 42), (62, 80, 98), (128, 150, 158), ((44, 32, 38), (62, 44, 46), (84, 58, 52))
+
+    def quad(points, fill, outline=None):
+        draw.polygon([(round(x), round(y)) for x, y in points], fill=(*fill, 255), outline=(*(outline or fill), 255))
+
+    def arc(end):
+        return [end + reach * k + bulge * math.sin(math.pi * k) for k in np.linspace(0, 1, 9)]
+
+    # the hollow of the box, then the outside of the lid and its inside in front of it
+    quad([left, right, right + forward, left + forward], (22, 20, 34), ink)
+    for a, b in zip(np.linspace(0, 1, 13), np.linspace(0, 1, 13)[1:]):
+        near, far = left + (right - left) * a, left + (right - left) * b
+        quad(arc(near) + arc(far)[::-1], wood[2])
+    quad(arc(right), iron, ink)
+    quad(arc(left), iron, ink)
+    quad([left, right, right + reach, left + reach], iron, ink)
+    along, inner = (right - left) / np.hypot(*(right - left)), reach / np.hypot(*reach)
+    a, b, c, d = left + along * 3 + inner, right - along * 3 + inner, right + reach - along * 3 - inner * 3, left + reach + along * 3 - inner * 3
+    planks = 4
+    for i in range(planks):
+        k, n = i / planks, (i + 1) / planks
+        quad([a + (d - a) * k, b + (c - b) * k, b + (c - b) * n, a + (d - a) * n], wood[(i % 2) + (i == planks - 1)])
+    draw.line([tuple(np.round(p)) for p in (left + reach + (1, 1), right + reach + (-1, 1))], fill=(*light, 255))
+    # the box stays in front
+    out = np.array(image)
+    front_edge = box & (Y >= np.where(X < 471, 329 + (X - 436) * 0.2, 335 - (X - 471) * 0.25))
+    out[front_edge] = cut(box)[front_edge]
+    return crop(Image.fromarray(out), CHEST)
+
+
+def amphora_mask():
+    return polygon(
+        (268, 345), (271, 345), (273, 348), (276, 345), (280, 345), (283, 350), (289, 354), (293, 360), (297, 365),
+        (290, 367), (275, 367), (271, 366), (267, 363), (264, 361), (263, 357), (263, 352),
+    )  # fmt: skip
+
+
+def amphora():
+    """Lies exactly over the same amphora of the background."""
+    return crop(Image.fromarray(cut(amphora_mask())), AMPHORA)
+
+
+EEL = ramp("#0f2430", "#1b4644", "#2e7154", "#5aa35c", "#a3cf72", "#e4efa4")
+
+
+def eel(out, blink=False):
+    """Its head `out` pixels from the mouth of the amphora; what is inside is left out."""
+    c = Canvas(AMPHORA[2], AMPHORA[3])
+
+    def path(s):  # leaves along the neck, then bends toward the viewer's left
+        bend = max(0.0, s - 4)
+        return 28.5 - 0.70 * s - 0.035 * bend**2, 20.5 - 0.70 * s + 0.045 * bend**2
+
+    c.new()
+    points = [path(s) for s in np.arange(-8, out - 2, 1.0)]
+    for i, (a, b) in enumerate(zip(points, points[1:])):
+        c.limb(a, b, 2.9, 2.9, 0, EEL, tex=lambda _, i=i: -0.10 if i % 4 < 2 else 0.04)
+    x, y = path(out - 2)
+    tip = path(out + 3)
+    c.limb((x, y), tip, 3.8, 2.5, 2, EEL)
+    ink = "#101a28"
+    if blink:
+        c.limb((x - 2.2, y - 1.4), (x + 0.6, y - 1.4), 0.4, 0.4, 900, ramp(ink))
+    else:
+        c.dot(x - 0.6, y - 1.4, 1.7, "#fff6c8")
+        c.dot(x - 1.1, y - 1.3, 0.9, ink, z=905)
+    c.limb((tip[0] - 1.6, tip[1] + 1.0), (x + 0.6, y + 2.0), 0.4, 0.4, 900, ramp(ink))
+    c.outline()
+    image = np.array(c.image())
+    ax, ay, w, h = AMPHORA
+    image[amphora_mask()[ay : ay + h, ax : ax + w]] = 0
+    # nothing may stick out behind the rim
+    yy, xx = np.mgrid[:h, :w]
+    image[(xx - 28.5) + (yy - 20.5) > 1] = 0
+    return Image.fromarray(image)
+
+
+def urchin(width, on_ground=False):
+    """Dark ball of needles in the picture's colors, redrawn on our pixel grid."""
+    c = Canvas(width, width - 2)
+    x, y, r = width / 2, width / 2 - 0.5, width / 2 - 1.5
+    needles = ramp("#1a1236", "#37245e", "#5c3f92", "#8d68c4", "#c8a4ea")
+    skin = ramp("#150e2c", "#2a1b4c", "#4a3178", "#7a56ac")
+    if not on_ground:  # icons are small and lie in a dark bubble
+        needles, skin = needles[2:], ramp("#4a3178", "#7a56ac", "#a582d6", "#d9b8f2")
+    for ring, count in ((1.0, 17), (0.72, 11)):
+        c.new()
+        for i in range(count):
+            a = math.tau * (i + (0.5 if ring < 1 else 0)) / count - math.pi / 2
+            length = r * ring * (0.88 + 0.12 * math.cos(i * 2.4))
+            end = x + math.cos(a) * length, y + math.sin(a) * length * 0.86
+            c.limb((x, y), end, 0.9, 0.45, 6 - ring * 6, needles, tex=lambda k: 0.30 * k - 0.05)
+    c.new()
+    c.ball(x, y, 8, r * 0.42, r * 0.38, skin)
+    c.dot(x - r * 0.10, y - r * 0.12, max(0.7, r * 0.07), "#d9b8f2")
+    image = c.image()
+    if on_ground:  # soft shade where it sits
+        a = np.array(image)
+        yy, xx = np.mgrid[: a.shape[0], : a.shape[1]]
+        under = ((xx - x) / (r * 0.68)) ** 2 + ((yy - y - r * 0.52) / (r * 0.30)) ** 2 < 1
+        a[under & (a[..., 3] == 0)] = 14, 34, 62, 90
+        image = Image.fromarray(a)
+    return image
+
+
 def animal(box, faces_left=False, threshold=26, connected=True):
     """What the twin picture has in the box and the empty one does not. Turned to face right."""
     x, y, w, h = box
@@ -258,6 +389,14 @@ FOLDERS = {
     },
     f"{REEF}/background": {"reef": background, "front": front, "wall": wall},
     f"{REEF}/clam": {"clam_closed": clam_closed, "clam_open": clam_open},
+    f"{REEF}/chest": {f"chest_{i}": lambda a=a: chest(a) for i, a in enumerate((0, 32, 68, 104))},
+    f"{REEF}/amphora": {
+        "amphora": amphora,
+        **{f"eel_{i}": lambda s=s: eel(s) for i, s in enumerate((-8, 0, 2, 4, 6, 8, 10))},
+        "eel_blink": lambda: eel(10, True),
+    },
+    f"{REEF}/urchin": {"urchin_near": lambda: urchin(31, True), "urchin_far": lambda: urchin(23, True)},
+    "items": {"sea_urchin": lambda: urchin(19), "sea_urchin_small": lambda: urchin(13)},
     f"{REEF}/shy_fish": {"brain_coral": brain_coral},
 }
 

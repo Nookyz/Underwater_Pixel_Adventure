@@ -20,6 +20,7 @@ Can be done at any time: automated tests in the repository (framework to be chos
 
 ## Decisions waiting for the user
 - What lies behind the crab.
+- What the sea urchins are for.
 - The main goal of the story: who or what the hero is looking for, and how the map and pearls lead there.
 - Game languages, the title and the hero's final name.
 
