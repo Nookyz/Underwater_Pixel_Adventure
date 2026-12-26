@@ -21,7 +21,7 @@ Objects offer Look, Talk, Use and Pick Up. Each object defines in data which it 
 
 **Hints:** after 20 seconds without clicks the hero looks twice at a find that is still hidden in the room; the next time at another one. No text or arrows.
 
-**Left alone:** after 50 seconds without the mouse the hero falls asleep with a bubble at its mouth. A click wakes it with a start.
+**Left alone:** after 50 seconds without the mouse the hero falls asleep with a bubble at its mouth. A school of small fish gathers around it. A click wakes it with a start, and the fish rush off.
 
 ## Air bubble inventory
 A signature feature: each item floats inside its own bubble. Original art and UI only.

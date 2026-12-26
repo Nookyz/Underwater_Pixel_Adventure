@@ -14,7 +14,8 @@ Each one is a branch of its own.
 | Bottle opens and shows the map, stained with ink that clears over visited places (step 1 below) | Done |
 | Hint by glance: after a while without clicks the hero looks at something not found yet | Done |
 | The hero falls asleep when left alone, a click wakes it | Done |
-| The eel trades a sea urchin for a find | To do; the find is undecided |
+| Small fish gather around the sleeping hero and scatter when it wakes | Done |
+| The eel trades a sea urchin for a find | Postponed by the user, may not be needed |
 | Puffing up as an ability for puzzles | Later |
 | Right click to look (step 2 below) | Waits for languages and a font |
 
@@ -36,7 +37,6 @@ Can be done at any time: automated tests in the repository (framework to be chos
 
 ## Decisions waiting for the user
 - What lies behind the crab.
-- What the eel gives for a sea urchin.
 - What lies in the reef chest.
 - The main goal of the story: who or what the hero is looking for, and how the map and pearls lead there.
 - Game languages, the title and the hero's final name.

@@ -1,0 +1,96 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/curious_fish.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://assets/creatures/reef_animals.tres" id="animals"]
+[ext_resource type="AudioStream" path="res://assets/audio/swish.wav" id="swish"]
+
+[node name="CuriousFish" type="Node2D"]
+script = ExtResource("script")
+
+[node name="Fish1" type="AnimatedSprite2D" parent="."]
+position = Vector2(-168, -30)
+sprite_frames = ExtResource("animals")
+animation = &"orange"
+autoplay = "orange"
+flip_h = false
+
+[node name="Fish2" type="AnimatedSprite2D" parent="."]
+position = Vector2(-198, -72)
+sprite_frames = ExtResource("animals")
+animation = &"gold"
+autoplay = "gold"
+flip_h = false
+
+[node name="Fish3" type="AnimatedSprite2D" parent="."]
+position = Vector2(-159, -99)
+sprite_frames = ExtResource("animals")
+animation = &"pink"
+autoplay = "pink"
+flip_h = false
+
+[node name="Fish4" type="AnimatedSprite2D" parent="."]
+position = Vector2(192, -60)
+sprite_frames = ExtResource("animals")
+animation = &"gold"
+autoplay = "gold"
+flip_h = true
+
+[node name="Fish5" type="AnimatedSprite2D" parent="."]
+position = Vector2(225, -18)
+sprite_frames = ExtResource("animals")
+animation = &"orange"
+autoplay = "orange"
+flip_h = true
+
+[node name="Fish6" type="AnimatedSprite2D" parent="."]
+position = Vector2(-216, 15)
+sprite_frames = ExtResource("animals")
+animation = &"silver"
+autoplay = "silver"
+flip_h = false
+
+[node name="Fish7" type="AnimatedSprite2D" parent="."]
+position = Vector2(171, -111)
+sprite_frames = ExtResource("animals")
+animation = &"pink"
+autoplay = "pink"
+flip_h = true
+
+[node name="Fish8" type="AnimatedSprite2D" parent="."]
+position = Vector2(-111, -141)
+sprite_frames = ExtResource("animals")
+animation = &"violet"
+autoplay = "violet"
+flip_h = false
+
+[node name="Fish9" type="AnimatedSprite2D" parent="."]
+position = Vector2(213, 48)
+sprite_frames = ExtResource("animals")
+animation = &"gold"
+autoplay = "gold"
+flip_h = true
+
+[node name="Fish10" type="AnimatedSprite2D" parent="."]
+position = Vector2(-156, 66)
+sprite_frames = ExtResource("animals")
+animation = &"orange"
+autoplay = "orange"
+flip_h = false
+
+[node name="Fish11" type="AnimatedSprite2D" parent="."]
+position = Vector2(120, -150)
+sprite_frames = ExtResource("animals")
+animation = &"silver"
+autoplay = "silver"
+flip_h = true
+
+[node name="Fish12" type="AnimatedSprite2D" parent="."]
+position = Vector2(168, 90)
+sprite_frames = ExtResource("animals")
+animation = &"violet"
+autoplay = "violet"
+flip_h = true
+
+[node name="Swish" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("swish")
+volume_db = -9.0

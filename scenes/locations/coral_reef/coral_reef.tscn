@@ -1,5 +1,6 @@
-[gd_scene load_steps=101 format=3]
+[gd_scene load_steps=102 format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/effects/curious_fish.tscn" id="curious_fish"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/amphora/amphora_right.png" id="amphora_right"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/shells/shell_fan.png" id="shell_fan"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/shells/shell_ribbed.png" id="shell_ribbed"]
@@ -974,6 +975,8 @@ preprocess = 14.0
 randomness = 1.0
 visibility_rect = Rect2(-1200, -750, 2400, 1500)
 process_material = SubResource("p_plankton")
+
+[node name="CuriousFish" parent="." instance=ExtResource("curious_fish")]
 
 [node name="Player" parent="." instance=ExtResource("player")]
 position = Vector2(642, 570)

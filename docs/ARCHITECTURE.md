@@ -41,6 +41,7 @@ Rooms read GameState when they load, so a collected item stays gone.
 - `PlayerEyes` lies over the idle animation and picks a drawn glance: the cursor, or a crossing `Swimmer` in the group `eye_catchers` once the cursor rests. `ReactingObject` can name a `startling_frame`; Room passes it to `Player.startle()`.
 - `GlanceHint`, created by every Room, waits 20 seconds without clicks, then makes the player look at the next `ItemSource` that is not taken yet.
 - `PlayerSleep` plays `doze` and `sleep` after 50 seconds without the mouse and `wake` on a click. It never holds a click back: a click on an object starts the swim at once.
+- `CuriousFish` is an optional node of a Room: a school that gathers on `Player.fell_asleep` and scatters on `woke_up`. The positions of its children are their places around the hero.
 - `TouchArea` as a child makes a moving animal clickable and emits `touched`; the scene connects it to `Swimmer.dart()`, `Drifter.flash()` or a sound. Only the topmost object under the cursor gets a click. `HoppingObject` is a `ReactingObject` that hops.
 - `Swimmer` moves its children across the room again and again with pauses: fish, schools and the whale. `Drifter` hovers in place: jellyfish.
 - Draw order in the reef: background, whale, wall, ray shimmer, animals, front, plants, objects, plankton, player, vignette. The shipwreck adds a foreground above the player.
