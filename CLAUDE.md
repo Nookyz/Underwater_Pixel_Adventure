@@ -16,7 +16,7 @@ Original 2D underwater point-and-click adventure for Windows PC. Gameplay inspir
 
 ## Design decisions
 - **Display:** starts fullscreen, F11 toggles a window. Base 1920×1080, one art pixel is a 3×3 block, scaled to the screen (×1 on 1080p, ×1.33 on 1440p, ×2 on 4K).
-- **Camera:** fixed during play; moves only in cutscenes. Background layers shift slightly with the cursor for parallax.
+- **Camera:** fixed during play; moves only in cutscenes. No parallax: background layers stay still.
 - **Input:** left click = contextual action (talk / use / pick up), right click = look. No verb menu.
 - **Movement:** no free swimming. The player swims only to an object it will use or when changing location; clicks on empty water do nothing.
 - **Prototype visuals:** basic lighting, bubbles and a water shader belong in Phase 2, not Phase 5.
@@ -40,7 +40,7 @@ Rules in `.claude/rules/` load when a matching file is read. Before creating the
 `docs/archive/` is the original brief. Do not read it unless the user asks or a requirement seems missing.
 
 ## Directories
-- `assets/` art and audio; `assets/characters/pufferfish/` is the finished protagonist
+- `assets/` art and audio; a location has one folder per object plus `background/`, shared animals are in `assets/creatures/`, bubbles and glow in `assets/effects/`; `assets/characters/pufferfish/` is the finished protagonist
 - `scenes/`, `scripts/`, `resources/`, `shaders/`, `localization/`, `tests/`: create when first needed
 - `tools/pufferfish/` Python generator for the protagonist's sprites
 - `tools/locations/` Python generators for location art (`canvas.py` drawing core, `reef_parts.py` reusable corals and rocks, one script per location)

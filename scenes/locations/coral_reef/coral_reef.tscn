@@ -1,22 +1,22 @@
-[gd_scene load_steps=68 format=3]
+[gd_scene load_steps=67 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/water.png" id="water"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/far.png" id="far"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/middle.png" id="middle"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/ground.png" id="ground"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/foreground.png" id="foreground"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/kelp_tall.png" id="kelp_tall"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/kelp_short.png" id="kelp_short"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/clam_closed.png" id="clam_closed"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/clam_open.png" id="clam_open"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/bubble_small.png" id="bubble_small"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/bubble_large.png" id="bubble_large"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/small_fish.png" id="small_fish"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/tiny_fish.png" id="tiny_fish"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/background/water.png" id="water"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/background/far.png" id="far"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/background/middle.png" id="middle"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/background/ground.png" id="ground"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/background/foreground.png" id="foreground"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/plants/kelp_tall.png" id="kelp_tall"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/plants/kelp_short.png" id="kelp_short"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/clam/clam_closed.png" id="clam_closed"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/clam/clam_open.png" id="clam_open"]
+[ext_resource type="Texture2D" path="res://assets/effects/bubble_small.png" id="bubble_small"]
+[ext_resource type="Texture2D" path="res://assets/effects/bubble_large.png" id="bubble_large"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/small_fish.png" id="small_fish"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/tiny_fish.png" id="tiny_fish"]
 [ext_resource type="PackedScene" path="res://scenes/effects/jellyfish.tscn" id="jellyfish"]
 [ext_resource type="Script" path="res://scripts/interaction/room_exit.gd" id="room_exit"]
 [ext_resource type="Script" path="res://scripts/effects/drifter.gd" id="drifter"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/glow.png" id="glow"]
+[ext_resource type="Texture2D" path="res://assets/effects/glow.png" id="glow"]
 [ext_resource type="Shader" path="res://shaders/water_wobble.gdshader" id="water_wobble"]
 [ext_resource type="Shader" path="res://shaders/plant_sway.gdshader" id="plant_sway"]
 [ext_resource type="Shader" path="res://shaders/light_rays.gdshader" id="light_rays"]
@@ -24,15 +24,15 @@
 [ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="vignette"]
 [ext_resource type="Resource" path="res://resources/items/pearl.tres" id="pearl"]
 [ext_resource type="AudioStream" path="res://assets/audio/clam_open.wav" id="clam_sound"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/sponge.png" id="sponge"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/brain_coral.png" id="brain_coral"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/starfish_0.png" id="starfish_0"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/starfish_1.png" id="starfish_1"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/starfish_2.png" id="starfish_2"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/shy_fish.png" id="shy_fish"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/shy_fish_blink.png" id="shy_fish_blink"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/bottle.png" id="bottle"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/sand_mound.png" id="sand_mound"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/sponge/sponge.png" id="sponge"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/shy_fish/brain_coral.png" id="brain_coral"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/starfish/starfish_0.png" id="starfish_0"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/starfish/starfish_1.png" id="starfish_1"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/starfish/starfish_2.png" id="starfish_2"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/shy_fish/shy_fish.png" id="shy_fish"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/shy_fish/shy_fish_blink.png" id="shy_fish_blink"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/bottle/bottle.png" id="bottle"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/bottle/sand_mound.png" id="sand_mound"]
 [ext_resource type="PackedScene" path="res://scenes/effects/sparkle.tscn" id="sparkle"]
 [ext_resource type="Resource" path="res://resources/items/treasure_bottle.tres" id="bottle_item"]
 [ext_resource type="AudioStream" path="res://assets/audio/sponge.wav" id="sponge_sound"]
@@ -41,7 +41,6 @@
 [ext_resource type="Script" path="res://scripts/interaction/pickup.gd" id="pickup"]
 [ext_resource type="Script" path="res://scripts/interaction/shy_fish.gd" id="shy_fish_script"]
 [ext_resource type="Script" path="res://scripts/locations/room.gd" id="room"]
-[ext_resource type="Script" path="res://scripts/locations/parallax_layer.gd" id="parallax"]
 [ext_resource type="Script" path="res://scripts/interaction/openable.gd" id="clam"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
 
@@ -213,16 +212,12 @@ material = SubResource("m_water")
 position = Vector2(-48, -24)
 texture = ExtResource("water")
 centered = false
-script = ExtResource("parallax")
-max_shift = Vector2(24, 6)
 
 [node name="Far" type="Sprite2D" parent="."]
 material = SubResource("m_far")
 position = Vector2(-48, -24)
 texture = ExtResource("far")
 centered = false
-script = ExtResource("parallax")
-max_shift = Vector2(18, 6)
 
 [node name="SmallFish" type="GPUParticles2D" parent="Far"]
 position = Vector2(2100, 390)
@@ -247,8 +242,6 @@ texture = ExtResource("glow")
 position = Vector2(-48, -24)
 texture = ExtResource("middle")
 centered = false
-script = ExtResource("parallax")
-max_shift = Vector2(9, 3)
 
 [node name="Jellyfish1" parent="." instance=ExtResource("jellyfish")]
 position = Vector2(774, 330)
@@ -533,8 +526,6 @@ position = Vector2(642, 570)
 position = Vector2(-48, -24)
 texture = ExtResource("foreground")
 centered = false
-script = ExtResource("parallax")
-max_shift = Vector2(-18, -9)
 
 [node name="Vignette" type="ColorRect" parent="."]
 material = SubResource("m_vignette")

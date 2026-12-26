@@ -2,6 +2,11 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-26: No parallax, art in folders
+- The user dropped the cursor parallax; layers are now still in both locations and `parallax_layer.gd` is gone.
+- Location art is grouped by object; fish, jellyfish, bubbles and glow moved to shared folders. The pictures themselves are unchanged.
+- Next: the user's lighter reference becomes the reef background, then animated animals, sea urchins to collect, a chest that opens with bubbles and an eel in an amphora.
+
 ## 2026-12-25: Shipwreck and the crab
 - Second location: the ship's hold, after the user's reference, without its treasure chest. Drawn by `tools/locations/shipwreck.py` as a real tunnel in perspective.
 - Rooms change with `RoomExit` and `RoomLoader` behind a dithered fade. The reef ship was redrawn with a broken deck to match the inside.

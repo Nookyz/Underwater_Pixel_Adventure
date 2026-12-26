@@ -39,7 +39,7 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 - The user's reference picture sets the mood only; do not copy its content.
 - Palettes: ramps in `tools/locations/reef_parts.py`, dark to light, 6 steps; water ramp in `coral_reef.py`.
 - Depth: full color and dark outlines on the ground layer; middle layer slightly blue; far walls dissolve into the turquoise; almost black foreground rim.
-- Builders count in art pixels and save files three times larger (`SCALE` in `canvas.py`). Layers are 2016×1128 px to leave room for parallax.
+- Builders count in art pixels and save files three times larger (`SCALE` in `canvas.py`). Layers are 2016×1128 px, placed at −48,−24; the margin is never seen.
 - Interactive objects sit on open sand, away from decoration, and brighten on hover.
 
 ## Still to define
