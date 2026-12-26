@@ -3,7 +3,8 @@ extends Area2D
 ## Something in a room the player can swim to and use.
 ##
 ## Needs a collision shape for the mouse, and a Marker2D child named "Approach"
-## where the player stops unless [member needs_approach] is off. Override [method _interact] for the result.
+## where the player stops unless [member needs_approach] is off. Override [method _interact] for the result,
+## and [method _use_item] if an item from the inventory works here.
 
 signal clicked(interactable: Interactable)
 ## The player receives [param item]; [param from] is where it was, in global coordinates.
@@ -45,9 +46,11 @@ func get_approach_size() -> float:
 	return ($Approach as Marker2D).scale.x
 
 
-## Called by the room once the player has arrived.
-func interact() -> void:
-	_interact()
+## Called by the room once the player has arrived. [param held_item] is what the
+## player has chosen in the inventory; an object that has no use for it reacts as usual.
+func interact(held_item: ItemData = null) -> void:
+	if held_item == null or not _use_item(held_item):
+		_interact()
 
 
 ## Stops reacting to the mouse for good.
@@ -58,6 +61,11 @@ func disable() -> void:
 
 func _interact() -> void:
 	push_warning("%s has no interaction" % get_path())
+
+
+## Override to accept an item. Returns false when it is of no use here.
+func _use_item(_held_item: ItemData) -> bool:
+	return false
 
 
 func _set_hovered(hovered: bool) -> void:

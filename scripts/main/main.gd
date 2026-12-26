@@ -12,6 +12,8 @@ const WINDOWED_SCREEN_SHARE := 0.9
 func _ready() -> void:
 	_rooms.item_given.connect(_inventory.collect)
 	_rooms.items_paid.connect(_inventory.hand_over)
+	_rooms.object_used.connect(_inventory.release_item)
+	_inventory.held_item_changed.connect(_rooms.hold_item)
 	_inventory.item_clicked.connect(_viewer.open)
 	_viewer.closed.connect(_inventory.resume_auto_close)
 

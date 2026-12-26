@@ -1,4 +1,4 @@
-[gd_scene load_steps=102 format=3]
+[gd_scene load_steps=105 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/effects/curious_fish.tscn" id="curious_fish"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/amphora/amphora_right.png" id="amphora_right"]
@@ -73,6 +73,10 @@
 [ext_resource type="Script" path="res://scripts/locations/room.gd" id="room"]
 [ext_resource type="Script" path="res://scripts/interaction/openable.gd" id="clam"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="Script" path="res://scripts/interaction/locked_chest.gd" id="locked_chest"]
+[ext_resource type="Resource" path="res://resources/items/reef_chest_key.tres" id="key_item"]
+[ext_resource type="AudioStream" path="res://assets/audio/locked.wav" id="locked_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/unlock.wav" id="unlock_sound"]
 
 [sub_resource type="RectangleShape2D" id="s_shell_fan"]
 size = Vector2(66, 54)
@@ -82,32 +86,6 @@ size = Vector2(60, 45)
 
 [sub_resource type="RectangleShape2D" id="s_amphora_right"]
 size = Vector2(105, 78)
-
-[sub_resource type="SpriteFrames" id="chest_frames"]
-animations = [{
-"frames": [{
-"duration": 0.9,
-"texture": ExtResource("chest_1")
-}, {
-"duration": 0.9,
-"texture": ExtResource("chest_2")
-}, {
-"duration": 28.0,
-"texture": ExtResource("chest_3")
-}, {
-"duration": 0.9,
-"texture": ExtResource("chest_2")
-}, {
-"duration": 0.9,
-"texture": ExtResource("chest_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("chest_0")
-}],
-"loop": false,
-"name": &"react",
-"speed": 10.0
-}]
 
 [sub_resource type="SpriteFrames" id="eel_frames"]
 animations = [{
@@ -812,14 +790,42 @@ process_material = SubResource("p_burst")
 
 [node name="Chest" type="Area2D" parent="Interactables"]
 position = Vector2(1353, 948)
-script = ExtResource("reacting_object")
-needs_approach = false
+script = ExtResource("locked_chest")
+key_item = ExtResource("key_item")
+unlocked_flag = &"coral_reef.chest_unlocked"
+lid_textures = Array[Texture2D]([ExtResource("chest_1"), ExtResource("chest_2")])
+closed_texture = ExtResource("chest_0")
+open_texture = ExtResource("chest_3")
+item = ExtResource("pearl")
+taken_flag = &"coral_reef.chest_pearl_taken"
 
-[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Chest"]
-sprite_frames = SubResource("chest_frames")
-animation = &"react"
-frame = 5
-frame_progress = 1.0
+[node name="Sprite" type="Sprite2D" parent="Interactables/Chest"]
+texture = ExtResource("chest_0")
+
+[node name="Item" type="Sprite2D" parent="Interactables/Chest"]
+visible = false
+position = Vector2(-9, 3)
+
+[node name="Sparkle" parent="Interactables/Chest/Item" instance=ExtResource("sparkle")]
+points = PackedVector2Array(18, -18, -18, -9)
+interval = 0.9
+
+[node name="Lock" type="Marker2D" parent="Interactables/Chest"]
+position = Vector2(-39, 27)
+
+[node name="Approach" type="Marker2D" parent="Interactables/Chest"]
+position = Vector2(-198, -96)
+
+[node name="HintTimer" type="Timer" parent="Interactables/Chest"]
+wait_time = 8.0
+
+[node name="LockedSound" type="AudioStreamPlayer" parent="Interactables/Chest"]
+stream = ExtResource("locked_sound")
+volume_db = -8.0
+
+[node name="UnlockSound" type="AudioStreamPlayer" parent="Interactables/Chest"]
+stream = ExtResource("unlock_sound")
+volume_db = -7.0
 
 [node name="Shape" type="CollisionShape2D" parent="Interactables/Chest"]
 position = Vector2(-12, 27)
@@ -836,7 +842,7 @@ explosiveness = 0.75
 visibility_rect = Rect2(-420, -1260, 840, 1320)
 process_material = SubResource("p_chest")
 
-[node name="Sound" type="AudioStreamPlayer" parent="Interactables/Chest"]
+[node name="OpenSound" type="AudioStreamPlayer" parent="Interactables/Chest"]
 stream = ExtResource("chest_sound")
 volume_db = -9.0
 

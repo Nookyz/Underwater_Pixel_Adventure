@@ -10,7 +10,7 @@ Each one is a branch of its own.
 | Ambient sound: water, bubbles, whale song | Done |
 | The hero looks around: eyes follow the cursor and the whale, it puffs up at the eel | Done |
 | Small things answer a click: fish, jellyfish, shells, the second amphora, the whale | Done |
-| Locked chest, temporary key in the shipwreck | To do; the item inside is undecided |
+| Locked chest, temporary key in the shipwreck; items are chosen in the inventory and used by hand | Done; a pearl stands in for the undecided item |
 | Bottle opens and shows the map, stained with ink that clears over visited places (step 1 below) | Done |
 | Hint by glance: after a while without clicks the hero looks at something not found yet | Done |
 | The hero falls asleep when left alone, a click wakes it | Done |
@@ -34,6 +34,8 @@ Each step is a branch of its own and can be tested alone.
 | 8 | Music and ambience | Each location has its own calm loop and water sounds | Mood, or approval of samples |
 
 Can be done at any time: automated tests in the repository (framework to be chosen), a test build for Windows outside the editor.
+
+**The user will rework the shipwreck.** Do not add content or polish there until then; keep the crab and chest-key logic reusable.
 
 ## Decisions waiting for the user
 - What lies behind the crab.

@@ -5,6 +5,7 @@ extends Node2D
 ## Forwarded from the current room.
 signal item_given(item: ItemData, from: Vector2)
 signal items_paid(item: ItemData, count: int, to: Vector2)
+signal object_used
 
 const FADE_TIME := 0.55
 const AMBIENCE_START_TIME := 2.5
@@ -13,6 +14,7 @@ const AMBIENCE_BUS := &"Ambience"
 @export var first_room: PackedScene
 
 var _room: Room = null
+var _held_item: ItemData = null
 
 @onready var _fade: ColorRect = $FadeLayer/Fade
 
@@ -23,14 +25,22 @@ func _ready() -> void:
 	create_tween().tween_method(_set_ambience, 0.0, 1.0, AMBIENCE_START_TIME)
 
 
+## The item chosen in the inventory goes along to the next room. Null when nothing is chosen.
+func hold_item(item: ItemData) -> void:
+	_held_item = item
+	_room.held_item = item
+
+
 func _enter(scene: PackedScene, entry: StringName) -> void:
 	if _room:
 		remove_child(_room)
 		_room.queue_free()
 	_room = scene.instantiate()
 	_room.entry = entry
+	_room.held_item = _held_item
 	_room.item_given.connect(item_given.emit)
 	_room.items_paid.connect(items_paid.emit)
+	_room.object_used.connect(object_used.emit)
 	_room.exit_used.connect(_on_exit_used)
 	add_child(_room)
 	GameState.enter_room(_room.id)

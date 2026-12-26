@@ -36,6 +36,8 @@ A signature feature: each item floats inside its own bubble. Original art and UI
 
 **Pickup sequence:** pickup animation → item flies to the inventory → lands in a free bubble → state updates → item is usable. Includes sound.
 
+**Using an item:** click its bubble and it follows the cursor; then click the object. Items are never handed over by themselves. If the item does not fit, the object reacts as usual and the item returns to its bubble. A right click, Esc or a second click on the bubble puts it back. When the last item leaves, its bubble bursts and a new empty one grows from tiny to full size in the same place.
+
 **Item data:** unique ID, name, description, icon, states, combinations.
 
 **Layout:** a shell button in the top left corner opens a row of 6 bubbles beside it, over open water, so it never covers objects. The row opens by itself on a pickup and then closes, unless the player opened it.
@@ -70,7 +72,7 @@ Rooms are connected and can be locked or unlocked. The player swims in from an e
 | Brain coral | A shy fish peeks out and gives a pearl the first time; until then it shows itself with the pearl every few seconds |
 | Bottle | Half buried and sparkling; picked up into its own bubble |
 | Two sea urchins | Collected into one shared bubble, like pearls; their use is undecided |
-| Chest | Opens with bubbles and closes by itself; empty. Planned: locked, see the roadmap |
+| Chest | Locked: only rattles. The key opens it with bubbles; inside is a pearl for now |
 | Left amphora | An eel peeks out and hides again; the hero puffs up |
 | Right amphora | Lets out bubbles |
 | Two shells on the sand | Hop |
@@ -91,12 +93,13 @@ Life in the background: fish, jellyfish, and now and then a whale far behind the
 | Barrel | Opens like the clam and gives the third pearl |
 | Ship's bell | Swings and rings |
 | Standing barrel | An octopus lifts the lid, looks around and waves |
+| Coil of rope | The key to the reef chest lies in it, for now |
 | Hermit crab | Hides in its shell, then looks out again |
 | Large scallop on the wall | Opens and lets out bubbles |
 
 The wheel, half buried in the sand, is scenery only.
 
-**Crab, the first puzzle.** No words: a bubble over the crab shows three pearls, bright for those the player has and dark for the missing ones. It appears once on arrival and on every click. With three pearls a click hands them over; the crab is pleased and steps aside for good. There are exactly three pearls so far: clam, shy fish, barrel, and nothing else takes them, so there is no dead end.
+**Crab, the first puzzle.** No words: a bubble over the crab shows three pearls, bright for those the player has and dark for the missing ones. It appears once on arrival and on every click. The player chooses the pearls in the inventory and then clicks the crab; it is pleased and steps aside for good. There are four pearls so far: clam, shy fish, barrel, chest. Nothing else takes them, so there is no dead end.
 
 **Not built:** the location behind the crab. The passage is open but not clickable yet.
 

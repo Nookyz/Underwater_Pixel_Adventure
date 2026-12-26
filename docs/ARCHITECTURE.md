@@ -37,7 +37,7 @@ Rooms read GameState when they load, so a collected item stays gone.
 - `RoomExit` names a target scene and an entry marker there. On arrival the room emits `exit_used`; `RoomLoader` fades out, swaps the room and fades in, blocking clicks meanwhile.
 - `Entry` (or another named marker) and `Start` define the swim-in. The scale of an entry or `Approach` marker sets the player's size there. The player node is never scaled: `swim_away` and `swim_closer` hold a drawn frame for each of 48 sizes, and the distance left picks the frame.
 - `destination_neared` starts the fade while the player is still swimming out.
-- `Gatekeeper` blocks a way until paid. It sets its flag and emits `items_paid` → Room → RoomLoader → Main → `InventoryUI.hand_over()`, which removes the items from GameState at once and plays the flight. `RequestBubble` shows wanted items as pictures.
+- `Gatekeeper` blocks a way until paid with the item the player has chosen. It sets its flag and emits `items_paid` → Room → RoomLoader → Main → `InventoryUI.hand_over()`, which removes the items from GameState at once and plays the flight. `RequestBubble` shows wanted items as pictures.
 - `PlayerEyes` lies over the idle animation and picks a drawn glance: the cursor, or a crossing `Swimmer` in the group `eye_catchers` once the cursor rests. `ReactingObject` can name a `startling_frame`; Room passes it to `Player.startle()`.
 - `GlanceHint`, created by every Room, waits 20 seconds without clicks, then makes the player look at the next `ItemSource` that is not taken yet.
 - `PlayerSleep` plays `doze` and `sleep` after 50 seconds without the mouse and `wake` on a click. It never holds a click back: a click on an object starts the swim at once.
@@ -53,6 +53,12 @@ Rooms read GameState when they load, so a collected item stays gone.
 
 ## Pickup flow
 Object checks `GameState.can_add_item()` and sets its own "taken" flag → emits `item_given` → Room → Main → `InventoryUI.collect()` adds the item to GameState at once and plays the flight. State never waits for animation.
+
+## Using items
+- A click on a bubble takes the item in hand (`InventoryUI`, icon at the cursor). `held_item_changed` → Main → RoomLoader → `Room.held_item`; the next room gets it too.
+- When the player touches an object, Room calls `interact(held_item)`. An object that accepts items overrides `_use_item()` and returns true; otherwise it reacts as usual. Afterwards `object_used` puts the item back. Nothing is ever taken from the inventory without the player choosing it.
+- `LockedChest` is an `Openable` that needs a key. `ItemSource.can_be_found()` keeps the glance hint away from things that cannot be reached yet.
+- Every stack keeps its bubble while others leave. When a stack runs out, `BubbleSlot.burst()` pops the bubble and a new one grows there.
 
 ## Item views and the map
 - `ItemData.view_scene` names an `ItemView` scene. A click on such an item: `InventoryUI.item_clicked` → Main → `ItemViewer.open()`. A click outside or Esc closes it. A view that turns its item into another one calls `GameState.replace_item()` at once and emits `replaced` after its animation.

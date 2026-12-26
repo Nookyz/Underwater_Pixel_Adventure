@@ -6,6 +6,8 @@ extends Node2D
 ## Forwarded from the objects in the room.
 signal item_given(item: ItemData, from: Vector2)
 signal items_paid(item: ItemData, count: int, to: Vector2)
+## The player has used an object, with or without a held item.
+signal object_used
 signal exit_used(target_room: String, target_entry: StringName)
 
 ## Unique and permanent: saves and the map refer to it.
@@ -13,6 +15,9 @@ signal exit_used(target_room: String, target_entry: StringName)
 
 ## Name of the marker where the player appears. Set before the room enters the tree.
 var entry := &"Entry"
+
+## What the player has chosen in the inventory, or null.
+var held_item: ItemData = null
 
 var _target: Interactable = null
 var _should_return := false
@@ -54,7 +59,7 @@ func _ready() -> void:
 
 func _on_interactable_clicked(interactable: Interactable) -> void:
 	if not interactable.needs_approach:
-		interactable.interact()
+		_use(interactable)
 		return
 	if interactable == _target:
 		return
@@ -84,9 +89,14 @@ func _on_object_touched() -> void:
 		return
 	var target := _target
 	_target = null
-	target.interact()
+	_use(target)
 	if target.sends_player_back:
 		_should_return = true
+
+
+func _use(interactable: Interactable) -> void:
+	interactable.interact(held_item)
+	object_used.emit()
 
 
 func _on_item_given(item: ItemData, from: Vector2, source: Interactable) -> void:

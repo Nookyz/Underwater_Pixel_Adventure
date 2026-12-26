@@ -2,6 +2,10 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-26: Items used by hand, locked chest
+- The user wants the player to choose an item and then use it, so the crab no longer takes pearls by itself. An emptied bubble bursts and grows anew.
+- The reef chest is locked; a temporary key lies in the coil of rope in the shipwreck. The pearl inside is a stand-in.
+
 ## 2026-12-26: Curious fish
 - A school of small fish gathers around the sleeping hero and scatters when it wakes. The user chose the small background fish over larger ones.
 

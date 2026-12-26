@@ -37,7 +37,7 @@ func _give_hint() -> void:
 	var hidden: Array[ItemSource] = []
 	for node in _objects.get_children():
 		var source := node as ItemSource
-		if source and not source.is_item_taken():
+		if source and source.can_be_found():
 			hidden.append(source)
 	if hidden.is_empty():
 		return

@@ -36,6 +36,38 @@ def bubble(size, empty):
     return Image.fromarray(a)
 
 
+def burst(stage):
+    """The rim of a bubble flies apart: 0 in arcs, 1 in drops."""
+    n = 43
+    a = np.zeros((n, n, 4), np.uint8)
+    Y, X = np.mgrid[:n, :n] + 0.5 - n / 2
+    d, turn = np.hypot(X, Y), np.degrees(np.arctan2(Y, X)) % 45
+    if stage == 0:
+        a[(np.abs(d - 18) < 0.9) & (turn > 9) & (turn < 34)] = (226, 255, 250, 255)
+    else:
+        for i in range(8):
+            t = np.radians(i * 45 + 22)
+            a[np.hypot(X - np.cos(t) * 20, Y - np.sin(t) * 20) < 1.5] = (190, 244, 238, 220)
+    return Image.fromarray(a)
+
+
+def chest_key():
+    """Old golden key with a shell-shaped bow."""
+    c = Canvas(27, 27)
+    gold = P.YELLOW[1:]
+    c.new()
+    c.limb((10.5, 10.5), (21.5, 21.5), 1.5, 1.5, 0, gold)
+    c.limb((18.0, 18.0), (21.2, 14.8), 1.4, 1.1, 0, gold)
+    c.limb((21.5, 21.5), (24.2, 18.8), 1.4, 1.1, 0, gold)
+    c.new()
+    for x, y in ((3.6, 8.4), (4.6, 4.6), (8.4, 3.6)):
+        c.limb((10, 10), (x, y), 1.3, 2.4, 4, gold)
+    c.new()
+    c.ball(10, 10, 9, 2.5, 2.5, P.TEAL[1:])
+    c.outline()
+    return c.image()
+
+
 def request_bubble():
     """Cloud of water for wordless speech, with a small tail below."""
     w, h, r = 72, 42, 14
@@ -117,6 +149,9 @@ for path, image in {
     "ui/inventory/bubble_empty": bubble(33 * K, True),
     # one per number of items in a stack, each 2 units larger
     **{f"ui/inventory/bubble_{n}": bubble((31 + n * 2) * K, False) for n in range(1, 11)},
+    # a new bubble grows where one has burst
+    **{f"ui/inventory/bubble_grow_{i}": bubble(size * K, True) for i, size in enumerate((5, 11, 17, 23, 28, 35))},
+    **{f"ui/inventory/bubble_burst_{i}": burst(i) for i in range(2)},
     "ui/inventory/bubble_toggle": bubble(41 * K, False),
     "ui/inventory/shell_icon": shell_icon(),
     "ui/cursor/default": cursor(False),
@@ -126,6 +161,7 @@ for path, image in {
     "effects/sparkle_medium": sparkle(9),
     "effects/sparkle_large": sparkle(13),
     "items/treasure_bottle": bottle_icon(),
+    "items/reef_chest_key": chest_key(),
     "items/pearl": pearl(15),
     "items/pearl_small": pearl(11),
 }.items():

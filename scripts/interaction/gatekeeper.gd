@@ -1,11 +1,11 @@
 class_name Gatekeeper
 extends Interactable
-## Blocks the way until the player hands over enough of one item, then steps
+## Blocks the way until the player chooses the wanted item and hands over enough of it, then steps
 ## aside to the "Aside" marker for good. Shows what it wants without words.
 
 const WALK_SPEED := 130.0
 ## Time for the items to fly over before the guard is pleased.
-const RECEIVE_TIME := 1.7
+const RECEIVE_TIME := 1.3
 const JOY_TIME := 1.0
 
 @export var wanted_item: ItemData
@@ -40,10 +40,18 @@ func _interact() -> void:
 	_greeting.stop()
 	if is_paid():
 		_be_happy()
-	elif GameState.get_items().count(wanted_item.id) < wanted_count:
-		_ask()
 	else:
-		_accept()
+		_ask()
+
+
+func _use_item(held_item: ItemData) -> bool:
+	if is_paid() or held_item.id != wanted_item.id:
+		return false
+	if GameState.get_items().count(wanted_item.id) < wanted_count:
+		return false
+	_greeting.stop()
+	_accept()
+	return true
 
 
 func _ask() -> void:
