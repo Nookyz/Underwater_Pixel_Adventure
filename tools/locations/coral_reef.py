@@ -1,22 +1,20 @@
 """Builds the coral reef location.   python tools/locations/coral_reef.py
 
 Coordinates are in art pixels: the view is 640x360, saved three times larger.
-Layers are larger than the view so they can shift for parallax.
+Layers are slightly larger than the view; the margin around it is never seen.
 """
 
 import math
 import sys
-from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
 import reef_parts as P
-from canvas import BAYER, K, Canvas, enlarge, facets, fbm, haze, noise, normals, ramp
+from canvas import BAYER, K, Canvas, facets, fbm, haze, noise, normals, ramp, save_parts
 
 MX, MY = 16, 8  # margin around the view
 W, H = 640 + MX * 2, 360 + MY * 2
-OUT = Path(__file__).resolve().parents[2] / "assets/locations/coral_reef"
 
 WATER = ramp(
     "#d2ffe8", "#92f7e2", "#54e4dc", "#2fc6d2", "#279fc2", "#2a7bae", "#2d5b97", "#2b417e", "#232c62", "#1a1f4b",
@@ -455,41 +453,38 @@ def small_fish():
     return c.image()
 
 
-PARTS = {
-    "water": water,
-    "far": far,
-    "middle": middle,
-    "ground": ground,
-    "foreground": foreground,
-    "kelp_tall": lambda: kelp(3, 96, P.GREEN, 5),
-    "kelp_short": lambda: kelp(8, 60, P.TEAL, 5),
-    "clam_closed": lambda: clam(False),
-    "clam_open": lambda: clam(True),
-    "sponge": lambda: ground_part("tube_sponge", 124, (90, 278, 72, 66)),
-    "brain_coral": lambda: ground_part("brain_coral", 160, (134, 318, 52, 34)),
-    "starfish_0": lambda: starfish(0),
-    "starfish_1": lambda: starfish(1),
-    "starfish_2": lambda: starfish(2),
-    "shy_fish": lambda: shy_fish(False),
-    "shy_fish_blink": lambda: shy_fish(True),
-    "bottle": buried_bottle,
-    "sand_mound": sand_mound,
-    "bubble_small": lambda: bubble(2 * K),
-    "bubble_large": lambda: bubble(4 * K),
-    "small_fish": small_fish,
-    "tiny_fish": tiny_fish,
-    "jellyfish_0": lambda: jellyfish(0),
-    "jellyfish_1": lambda: jellyfish(1),
-    "jellyfish_2": lambda: jellyfish(2),
-    "glow": glow,
+REEF = "locations/coral_reef"
+FOLDERS = {
+    f"{REEF}/background": {
+        "water": water,
+        "far": far,
+        "middle": middle,
+        "ground": ground,
+        "foreground": foreground,
+    },
+    f"{REEF}/plants": {
+        "kelp_tall": lambda: kelp(3, 96, P.GREEN, 5),
+        "kelp_short": lambda: kelp(8, 60, P.TEAL, 5),
+    },
+    f"{REEF}/clam": {"clam_closed": lambda: clam(False), "clam_open": lambda: clam(True)},
+    f"{REEF}/sponge": {"sponge": lambda: ground_part("tube_sponge", 124, (90, 278, 72, 66))},
+    f"{REEF}/shy_fish": {
+        "brain_coral": lambda: ground_part("brain_coral", 160, (134, 318, 52, 34)),
+        "shy_fish": lambda: shy_fish(False),
+        "shy_fish_blink": lambda: shy_fish(True),
+    },
+    f"{REEF}/starfish": {f"starfish_{i}": lambda i=i: starfish(i) for i in range(3)},
+    f"{REEF}/bottle": {"bottle": buried_bottle, "sand_mound": sand_mound},
+    # shared by all locations
+    "effects": {
+        "bubble_small": lambda: bubble(2 * K),
+        "bubble_large": lambda: bubble(4 * K),
+        "glow": glow,
+    },
+    "creatures/fish": {"small_fish": small_fish, "tiny_fish": tiny_fish},
+    "creatures/jellyfish": {f"jellyfish_{i}": lambda i=i: jellyfish(i) for i in range(3)},
 }
 
 
-def main():
-    OUT.mkdir(parents=True, exist_ok=True)
-    for name in sys.argv[1:] or PARTS:
-        enlarge(PARTS[name]()).save(OUT / f"{name}.png", optimize=True)
-
-
 if __name__ == "__main__":
-    main()
+    save_parts(FOLDERS, sys.argv[1:])

@@ -7,16 +7,14 @@ far) and `angle` tells where around the hull it is. Coordinates are art pixels.
 
 import math
 import sys
-from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
 import reef_parts as P
-from canvas import Canvas, enlarge, facets, fbm, haze, joined_to_edge, noise, normals, ramp, shift, unit
+from canvas import Canvas, facets, fbm, haze, joined_to_edge, noise, normals, ramp, save_parts, shift, unit
 from coral_reef import H, MX, MY, W, WATER, view
 
-OUT = Path(__file__).resolve().parents[2] / "assets/locations/shipwreck"
 
 WOOD = ramp("#0e0c28", "#1f1838", "#3a2747", "#63404f", "#95644f", "#cf9a68", "#f4d59c")
 IRON = ramp("#0d1230", "#1b2547", "#2f4163", "#4f6a88", "#86a6b6", "#cfe6e0")
@@ -720,33 +718,23 @@ CRAB_FRAMES = {
 }  # fmt: skip
 
 
-PARTS = {
-    "outside": outside,
-    "inside": inside,
-    "foreground": foreground,
-    "barrel_closed": lambda: barrel(False),
-    "barrel_open": lambda: barrel(True),
-    **{f"bell_{i}": lambda i=i: bell((0, 0.5, 1, -0.5, -1)[i]) for i in range(5)},
-    "octopus_0": lambda: octopus_barrel(0),
-    "octopus_1": lambda: octopus_barrel(0.45),
-    "octopus_2": lambda: octopus_barrel(1, -1),
-    "octopus_3": lambda: octopus_barrel(1, 1, 0.0),
-    "octopus_4": lambda: octopus_barrel(1, 1, 0.7),
-    "hermit_0": lambda: hermit(1),
-    "hermit_1": lambda: hermit(0.4),
-    "hermit_2": lambda: hermit(0),
-    "scallop_0": lambda: scallop(0),
-    "scallop_1": lambda: scallop(0.5),
-    "scallop_2": lambda: scallop(1),
-    **{f"crab_{name}": lambda pose=pose: crab(**pose) for name, pose in CRAB_FRAMES.items()},
+SHIP = "locations/shipwreck"
+FOLDERS = {
+    f"{SHIP}/background": {"outside": outside, "inside": inside, "foreground": foreground},
+    f"{SHIP}/barrel": {"barrel_closed": lambda: barrel(False), "barrel_open": lambda: barrel(True)},
+    f"{SHIP}/bell": {f"bell_{i}": lambda i=i: bell((0, 0.5, 1, -0.5, -1)[i]) for i in range(5)},
+    f"{SHIP}/octopus": {
+        "octopus_0": lambda: octopus_barrel(0),
+        "octopus_1": lambda: octopus_barrel(0.45),
+        "octopus_2": lambda: octopus_barrel(1, -1),
+        "octopus_3": lambda: octopus_barrel(1, 1, 0.0),
+        "octopus_4": lambda: octopus_barrel(1, 1, 0.7),
+    },
+    f"{SHIP}/hermit": {f"hermit_{i}": lambda i=i: hermit((1, 0.4, 0)[i]) for i in range(3)},
+    f"{SHIP}/scallop": {f"scallop_{i}": lambda i=i: scallop((0, 0.5, 1)[i]) for i in range(3)},
+    f"{SHIP}/crab": {f"crab_{name}": lambda pose=pose: crab(**pose) for name, pose in CRAB_FRAMES.items()},
 }
 
 
-def main():
-    OUT.mkdir(parents=True, exist_ok=True)
-    for name in sys.argv[1:] or PARTS:
-        enlarge(PARTS[name]()).save(OUT / f"{name}.png", optimize=True)
-
-
 if __name__ == "__main__":
-    main()
+    save_parts(FOLDERS, sys.argv[1:])
