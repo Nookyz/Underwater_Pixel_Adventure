@@ -30,7 +30,7 @@ Each step is a branch of its own and can be tested alone.
 | 2 | Remarks | Right click gives the hero's short remark; no names at the cursor, as the user wants | Done except in the shipwreck, which waits for its rework |
 | 3 | Saving | Progress survives closing the game; continue and new game work | Done |
 | 4 | Menus | Title screen, pause, sound volume, quit | Done, except the game title (a working one is shown) |
-| 5 | Behind the crab: a short passage in the rocks, then the hero's home | The open passage leads there and back; the map shows the fish on the dashed line while in the passage | How the home looks |
+| 5 | Behind the crab: a short passage in the rocks, then a fork to the hero's home and the town square | The open passage leads there and back; the map shows the fish on the dashed line while in the passage | How the home looks |
 | 6 | First conversation | A character speaks in bubbles and the player picks answers | Who it is and what it wants |
 | 7 | Trader | Pearls found after the crab can be exchanged for an item | Where the trader lives, what is for sale |
 | 8 | Music and ambience | Each location has its own calm loop and water sounds | Mood, or approval of samples |
