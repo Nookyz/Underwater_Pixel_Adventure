@@ -19,6 +19,8 @@ The cursor is a pointed spiral shell. Over anything clickable it turns gold with
 ## Interaction
 Objects offer Look, Talk, Use and Pick Up. Each object defines in data which it supports and which is its default. The character swims to the object before acting and returns to its usual place after taking an item. Playful scenery reacts at once and does not move the character.
 
+**Hints:** after 20 seconds without clicks the hero looks twice at a find that is still hidden in the room; the next time at another one. No text or arrows.
+
 ## Air bubble inventory
 A signature feature: each item floats inside its own bubble. Original art and UI only.
 
