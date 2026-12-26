@@ -2,6 +2,7 @@ class_name PlayerEyes
 extends Sprite2D
 ## Lets the resting player look around: at the cursor, or at something passing by
 ## (a Swimmer in the group "eye_catchers") once the cursor has not moved for a while.
+## The room can also direct them with [method glance_at].
 ## Lies over the idle animation; rows of the sheet are directions, columns its frames.
 
 const EYE_CATCHERS := &"eye_catchers"
@@ -18,6 +19,8 @@ const GLANCE_TIME := 0.12
 var _cursor := Vector2.ZERO
 var _rest := 0.0
 var _hold := 0.0
+var _glance_point := Vector2.ZERO
+var _glance_left := 0.0
 var _row := -1  # -1 is straight ahead, as drawn in the idle animation
 
 @onready var _body: AnimatedSprite2D = $"../Sprite"
@@ -28,6 +31,7 @@ func _process(delta: float) -> void:
 	_rest = _rest + delta if cursor.is_equal_approx(_cursor) else 0.0
 	_cursor = cursor
 	_hold -= delta
+	_glance_left -= delta
 	if _hold <= 0.0:
 		var row := _get_row(_get_target())
 		if row != _row:
@@ -40,7 +44,15 @@ func _process(delta: float) -> void:
 		frame_coords = Vector2i(_body.frame, _row)
 
 
+## [param point] is in global coordinates.
+func glance_at(point: Vector2, duration: float) -> void:
+	_glance_point = point
+	_glance_left = duration
+
+
 func _get_target() -> Vector2:
+	if _glance_left > 0.0:
+		return _glance_point
 	if _rest > REST_TIME:
 		for node in get_tree().get_nodes_in_group(EYE_CATCHERS):
 			var swimmer := node as Swimmer

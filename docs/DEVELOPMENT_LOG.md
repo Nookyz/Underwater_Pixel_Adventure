@@ -2,6 +2,9 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-26: Hint by glance
+- After 20 seconds without clicks the hero looks at something not found yet, going through the finds in turn.
+
 ## 2026-12-26: Bottle and ink map
 - The bottle opens from the inventory and turns into the map; places clear of ink after a visit. Art: `tools/ui/map.py`.
 - Rooms now have IDs, and the state remembers the current and visited rooms.

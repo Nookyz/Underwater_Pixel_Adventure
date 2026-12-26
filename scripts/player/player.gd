@@ -41,6 +41,7 @@ var _is_swimming := false
 var _is_turning := false
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
+@onready var _eyes: PlayerEyes = $Eyes
 @onready var _puff_sound: AudioStreamPlayer = $PuffSound
 
 
@@ -95,6 +96,12 @@ func startle() -> void:
 		return
 	_sprite.play(&"inflate")
 	_puff_sound.play()
+
+
+## Looks at something in the room for a while, whatever the cursor does. Only at rest.
+func glance_at(point: Vector2, duration: float) -> void:
+	if not _is_swimming:
+		_eyes.glance_at(point, duration)
 
 
 func _move(delta: float) -> void:

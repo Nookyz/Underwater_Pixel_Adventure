@@ -34,6 +34,7 @@ func _ready() -> void:
 		var scenery := node as ReactingObject
 		if scenery:
 			scenery.player_startled.connect(_player.startle)
+	add_child(GlanceHint.new($Interactables, _player))
 	_player.destination_neared.connect(_on_player_neared)
 	_player.destination_reached.connect(_on_player_arrived)
 	_player.object_touched.connect(_on_object_touched)
