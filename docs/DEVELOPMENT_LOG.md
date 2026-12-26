@@ -2,6 +2,10 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-26: Swaying reef
+- Corals and seaweed sway when the hero puffs up; Space does the same as a click on it.
+- At the user's wish the heap of sand moved to the foreground and hides a sea urchin instead of a pearl, and the bottle was redrawn to match the background. Its inventory icon and large view are unchanged.
+
 ## 2026-12-26: Puffing up
 - A click on the hero puffs it up; the water it pushes blows away a heap of sand on the reef. This is the first puzzle that needs an idea and not only a click.
 - The user will rework the shipwreck, so new things go to the reef for now.

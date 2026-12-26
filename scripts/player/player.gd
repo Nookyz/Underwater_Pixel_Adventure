@@ -65,6 +65,11 @@ func _ready() -> void:
 	_sprite.play(&"idle")
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"puff_up"):
+		puff_up()
+
+
 func _physics_process(delta: float) -> void:
 	if not _is_swimming:
 		return

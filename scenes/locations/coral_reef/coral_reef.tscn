@@ -1,4 +1,4 @@
-[gd_scene load_steps=115 format=3]
+[gd_scene load_steps=118 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/effects/curious_fish.tscn" id="curious_fish"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/amphora/amphora_right.png" id="amphora_right"]
@@ -83,6 +83,13 @@
 [ext_resource type="Script" path="res://scripts/interaction/buried_item.gd" id="buried_item"]
 [ext_resource type="Texture2D" path="res://assets/effects/sand_grain.png" id="sand_grain"]
 [ext_resource type="AudioStream" path="res://assets/audio/sand.wav" id="sand_sound"]
+[ext_resource type="Shader" path="res://shaders/wave_sway.gdshader" id="wave_sway"]
+[ext_resource type="Script" path="res://scripts/effects/wave_sway.gd" id="wave_sway_script"]
+
+[sub_resource type="ShaderMaterial" id="m_wave"]
+shader = ExtResource("wave_sway")
+shader_parameter/plant_count = 23
+shader_parameter/plants = PackedVector4Array(90, 602, 130, 175, 265, 660, 125, 140, 240, 900, 145, 165, 332, 787, 36, 60, 525, 745, 88, 125, 572, 825, 68, 85, 716, 882, 92, 125, 925, 910, 92, 120, 622, 875, 46, 52, 932, 780, 80, 80, 1026, 755, 42, 80, 1752, 702, 108, 145, 1640, 866, 95, 125, 318, 690, 34, 62, 385, 775, 60, 190, 470, 640, 55, 175, 785, 790, 62, 165, 178, 1065, 90, 140, 1500, 1005, 70, 150, 1570, 770, 60, 155, 1145, 775, 85, 70, 330, 1080, 45, 130, 456, 985, 60, 100)
 
 [sub_resource type="ParticleProcessMaterial" id="p_sand_burst"]
 emission_shape = 3
@@ -112,7 +119,7 @@ initial_velocity_max = 60.0
 gravity = Vector3(0, -12, 0)
 
 [sub_resource type="RectangleShape2D" id="s_buried"]
-size = Vector2(120, 60)
+size = Vector2(150, 72)
 
 [sub_resource type="RectangleShape2D" id="s_shell_fan"]
 size = Vector2(66, 54)
@@ -645,6 +652,14 @@ position = Vector2(1527, 618)
 texture = ExtResource("kelp_ship")
 centered = false
 
+[node name="WaveSway" type="ColorRect" parent="." groups=["feels_puff"]]
+visible = false
+material = SubResource("m_wave")
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+script = ExtResource("wave_sway_script")
+
 [node name="ShipGlow" type="Node2D" parent="."]
 position = Vector2(1482, 681)
 script = ExtResource("drifter")
@@ -961,32 +976,33 @@ process_material = SubResource("p_burst")
 stream = ExtResource("amphora_sound")
 volume_db = -9.0
 
-[node name="BuriedPearl" type="Area2D" parent="Interactables" groups=["feels_puff"]]
-position = Vector2(1176, 792)
+[node name="BuriedUrchin" type="Area2D" parent="Interactables" groups=["feels_puff"]]
+position = Vector2(957, 915)
 script = ExtResource("buried_item")
 uncovered_flag = &"coral_reef.sand_blown_away"
 heap_textures = Array[Texture2D]([ExtResource("buried_0"), ExtResource("buried_1"), ExtResource("buried_2")])
-item = ExtResource("pearl")
-taken_flag = &"coral_reef.buried_pearl_taken"
+item = ExtResource("urchin_item")
+taken_flag = &"coral_reef.buried_urchin_taken"
 
-[node name="Heap" type="Sprite2D" parent="Interactables/BuriedPearl"]
+[node name="Heap" type="Sprite2D" parent="Interactables/BuriedUrchin"]
 texture = ExtResource("buried_0")
 
-[node name="Item" type="Sprite2D" parent="Interactables/BuriedPearl"]
+[node name="Item" type="Sprite2D" parent="Interactables/BuriedUrchin"]
 visible = false
-position = Vector2(0, 0)
+position = Vector2(-3, -6)
+texture = ExtResource("urchin_far")
 
-[node name="Sparkle" parent="Interactables/BuriedPearl/Item" instance=ExtResource("sparkle")]
+[node name="Sparkle" parent="Interactables/BuriedUrchin/Item" instance=ExtResource("sparkle")]
 points = PackedVector2Array(12, -12, -12, -6)
 interval = 1.1
 
-[node name="Shape" type="CollisionShape2D" parent="Interactables/BuriedPearl"]
+[node name="Shape" type="CollisionShape2D" parent="Interactables/BuriedUrchin"]
 shape = SubResource("s_buried")
 
-[node name="Approach" type="Marker2D" parent="Interactables/BuriedPearl"]
+[node name="Approach" type="Marker2D" parent="Interactables/BuriedUrchin"]
 position = Vector2(-177, -84)
 
-[node name="Grains" type="GPUParticles2D" parent="Interactables/BuriedPearl"]
+[node name="Grains" type="GPUParticles2D" parent="Interactables/BuriedUrchin"]
 position = Vector2(0, 6)
 emitting = false
 amount = 70
@@ -996,7 +1012,7 @@ one_shot = true
 explosiveness = 0.92
 process_material = SubResource("p_sand_burst")
 
-[node name="Trickle" type="GPUParticles2D" parent="Interactables/BuriedPearl"]
+[node name="Trickle" type="GPUParticles2D" parent="Interactables/BuriedUrchin"]
 position = Vector2(0, -9)
 emitting = false
 amount = 12
@@ -1006,7 +1022,7 @@ one_shot = true
 explosiveness = 0.7
 process_material = SubResource("p_sand_trickle")
 
-[node name="Air" type="GPUParticles2D" parent="Interactables/BuriedPearl"]
+[node name="Air" type="GPUParticles2D" parent="Interactables/BuriedUrchin"]
 position = Vector2(0, -15)
 emitting = false
 amount = 1
@@ -1015,11 +1031,11 @@ lifetime = 5.0
 visibility_rect = Rect2(-60, -400, 120, 420)
 process_material = SubResource("p_buried_air")
 
-[node name="SandSound" type="AudioStreamPlayer" parent="Interactables/BuriedPearl"]
+[node name="SandSound" type="AudioStreamPlayer" parent="Interactables/BuriedUrchin"]
 stream = ExtResource("sand_sound")
 volume_db = -6.0
 
-[node name="TrickleSound" type="AudioStreamPlayer" parent="Interactables/BuriedPearl"]
+[node name="TrickleSound" type="AudioStreamPlayer" parent="Interactables/BuriedUrchin"]
 stream = ExtResource("sand_sound")
 volume_db = -20.0
 

@@ -20,7 +20,6 @@ const FRAME_TIME := 0.1
 
 func _ready() -> void:
 	super()
-	_item_sprite.texture = item.stack_icon if item.stack_icon else item.icon
 	_item_sprite.visible = is_uncovered() and not is_item_taken()
 	_air.emitting = not is_uncovered()
 	if is_uncovered():

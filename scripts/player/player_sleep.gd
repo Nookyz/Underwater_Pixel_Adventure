@@ -1,6 +1,6 @@
 class_name PlayerSleep
 extends Node2D
-## Lets the hero fall asleep when nobody has touched the mouse for a while. Any click wakes it;
+## Lets the hero fall asleep when nobody has touched the mouse for a while. Any click or key wakes it;
 ## a click on an object sends it swimming at once. A bubble at its mouth grows with every breath.
 
 signal fell_asleep
@@ -37,7 +37,7 @@ func _input(event: InputEvent) -> void:
 	var motion := event as InputEventMouseMotion
 	if motion and not motion.relative.is_zero_approx():  # the system also reports moves by nothing
 		_quiet = 0.0
-	if event is InputEventMouseButton and event.is_pressed():
+	if (event is InputEventMouseButton or event is InputEventKey) and event.is_pressed():
 		_quiet = 0.0
 		if _body.animation in [&"doze", &"sleep"]:
 			_body.play(&"wake")

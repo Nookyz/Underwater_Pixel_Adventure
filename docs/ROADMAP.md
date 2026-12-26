@@ -16,7 +16,7 @@ Each one is a branch of its own.
 | The hero falls asleep when left alone, a click wakes it | Done |
 | Small fish gather around the sleeping hero and scatter when it wakes | Done |
 | The eel trades a sea urchin for a find | Postponed by the user, may not be needed |
-| Puffing up as an ability; a heap of sand on the reef teaches it | Done |
+| Puffing up as an ability (click or Space); a heap of sand on the reef teaches it, corals and seaweed sway | Done |
 | Right click to look (step 2 below) | Waits for languages and a font |
 
 ## To do, in proposed order
