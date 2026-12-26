@@ -105,6 +105,17 @@ def shell_icon():
     return c.image()
 
 
+def small_shell():
+    c = Canvas(17, 16)
+    c.new()
+    c.limb((6, 13.5), (11, 13.5), 1.3, 1.3, 0, P.CREAM)
+    c.new()
+    for i, x in enumerate((2.6, 5, 8.5, 12, 14.4)):
+        c.limb((8.5, 12.5), (x, 3.4 + abs(i - 2) * 1.5), 1.0, 2.0, 5 - abs(i - 2), P.CREAM)
+    c.outline()
+    return c.image()
+
+
 def gear(step):
     """Shell-colored gear with eight teeth; three steps of a turn from tooth to tooth."""
     n = 21
@@ -187,6 +198,8 @@ for path, image in {
     "ui/inventory/bubble_toggle": bubble(41 * K, False),
     "ui/inventory/shell_icon": shell_icon(),
     **{f"ui/gear/gear_{i}": gear(i) for i in range(3)},
+    "ui/save/bubble": bubble(25 * K, False),
+    "ui/save/shell": small_shell(),
     "ui/cursor/default": cursor(False),
     "ui/cursor/active": cursor(True),
     "ui/cursor/exit_left": exit_cursor(-1, 0),

@@ -10,6 +10,8 @@ const PATIENCE := 50.0
 
 var _quiet := 0.0
 var _is_asleep := false
+## Sent to sleep: clicks and keys do not wake it.
+var _is_kept_asleep := false
 ## Where the bubble is when the hero faces right.
 var _mouth := Vector2.ZERO
 
@@ -27,6 +29,20 @@ func _ready() -> void:
 	_body.frame_changed.connect(_update_bubble)
 
 
+func fall_asleep() -> void:
+	_is_kept_asleep = true
+	_body.play(&"doze")
+
+
+## Returns false if there is nobody to wake.
+func wake_up() -> bool:
+	_is_kept_asleep = false
+	if _body.animation not in [&"doze", &"sleep"]:
+		return false
+	_body.play(&"wake")
+	return true
+
+
 func _process(delta: float) -> void:
 	_quiet += delta
 	if _quiet > PATIENCE and _body.animation == &"idle":
@@ -39,8 +55,8 @@ func _input(event: InputEvent) -> void:
 		_quiet = 0.0
 	if (event is InputEventMouseButton or event is InputEventKey) and event.is_pressed():
 		_quiet = 0.0
-		if _body.animation in [&"doze", &"sleep"]:
-			_body.play(&"wake")
+		if not _is_kept_asleep:
+			wake_up()
 
 
 func _on_animation_finished() -> void:

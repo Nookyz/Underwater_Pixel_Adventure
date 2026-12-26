@@ -24,16 +24,18 @@ static func load_progress() -> bool:
 
 
 ## Writes a second file first: if the computer goes off meanwhile, the old progress is still whole.
-static func save_progress() -> void:
+## Returns false if nothing could be written.
+static func save_progress() -> bool:
 	var file := FileAccess.open(path + TEMPORARY_SUFFIX, FileAccess.WRITE)
 	if file == null:
 		push_error("Cannot save the progress: %s" % error_string(FileAccess.get_open_error()))
-		return
+		return false
 	var is_written := file.store_string(JSON.stringify(GameState.to_dict(), "\t"))
 	file.close()
 	if not is_written:
 		push_error("Cannot save the progress: the disk may be full")
-		return
+		return false
 	var error := DirAccess.rename_absolute(path + TEMPORARY_SUFFIX, path)
 	if error != OK:
 		push_error("Cannot save the progress: %s" % error_string(error))
+	return error == OK

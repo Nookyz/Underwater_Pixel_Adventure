@@ -92,6 +92,22 @@ func appear(point: Vector2, size: float) -> void:
 	_size = size
 
 
+## Puts the player exactly where [param other] is, just as large and facing the same way.
+func take_place_of(other: Player) -> void:
+	appear(other.global_position, other._size)
+	_sprite.flip_h = other._sprite.flip_h
+
+
+## Falls asleep now and sleeps until [method wake_up], whatever is clicked.
+func fall_asleep() -> void:
+	_sleep.fall_asleep()
+
+
+## Returns false if the player was awake.
+func wake_up() -> bool:
+	return _sleep.wake_up()
+
+
 ## Starts swimming to [param point], given in the parent's coordinates, and
 ## faces [param look_at] on arrival. Calling it again changes the destination.
 ## [param end_size] below 1 means swimming away into the distance.

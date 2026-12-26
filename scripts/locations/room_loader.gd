@@ -30,6 +30,10 @@ func hold_item(item: ItemData) -> void:
 	_room.held_item = item
 
 
+func get_player() -> Player:
+	return _room.get_player()
+
+
 func _enter(scene: PackedScene, entry: StringName) -> void:
 	if _room:
 		remove_child(_room)

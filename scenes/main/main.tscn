@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/item_viewer.tscn" id="7_viewer"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="8_pause"]
 [ext_resource type="PackedScene" path="res://scenes/ui/gear_button.tscn" id="9_gear"]
+[ext_resource type="PackedScene" path="res://scenes/ui/save_bubble.tscn" id="10_save"]
 
 [node name="Main" type="Node2D" unique_id=1063200538]
 script = ExtResource("1_main")
@@ -22,14 +23,17 @@ first_room = ExtResource("2_reef")
 [node name="InventoryUI" parent="." unique_id=1542958575 instance=ExtResource("3_inventory")]
 layer = 2
 
-[node name="GearLayer" type="CanvasLayer" parent="."]
+[node name="Hud" type="CanvasLayer" parent="."]
 layer = 2
 
-[node name="GearButton" parent="GearLayer" instance=ExtResource("9_gear")]
+[node name="GearButton" parent="Hud" instance=ExtResource("9_gear")]
 offset_left = 39.0
 offset_top = 162.0
 offset_right = 138.0
 offset_bottom = 261.0
+
+[node name="SaveBubble" parent="Hud" instance=ExtResource("10_save")]
+position = Vector2(1836, 981)
 
 [node name="ItemViewer" parent="." instance=ExtResource("7_viewer")]
 layer = 3

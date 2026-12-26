@@ -19,7 +19,7 @@ Status: accepted 2026-12-25; the user delegated architecture decisions to Claude
 | Cutscene | Plays sequences, locks input | Scene base | 3 |
 | SaveGame | Writes GameState to `user://progress.json` and reads it back | Static class | 2 |
 | MenuPages | Pages of buttons with a way back, shared settings page; used by the main menu and the pause | UI scene | 2 |
-| PauseMenu | Stops the tree, opens from the gear bubble or Esc | UI scene | 2 |
+| PauseMenu | Stops the tree, opens from the gear bubble or Esc; shows its own copy of the hero, asleep, while the one in the room is hidden | UI scene | 2 |
 | Audio | Music and shared sounds | Autoload | 3 |
 
 Phase 2 plays its few sounds with plain AudioStreamPlayer nodes. Ambient sounds of a room sit under its `Ambience` node on the `Ambience` bus, which `ScreenFade` (used by `RoomLoader` and the menu) fades together with the picture; `RandomSound` repeats a sound after random pauses. Localization uses Godot's built-in TranslationServer; interface texts are in `localization/ui.csv`, the look of buttons in `resources/ui/menu_theme.tres`. No separate Game, UI, Story Progression or Presentation managers: GameState flags cover story progression, and the others are added only if a real need appears.
@@ -74,7 +74,7 @@ Object checks `GameState.can_add_item()` and sets its own "taken" flag → emits
 - The map scene holds one `MapPlace` per location: drawing, ink stain, `Here` marker, `room_id`, and `hinted_by`, the room after which the place shows faintly through its ink. The ink melts at the first look after a visit and sets `map_cleared.<id>`. A new location needs two pictures from `tools/ui/map.py` and one more `MapPlace`, no code.
 
 ## State and saves
-Main saves after every `GameState.changed`; there is one save and no button for it. The menu loads it, "Continue" opens the saved room at its `Entry` marker. The folder and the scene of a room must be named like its ID. An unreadable file is kept as `progress.json.broken`. Tests set `SaveGame.path` to leave the real progress alone.
+Main saves after every `GameState.changed` and shows `SaveBubble`; there is one save and no button for it. The menu loads it, "Continue" opens the saved room at its `Entry` marker. The folder and the scene of a room must be named like its ID. An unreadable file is kept as `progress.json.broken`. Tests set `SaveGame.path` to leave the real progress alone.
 
 GameState holds only plain data keyed by stable IDs: story flags, items with their states, room, dialogue choices, viewed cutscenes. It has `to_dict()` / `from_dict()` and a version number from the first version.
 

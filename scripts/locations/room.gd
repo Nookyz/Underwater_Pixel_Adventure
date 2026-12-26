@@ -61,6 +61,10 @@ func _ready() -> void:
 	_swim_home()
 
 
+func get_player() -> Player:
+	return _player
+
+
 func _on_interactable_clicked(interactable: Interactable) -> void:
 	if not interactable.needs_approach:
 		_use(interactable)

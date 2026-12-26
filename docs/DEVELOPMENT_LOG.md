@@ -2,6 +2,9 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-26: Save bubble and sleeping hero
+- A small shell in a bubble shows that the game has saved. In the pause the hero sleeps beside the buttons and wakes when the game goes on.
+
 ## 2026-12-26: Saving and pause
 - The game saves itself after every change into one file; the menu offers "Continue" and "New game" with a warning.
 - A gear bubble under the inventory shell and Esc open the pause with settings and the way to the menu.

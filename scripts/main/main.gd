@@ -9,6 +9,7 @@ const MAP_ITEM := &"treasure_map"
 @onready var _inventory: InventoryUI = $InventoryUI
 @onready var _viewer: ItemViewer = $ItemViewer
 @onready var _pause: PauseMenu = $PauseMenu
+@onready var _save_bubble: SaveBubble = $Hud/SaveBubble
 
 
 func _ready() -> void:
@@ -19,10 +20,10 @@ func _ready() -> void:
 	_inventory.held_item_changed.connect(_rooms.hold_item)
 	_inventory.view_requested.connect(_viewer.open)
 	_viewer.closed.connect(_inventory.resume_auto_close)
-	($GearLayer/GearButton as BaseButton).pressed.connect(_open_pause)
+	($Hud/GearButton as BaseButton).pressed.connect(_open_pause)
 	# Deferred: taking an item sets a flag and fills a bubble, and both belong in one save.
 	GameState.changed.connect(_save, CONNECT_DEFERRED)
-	_save()
+	SaveGame.save_progress()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -34,9 +35,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## A method of this node, so that nothing is saved any more once the menu has replaced the game.
 func _save() -> void:
-	SaveGame.save_progress()
+	if SaveGame.save_progress():
+		_save_bubble.popup()
 
 
 func _open_pause() -> void:
 	_inventory.release_item()
-	_pause.open()
+	_pause.open(_rooms.get_player())

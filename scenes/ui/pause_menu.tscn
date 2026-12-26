@@ -51,5 +51,8 @@ text = "PAUSE_LEAVE"
 text = "PAUSE_NOTE"
 horizontal_alignment = 1
 
+[node name="HeroPlace" type="Marker2D" parent="."]
+position = Vector2(444, 552)
+
 [node name="FadeLayer" parent="." instance=ExtResource("fade")]
 layer = 5
