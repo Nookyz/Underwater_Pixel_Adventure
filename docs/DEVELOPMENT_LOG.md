@@ -2,6 +2,14 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-26: Map key
+- M opens and closes the map once the player has it, in any keyboard layout.
+- The user plans 10–15 locations on the map and 20–30 passages that are not drawn; see the open questions in the roadmap.
+
+## 2026-12-26: Vines and exit arrows
+- Six vines hang from the reef rocks and answer a click with a swing and their own note.
+- Over exits the cursor is a shell arrow, an idea from Freddi Fish with original art. The bottle now stands in a drift of sand.
+
 ## 2026-12-26: Wrong item
 - New animation `refuse` and a sound: the hero shakes its head when the chosen item does not fit the locked chest or the crab.
 

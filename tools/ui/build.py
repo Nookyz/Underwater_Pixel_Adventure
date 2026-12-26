@@ -145,6 +145,20 @@ def cursor(active):
     return im
 
 
+def exit_cursor(dx, dy):
+    """The same shell as an arrow: a pointed cone and a short tail, seen over ways to other places."""
+    c = Canvas(29, 29)
+    at = lambda along, across=0.0: (14.5 + dx * along + dy * across, 14.5 + dy * along + dx * across)
+    bands = lambda t: np.where((t * 5) % 1 < 0.3, -0.24, 0.05)
+    c.new()
+    c.limb(at(-11.5), at(-1), 2.6, 3.6, 0, P.RED[2:], tex=lambda t: np.where((t * 3) % 1 < 0.35, -0.2, 0.0))
+    c.new()
+    for across in (-5.6, 0, 5.6):  # three ribs meet at the tip
+        c.limb(at(12.5), at(0.5, across), 0.9, 3.7, 6 - abs(across) * 0.3, P.YELLOW[1:], tex=bands)
+    c.outline()
+    return c.image()
+
+
 for path, image in {
     "ui/inventory/bubble_empty": bubble(33 * K, True),
     # one per number of items in a stack, each 2 units larger
@@ -156,6 +170,10 @@ for path, image in {
     "ui/inventory/shell_icon": shell_icon(),
     "ui/cursor/default": cursor(False),
     "ui/cursor/active": cursor(True),
+    "ui/cursor/exit_left": exit_cursor(-1, 0),
+    "ui/cursor/exit_right": exit_cursor(1, 0),
+    "ui/cursor/exit_up": exit_cursor(0, -1),
+    "ui/cursor/exit_down": exit_cursor(0, 1),
     "ui/request_bubble": request_bubble(),
     "effects/sparkle_small": sparkle(5),
     "effects/sparkle_medium": sparkle(9),

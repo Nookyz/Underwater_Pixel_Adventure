@@ -3,6 +3,8 @@ extends Node2D
 
 ## Share of the usable screen a window may take, leaving room for its title bar.
 const WINDOWED_SCREEN_SHARE := 0.9
+## The item that the key "open_map" shows, once the player has it.
+const MAP_ITEM := &"treasure_map"
 
 @onready var _rooms: RoomLoader = $Rooms
 @onready var _inventory: InventoryUI = $InventoryUI
@@ -15,13 +17,15 @@ func _ready() -> void:
 	_rooms.item_suggested.connect(_inventory.suggest)
 	_rooms.object_used.connect(_inventory.release_item)
 	_inventory.held_item_changed.connect(_rooms.hold_item)
-	_inventory.item_clicked.connect(_viewer.open)
+	_inventory.view_requested.connect(_viewer.open)
 	_viewer.closed.connect(_inventory.resume_auto_close)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_fullscreen"):
 		_toggle_fullscreen()
+	elif event.is_action_pressed("open_map") and MAP_ITEM in GameState.get_items():
+		_inventory.view_item(ItemData.from_id(MAP_ITEM))
 
 
 func _toggle_fullscreen() -> void:

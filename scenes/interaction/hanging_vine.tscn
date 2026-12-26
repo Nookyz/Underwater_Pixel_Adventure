@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/hanging_vine.gd" id="script"]
+[ext_resource type="Shader" path="res://shaders/hanging_vine.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/effects/bubble_small.png" id="bubble"]
+[ext_resource type="AudioStream" path="res://assets/audio/vine.wav" id="sound"]
+
+[sub_resource type="ShaderMaterial" id="swing"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+
+[sub_resource type="ParticleProcessMaterial" id="burst"]
+emission_shape = 3
+emission_box_extents = Vector3(30, 60, 0)
+direction = Vector3(0, -1, 0)
+spread = 25.0
+initial_velocity_min = 25.0
+initial_velocity_max = 60.0
+gravity = Vector3(0, -70, 0)
+
+[node name="HangingVine" type="Area2D" groups=["feels_puff"]]
+script = ExtResource("script")
+needs_approach = false
+
+[node name="Picture" type="Sprite2D" parent="."]
+material = SubResource("swing")
+centered = false
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+
+[node name="Bubbles" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 6
+texture = ExtResource("bubble")
+lifetime = 1.6
+one_shot = true
+explosiveness = 0.7
+visibility_rect = Rect2(-120, -400, 240, 520)
+process_material = SubResource("burst")
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("sound")
+volume_db = -11.0

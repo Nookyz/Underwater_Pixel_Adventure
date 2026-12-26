@@ -59,12 +59,13 @@ Object checks `GameState.can_add_item()` and sets its own "taken" flag → emits
 - A click on a bubble takes the item in hand (`InventoryUI`, icon at the cursor). `held_item_changed` → Main → RoomLoader → `Room.held_item`; the next room gets it too.
 - When the player touches an object, Room calls `interact(held_item)`. An object that accepts items overrides `_use_item()` and returns true; otherwise it reacts as usual. Afterwards `object_used` puts the item back. Nothing is ever taken from the inventory without the player choosing it.
 - An object that wants another item emits `item_refused`; Room lets the hero shake its head (`Player.refuse()`). Objects that want no item stay silent.
+- `Interactable._get_cursor_shape()` decides the cursor over an object. `RoomExit.direction` picks one of the arrows, which `GameCursor` puts on unused system shapes (`EXIT_SHAPES`).
 - `item_suggested` from an object makes the inventory open and the item's bubble hop (`InventoryUI.suggest()`). It never chooses the item for the player.
 - `LockedChest` is an `Openable` that needs a key. `ItemSource.can_be_found()` keeps the glance hint away from things that cannot be reached yet.
 - Every stack keeps its bubble while others leave. When a stack runs out, `BubbleSlot.burst()` pops the bubble and a new one grows there.
 
 ## Item views and the map
-- `ItemData.view_scene` names an `ItemView` scene. A click on such an item: `InventoryUI.item_clicked` → Main → `ItemViewer.open()`. A click outside or Esc closes it. A view that turns its item into another one calls `GameState.replace_item()` at once and emits `replaced` after its animation.
+- `ItemData.view_scene` names an `ItemView` scene. A click on such an item: `InventoryUI.view_requested` → Main → `ItemViewer.open()`. The key M (`open_map`) goes the same way through `InventoryUI.view_item()`. A click outside, Esc or M closes it. A view that turns its item into another one calls `GameState.replace_item()` at once and emits `replaced` after its animation.
 - `Room.id` is the stable ID of a location. `GameState.enter_room()` stores it as `current_room` and sets `visited.<id>`.
 - The map scene holds one `MapPlace` per location: drawing, ink stain, `Here` marker, `room_id`, and `hinted_by`, the room after which the place shows faintly through its ink. The ink melts at the first look after a visit and sets `map_cleared.<id>`. A new location needs two pictures from `tools/ui/map.py` and one more `MapPlace`, no code.
 

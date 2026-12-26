@@ -5,9 +5,15 @@ extends Node2D
 
 ## Pixel of the picture that points at things.
 const HOT_SPOT := Vector2(3, 3)
+## System shapes that stand for the arrows over exits, in the order of RoomExit.Direction.
+const EXIT_SHAPES: Array[Input.CursorShape] = [
+	Input.CURSOR_HSIZE, Input.CURSOR_HSPLIT, Input.CURSOR_VSIZE, Input.CURSOR_VSPLIT
+]
 
 @export var default_texture: Texture2D
 @export var active_texture: Texture2D
+## In the order of [constant EXIT_SHAPES].
+@export var exit_textures: Array[Texture2D]
 
 var _factor := 0.0
 
@@ -36,14 +42,16 @@ func _update_scale() -> void:
 	_factor = factor
 	_set_shape(default_texture, Input.CURSOR_ARROW)
 	_set_shape(active_texture, Input.CURSOR_POINTING_HAND)
+	for i in EXIT_SHAPES.size():
+		_set_shape(exit_textures[i], EXIT_SHAPES[i], exit_textures[i].get_size() / 2.0)
 
 
-func _set_shape(texture: Texture2D, shape: Input.CursorShape) -> void:
+func _set_shape(texture: Texture2D, shape: Input.CursorShape, hot_spot := HOT_SPOT) -> void:
 	var image := texture.get_image()
 	var side := Vector2i(Vector2(image.get_size()) * _factor)
 	var is_whole := is_equal_approx(_factor, roundf(_factor))
 	var filter := Image.INTERPOLATE_NEAREST if is_whole else Image.INTERPOLATE_BILINEAR
 	image.resize(side.x, side.y, filter)
 	Input.set_custom_mouse_cursor(
-		ImageTexture.create_from_image(image), shape, HOT_SPOT * _factor
+		ImageTexture.create_from_image(image), shape, hot_spot * _factor
 	)

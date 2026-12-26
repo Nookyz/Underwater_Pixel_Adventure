@@ -14,7 +14,7 @@ Adventure, exploration, puzzle and mystery in an original underwater world. The 
 | Right click | Look |
 | Hover | Highlight and name |
 
-The cursor is a pointed spiral shell. Over anything clickable it turns gold with a sparkle. Every click releases a few small bubbles.
+The cursor is a pointed spiral shell. Over anything clickable it turns gold with a sparkle; over a way to another location it becomes an arrow pointing there (up for the distance). Every click releases a few small bubbles.
 
 ## Interaction
 Objects offer Look, Talk, Use and Pick Up. Each object defines in data which it supports and which is its default. The character swims to the object before acting and returns to its usual place after taking an item. Playful scenery reacts at once and does not move the character.
@@ -54,7 +54,9 @@ All pearls share one bubble. It grows with each pearl, and the pearls float insi
 ### First story item: bottle with a treasure map
 Found in the first location, half buried in sand and sparkling. A click on it in the inventory shows it large; a second click pulls the cork, the map comes out and takes the bottle's place in the inventory.
 
-**The map:** fullscreen parchment, closed by a click outside it or Esc. Every place lies under its own ink stain, which melts when the player looks at the map after the first visit. The next place shows faintly through its ink, a little fish marks where the hero is, and a red cross marks the far edge. The rest is blank under an octopus-shaped stain until new locations exist.
+**The map:** fullscreen parchment, opened from the inventory or with M once the player has it, closed by a click outside it, Esc or M. Every place lies under its own ink stain, which melts when the player looks at the map after the first visit. The next place shows faintly through its ink, a little fish marks where the hero is, and a red cross marks the far edge. The rest is blank under an octopus-shaped stain until new locations exist.
+
+PROPOSED by the user, to be worked out later: 10–15 locations on the map and 20–30 passages between them that are not drawn. In a passage the little fish is on the dashed line between two places.
 
 ## Dialogue
 NPC conversations with subtitles. Branching and remembered choices arrive in Phase 3.
@@ -81,6 +83,7 @@ Rooms are connected and can be locked or unlocked. The player swims in from an e
 | Left amphora | An eel peeks out and hides again; the hero puffs up |
 | Right amphora | Lets out bubbles |
 | Two shells on the sand | Hop |
+| Vines on the rocks, three on each side | Swing, release bubbles and sound a note, each its own; they also swing when the hero puffs up nearby |
 | Fish | Dart ahead |
 | Jellyfish | Light up |
 | Whale | Sings |

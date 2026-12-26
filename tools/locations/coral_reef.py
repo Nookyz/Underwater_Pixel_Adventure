@@ -120,8 +120,9 @@ def buried_bottle():
 BED = ramp("#41697d", "#557f8f", "#6b979e", "#82aba9", "#9abfb3", "#b4d0bd")
 
 
-def heap(size, lumps, seed):
-    """Sand that melts into the ground: no outline, soft ripples across, thin at the edges."""
+def heap(size, lumps, seed, glow=0.35, bow=0.0):
+    """Sand that melts into the ground: no outline, soft ripples across, thin at the edges.
+    `glow` is the brightness at the foot, `bow` how far the foot line rises toward the sides."""
     w, h = size
     Y, X = np.mgrid[:h, :w]
     top = np.full(w, h, float)
@@ -131,20 +132,66 @@ def heap(size, lumps, seed):
     foot = lumps[0][1]
     ragged = np.random.default_rng(seed).random((h, w))
     high = max(lump[3] for lump in lumps)
-    lit = 0.35 + 0.5 * np.clip((foot - Y) / high, 0, 1)  # the top catches the light
+    lit = glow + (0.85 - glow) * np.clip((foot - Y) / high, 0, 1)  # the top catches the light
     lit += 0.35 * np.gradient(top)[None]  # as does the side turned to it, on the left
     lit += 0.55 * (noise((h, w), 6, seed, 1.0) - 0.5)
     step = np.clip(lit * len(BED) + (np.tile(BAYER, (h // 4 + 1, w // 4 + 1))[:h, :w] - 0.5) * 0.35, 0, len(BED) - 1)
     a = np.zeros((h, w, 4), np.uint8)
-    solid = (Y >= np.round(top)) & (Y <= foot) & (np.round(top) < foot)
+    line = np.floor(foot - bow * ((np.arange(w) - w / 2) / (w / 2)) ** 2)  # the foot
+    solid = (Y >= np.round(top)) & (Y <= line) & (np.round(top) < line)
     a[solid] = (0, 0, 0, 255)
     a[solid, :3] = np.array(BED)[step.astype(int)][solid]
-    a[solid & (Y == int(foot)) & (ragged < 0.5)] = 0
+    a[solid & (Y == line) & (ragged < 0.5)] = 0
     return a
 
 
 def sand_mound():
-    return Image.fromarray(heap((44, 38), ((22, 36, 22, 4.4), (14, 36, 11, 5.4)), 5))
+    """Drift piled up against the bottle, so that its lower end is under the sand."""
+    return Image.fromarray(heap((60, 24), ((29, 22, 29, 11.0), (18, 22, 17, 15.0), (39, 22, 18, 9.0)), 5, 0.54, 7.0))
+
+
+VINE = ramp("#0f2a30", "#1b433a", "#2f6342", "#558247", "#86a552", "#b4c874")
+VINE_TEAL = ramp("#0d2a38", "#15484a", "#22695f", "#3a8a6f", "#6ab189", "#a5d8a6")
+VINES = {  # strands as (x at the top, length, drift of the tip, bend), then the leaf shape
+    "long": (((19, 76, -3, 3.0), (26, 52, 4, -2.4)), "willow"),
+    "round": (((15, 34, -4, 1.8), (22, 60, 1, 2.6), (28, 44, 4, -2.0)), "oval"),
+    "bud": (((18, 50, -3, 2.2), (25, 36, 3, -1.8)), "bud"),
+}
+
+
+def vine(kind):
+    """Climbers hanging from a rock, with room at the sides to swing. Dark where they are attached, lighter toward the tips."""
+    strands, leaf = VINES[kind]
+    colors = VINE if leaf == "willow" else VINE_TEAL
+    c = Canvas(64, max(strand[1] for strand in strands) + 14)
+    rng = np.random.default_rng(len(kind))
+    for number, (x0, length, drift, bend) in enumerate(strands):
+        stem = lambda t: (10 + x0 + drift * t + bend * math.sin(t * 6 + number * 2) * min(t * 3, 1), 2 + t * length)
+        light = lambda t: -0.34 + 0.42 * min(t * 2.2, 1) - number * 0.05
+        z = -8 * number
+        c.new()
+        for i in range(24):
+            c.limb(stem(i / 24), stem((i + 1) / 24), 0.75, 0.7, z, colors, tex=lambda u, t=i / 24: light(t) - 0.12)
+        step = {"willow": 4.6, "oval": 3.6, "bud": 4.4}[leaf]
+        count = int(length / step)
+        for i in range(1, count + 1):
+            t = i / count
+            x, y = stem(t)
+            side = 1 if (i + number) % 2 else -1
+            size = (1.12 - 0.5 * t) * rng.uniform(0.8, 1.15) * min(0.5 + t * 3, 1)
+            shade = light(t) + rng.uniform(-0.07, 0.07)
+            c.new()
+            if leaf == "willow":
+                mid, tip = (x + side * 3.4 * size, y + 4.4 * size), (x + side * 4.6 * size, y + 11.5 * size)
+                c.limb((x, y), mid, 0.6, 1.5 * size, z + 2, colors, tex=lambda u: shade)
+                c.limb(mid, tip, 1.5 * size, 0.45, z + 2, colors, tex=lambda u: shade + u * 0.14)
+            else:
+                c.limb((x + side * 0.8, y), (x + side * 3.4 * size, y + 2.6 * size), 0.9, 1.7 * size, z + 2, colors, tex=lambda u: shade + u * 0.1)
+            if leaf == "bud" and (i + number * 2) % 4 == 2:
+                c.new()
+                c.ball(x - side * 2.4, y + 2.2, z + 6, 1.6, 2.1, P.PURPLE[1:5], tex=lambda u, v: 0.1)
+    c.outline(outer=False)
+    return c.image()
 
 
 def buried(stage):
@@ -301,6 +348,7 @@ FOLDERS = {
     f"{REEF}/starfish": {f"starfish_{i}": lambda i=i: starfish(i) for i in range(3)},
     f"{REEF}/buried": {f"buried_{i}": lambda i=i: buried(i) for i in range(3)},
     f"{REEF}/bottle": {"bottle": buried_bottle, "sand_mound": sand_mound},
+    f"{REEF}/vines": {f"vine_{kind}": lambda kind=kind: vine(kind) for kind in ("long", "round", "bud")},
     # shared by all locations
     "effects": {
         "bubble_small": lambda: bubble(2 * K),

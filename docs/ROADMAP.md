@@ -18,6 +18,7 @@ Each one is a branch of its own.
 | The eel trades a sea urchin for a find | Postponed by the user, may not be needed |
 | Puffing up as an ability (click or Space); a heap of sand on the reef teaches it, corals and seaweed sway | Done |
 | The hero shakes its head at an item that does not fit | Done |
+| Arrow cursor over exits; vines on the reef that swing and sound | Done |
 | Right click to look (step 2 below) | Waits for languages and a font |
 
 ## To do, in proposed order
@@ -41,6 +42,7 @@ Can be done at any time: automated tests in the repository (framework to be chos
 ## Decisions waiting for the user
 - What lies behind the crab.
 - What lies in the reef chest.
+- The large map: 10–15 drawn locations and 20–30 passages between them, where the fish shows on the dashed line. Which places, how they connect, and whether the player can travel by the map. Needed before the third location.
 - The main goal of the story: who or what the hero is looking for, and how the map and pearls lead there.
 - Game languages, the title and the hero's final name.
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=118 format=3]
+[gd_scene load_steps=122 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/effects/curious_fish.tscn" id="curious_fish"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/amphora/amphora_right.png" id="amphora_right"]
@@ -85,6 +85,10 @@
 [ext_resource type="AudioStream" path="res://assets/audio/sand.wav" id="sand_sound"]
 [ext_resource type="Shader" path="res://shaders/wave_sway.gdshader" id="wave_sway"]
 [ext_resource type="Script" path="res://scripts/effects/wave_sway.gd" id="wave_sway_script"]
+[ext_resource type="PackedScene" path="res://scenes/interaction/hanging_vine.tscn" id="hanging_vine"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/vines/vine_long.png" id="vine_long"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/vines/vine_round.png" id="vine_round"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/vines/vine_bud.png" id="vine_bud"]
 
 [sub_resource type="ShaderMaterial" id="m_wave"]
 shader = ExtResource("wave_sway")
@@ -701,10 +705,41 @@ process_material = SubResource("p_bub")
 
 [node name="Interactables" type="Node2D" parent="."]
 
+[node name="VineLeft1" parent="Interactables" instance=ExtResource("hanging_vine")]
+position = Vector2(592, 15)
+texture = ExtResource("vine_round")
+pitch = 1.0
+
+[node name="VineLeft2" parent="Interactables" instance=ExtResource("hanging_vine")]
+position = Vector2(690, 60)
+texture = ExtResource("vine_long")
+pitch = 0.75
+
+[node name="VineLeft3" parent="Interactables" instance=ExtResource("hanging_vine")]
+position = Vector2(743, 33)
+texture = ExtResource("vine_bud")
+pitch = 1.122
+
+[node name="VineRight1" parent="Interactables" instance=ExtResource("hanging_vine")]
+position = Vector2(1740, 72)
+texture = ExtResource("vine_round")
+pitch = 1.335
+
+[node name="VineRight2" parent="Interactables" instance=ExtResource("hanging_vine")]
+position = Vector2(1806, 66)
+texture = ExtResource("vine_long")
+pitch = 0.89
+
+[node name="VineRight3" parent="Interactables" instance=ExtResource("hanging_vine")]
+position = Vector2(1824, 393)
+texture = ExtResource("vine_bud")
+pitch = 1.498
+
 [node name="ToShipwreck" type="Area2D" parent="Interactables"]
 position = Vector2(1374, 651)
 script = ExtResource("room_exit")
 target_room = "res://scenes/locations/shipwreck/shipwreck.tscn"
+direction = 2
 
 [node name="Shape" type="CollisionShape2D" parent="Interactables/ToShipwreck"]
 shape = SubResource("s_ship")
@@ -786,6 +821,7 @@ points = PackedVector2Array(21, -30, -9, 6, 9, -15)
 interval = 1.3
 
 [node name="Sand" type="Sprite2D" parent="Interactables/Bottle"]
+position = Vector2(0, 36)
 texture = ExtResource("sand_mound")
 
 [node name="Shape" type="CollisionShape2D" parent="Interactables/Bottle"]

@@ -3,8 +3,8 @@ extends CanvasLayer
 ## Row of floating bubbles that mirrors the items in GameState. A click on an item takes it
 ## in hand: it follows the cursor until it is used on something or put back.
 
-## A click on an item that can be shown large.
-signal item_clicked(item: ItemData)
+## This item should be shown large.
+signal view_requested(item: ItemData)
 ## Null when the hand is empty again.
 signal held_item_changed(item: ItemData)
 
@@ -93,6 +93,13 @@ func set_open(open: bool) -> void:
 func release_item() -> void:
 	if _held_item:
 		_hold(null)
+
+
+## Asks to show [param item] large. The row waits until it is closed again.
+func view_item(item: ItemData) -> void:
+	release_item()
+	_auto_close.paused = true
+	view_requested.emit(item)
 
 
 ## Lets the row close by itself again, after it waited for a clicked item.
@@ -238,9 +245,7 @@ func _on_slot_clicked(slot: BubbleSlot) -> void:
 	var item := slot.stack.item
 	_pop_sound.play()
 	if item.view_scene:
-		release_item()
-		_auto_close.paused = true
-		item_clicked.emit(item)
+		view_item(item)
 	else:
 		_hold(null if slot.is_held else item)
 

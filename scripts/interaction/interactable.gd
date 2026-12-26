@@ -72,8 +72,13 @@ func _use_item(_held_item: ItemData) -> bool:
 	return false
 
 
+## What the cursor turns into over this object.
+func _get_cursor_shape() -> Input.CursorShape:
+	return Input.CURSOR_POINTING_HAND
+
+
 func _set_hovered(hovered: bool) -> void:
 	modulate = HOVER_TINT if hovered else Color.WHITE
 	Input.set_default_cursor_shape(
-		Input.CURSOR_POINTING_HAND if hovered else Input.CURSOR_ARROW
+		_get_cursor_shape() if hovered else Input.CURSOR_ARROW
 	)
