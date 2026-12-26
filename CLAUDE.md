@@ -31,6 +31,7 @@ Open only what the task needs.
 | Mechanics, inventory, UI | `docs/GAME_DESIGN_DOCUMENT.md` |
 | Systems, data flow, save state | `docs/ARCHITECTURE.md` |
 | Story, characters | `docs/STORY_BIBLE.md` |
+| List of places, their links and ideas (in Russian) | `docs/LOCATIONS.md` |
 | Visual style, sprite specs | `docs/ART_BIBLE.md` |
 | Current phase, next tasks, blockers | `docs/ROADMAP.md` |
 | History | `docs/DEVELOPMENT_LOG.md` (latest entries only) |

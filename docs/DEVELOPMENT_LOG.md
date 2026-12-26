@@ -2,6 +2,9 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-26: List of locations
+- The user named five places (home, school, casino, gym, foundry) and the way after the ship. `LOCATIONS.md` holds them with proposals for the rest.
+
 ## 2026-12-26: Map key
 - M opens and closes the map once the player has it, in any keyboard layout.
 - The user plans 10–15 locations on the map and 20–30 passages that are not drawn; see the open questions in the roadmap.

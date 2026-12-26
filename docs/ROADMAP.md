@@ -30,7 +30,7 @@ Each step is a branch of its own and can be tested alone.
 | 2 | Names and looking | Hovering shows an object's name, right click gives the hero's short remark | Game languages; approval of a pixel font |
 | 3 | Saving | Progress survives closing the game; continue and new game work | – |
 | 4 | Menus | Title screen, pause, sound volume, quit | Game title |
-| 5 | Third location, behind the crab | The open passage leads there and back; it has its own finds | The idea for the place |
+| 5 | Behind the crab: a short passage in the rocks, then the hero's home | The open passage leads there and back; the map shows the fish on the dashed line while in the passage | How the home looks |
 | 6 | First conversation | A character speaks in bubbles and the player picks answers | Who it is and what it wants |
 | 7 | Trader | Pearls found after the crab can be exchanged for an item | Where the trader lives, what is for sale |
 | 8 | Music and ambience | Each location has its own calm loop and water sounds | Mood, or approval of samples |
@@ -40,9 +40,9 @@ Can be done at any time: automated tests in the repository (framework to be chos
 **The user will rework the shipwreck.** Do not add content or polish there until then; keep the crab and chest-key logic reusable.
 
 ## Decisions waiting for the user
-- What lies behind the crab.
+- Which places of `LOCATIONS.md` stay, and why the hero is not at home when the game starts.
 - What lies in the reef chest.
-- The large map: 10–15 drawn locations and 20–30 passages between them, where the fish shows on the dashed line. Which places, how they connect, and whether the player can travel by the map. Needed before the third location.
+- The large map: 10–15 drawn locations and 20–30 passages between them, where the fish shows on the dashed line. The way has short forks. Proposed places and links are in `LOCATIONS.md`. Open: which stay, and whether the player can travel by the map.
 - The main goal of the story: who or what the hero is looking for, and how the map and pearls lead there.
 - Game languages, the title and the hero's final name.
 
