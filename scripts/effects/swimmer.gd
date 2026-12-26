@@ -8,6 +8,8 @@ extends Node2D
 signal crossing_started
 
 const BLOCK := 3.0  ## screen pixels per art pixel
+const DART_SPEED_UP := 9.0
+const DART_TIME := 1.1
 
 @export var from_x := -100.0
 @export var to_x := 2020.0
@@ -27,17 +29,28 @@ const BLOCK := 3.0  ## screen pixels per art pixel
 var _x := 0.0
 var _time := 0.0
 var _pause := 0.0
+var _dart := 0.0  # 1 right after a scare, then fades to 0
 var _child_origins: Array[Vector2] = []
 
 @onready var _origin_y := position.y
+
+
+## Turned here, before the children are ready: click areas read the final positions.
+## Mirroring with a negative scale would break those areas.
+func _enter_tree() -> void:
+	if to_x > from_x:
+		return
+	for child: Node2D in get_children():
+		child.position.x = -child.position.x
+		var sprite := child as AnimatedSprite2D
+		if sprite:
+			sprite.flip_h = true
 
 
 func _ready() -> void:
 	_x = lerpf(from_x, to_x, start_at)
 	_pause = first_pause
 	position.x = _snap(_x)
-	if to_x < from_x:
-		scale.x = -1.0
 	for child: Node2D in get_children():
 		_child_origins.append(child.position)
 		var sprite := child as AnimatedSprite2D
@@ -52,13 +65,19 @@ func _process(delta: float) -> void:
 			crossing_started.emit()
 		return
 	_time += delta
-	_x = move_toward(_x, to_x, speed * delta)
+	_dart = move_toward(_dart, 0.0, delta / DART_TIME)
+	_x = move_toward(_x, to_x, speed * (1.0 + DART_SPEED_UP * _dart * _dart) * delta)
 	position.x = _snap(_x)
 	for i in _child_origins.size():
 		var child := get_child(i) as Node2D
 		child.position.y = _child_origins[i].y + _snap(sin(_time / bob_period * TAU + i * 1.9) * bob)
 	if is_equal_approx(_x, to_x):
 		_start_over()
+
+
+## Scared: rushes ahead for a moment.
+func dart() -> void:
+	_dart = 1.0
 
 
 func is_crossing() -> bool:

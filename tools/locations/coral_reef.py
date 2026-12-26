@@ -128,15 +128,15 @@ def jellyfish(frame):
     return c.image()
 
 
-def glow():
-    """Soft warm halo; dithering hides the borders between its steps."""
+def glow(color=(255, 158, 40)):
+    """Soft halo; dithering hides the borders between its steps."""
     n = 81
     Y, X = np.mgrid[:n, :n] - n // 2
     d = np.hypot(X, Y) / (n // 2)
     dither = np.tile(BAYER, (n // 4 + 1, n // 4 + 1))[:n, :n]
     level = np.clip(np.round(np.clip(1 - d, 0, 1) ** 2.0 * 9 + dither), 0, 9) / 9
     a = np.zeros((n, n, 4), np.uint8)
-    a[..., :3] = (255, 158, 40)
+    a[..., :3] = color
     a[..., 3] = level * 150
     return Image.fromarray(a)
 
@@ -212,6 +212,7 @@ FOLDERS = {
         "bubble_small": lambda: bubble(2 * K),
         "bubble_large": lambda: bubble(4 * K),
         "glow": glow,
+        "glow_pale": lambda: glow((196, 170, 255)),
     },
     "creatures/whale": {f"whale_{i}": lambda i=i: whale(i) for i in range(WHALE_FRAMES)},
     "creatures/fish": {"small_fish": small_fish, "tiny_fish": tiny_fish},

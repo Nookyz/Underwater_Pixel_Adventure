@@ -29,6 +29,11 @@ CLAM = 377, 303, 60, 66  # left, top, width, height; leaves room for the raised 
 CORAL = 150, 327, 54, 34
 CHEST = 430, 292, 74, 64
 AMPHORA = 240, 330, 64, 40
+SHELLS = {
+    "shell_fan": ((364, 315), (367, 312), (369, 311), (377, 311), (380, 313), (381, 315), (381, 319), (380, 322), (379, 324), (373, 324), (371, 322), (366, 320), (364, 319)),
+    "shell_ribbed": ((221, 337), (226, 337), (229, 338), (232, 341), (233, 342), (233, 346), (230, 347), (223, 347), (219, 345), (218, 343), (220, 340), (220, 338)),
+}  # fmt: skip
+AMPHORA_RIGHT = 474, 338, 40, 30
 PLANTS = {  # outlines of the plants that sway
     "kelp_front": ((503, 330), (512, 311), (518, 304), (524, 295), (528, 296), (534, 312), (532, 328), (530, 343), (526, 353), (518, 353), (512, 338), (504, 338)),
     "kelp_cliff": ((162, 172), (170, 164), (184, 161), (185, 208), (172, 217), (162, 212)),
@@ -110,6 +115,8 @@ def background():
         bubbles |= np.hypot(X - x, Y - y) < r
     healed = heal(heal(PICTURE, bubbles), grow(upper | lower))
     healed = heal(healed, grow(chest_masks()[0]) & ~chest_masks()[1])
+    for points in SHELLS.values():
+        healed = heal(healed, polygon(*points))
     for name in PLANTS:
         healed = heal(healed, grow(plant_mask(name)))
     return Image.fromarray(healed)
@@ -261,6 +268,24 @@ def amphora():
     return crop(Image.fromarray(cut(amphora_mask())), AMPHORA)
 
 
+def amphora_right():
+    """The one half hidden by the rock, also over its place in the background."""
+    mask = polygon(
+        (476, 363), (478, 359), (481, 354), (485, 350), (489, 346), (490, 344), (493, 341), (496, 341), (499, 344),
+        (501, 344), (502, 340), (505, 340), (509, 344), (511, 347), (511, 350), (509, 351), (510, 353), (510, 356),
+        (508, 357), (505, 357), (504, 359), (500, 360), (496, 361), (491, 362), (487, 364), (484, 365), (478, 364),
+    )  # fmt: skip
+    return crop(Image.fromarray(cut(mask)), AMPHORA_RIGHT)
+
+
+def shell(name):
+    mask = polygon(*SHELLS[name])
+    rows, columns = np.flatnonzero(mask.any(axis=1)), np.flatnonzero(mask.any(axis=0))
+    box = columns[0], rows[0], np.ptp(columns) + 1, np.ptp(rows) + 1
+    print(f"{name}: put its top left corner at {(box[0] - 16) * 3}, {(box[1] - 8) * 3}")
+    return crop(Image.fromarray(cut(mask)), box)
+
+
 EEL = ramp("#0f2430", "#1b4644", "#2e7154", "#5aa35c", "#a3cf72", "#e4efa4")
 
 
@@ -392,9 +417,11 @@ FOLDERS = {
     f"{REEF}/chest": {f"chest_{i}": lambda a=a: chest(a) for i, a in enumerate((0, 32, 68, 104))},
     f"{REEF}/amphora": {
         "amphora": amphora,
+        "amphora_right": amphora_right,
         **{f"eel_{i}": lambda s=s: eel(s) for i, s in enumerate((-8, 0, 2, 4, 6, 8, 10))},
         "eel_blink": lambda: eel(10, True),
     },
+    f"{REEF}/shells": {name: lambda name=name: shell(name) for name in SHELLS},
     f"{REEF}/urchin": {"urchin_near": lambda: urchin(31, True), "urchin_far": lambda: urchin(23, True)},
     "items": {"sea_urchin": lambda: urchin(19), "sea_urchin_small": lambda: urchin(13)},
     f"{REEF}/shy_fish": {"brain_coral": brain_coral},
