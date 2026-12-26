@@ -2,6 +2,18 @@
 
 **Now:** two locations are playable from the reef to the crab. **Next:** step 1 below. The location behind the crab waits for the user's idea.
 
+## Reef improvements, approved 2026-12-26
+Each one is a branch of its own.
+
+| Step | Status |
+|---|---|
+| Ambient sound: water, bubbles, whale song | Built; the user has not heard it yet |
+| The hero looks around: eyes follow the cursor and the whale, it puffs up at the eel | To do |
+| Small things answer a click: fish, jellyfish, shells, the second amphora | To do |
+| Locked chest, temporary key in the shipwreck | To do; the item inside is undecided |
+| Bottle opens and shows the map (step 1 below) | Waits for the purpose of the map |
+| Right click to look (step 2 below) | Waits for languages and a font |
+
 ## To do, in proposed order
 Each step is a branch of its own and can be tested alone.
 
@@ -21,6 +33,7 @@ Can be done at any time: automated tests in the repository (framework to be chos
 ## Decisions waiting for the user
 - What lies behind the crab.
 - What the sea urchins are for.
+- What lies in the reef chest.
 - The main goal of the story: who or what the hero is looking for, and how the map and pearls lead there.
 - Game languages, the title and the hero's final name.
 

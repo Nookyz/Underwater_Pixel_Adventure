@@ -2,6 +2,10 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-26: Ambient sound
+- Both locations have a looping murmur of water and rare bubbles; the whale sings when it sets off. All synthesized by `tools/audio/build.py`. The ship plays the same murmur lower.
+- The user approved the list of reef improvements, see the roadmap.
+
 ## 2026-12-26: Sea urchins, chest and eel
 - Two sea urchins can be collected and share a bubble like pearls; what they are for is UNDECIDED.
 - The chest opens with bubbles, is empty and closes by itself. An eel peeks out of the left amphora when clicked. Both are `ReactingObject` scenes without code of their own.

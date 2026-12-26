@@ -56,16 +56,20 @@ Reusable sequences can combine: character animation and movement, dialogue and s
 ## Locations and NPCs
 Rooms are connected and can be locked or unlocked. The player swims in from an edge on entry.
 
-**Coral reef** (first location): dark grotto with a bright opening and a broken wooden shipwreck in the distance. A warm glow in the ship hints that it can be entered.
+**Coral reef** (first location): a colorful reef between dark rocks, sunlit water and a broken wooden shipwreck in the distance. A warm glow in the ship hints that it can be entered.
 
 | Object | Reaction |
 |---|---|
 | Clam | Opens, gives a pearl, then only opens and closes |
-| Teal coral | A shy fish peeks out and gives a pearl the first time; until then it shows itself with the pearl every few seconds |
+| Brain coral | A shy fish peeks out and gives a pearl the first time; until then it shows itself with the pearl every few seconds |
 | Bottle | Half buried and sparkling; picked up into its own bubble |
-| Yellow sponge | Puffs bubbles |
+| Two sea urchins | Collected into one shared bubble, like pearls; their use is undecided |
+| Chest | Opens with bubbles and closes by itself; empty. Planned: locked, see the roadmap |
+| Left amphora | An eel peeks out and hides again |
 | Starfish | Wakes up and waves |
 | Shipwreck | Exit: the player swims into the distance, getting smaller |
+
+Life in the background: fish, jellyfish, and now and then a whale far behind the ship. Its song starts as it sets off.
 
 **Shipwreck** (second location): inside of the hull, deck gone, light falling through.
 

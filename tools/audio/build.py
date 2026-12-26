@@ -37,7 +37,42 @@ def mix(*parts):
     return out / np.abs(out).max() * 0.55
 
 
+def underwater(length=12):
+    """Low murmur of the sea. Built from whole waves, so its end meets its start without a seam."""
+    n = RATE * length
+    freq = np.fft.rfftfreq(n, 1 / RATE)
+    level = np.where(freq > 25, 1 / np.maximum(freq, 25) ** 1.1, 0) / (1 + (freq / 700) ** 4)
+    phase = np.random.default_rng(4).uniform(0, 2 * np.pi, freq.size)
+    s = np.fft.irfft(level * np.exp(1j * phase), n)
+    turn = 2 * np.pi * np.arange(n) / n
+    s *= 1 + 0.22 * np.sin(turn * 2) + 0.12 * np.sin(turn * 5 + 1)  # slow swell
+    return s / np.abs(s).max() * 0.55
+
+
+def whale_song():
+    """Far, slow calls that slide up and down, with an echo from the deep."""
+    calls = (  # start, length, pitch over time
+        (0.0, 2.6, (150, 210, 330, 300)), (3.1, 1.7, (310, 420, 390, 240)), (5.2, 3.2, (260, 230, 170, 120)),
+    )  # fmt: skip
+    dry = np.zeros(int(RATE * 12))
+    for start, length, pitch in calls:
+        t = np.linspace(0, 1, int(RATE * length))
+        f = np.interp(t, np.linspace(0, 1, len(pitch)), pitch) * (1 + 0.012 * np.sin(2 * np.pi * 4.5 * t * length))
+        turn = 2 * np.pi * np.cumsum(f) / RATE
+        s = np.sin(turn) + 0.32 * np.sin(2 * turn) + 0.10 * np.sin(3 * turn)
+        at = int(RATE * start)
+        dry[at : at + t.size] += s * np.sin(np.pi * t) ** 1.3
+    wet = dry * 0.7
+    for i, delay in enumerate((0.31, 0.57, 0.93, 1.42, 2.10)):
+        shift = int(RATE * delay)
+        wet[shift:] += dry[:-shift] * 0.45 * 0.72**i
+    return mix(wet)
+
+
 SOUNDS = {
+    "underwater": underwater(),
+    "whale_song": whale_song(),
+    "bubbles_far": mix(*(tone(260 + (i * 97) % 220, 520 + (i * 131) % 380, 0.10, 30, 0.11 * i + 0.05 * (i % 3)) * (1 - i * 0.09) for i in range(8))),
     "bubble_pop": mix(tone(320, 900, 0.10, 32)),
     "clam_open": mix(
         *(tone(180 + i * 45, 480 + i * 90, 0.12, 26, i * 0.055) for i in range(5))
