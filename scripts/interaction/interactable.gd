@@ -28,6 +28,9 @@ const HOVER_TINT := Color(1.18, 1.18, 1.18)
 ## returns to its usual place. Taking an item always sends it back.
 @export var sends_player_back := false
 
+## The object the cursor stands for now.
+static var _hovered_object: Interactable = null
+
 
 func _ready() -> void:
 	mouse_entered.connect(_set_hovered.bind(true))
@@ -35,7 +38,7 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
-	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	_update_cursor(false)
 
 
 func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
@@ -106,6 +109,15 @@ func _get_cursor_shape() -> Input.CursorShape:
 
 func _set_hovered(hovered: bool) -> void:
 	modulate = HOVER_TINT if hovered else Color.WHITE
-	Input.set_default_cursor_shape(
-		_get_cursor_shape() if hovered else Input.CURSOR_ARROW
-	)
+	_update_cursor(hovered)
+
+
+## Godot reports the new object before the old one is left, so the old one must not
+## take the cursor away from it.
+func _update_cursor(hovered: bool) -> void:
+	if hovered:
+		_hovered_object = self
+		Input.set_default_cursor_shape(_get_cursor_shape())
+	elif _hovered_object == self:
+		_hovered_object = null
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)

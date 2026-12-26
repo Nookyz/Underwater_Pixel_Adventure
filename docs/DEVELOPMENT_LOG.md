@@ -2,6 +2,9 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-27: Cursor between neighbouring objects
+- Fixed: moving the mouse straight from one object to another could leave the plain arrow. Only the object under the cursor may reset it now.
+
 ## 2026-12-27: Remarks about the background
 - A right click on the anchor, crates, lost things, corals, seaweed, stones or any part of the ship on the reef brings a remark, two for each kind. Texts are proposals.
 
