@@ -1,5 +1,14 @@
-[gd_scene load_steps=50 format=3]
+[gd_scene load_steps=59 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/background/wall.png" id="wall"]
+[ext_resource type="SpriteFrames" path="res://assets/creatures/reef_animals.tres" id="animals"]
+[ext_resource type="Script" path="res://scripts/effects/swimmer.gd" id="swimmer"]
+[ext_resource type="Shader" path="res://shaders/plant_sway.gdshader" id="plant_sway"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/plants/kelp_front.png" id="kelp_front"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/plants/kelp_cliff.png" id="kelp_cliff"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/plants/kelp_left.png" id="kelp_left"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/plants/kelp_far.png" id="kelp_far"]
+[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/plants/kelp_ship.png" id="kelp_ship"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/background/reef.png" id="reef"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/background/front.png" id="front"]
 [ext_resource type="Shader" path="res://shaders/ray_shimmer.gdshader" id="ray_shimmer"]
@@ -7,9 +16,6 @@
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/clam/clam_open.png" id="clam_open"]
 [ext_resource type="Texture2D" path="res://assets/effects/bubble_small.png" id="bubble_small"]
 [ext_resource type="Texture2D" path="res://assets/effects/bubble_large.png" id="bubble_large"]
-[ext_resource type="Texture2D" path="res://assets/creatures/fish/small_fish.png" id="small_fish"]
-[ext_resource type="Texture2D" path="res://assets/creatures/fish/tiny_fish.png" id="tiny_fish"]
-[ext_resource type="PackedScene" path="res://scenes/effects/jellyfish.tscn" id="jellyfish"]
 [ext_resource type="Script" path="res://scripts/interaction/room_exit.gd" id="room_exit"]
 [ext_resource type="Script" path="res://scripts/effects/drifter.gd" id="drifter"]
 [ext_resource type="Texture2D" path="res://assets/effects/glow.png" id="glow"]
@@ -34,6 +40,31 @@
 [ext_resource type="Script" path="res://scripts/locations/room.gd" id="room"]
 [ext_resource type="Script" path="res://scripts/interaction/openable.gd" id="clam"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+
+[sub_resource type="ShaderMaterial" id="m_kelp_front"]
+shader = ExtResource("plant_sway")
+shader_parameter/phase = 0.4
+shader_parameter/amplitude_px = 9.0
+
+[sub_resource type="ShaderMaterial" id="m_kelp_cliff"]
+shader = ExtResource("plant_sway")
+shader_parameter/phase = 1.9
+shader_parameter/amplitude_px = 9.0
+
+[sub_resource type="ShaderMaterial" id="m_kelp_left"]
+shader = ExtResource("plant_sway")
+shader_parameter/phase = 3.2
+shader_parameter/amplitude_px = 9.0
+
+[sub_resource type="ShaderMaterial" id="m_kelp_far"]
+shader = ExtResource("plant_sway")
+shader_parameter/phase = 4.4
+shader_parameter/amplitude_px = 6.0
+
+[sub_resource type="ShaderMaterial" id="m_kelp_ship"]
+shader = ExtResource("plant_sway")
+shader_parameter/phase = 5.3
+shader_parameter/amplitude_px = 6.0
 
 [sub_resource type="ShaderMaterial" id="m_reef"]
 shader = ExtResource("caustics")
@@ -80,28 +111,6 @@ spread = 24.0
 initial_velocity_min = 90.0
 initial_velocity_max = 186.0
 gravity = Vector3(0, -42.0, 0)
-
-[sub_resource type="ParticleProcessMaterial" id="p_fish"]
-emission_shape = 3
-emission_box_extents = Vector3(90, 102, 3)
-direction = Vector3(-1, 0, 0)
-spread = 2.0
-initial_velocity_min = 27.0
-initial_velocity_max = 39.0
-gravity = Vector3(0, 0.0, 0)
-
-[sub_resource type="ParticleProcessMaterial" id="p_school"]
-emission_shape = 3
-emission_box_extents = Vector3(60, 90, 3)
-direction = Vector3(-1, 0, 0)
-spread = 3.0
-initial_velocity_min = 42.0
-initial_velocity_max = 54.0
-gravity = Vector3(0, 0, 0)
-turbulence_enabled = true
-turbulence_noise_strength = 0.4
-turbulence_influence_min = 0.01
-turbulence_influence_max = 0.03
 
 [sub_resource type="SpriteFrames" id="star_frames"]
 animations = [{
@@ -162,45 +171,266 @@ position = Vector2(-48, -24)
 texture = ExtResource("reef")
 centered = false
 
+[node name="Whale" type="Node2D" parent="."]
+modulate = Color(1, 1, 1, 0.5)
+position = Vector2(495, 396)
+script = ExtResource("swimmer")
+from_x = 495.0
+to_x = 2010.0
+speed = 36.0
+pause_min = 25.0
+pause_max = 50.0
+first_pause = 6.0
+height_spread = 36.0
+bob = 9.0
+bob_period = 11.0
+
+[node name="Whale1" type="AnimatedSprite2D" parent="Whale"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("animals")
+animation = &"whale"
+autoplay = "whale"
+
+[node name="Wall" type="Sprite2D" parent="."]
+position = Vector2(-48, -24)
+texture = ExtResource("wall")
+centered = false
+
 [node name="RayShimmer" type="ColorRect" parent="."]
 material = SubResource("m_rays")
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 
-[node name="SmallFish" type="GPUParticles2D" parent="."]
-position = Vector2(2052, 366)
-amount = 9
-texture = ExtResource("small_fish")
-lifetime = 70.0
-preprocess = 70.0
-randomness = 1.0
-visibility_rect = Rect2(-2700, -360, 3000, 720)
-process_material = SubResource("p_fish")
+[node name="Fish" type="Node2D" parent="."]
 
-[node name="School" type="GPUParticles2D" parent="."]
-position = Vector2(2040, 510)
-amount = 14
-texture = ExtResource("tiny_fish")
-lifetime = 48.0
-preprocess = 48.0
-randomness = 0.6
-visibility_rect = Rect2(-2400, -360, 2700, 720)
-process_material = SubResource("p_school")
+[node name="Shadows" type="Node2D" parent="Fish"]
+position = Vector2(1960, 396)
+script = ExtResource("swimmer")
+from_x = 1960.0
+to_x = 420.0
+speed = 17.0
+start_at = 0.3
+bob = 3.0
 
-[node name="Jellyfish1" parent="." instance=ExtResource("jellyfish")]
-position = Vector2(774, 330)
-period = 9.0
+[node name="Shadow1" type="AnimatedSprite2D" parent="Fish/Shadows"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("animals")
+animation = &"shadow"
+autoplay = "shadow"
+
+[node name="Shadow2" type="AnimatedSprite2D" parent="Fish/Shadows"]
+position = Vector2(84, -27)
+sprite_frames = ExtResource("animals")
+animation = &"shadow"
+autoplay = "shadow"
+
+[node name="Shadow3" type="AnimatedSprite2D" parent="Fish/Shadows"]
+position = Vector2(168, 12)
+sprite_frames = ExtResource("animals")
+animation = &"shadow"
+autoplay = "shadow"
+
+[node name="Banners" type="Node2D" parent="Fish"]
+position = Vector2(420, 345)
+script = ExtResource("swimmer")
+from_x = 420.0
+to_x = 1960.0
+speed = 24.0
+start_at = 0.1
+
+[node name="Banner1" type="AnimatedSprite2D" parent="Fish/Banners"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("animals")
+animation = &"banner"
+autoplay = "banner"
+
+[node name="Banner2" type="AnimatedSprite2D" parent="Fish/Banners"]
+position = Vector2(-66, 48)
+sprite_frames = ExtResource("animals")
+animation = &"banner"
+autoplay = "banner"
+
+[node name="Banner" type="Node2D" parent="Fish"]
+position = Vector2(1960, 420)
+script = ExtResource("swimmer")
+from_x = 1960.0
+to_x = 420.0
+speed = 27.0
+start_at = 0.22
+pause_max = 12.0
+
+[node name="Banner1" type="AnimatedSprite2D" parent="Fish/Banner"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("animals")
+animation = &"banner"
+autoplay = "banner"
+
+[node name="School" type="Node2D" parent="Fish"]
+position = Vector2(2060, 480)
+script = ExtResource("swimmer")
+from_x = 2060.0
+to_x = 260.0
+speed = 42.0
+start_at = 0.38
+bob = 6.0
+bob_period = 3.5
+
+[node name="Gold1" type="AnimatedSprite2D" parent="Fish/School"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("animals")
+animation = &"gold"
+autoplay = "gold"
+
+[node name="Gold2" type="AnimatedSprite2D" parent="Fish/School"]
+position = Vector2(-54, -39)
+sprite_frames = ExtResource("animals")
+animation = &"gold"
+autoplay = "gold"
+
+[node name="Gold3" type="AnimatedSprite2D" parent="Fish/School"]
+position = Vector2(-72, 18)
+sprite_frames = ExtResource("animals")
+animation = &"gold"
+autoplay = "gold"
+
+[node name="Pink4" type="AnimatedSprite2D" parent="Fish/School"]
+position = Vector2(-114, -9)
+sprite_frames = ExtResource("animals")
+animation = &"pink"
+autoplay = "pink"
+
+[node name="Gold5" type="AnimatedSprite2D" parent="Fish/School"]
+position = Vector2(-108, 57)
+sprite_frames = ExtResource("animals")
+animation = &"gold"
+autoplay = "gold"
+
+[node name="Pink6" type="AnimatedSprite2D" parent="Fish/School"]
+position = Vector2(-150, -60)
+sprite_frames = ExtResource("animals")
+animation = &"pink"
+autoplay = "pink"
+
+[node name="Violet7" type="AnimatedSprite2D" parent="Fish/School"]
+position = Vector2(-216, -36)
+sprite_frames = ExtResource("animals")
+animation = &"violet"
+autoplay = "violet"
+
+[node name="Silver8" type="AnimatedSprite2D" parent="Fish/School"]
+position = Vector2(-279, -6)
+sprite_frames = ExtResource("animals")
+animation = &"silver"
+autoplay = "silver"
+
+[node name="Silver9" type="AnimatedSprite2D" parent="Fish/School"]
+position = Vector2(-318, -57)
+sprite_frames = ExtResource("animals")
+animation = &"silver"
+autoplay = "silver"
+
+[node name="Oranges" type="Node2D" parent="Fish"]
+position = Vector2(380, 552)
+script = ExtResource("swimmer")
+from_x = 380.0
+to_x = 2020.0
+speed = 33.0
+start_at = 0.15
+height_spread = 18.0
+
+[node name="Orange1" type="AnimatedSprite2D" parent="Fish/Oranges"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("animals")
+animation = &"orange"
+autoplay = "orange"
+
+[node name="Orange2" type="AnimatedSprite2D" parent="Fish/Oranges"]
+position = Vector2(-75, 21)
+sprite_frames = ExtResource("animals")
+animation = &"orange"
+autoplay = "orange"
+
+[node name="Orange3" type="AnimatedSprite2D" parent="Fish/Oranges"]
+position = Vector2(-51, -36)
+sprite_frames = ExtResource("animals")
+animation = &"orange"
+autoplay = "orange"
+
+[node name="Silver" type="Node2D" parent="Fish"]
+position = Vector2(420, 258)
+script = ExtResource("swimmer")
+from_x = 420.0
+to_x = 1960.0
+speed = 38.0
+start_at = 0.45
+pause_max = 14.0
+
+[node name="Silver1" type="AnimatedSprite2D" parent="Fish/Silver"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("animals")
+animation = &"silver"
+autoplay = "silver"
+
+[node name="JellyfishLarge" type="Node2D" parent="."]
+position = Vector2(1650, 285)
+script = ExtResource("drifter")
+period = 11.0
 phase = 0.0
 
-[node name="Jellyfish2" parent="." instance=ExtResource("jellyfish")]
-position = Vector2(1008, 520)
-period = 11.0
+[node name="Sprite" type="AnimatedSprite2D" parent="JellyfishLarge"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("animals")
+animation = &"pale_large"
+autoplay = "pale_large"
+
+[node name="JellyfishSmall" type="Node2D" parent="."]
+position = Vector2(864, 450)
+script = ExtResource("drifter")
+period = 9.0
 phase = 2.1
+
+[node name="Sprite" type="AnimatedSprite2D" parent="JellyfishSmall"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("animals")
+animation = &"pale_small"
+autoplay = "pale_small"
 
 [node name="Front" type="Sprite2D" parent="."]
 position = Vector2(-48, -24)
 texture = ExtResource("front")
+centered = false
+
+[node name="Plants" type="Node2D" parent="."]
+
+[node name="KelpFront" type="Sprite2D" parent="Plants"]
+material = SubResource("m_kelp_front")
+position = Vector2(1446, 864)
+texture = ExtResource("kelp_front")
+centered = false
+
+[node name="KelpCliff" type="Sprite2D" parent="Plants"]
+material = SubResource("m_kelp_cliff")
+position = Vector2(423, 465)
+texture = ExtResource("kelp_cliff")
+centered = false
+
+[node name="KelpLeft" type="Sprite2D" parent="Plants"]
+material = SubResource("m_kelp_left")
+position = Vector2(333, 585)
+texture = ExtResource("kelp_left")
+centered = false
+
+[node name="KelpFar" type="Sprite2D" parent="Plants"]
+material = SubResource("m_kelp_far")
+position = Vector2(726, 630)
+texture = ExtResource("kelp_far")
+centered = false
+
+[node name="KelpShip" type="Sprite2D" parent="Plants"]
+material = SubResource("m_kelp_ship")
+position = Vector2(1527, 618)
+texture = ExtResource("kelp_ship")
 centered = false
 
 [node name="ShipGlow" type="Node2D" parent="."]
