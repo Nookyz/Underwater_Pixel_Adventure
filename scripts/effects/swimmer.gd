@@ -61,6 +61,10 @@ func _process(delta: float) -> void:
 		_start_over()
 
 
+func is_crossing() -> bool:
+	return _pause <= 0.0
+
+
 func _start_over() -> void:
 	_x = from_x
 	_pause = randf_range(pause_min, pause_max)

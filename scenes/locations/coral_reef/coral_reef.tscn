@@ -302,7 +302,7 @@ position = Vector2(-48, -24)
 texture = ExtResource("reef")
 centered = false
 
-[node name="Whale" type="Node2D" parent="."]
+[node name="Whale" type="Node2D" parent="." groups=["eye_catchers"]]
 modulate = Color(1, 1, 1, 0.5)
 position = Vector2(495, 396)
 script = ExtResource("swimmer")
@@ -777,6 +777,7 @@ volume_db = -9.0
 position = Vector2(768, 1026)
 script = ExtResource("reacting_object")
 needs_approach = false
+startling_frame = 7
 
 [node name="Picture" type="Sprite2D" parent="Interactables/Amphora"]
 texture = ExtResource("amphora")

@@ -25,6 +25,9 @@ func _ready() -> void:
 			interactable.clicked.connect(_on_interactable_clicked)
 			interactable.items_paid.connect(items_paid.emit)
 			interactable.item_given.connect(_on_item_given.bind(interactable))
+		var scenery := node as ReactingObject
+		if scenery:
+			scenery.player_startled.connect(_player.startle)
 	_player.destination_neared.connect(_on_player_neared)
 	_player.destination_reached.connect(_on_player_arrived)
 	_player.object_touched.connect(_on_object_touched)

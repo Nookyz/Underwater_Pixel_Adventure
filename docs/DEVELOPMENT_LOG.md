@@ -2,6 +2,9 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-26: The hero looks around
+- At rest the eyes follow the cursor in 8 directions; when the cursor stays still they follow the whale. The eel makes the hero puff up.
+
 ## 2026-12-26: Ambient sound
 - Both locations have a looping murmur of water and rare bubbles; the whale sings when it sets off. All synthesized by `tools/audio/build.py`. The ship plays the same murmur lower.
 - The user approved the list of reef improvements, see the roadmap.

@@ -7,8 +7,8 @@ Each one is a branch of its own.
 
 | Step | Status |
 |---|---|
-| Ambient sound: water, bubbles, whale song | Built; the user has not heard it yet |
-| The hero looks around: eyes follow the cursor and the whale, it puffs up at the eel | To do |
+| Ambient sound: water, bubbles, whale song | Done |
+| The hero looks around: eyes follow the cursor and the whale, it puffs up at the eel | Built, waits for the user's approval |
 | Small things answer a click: fish, jellyfish, shells, the second amphora | To do |
 | Locked chest, temporary key in the shipwreck | To do; the item inside is undecided |
 | Bottle opens and shows the map (step 1 below) | Waits for the purpose of the map |
