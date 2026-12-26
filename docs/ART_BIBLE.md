@@ -16,11 +16,12 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 | swim | 8 | yes |
 | turn | 4 | no |
 | inflate | 6 | no, frame 3 can be held |
+| refuse | 9 | no, follows the touch of interact |
 | interact | 6 | no, the touch is on frame 2 |
 | swim_away | 48 | no, seen from behind, full size down to 1/3; frame follows the distance |
 | swim_closer | 48 | the same facing the viewer, played backwards while approaching |
 
-`idle_look.png` is an overlay for idle: the eyes in 8 directions (rows) for its 6 frames (columns), made by `tools/pufferfish/look.py`. The approved frames are unchanged.
+`idle_look.png` is an overlay for idle: the eyes in 8 directions (rows) for its 6 frames (columns), made by `tools/pufferfish/look.py`. `idle_talk.png` and `swim_talk.png` do the same for the half open and the open mouth (`talk.py`). `idle_mood.png` and `swim_mood.png` hold thoughtful, surprised and happy eyes (`mood.py`). The approved frames are unchanged.
 
 ## Observed style
 - Warm orange and cream body with teal eyes, contrasting with blue water.
@@ -42,6 +43,10 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 - Fish and jellyfish are cut from the twin picture with animals; the whale is a drawn silhouette, half transparent so it stays far away. All of them are in `assets/creatures/reef_animals.tres`.
 - New objects for the reef take their colors from this picture.
 
+## Main menu (the user's own picture)
+- The background is the user's picture reduced to our grid (`tools/locations/reference/main_menu.png`), without its bubbles and fish, which move on their own.
+- Font (PROPOSED): own pixel capitals, `assets/ui/menu/font.fnt`, drawn by `tools/ui/menu.py`. `font_small.fnt` is the same at half the size, for remarks and small texts.
+
 ## Shipwreck (dark look)
 - Mood: mostly navy and indigo, one bright turquoise opening; light and saturated color mark what matters.
 - Palettes: ramps in `tools/locations/reef_parts.py`, dark to light, 6 steps; water ramp in `coral_reef.py`.
@@ -50,4 +55,4 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 - Interactive objects sit on open sand, away from decoration, and brighten on hover.
 
 ## Still to define
-NPC proportions, UI font, animation timing for NPCs and objects.
+NPC proportions, animation timing for NPCs and objects.

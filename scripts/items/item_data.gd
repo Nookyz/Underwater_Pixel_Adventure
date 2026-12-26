@@ -16,8 +16,22 @@ const PATH := "res://resources/items/%s.tres"
 @export var view_scene: PackedScene
 
 
+static func exists(item_id: StringName) -> bool:
+	return ResourceLoader.exists(PATH % item_id)
+
+
 static func from_id(item_id: StringName) -> ItemData:
 	var item := load(PATH % item_id) as ItemData
 	if item == null:
 		push_error("Unknown item: %s" % item_id)
 	return item
+
+
+## Names what the hero says about it, see [Remarks].
+func get_text_id() -> String:
+	return "ITEM_" + String(id).to_upper()
+
+
+## See [method Remarks.tell].
+func tell_remark() -> String:
+	return Remarks.tell(get_text_id())

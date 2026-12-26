@@ -719,9 +719,27 @@ CRAB_FRAMES = {
 
 
 SHIP = "locations/shipwreck"
+def rope_key():
+    """The key to the reef chest, half sunk into the coil of rope."""
+    c = Canvas(34, 22)
+    gold = P.YELLOW[1:]
+    c.new()
+    c.limb((11, 8.5), (28, 15.5), 1.6, 1.6, 0, gold)
+    c.limb((23, 13.5), (21.6, 17.6), 1.4, 1.1, 0, gold)
+    c.limb((27.4, 15.3), (26.0, 19.4), 1.4, 1.1, 0, gold)
+    c.new()
+    for x, y in ((4.2, 10.0), (3.6, 5.2), (7.6, 2.8)):
+        c.limb((10.5, 8.2), (x, y), 1.4, 2.5, 4, gold)
+    c.new()
+    c.ball(10.5, 8.2, 9, 2.6, 2.6, P.TEAL[1:])
+    c.outline()
+    return c.image()
+
+
 FOLDERS = {
     f"{SHIP}/background": {"outside": outside, "inside": inside, "foreground": foreground},
     f"{SHIP}/barrel": {"barrel_closed": lambda: barrel(False), "barrel_open": lambda: barrel(True)},
+    f"{SHIP}/key": {"key": rope_key},
     f"{SHIP}/bell": {f"bell_{i}": lambda i=i: bell((0, 0.5, 1, -0.5, -1)[i]) for i in range(5)},
     f"{SHIP}/octopus": {
         "octopus_0": lambda: octopus_barrel(0),

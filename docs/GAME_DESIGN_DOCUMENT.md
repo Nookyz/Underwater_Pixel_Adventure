@@ -11,13 +11,19 @@ Adventure, exploration, puzzle and mystery in an original underwater world. The 
 | Left click on open water | Nothing: there is no free swimming |
 | Left click on an object or NPC | Swim to it, then contextual action: talk, use or pick up |
 | Left click on an exit | Swim out to the next location |
-| Right click | Look |
-| Hover | Highlight and name |
+| Right click | Look: the hero tells about it |
+| Hover | Highlight, no name |
 
-The cursor is a pointed spiral shell. Over anything clickable it turns gold with a sparkle. Every click releases a few small bubbles.
+The cursor is a pointed spiral shell. Over anything clickable it turns gold with a sparkle; over a way to another location it becomes an arrow pointing there (up for the distance). Every click releases a few small bubbles.
 
 ## Interaction
 Objects offer Look, Talk, Use and Pick Up. Each object defines in data which it supports and which is its default. The character swims to the object before acting and returns to its usual place after taking an item. Playful scenery reacts at once and does not move the character.
+
+**Puffing up:** a click on the resting hero, or Space, makes it puff up and push the water around. Corals and seaweed around sway. It also blows loose sand away and scares fish, but only nearby, so the player first has to bring the hero close. A scare works the same way.
+
+**Remarks:** the hero says short remarks in a bubble, letter by letter with a quiet bubbling voice. By itself: a few words when a new game starts, about the first item of a kind, about the locked chest and about the heap of sand. On a right click: about any object, item or striking part of the background (anchor, crates, corals, seaweed, stones); a second click brings another remark. The background changes neither the cursor nor its brightness, so it is not mistaken for something usable. Its mouth moves while it speaks, and its eyes fit the remark: thoughtful, surprised or happy. A left click hides the bubble. Nothing is written at the cursor, as in Freddi Fish. Built for the reef and all items; the shipwreck waits for its rework.
+
+**Wrong item:** if an object wants an item and the player uses a different one, the hero shakes its head. The item stays in the inventory.
 
 **Hints:** after 20 seconds without clicks the hero looks twice at a find that is still hidden in the room; the next time at another one. No text or arrows.
 
@@ -29,12 +35,14 @@ A signature feature: each item floats inside its own bubble. Original art and UI
 **Look:** round transparent bubbles, soft highlights and reflections, subtle floating, smooth hover effect, item icon inside.
 
 **Behaviour**
-- Open and close; select; hover for name; inspect.
+- Open and close; select; inspect.
 - Use an item on an object in the world; combine two items.
 - Items can be removed, or change state after story events.
 - Configurable capacity. No duplicate pickups unless the item allows it.
 
 **Pickup sequence:** pickup animation → item flies to the inventory → lands in a free bubble → state updates → item is usable. Includes sound.
+
+**Using an item:** click its bubble and it follows the cursor; then click the object. Items are never handed over by themselves. If the item does not fit, the object reacts as usual and the item returns to its bubble. A right click, Esc or a second click on the bubble puts it back. When the last item leaves, its bubble bursts and a new empty one grows from tiny to full size in the same place.
 
 **Item data:** unique ID, name, description, icon, states, combinations.
 
@@ -48,7 +56,9 @@ All pearls share one bubble. It grows with each pearl, and the pearls float insi
 ### First story item: bottle with a treasure map
 Found in the first location, half buried in sand and sparkling. A click on it in the inventory shows it large; a second click pulls the cork, the map comes out and takes the bottle's place in the inventory.
 
-**The map:** fullscreen parchment, closed by a click outside it or Esc. Every place lies under its own ink stain, which melts when the player looks at the map after the first visit. The next place shows faintly through its ink, a little fish marks where the hero is, and a red cross marks the far edge. The rest is blank under an octopus-shaped stain until new locations exist.
+**The map:** fullscreen parchment, opened from the inventory or with M once the player has it, closed by a click outside it, Esc or M. Every place lies under its own ink stain, which melts when the player looks at the map after the first visit. The next place shows faintly through its ink, a little fish marks where the hero is, and a red cross marks the far edge. The rest is blank under an octopus-shaped stain until new locations exist.
+
+PROPOSED by the user, to be worked out later: 10–15 locations on the map and 20–30 passages between them that are not drawn. In a passage the little fish is on the dashed line between two places. List: `LOCATIONS.md`.
 
 ## Dialogue
 NPC conversations with subtitles. Branching and remembered choices arrive in Phase 3.
@@ -69,11 +79,13 @@ Rooms are connected and can be locked or unlocked. The player swims in from an e
 | Clam | Opens, gives a pearl, then only opens and closes |
 | Brain coral | A shy fish peeks out and gives a pearl the first time; until then it shows itself with the pearl every few seconds |
 | Bottle | Half buried and sparkling; picked up into its own bubble |
-| Two sea urchins | Collected into one shared bubble, like pearls; their use is undecided |
-| Chest | Opens with bubbles and closes by itself; empty. Planned: locked, see the roadmap |
+| Heap of sand | Lets out bubbles now and then; a click only stirs it, and the hero stays beside it. When the hero puffs up there, the sand flies off and a sea urchin appears |
+| Two sea urchins (a third is under the sand) | Collected into one shared bubble, like pearls; their use is undecided |
+| Chest | Locked: only rattles. The key opens it with bubbles; inside is a pearl for now |
 | Left amphora | An eel peeks out and hides again; the hero puffs up |
 | Right amphora | Lets out bubbles |
 | Two shells on the sand | Hop |
+| Vines on the rocks, three on each side | Swing, release bubbles and sound a note, each its own; they also swing when the hero puffs up nearby |
 | Fish | Dart ahead |
 | Jellyfish | Light up |
 | Whale | Sings |
@@ -91,20 +103,29 @@ Life in the background: fish, jellyfish, and now and then a whale far behind the
 | Barrel | Opens like the clam and gives the third pearl |
 | Ship's bell | Swings and rings |
 | Standing barrel | An octopus lifts the lid, looks around and waves |
+| Coil of rope | The key to the reef chest lies in it, for now |
 | Hermit crab | Hides in its shell, then looks out again |
 | Large scallop on the wall | Opens and lets out bubbles |
 
 The wheel, half buried in the sand, is scenery only.
 
-**Crab, the first puzzle.** No words: a bubble over the crab shows three pearls, bright for those the player has and dark for the missing ones. It appears once on arrival and on every click. With three pearls a click hands them over; the crab is pleased and steps aside for good. There are exactly three pearls so far: clam, shy fish, barrel, and nothing else takes them, so there is no dead end.
+**Crab, the first puzzle.** No words: a bubble over the crab shows three pearls, bright for those the player has and dark for the missing ones. It appears once on arrival and on every click. If the player has enough pearls but an empty hand, the inventory opens and the pearl bubble hops. The player chooses the pearls in the inventory and then clicks the crab; it is pleased and steps aside for good. There are four pearls so far: clam, shy fish, barrel, chest. Nothing else takes them, so there is no dead end.
 
 **Not built:** the location behind the crab. The passage is open but not clickable yet.
 
 ## Progression and saves
 Tracked and saved: discovered objects, collected items and their states, completed quests, unlocked locations, dialogue choices, solved puzzles, story events, viewed cutscenes.
 
+The game saves itself after every change; there is one save. A shell in a small bubble rises in the lower right corner each time. The hero returns to the location where the player stopped.
+
+## Pause
+The gear bubble under the inventory shell or Esc stops the game: continue, settings, main menu. The hero swims to the buttons and sleeps there until the game goes on. Esc first empties the hand or closes the map.
+
+## Main menu
+The title and the buttons Play, Settings and Quit stand in the center over a living sea made from the user's picture. The hero waits there, only follows the cursor with its eyes and swims off when the game starts. With saved progress the first button is "Continue", and a new game asks before it erases the old one. The title shown is a working one.
+
 ## Settings and accessibility
-Fullscreen and configurable window, volume, subtitles, language. Further accessibility options: undecided.
+Built in the menu: volume, fullscreen, language (English and Russian, PROPOSED). A page lists what the mouse and the keys do; they cannot be changed. Planned: subtitles. Further accessibility options: undecided.
 
 ## Open questions
 - Target audience and approximate length.

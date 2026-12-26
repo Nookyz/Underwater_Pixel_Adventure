@@ -8,10 +8,12 @@ signal destination_reached
 signal destination_neared
 ## Emitted at the moment the player touches an object, see [method play_interact].
 signal object_touched
-## Emitted when the dart at the object has played to the end.
+## Emitted when the dart at the object, or shaking the head at it, has played to the end.
 signal interact_finished
 ## At [member position], after a while without the mouse.
 signal fell_asleep
+## The water moves for [param radius] pixels around [param center], in global coordinates.
+signal puffed_up(center: Vector2, radius: float)
 signal woke_up
 
 ## Horizontal distance below which the player does not bother to turn around.
@@ -19,12 +21,17 @@ const TURN_DEAD_ZONE := 18.0
 const ARRIVAL_DISTANCE := 3.0
 ## Frame of the interact animation where the touch happens.
 const TOUCH_FRAME := 2
+## Frame of the inflate animation where the body is large and pushes the water.
+const PUFF_FRAME := 2
+const PUFF_RADIUS := 330.0
 const NEAR_DISTANCE := 150.0
 ## Size in the last frame of the "swim_away" and "swim_closer" animations.
 const FAR_SIZE := 1.0 / 3.0
 ## Distant things seem to move slower, but never slower than this share.
 const FAR_SPEED_SHARE := 0.5
 
+## Off where it only waits and looks around: no puffing up, no falling asleep.
+@export var is_playful := true
 @export var max_speed := 450.0
 ## Must stay above [member braking], or the player overshoots the destination.
 @export var acceleration := 1500.0
@@ -44,17 +51,31 @@ var _is_swimming := false
 var _is_turning := false
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
+@onready var _touch: TouchArea = $Touch
+@onready var _wave: PuffWave = $PuffWave
 @onready var _eyes: PlayerEyes = $Eyes
+@onready var _mouth: PlayerMouth = $Mouth
 @onready var _sleep: PlayerSleep = $Sleep
 @onready var _puff_sound: AudioStreamPlayer = $PuffSound
+@onready var _refuse_sound: AudioStreamPlayer = $RefuseSound
 
 
 func _ready() -> void:
 	_sprite.animation_finished.connect(_on_animation_finished)
 	_sprite.frame_changed.connect(_on_frame_changed)
+	_touch.touched.connect(puff_up)
 	_sleep.fell_asleep.connect(fell_asleep.emit)
 	_sleep.woke_up.connect(woke_up.emit)
 	_sprite.play(&"idle")
+	if not is_playful:
+		_touch.disable()
+		_sleep.process_mode = PROCESS_MODE_DISABLED
+		set_process_unhandled_input(false)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"puff_up"):
+		puff_up()
 
 
 func _physics_process(delta: float) -> void:
@@ -78,6 +99,22 @@ func appear(point: Vector2, size: float) -> void:
 	_size = size
 
 
+## Puts the player exactly where [param other] is, just as large and facing the same way.
+func take_place_of(other: Player) -> void:
+	appear(other.global_position, other._size)
+	_sprite.flip_h = other._sprite.flip_h
+
+
+## Falls asleep now and sleeps until [method wake_up], whatever is clicked.
+func fall_asleep() -> void:
+	_sleep.fall_asleep()
+
+
+## Returns false if the player was awake.
+func wake_up() -> bool:
+	return _sleep.wake_up()
+
+
 ## Starts swimming to [param point], given in the parent's coordinates, and
 ## faces [param look_at] on arrival. Calling it again changes the destination.
 ## [param end_size] below 1 means swimming away into the distance.
@@ -96,18 +133,43 @@ func play_interact() -> void:
 	_sprite.play(&"interact")
 
 
-## Puffs up for a moment. Only at rest, so it never gets in the way of a task.
-func startle() -> void:
-	if _is_swimming or _sprite.animation not in [&"idle", &"wake"]:
+## Shakes the head: the chosen item does not fit. Takes the place of the rest of the interact animation.
+func refuse() -> void:
+	if _is_swimming:
+		return
+	_sprite.play(&"refuse")
+	_refuse_sound.play()
+
+
+## Puffs up for a moment and pushes the water around. Only at rest, so it never gets in the way of a task.
+func puff_up() -> void:
+	if _is_swimming or _sprite.animation != &"idle":
 		return
 	_sprite.play(&"inflate")
 	_puff_sound.play()
+
+
+## Puffs up in fear, even when it has only just woken.
+func startle() -> void:
+	if _sprite.animation == &"wake":
+		_sprite.play(&"idle")
+	puff_up()
 
 
 ## Looks at something in the room for a while, whatever the cursor does. Only at rest.
 func glance_at(point: Vector2, duration: float) -> void:
 	if not _is_swimming:
 		_eyes.glance_at(point, duration)
+
+
+## Makes a face until it is told to make another one.
+func show_mood(mood: RemarkMoods.Mood) -> void:
+	_eyes.mood = mood
+
+
+## Moves the mouth once, with a sound of its voice.
+func say_syllable() -> void:
+	_mouth.say_syllable()
 
 
 func _move(delta: float) -> void:
@@ -166,7 +228,7 @@ func _turn_toward(point: Vector2) -> void:
 
 
 func _on_animation_finished() -> void:
-	if _sprite.animation == &"interact":
+	if _sprite.animation in [&"interact", &"refuse"]:
 		_sprite.play(&"idle")
 		interact_finished.emit()
 		return
@@ -184,3 +246,6 @@ func _on_animation_finished() -> void:
 func _on_frame_changed() -> void:
 	if _sprite.animation == &"interact" and _sprite.frame == TOUCH_FRAME:
 		object_touched.emit()
+	if _sprite.animation == &"inflate" and _sprite.frame == PUFF_FRAME:
+		_wave.spread(PUFF_RADIUS)
+		puffed_up.emit(global_position, PUFF_RADIUS)

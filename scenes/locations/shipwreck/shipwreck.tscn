@@ -1,4 +1,4 @@
-[gd_scene load_steps=84 format=3]
+[gd_scene load_steps=88 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/effects/curious_fish.tscn" id="curious_fish"]
 [ext_resource type="AudioStream" path="res://assets/audio/underwater.wav" id="underwater_sound"]
@@ -62,6 +62,12 @@
 [ext_resource type="PackedScene" path="res://scenes/effects/sparkle.tscn" id="sparkle"]
 [ext_resource type="PackedScene" path="res://scenes/effects/jellyfish.tscn" id="jellyfish"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="Script" path="res://scripts/interaction/pickup.gd" id="pickup"]
+[ext_resource type="Resource" path="res://resources/items/reef_chest_key.tres" id="key_item"]
+[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/key/key.png" id="key"]
+
+[sub_resource type="RectangleShape2D" id="s_key"]
+size = Vector2(120, 84)
 
 [sub_resource type="ShaderMaterial" id="m_outside"]
 shader = ExtResource("water_wobble")
@@ -669,6 +675,25 @@ one_shot = true
 explosiveness = 0.8
 visibility_rect = Rect2(-360, -1200, 720, 1260)
 process_material = SubResource("p_burst")
+
+[node name="Key" type="Area2D" parent="Interactables"]
+position = Vector2(1236, 975)
+script = ExtResource("pickup")
+item = ExtResource("key_item")
+taken_flag = &"shipwreck.chest_key_taken"
+
+[node name="Sprite" type="Sprite2D" parent="Interactables/Key"]
+texture = ExtResource("key")
+
+[node name="Sparkle" parent="Interactables/Key/Sprite" instance=ExtResource("sparkle")]
+points = PackedVector2Array(-24, -15, 24, 6)
+interval = 1.6
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/Key"]
+shape = SubResource("s_key")
+
+[node name="Approach" type="Marker2D" parent="Interactables/Key"]
+position = Vector2(-192, -120)
 
 [node name="Entry" type="Marker2D" parent="."]
 position = Vector2(225, 560)

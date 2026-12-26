@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/screen_fade.gd" id="script"]
+[ext_resource type="Shader" path="res://shaders/room_fade.gdshader" id="shader"]
+
+[sub_resource type="ShaderMaterial" id="m_fade"]
+shader = ExtResource("shader")
+shader_parameter/amount = 0.0
+shader_parameter/darkness = Color(0.02, 0.03, 0.12, 1)
+shader_parameter/size_px = Vector2(1920, 1080)
+
+[node name="ScreenFade" type="CanvasLayer"]
+script = ExtResource("script")
+
+[node name="Fade" type="ColorRect" parent="."]
+visible = false
+material = SubResource("m_fade")
+offset_right = 1920.0
+offset_bottom = 1080.0

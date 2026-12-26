@@ -19,3 +19,7 @@ func _interact() -> void:
 func _remove() -> void:
 	_sprite.hide()
 	disable()
+
+
+func _get_text_id() -> String:
+	return text_id if text_id else item.get_text_id()

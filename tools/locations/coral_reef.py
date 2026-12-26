@@ -13,7 +13,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 import reef_parts as P
-from canvas import BAYER, K, Canvas, ramp, save_parts
+from canvas import BAYER, K, Canvas, noise, ramp, save_parts
 
 MX, MY = 16, 8  # margin around the view
 W, H = 640 + MX * 2, 360 + MY * 2
@@ -75,24 +75,147 @@ def shy_fish(blink):
     return c.image()
 
 
-REEF_SAND = ramp("#1f4358", "#35647a", "#4f8391", "#739c9d", "#9ab6ac", "#c0cebb")
+OLD_GLASS = ramp("#0c2433", "#123f4c", "#1d5e63", "#31807a", "#58a692", "#9ad3b8")
+OLD_PAPER = ramp("#5d4a48", "#8a6f5a", "#b39872", "#d3bd92")
+OLD_CORK = ramp("#33262c", "#5a4036", "#80604a")
+BARNACLE = ramp("#4a4650", "#7d7570", "#aca38e", "#d0c8ac")
+ALGAE = ramp("#16382f", "#28594a", "#46805a", "#79ab70")
 
 
 def buried_bottle():
-    c = Canvas(41, 35)
-    P.bottle(c, (15, 27), (22, 16), (27, 7.5), 6.6)
+    """Old glass that has lain here for long: dull, with algae and barnacles like the chest beside it."""
+    c = Canvas(44, 38)
+    base, shoulder, neck, mouth = (14, 31), (22.5, 18), (26.2, 12), (30.5, 5.6)
+    dull = lambda t: (noise(t.shape, 3, 8) - 0.5) * 0.34
+    c.new()
+    c.limb(base, shoulder, 6.9, 6.7, 0, OLD_GLASS, tex=lambda t: dull(t) - 0.10)
+    c.limb(shoulder, neck, 6.5, 2.9, 0, OLD_GLASS, tex=lambda t: dull(t) - 0.10)
+    c.limb(neck, mouth, 2.7, 2.5, 1, OLD_GLASS, tex=lambda t: dull(t) - 0.06)
+    c.limb((29.2, 7.6), (30.2, 6.1), 3.3, 3.3, 3, OLD_GLASS[1:])
+    c.limb((14.5, 29.5), (21.6, 18.8), 3.3, 3.1, 12, OLD_PAPER, tex=lambda t: dull(t) - 0.08)
+    c.limb((15.6, 23.6), (20.6, 26.6), 0.7, 0.7, 24, P.RED[1:3])
+    c.limb((30.6, 5.4), (32.4, 2.8), 2.0, 2.1, 2, OLD_CORK)
+    c.new()  # algae grown on the neck, hanging down the side in the shade
+    for x, y, r in ((24.4, 13.4, 1.6), (26.2, 14.6, 1.8), (27.6, 16.2, 1.5), (27.4, 18.4, 1.2), (26.6, 21.0, 1.3)):
+        c.ball(x, y, 14, r, r, ALGAE, rough=0.3, seed=4)
+    for a, b in (((28.2, 16.0), (29.2, 20.4)), ((26.8, 18.6), (27.4, 24.8))):
+        c.limb(a, b, 0.8, 0.5, 14, ALGAE)
+    c.new()
+    for x, y, r in ((21.2, 26.4, 1.9), (23.9, 24.2, 1.4), (18.6, 30.2, 1.6)):
+        c.ball(x, y, 42, r, r, BARNACLE)
+        c.dot(x + 0.2, y, r * 0.4, "#2a2838", z=60)
     c.outline()
     a = np.array(c.image())
-    a[30 * K :] = 0  # below the sand
+    glints = ((12.0, 25.4), (12.7, 24.4), (13.3, 23.4), (14.0, 22.4), (16.0, 19.2), (16.7, 18.2), (24.6, 10.4), (25.3, 9.4))
+    for x, y in glints:  # broken light along the upper edge
+        a[int(y), int(x)] = (190, 232, 214, 255)
+    a[33:] = 0  # below the sand
+    Y, X = np.mgrid[: a.shape[0], : a.shape[1]]
+    shade = (((X - 29) / 13) ** 2 + ((Y - 32) / 2.6) ** 2 < 1) & (a[..., 3] == 0)
+    a[shade] = (22, 52, 74, 120)
     return Image.fromarray(a)
 
 
+# the sand of the background around the bottle and the heap
+BED = ramp("#41697d", "#557f8f", "#6b979e", "#82aba9", "#9abfb3", "#b4d0bd")
+
+
+def heap(size, lumps, seed, glow=0.35, bow=0.0):
+    """Sand that melts into the ground: no outline, soft ripples across, thin at the edges.
+    `glow` is the brightness at the foot, `bow` how far the foot line rises toward the sides."""
+    w, h = size
+    Y, X = np.mgrid[:h, :w]
+    top = np.full(w, h, float)
+    for x, foot, rx, high in lumps:
+        swell = np.clip(1 - ((np.arange(w) - x) / rx) ** 2, 0, 1) ** 1.4 * high
+        top = np.minimum(top, np.where(swell > 0.4, foot - swell, h))
+    foot = lumps[0][1]
+    ragged = np.random.default_rng(seed).random((h, w))
+    high = max(lump[3] for lump in lumps)
+    lit = glow + (0.85 - glow) * np.clip((foot - Y) / high, 0, 1)  # the top catches the light
+    lit += 0.35 * np.gradient(top)[None]  # as does the side turned to it, on the left
+    lit += 0.55 * (noise((h, w), 6, seed, 1.0) - 0.5)
+    step = np.clip(lit * len(BED) + (np.tile(BAYER, (h // 4 + 1, w // 4 + 1))[:h, :w] - 0.5) * 0.35, 0, len(BED) - 1)
+    a = np.zeros((h, w, 4), np.uint8)
+    line = np.floor(foot - bow * ((np.arange(w) - w / 2) / (w / 2)) ** 2)  # the foot
+    solid = (Y >= np.round(top)) & (Y <= line) & (np.round(top) < line)
+    a[solid] = (0, 0, 0, 255)
+    a[solid, :3] = np.array(BED)[step.astype(int)][solid]
+    a[solid & (Y == line) & (ragged < 0.5)] = 0
+    return a
+
+
 def sand_mound():
-    c = Canvas(41, 35)
-    c.new()
-    c.ball(12, 32, 0, 11, 6, REEF_SAND, tex=lambda u, v: -0.10, rough=0.12, seed=2, floor=33)
-    c.ball(25, 32.5, 1, 13, 5, REEF_SAND, tex=lambda u, v: -0.10, rough=0.12, seed=5, floor=33)
+    """Drift piled up against the bottle, so that its lower end is under the sand."""
+    return Image.fromarray(heap((60, 24), ((29, 22, 29, 11.0), (18, 22, 17, 15.0), (39, 22, 18, 9.0)), 5, 0.54, 7.0))
+
+
+VINE = ramp("#0f2a30", "#1b433a", "#2f6342", "#558247", "#86a552", "#b4c874")
+VINE_TEAL = ramp("#0d2a38", "#15484a", "#22695f", "#3a8a6f", "#6ab189", "#a5d8a6")
+VINES = {  # strands as (x at the top, length, drift of the tip, bend), then the leaf shape
+    "long": (((19, 76, -3, 3.0), (26, 52, 4, -2.4)), "willow"),
+    "round": (((15, 34, -4, 1.8), (22, 60, 1, 2.6), (28, 44, 4, -2.0)), "oval"),
+    "bud": (((18, 50, -3, 2.2), (25, 36, 3, -1.8)), "bud"),
+}
+
+
+def vine(kind):
+    """Climbers hanging from a rock, with room at the sides to swing. Dark where they are attached, lighter toward the tips."""
+    strands, leaf = VINES[kind]
+    colors = VINE if leaf == "willow" else VINE_TEAL
+    c = Canvas(64, max(strand[1] for strand in strands) + 14)
+    rng = np.random.default_rng(len(kind))
+    for number, (x0, length, drift, bend) in enumerate(strands):
+        stem = lambda t: (10 + x0 + drift * t + bend * math.sin(t * 6 + number * 2) * min(t * 3, 1), 2 + t * length)
+        light = lambda t: -0.34 + 0.42 * min(t * 2.2, 1) - number * 0.05
+        z = -8 * number
+        c.new()
+        for i in range(24):
+            c.limb(stem(i / 24), stem((i + 1) / 24), 0.75, 0.7, z, colors, tex=lambda u, t=i / 24: light(t) - 0.12)
+        step = {"willow": 4.6, "oval": 3.6, "bud": 4.4}[leaf]
+        count = int(length / step)
+        for i in range(1, count + 1):
+            t = i / count
+            x, y = stem(t)
+            side = 1 if (i + number) % 2 else -1
+            size = (1.12 - 0.5 * t) * rng.uniform(0.8, 1.15) * min(0.5 + t * 3, 1)
+            shade = light(t) + rng.uniform(-0.07, 0.07)
+            c.new()
+            if leaf == "willow":
+                mid, tip = (x + side * 3.4 * size, y + 4.4 * size), (x + side * 4.6 * size, y + 11.5 * size)
+                c.limb((x, y), mid, 0.6, 1.5 * size, z + 2, colors, tex=lambda u: shade)
+                c.limb(mid, tip, 1.5 * size, 0.45, z + 2, colors, tex=lambda u: shade + u * 0.14)
+            else:
+                c.limb((x + side * 0.8, y), (x + side * 3.4 * size, y + 2.6 * size), 0.9, 1.7 * size, z + 2, colors, tex=lambda u: shade + u * 0.1)
+            if leaf == "bud" and (i + number * 2) % 4 == 2:
+                c.new()
+                c.ball(x - side * 2.4, y + 2.2, z + 6, 1.6, 2.1, P.PURPLE[1:5], tex=lambda u, v: 0.1)
+    c.outline(outer=False)
     return c.image()
+
+
+def buried(stage):
+    """Heap of loose sand: 0 whole, 1 half blown away, 2 a hollow with a low rim."""
+    if stage < 2:
+        high = (11.0, 6.0)[stage]
+        a = heap((54, 24), ((23, 20, 20, high), (37, 20, 14, high * 0.6), (11, 20, 11, high * 0.4)), 14)
+    else:
+        a = heap((54, 24), ((26, 20, 25, 6.4), (14, 20, 13, 5.0), (39, 20, 13, 4.6)), 14)
+        Y, X = np.mgrid[:24, :54]
+        deep = ((X - 26) / 16) ** 2 + ((Y - 17) / 2.9) ** 2
+        for limit, color in ((1.25, BED[4]), (1.0, BED[1]), (0.6, BED[0])):
+            a[deep < limit] = (*np.asarray(color).astype(int), 255)
+    Y, X = np.mgrid[:24, :54]
+    shade = (((X - 31) / 22) ** 2 + ((Y - 20.5) / 2.4) ** 2 < 1) & (a[..., 3] == 0)
+    a[shade] = (30, 66, 88, 90)
+    return Image.fromarray(a)
+
+
+def sand_grain():
+    a = np.zeros((2, 2, 4), np.uint8)
+    a[:] = (120, 178, 186, 255)
+    a[1, 1] = (71, 149, 171, 255)
+    return Image.fromarray(a)
 
 
 def bubble(r):
@@ -223,12 +346,15 @@ def sleep_bubble():
 FOLDERS = {
     f"{REEF}/shy_fish": {"shy_fish": lambda: shy_fish(False), "shy_fish_blink": lambda: shy_fish(True)},
     f"{REEF}/starfish": {f"starfish_{i}": lambda i=i: starfish(i) for i in range(3)},
+    f"{REEF}/buried": {f"buried_{i}": lambda i=i: buried(i) for i in range(3)},
     f"{REEF}/bottle": {"bottle": buried_bottle, "sand_mound": sand_mound},
+    f"{REEF}/vines": {f"vine_{kind}": lambda kind=kind: vine(kind) for kind in ("long", "round", "bud")},
     # shared by all locations
     "effects": {
         "bubble_small": lambda: bubble(2 * K),
         "bubble_large": lambda: bubble(4 * K),
         "sleep_bubble": sleep_bubble,
+        "sand_grain": sand_grain,
         "glow": glow,
         "glow_pale": lambda: glow((196, 170, 255)),
     },

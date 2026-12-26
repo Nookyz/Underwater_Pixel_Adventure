@@ -1,6 +1,6 @@
 class_name ItemViewer
 extends CanvasLayer
-## Shows one item large over the game. Closes on a click outside the item or on Esc.
+## Shows one item large over the game. Closes on a click outside the item, on Esc or M.
 
 signal closed
 
@@ -19,8 +19,10 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed("ui_cancel"):
-		get_viewport().set_input_as_handled()
+	if not visible or not event is InputEventKey or event.is_action("toggle_fullscreen"):
+		return
+	get_viewport().set_input_as_handled()  # keys must not reach the room behind
+	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("open_map"):
 		close()
 
 

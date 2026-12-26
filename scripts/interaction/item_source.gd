@@ -11,6 +11,11 @@ func is_item_taken() -> bool:
 	return GameState.has_flag(taken_flag)
 
 
+## Whether a hint may point here.
+func can_be_found() -> bool:
+	return not is_item_taken()
+
+
 ## Returns false when the item is gone or the inventory is full.
 func give_item(from: Vector2) -> bool:
 	if is_item_taken() or not GameState.can_add_item(item):
@@ -18,3 +23,7 @@ func give_item(from: Vector2) -> bool:
 	GameState.set_flag(taken_flag)
 	item_given.emit(item, from)
 	return true
+
+
+func _get_text_state() -> String:
+	return "EMPTY" if is_item_taken() else ""

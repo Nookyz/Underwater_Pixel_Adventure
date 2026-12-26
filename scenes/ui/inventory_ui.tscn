@@ -43,3 +43,5 @@ volume_db = -6.0
 
 [node name="AutoClose" type="Timer" parent="."]
 one_shot = true
+
+[node name="HeldIcon" type="Sprite2D" parent="."]

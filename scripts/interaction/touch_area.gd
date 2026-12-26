@@ -2,7 +2,7 @@ class_name TouchArea
 extends Interactable
 ## Makes its parent answer a click: a fish, a jellyfish. Give it as a child and
 ## connect [signal touched]. Its click shapes are made from the parent's sprites,
-## so it moves with them. The player does not swim here.
+## unless it has a shape of its own, so it moves with them. The player does not swim here.
 
 signal touched
 
@@ -15,10 +15,11 @@ const MARGIN := 14.0
 
 func _ready() -> void:
 	super()
-	for node in _parent.get_children():
-		var sprite := node as AnimatedSprite2D
-		if sprite:
-			_add_shape(sprite)
+	if get_child_count() == 0:
+		for node in _parent.get_children():
+			var sprite := node as AnimatedSprite2D
+			if sprite:
+				_add_shape(sprite)
 	clicked.connect(func(_self: Interactable) -> void: interact())
 
 

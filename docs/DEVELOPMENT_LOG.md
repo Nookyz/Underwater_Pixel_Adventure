@@ -2,6 +2,61 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-27: Moods
+- While speaking the hero squints in thought, opens its eyes wide or beams. New overlays for idle and swim, waiting for approval; the approved frames are unchanged. Which remark has which mood is a proposal.
+
+## 2026-12-27: Cursor between neighbouring objects
+- Fixed: moving the mouse straight from one object to another could leave the plain arrow. Only the object under the cursor may reset it now.
+
+## 2026-12-27: Remarks about the background
+- A right click on the anchor, crates, lost things, corals, seaweed, stones or any part of the ship on the reef brings a remark, two for each kind except the crates. Texts are proposals.
+
+## 2026-12-26: Talking hero
+- The hero opens its mouth while it speaks: new overlays, approved by the user; the old frames are unchanged. It greets the reef in a new game and has a second remark about everything.
+- In the main menu the hero only moves its eyes, as the user asked.
+
+## 2026-12-26: Remarks and controls page
+- The hero says short remarks with a bubbling voice, on a right click and by itself at important moments. Texts are proposals.
+- Names at the cursor were tried and removed: the user wants it as in Freddi Fish.
+- The settings list what the mouse and the keys do. New small pixel font.
+
+## 2026-12-26: Save bubble and sleeping hero
+- A small shell in a bubble shows that the game has saved. In the pause the hero sleeps beside the buttons and wakes when the game goes on.
+
+## 2026-12-26: Saving and pause
+- The game saves itself after every change into one file; the menu offers "Continue" and "New game" with a warning.
+- A gear bubble under the inventory shell and Esc open the pause with settings and the way to the menu.
+
+## 2026-12-26: Main menu
+- The game starts with an animated menu: the user's picture as background, everything centered. Settings hold volume, fullscreen and language and are remembered.
+- Provisional: the title, the font, English and Russian. Open: pause, the way back to the menu, "Continue" (needs saving).
+
+## 2026-12-26: List of locations
+- The user named five places (home, school, casino, gym, foundry) and the way after the ship. `LOCATIONS.md` holds them with proposals for the rest.
+
+## 2026-12-26: Map key
+- M opens and closes the map once the player has it, in any keyboard layout.
+- The user plans 10–15 locations on the map and 20–30 passages that are not drawn; see the open questions in the roadmap.
+
+## 2026-12-26: Vines and exit arrows
+- Six vines hang from the reef rocks and answer a click with a swing and their own note.
+- Over exits the cursor is a shell arrow, an idea from Freddi Fish with original art. The bottle now stands in a drift of sand.
+
+## 2026-12-26: Wrong item
+- New animation `refuse` and a sound: the hero shakes its head when the chosen item does not fit the locked chest or the crab.
+
+## 2026-12-26: Swaying reef
+- Corals and seaweed sway when the hero puffs up; Space does the same as a click on it.
+- At the user's wish the heap of sand moved to the foreground and hides a sea urchin instead of a pearl, and the bottle was redrawn to match the background. Its inventory icon and large view are unchanged.
+
+## 2026-12-26: Puffing up
+- A click on the hero puffs it up; the water it pushes blows away a heap of sand on the reef. This is the first puzzle that needs an idea and not only a click.
+- The user will rework the shipwreck, so new things go to the reef for now.
+
+## 2026-12-26: Items used by hand, locked chest
+- The user wants the player to choose an item and then use it, so the crab no longer takes pearls by itself. An emptied bubble bursts and grows anew.
+- The reef chest is locked; a temporary key lies in the coil of rope in the shipwreck. The pearl inside is a stand-in.
+
 ## 2026-12-26: Curious fish
 - A school of small fish gathers around the sleeping hero and scatters when it wakes. The user chose the small background fish over larger ones.
 

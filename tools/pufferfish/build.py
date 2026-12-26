@@ -141,6 +141,14 @@ def wake():
     yield dict(lid=0.3, flap=0.2)
 
 
+def refuse():
+    """Draws back from the touch and shakes the head: this does not fit."""
+    yield dict(dx=4, dy=1, yaw=42, lid=0.5, mouth="relief", flap=0.2, tail=4)
+    for dx, yaw, tail, flap in ((1, 68, -6, 0.5), (0, 38, 0, 0.1), (0, 4, 6, -0.3), (0, 36, 0, 0.1), (0, 64, -6, 0.5), (0, 36, 0, 0.1), (0, 10, 4, -0.2)):
+        yield dict(dx=dx, yaw=yaw, lid=1, mouth="relief", tail=tail, flap=flap)
+    yield dict(yaw=30, lid=0.4, mouth="relief", flap=0.1)
+
+
 ANIMS = {  # name: (poses, frame durations in ms, loop, note)
     "idle": (
         idle,
@@ -168,6 +176,7 @@ ANIMS = {  # name: (poses, frame durations in ms, loop, note)
         False,
         "Dart toward an object. The touch happens on frame 2.",
     ),
+    "refuse": (refuse, [90, 110, 60, 110, 60, 110, 60, 110, 260], False, "Shakes the head at an item that does not fit. Follows the touch of interact."),
     "doze": (doze, [500, 550, 260, 450, 500], False, "Falls asleep. Continue with sleep."),
     "sleep": (sleep, [360] * 8, True, "One slow breath per loop."),
     "wake": (wake, [220, 160, 120, 130], False, "From sleep back to idle."),

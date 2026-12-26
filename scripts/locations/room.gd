@@ -6,13 +6,24 @@ extends Node2D
 ## Forwarded from the objects in the room.
 signal item_given(item: ItemData, from: Vector2)
 signal items_paid(item: ItemData, count: int, to: Vector2)
+signal item_suggested(item: ItemData)
+## The player has used an object, with or without a held item.
+signal object_used
+## The hero has something to say: a key of localization/remarks.csv.
+signal remark_made(key: String)
 signal exit_used(target_room: String, target_entry: StringName)
+
+## How long the hero looks at what it talks about.
+const REMARK_GLANCE_TIME := 2.5
 
 ## Unique and permanent: saves and the map refer to it.
 @export var id: StringName
 
 ## Name of the marker where the player appears. Set before the room enters the tree.
 var entry := &"Entry"
+
+## What the player has chosen in the inventory, or null.
+var held_item: ItemData = null
 
 var _target: Interactable = null
 var _should_return := false
@@ -32,14 +43,19 @@ func _ready() -> void:
 		if interactable:
 			interactable.clicked.connect(_on_interactable_clicked)
 			interactable.items_paid.connect(items_paid.emit)
+			interactable.item_suggested.connect(item_suggested.emit)
+			interactable.item_refused.connect(_player.refuse)
 			interactable.item_given.connect(_on_item_given.bind(interactable))
 		var scenery := node as ReactingObject
 		if scenery:
 			scenery.player_startled.connect(_player.startle)
+	for interactable: Interactable in find_children("*", "Interactable", true, false):
+		interactable.looked_at.connect(_on_looked_at)
 	if _curious_fish:
 		_player.fell_asleep.connect(func() -> void: _curious_fish.gather(_player.position))
 		_player.woke_up.connect(_curious_fish.scatter)
 	add_child(GlanceHint.new($Interactables, _player))
+	_player.puffed_up.connect(_on_player_puffed_up)
 	_player.destination_neared.connect(_on_player_neared)
 	_player.destination_reached.connect(_on_player_arrived)
 	_player.object_touched.connect(_on_object_touched)
@@ -52,9 +68,13 @@ func _ready() -> void:
 	_swim_home()
 
 
+func get_player() -> Player:
+	return _player
+
+
 func _on_interactable_clicked(interactable: Interactable) -> void:
 	if not interactable.needs_approach:
-		interactable.interact()
+		_use(interactable)
 		return
 	if interactable == _target:
 		return
@@ -65,6 +85,14 @@ func _on_interactable_clicked(interactable: Interactable) -> void:
 		to_local(interactable.global_position),
 		interactable.get_approach_size()
 	)
+
+
+func _on_looked_at(interactable: Interactable) -> void:
+	var remark := interactable.tell_remark()
+	if remark:
+		# Not the position of the object: scenery has several things in one.
+		_player.glance_at(get_global_mouse_position(), REMARK_GLANCE_TIME)
+		remark_made.emit(remark)
 
 
 ## The room starts to fade while the player is still swimming out.
@@ -84,9 +112,22 @@ func _on_object_touched() -> void:
 		return
 	var target := _target
 	_target = null
-	target.interact()
+	_use(target)
 	if target.sends_player_back:
 		_should_return = true
+
+
+## Everything in the group "feels_puff" answers with feel_puff(center, radius).
+func _on_player_puffed_up(center: Vector2, radius: float) -> void:
+	get_tree().call_group(&"feels_puff", &"feel_puff", center, radius)
+
+
+func _use(interactable: Interactable) -> void:
+	var comment := interactable.tell_remark() if held_item == null and interactable.needs_comment() else ""
+	interactable.interact(held_item)
+	if comment:
+		remark_made.emit(comment)
+	object_used.emit()
 
 
 func _on_item_given(item: ItemData, from: Vector2, source: Interactable) -> void:

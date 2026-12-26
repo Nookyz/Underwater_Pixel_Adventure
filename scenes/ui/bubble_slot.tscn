@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/bubble_slot.gd" id="script"]
 [ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_empty.png" id="empty"]
@@ -12,6 +12,15 @@
 [ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_8.png" id="bubble_8"]
 [ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_9.png" id="bubble_9"]
 [ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_10.png" id="bubble_10"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_burst_0.png" id="burst_0"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_burst_1.png" id="burst_1"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_grow_0.png" id="grow_0"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_grow_1.png" id="grow_1"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_grow_2.png" id="grow_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_grow_3.png" id="grow_3"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_grow_4.png" id="grow_4"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_grow_5.png" id="grow_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/bubble_grow.wav" id="grow_sound"]
 
 [node name="BubbleSlot" type="Control"]
 offset_right = 99.0
@@ -19,3 +28,9 @@ offset_bottom = 99.0
 script = ExtResource("script")
 empty_texture = ExtResource("empty")
 full_textures = Array[Texture2D]([ExtResource("bubble_1"), ExtResource("bubble_2"), ExtResource("bubble_3"), ExtResource("bubble_4"), ExtResource("bubble_5"), ExtResource("bubble_6"), ExtResource("bubble_7"), ExtResource("bubble_8"), ExtResource("bubble_9"), ExtResource("bubble_10")])
+burst_textures = Array[Texture2D]([ExtResource("burst_0"), ExtResource("burst_1")])
+grow_textures = Array[Texture2D]([ExtResource("grow_0"), ExtResource("grow_1"), ExtResource("grow_2"), ExtResource("grow_3"), ExtResource("grow_4"), ExtResource("grow_5")])
+
+[node name="GrowSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("grow_sound")
+volume_db = -14.0

@@ -177,6 +177,27 @@
       ],
       "total_duration_ms": 630,
       "notes": "From sleep back to idle."
+    },
+    "refuse": {
+      "sheet": "spritesheets/refuse.png",
+      "frames_dir": "frames/refuse",
+      "frame_count": 9,
+      "columns": 9,
+      "rows": 1,
+      "loop": false,
+      "frame_durations_ms": [
+        90,
+        110,
+        60,
+        110,
+        60,
+        110,
+        60,
+        110,
+        260
+      ],
+      "total_duration_ms": 970,
+      "notes": "Shakes the head at an item that does not fit. Follows the touch of interact."
     }
   }
 }
