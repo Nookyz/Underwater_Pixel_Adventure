@@ -21,7 +21,7 @@ Objects offer Look, Talk, Use and Pick Up. Each object defines in data which it 
 
 **Puffing up:** a click on the resting hero, or Space, makes it puff up and push the water around. Corals and seaweed around sway. It also blows loose sand away and scares fish, but only nearby, so the player first has to bring the hero close. A scare works the same way.
 
-**Remarks:** the hero says short remarks in a bubble, letter by letter with a quiet bubbling voice. By itself: a few words when a new game starts, about the first item of a kind, about the locked chest and about the heap of sand. On a right click: about any object or item; a second click brings another remark. Its mouth moves while it speaks. A left click hides the bubble. Nothing is written at the cursor, as in Freddi Fish. Built for the reef and all items; the shipwreck waits for its rework.
+**Remarks:** the hero says short remarks in a bubble, letter by letter with a quiet bubbling voice. By itself: a few words when a new game starts, about the first item of a kind, about the locked chest and about the heap of sand. On a right click: about any object, item or striking part of the background (anchor, crates, corals, seaweed, stones); a second click brings another remark. The background changes neither the cursor nor its brightness, so it is not mistaken for something usable. Its mouth moves while it speaks. A left click hides the bubble. Nothing is written at the cursor, as in Freddi Fish. Built for the reef and all items; the shipwreck waits for its rework.
 
 **Wrong item:** if an object wants an item and the player uses a different one, the hero shakes its head. The item stays in the inventory.
 

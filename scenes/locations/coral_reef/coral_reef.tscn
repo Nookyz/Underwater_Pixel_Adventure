@@ -1,4 +1,4 @@
-[gd_scene load_steps=122 format=3]
+[gd_scene load_steps=123 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/effects/curious_fish.tscn" id="curious_fish"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/amphora/amphora_right.png" id="amphora_right"]
@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/jellyfish.wav" id="jellyfish_sound"]
 [ext_resource type="AudioStream" path="res://assets/audio/amphora.wav" id="amphora_sound"]
 [ext_resource type="AudioStream" path="res://assets/audio/shell.wav" id="shell_sound"]
+[ext_resource type="Script" path="res://scripts/interaction/scenery.gd" id="scenery"]
 [ext_resource type="Script" path="res://scripts/interaction/touch_area.gd" id="touch_area"]
 [ext_resource type="Script" path="res://scripts/interaction/hopping_object.gd" id="hopping"]
 [ext_resource type="AudioStream" path="res://assets/audio/underwater.wav" id="underwater_sound"]
@@ -347,6 +348,200 @@ material = SubResource("m_reef")
 position = Vector2(-48, -24)
 texture = ExtResource("reef")
 centered = false
+
+[node name="Scenery" type="Node2D" parent="."]
+
+[node name="Shipwreck" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "REEF_SHIPWRECK"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Shipwreck"]
+polygon = PackedVector2Array(1155, 445, 1228, 445, 1228, 355, 1246, 355, 1246, 445, 1335, 445, 1335, 530, 1262, 530, 1262, 615, 1190, 615, 1190, 530, 1155, 530)
+
+[node name="Shape2" type="CollisionPolygon2D" parent="Scenery/Shipwreck"]
+polygon = PackedVector2Array(1045, 562, 1172, 580, 1190, 615, 1290, 615, 1290, 760, 1072, 760)
+
+[node name="Shape3" type="CollisionPolygon2D" parent="Scenery/Shipwreck"]
+polygon = PackedVector2Array(1540, 535, 1692, 448, 1700, 470, 1628, 520, 1638, 620, 1580, 710, 1540, 710)
+
+[node name="Seaweed" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "SEAWEED"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(350, 585, 435, 585, 435, 730, 350, 730)
+
+[node name="Shape2" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(440, 470, 505, 470, 505, 650, 440, 650)
+
+[node name="Shape3" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(745, 622, 805, 622, 805, 760, 745, 760)
+
+[node name="Shape4" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(505, 870, 565, 870, 565, 995, 505, 995)
+
+[node name="Shape5" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(0, 775, 87, 775, 87, 880, 0, 880)
+
+[node name="Shape6" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(1550, 625, 1612, 625, 1612, 765, 1550, 765)
+
+[node name="Shape7" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(1620, 645, 1665, 645, 1665, 740, 1620, 740)
+
+[node name="Shape8" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(1490, 865, 1555, 865, 1555, 1020, 1490, 1020)
+
+[node name="Shape9" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(1085, 700, 1200, 700, 1200, 770, 1085, 770)
+
+[node name="Stones" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "STONE"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Stones"]
+polygon = PackedVector2Array(940, 988, 940, 968, 965, 948, 1015, 948, 1040, 968, 1040, 988)
+
+[node name="Shape2" type="CollisionPolygon2D" parent="Scenery/Stones"]
+polygon = PackedVector2Array(910, 1000, 910, 992, 921, 985, 944, 985, 955, 992, 955, 1000)
+
+[node name="Shape3" type="CollisionPolygon2D" parent="Scenery/Stones"]
+polygon = PackedVector2Array(1012, 1025, 1012, 1011, 1028, 997, 1061, 997, 1077, 1011, 1077, 1025)
+
+[node name="Shape4" type="CollisionPolygon2D" parent="Scenery/Stones"]
+polygon = PackedVector2Array(863, 1053, 863, 1032, 887, 1010, 936, 1010, 960, 1032, 960, 1053)
+
+[node name="LostThings" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "REEF_LOST_THINGS"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/LostThings"]
+polygon = PackedVector2Array(1235, 785, 1308, 785, 1308, 828, 1235, 828)
+
+[node name="Shape2" type="CollisionPolygon2D" parent="Scenery/LostThings"]
+polygon = PackedVector2Array(1348, 750, 1400, 750, 1400, 795, 1348, 795)
+
+[node name="Shape3" type="CollisionPolygon2D" parent="Scenery/LostThings"]
+polygon = PackedVector2Array(1462, 725, 1545, 725, 1545, 783, 1462, 783)
+
+[node name="Crates" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "REEF_CRATE"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Crates"]
+polygon = PackedVector2Array(783, 748, 892, 748, 892, 842, 783, 842)
+
+[node name="Shape2" type="CollisionPolygon2D" parent="Scenery/Crates"]
+polygon = PackedVector2Array(725, 888, 865, 888, 865, 995, 725, 995)
+
+[node name="BranchingCorals" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "CORAL_BRANCH"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(157, 570, 203, 522, 341, 522, 387, 570, 364, 605, 300, 660, 244, 660, 180, 605)
+
+[node name="Shape2" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(97, 796, 151, 740, 313, 740, 367, 796, 340, 836, 264, 900, 200, 900, 124, 836)
+
+[node name="Shape3" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(1553, 786, 1589, 743, 1697, 743, 1733, 786, 1715, 816, 1665, 865, 1621, 865, 1571, 816)
+
+[node name="Shape4" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(1562, 957, 1602, 910, 1722, 910, 1762, 957, 1742, 991, 1686, 1045, 1638, 1045, 1582, 991)
+
+[node name="Shape5" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(1647, 607, 1689, 557, 1813, 557, 1855, 607, 1834, 643, 1776, 700, 1726, 700, 1668, 643)
+
+[node name="Shape6" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(985, 705, 1002, 678, 1055, 678, 1072, 705, 1063, 724, 1039, 755, 1018, 755, 994, 724)
+
+[node name="Shape7" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(507, 772, 533, 745, 609, 745, 635, 772, 622, 791, 586, 822, 556, 822, 520, 791)
+
+[node name="Shape8" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(30, 901, 65, 865, 170, 865, 205, 901, 188, 927, 138, 968, 96, 968, 48, 927)
+
+[node name="Shape9" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(312, 936, 340, 890, 424, 890, 452, 936, 438, 968, 399, 1020, 365, 1020, 326, 968)
+
+[node name="Shape10" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(612, 933, 624, 910, 660, 910, 672, 933, 666, 949, 649, 975, 635, 975, 618, 949)
+
+[node name="FanCorals" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "CORAL_FAN"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/FanCorals"]
+polygon = PackedVector2Array(0, 488, 45, 425, 180, 425, 225, 488, 202, 533, 140, 605, 86, 605, 22, 533)
+
+[node name="Shape2" type="CollisionPolygon2D" parent="Scenery/FanCorals"]
+polygon = PackedVector2Array(460, 662, 490, 620, 582, 620, 612, 662, 597, 692, 554, 740, 518, 740, 475, 692)
+
+[node name="Shape3" type="CollisionPolygon2D" parent="Scenery/FanCorals"]
+polygon = PackedVector2Array(628, 804, 663, 758, 770, 758, 805, 804, 787, 837, 738, 890, 695, 890, 646, 837)
+
+[node name="Shape4" type="CollisionPolygon2D" parent="Scenery/FanCorals"]
+polygon = PackedVector2Array(850, 695, 878, 660, 962, 660, 990, 695, 976, 720, 937, 760, 903, 760, 864, 720)
+
+[node name="Shape5" type="CollisionPolygon2D" parent="Scenery/FanCorals"]
+polygon = PackedVector2Array(838, 833, 872, 797, 974, 797, 1008, 833, 991, 859, 943, 900, 903, 900, 855, 859)
+
+[node name="Shape6" type="CollisionPolygon2D" parent="Scenery/FanCorals"]
+polygon = PackedVector2Array(295, 748, 309, 728, 353, 728, 367, 748, 360, 762, 340, 785, 322, 785, 302, 762)
+
+[node name="Shape7" type="CollisionPolygon2D" parent="Scenery/FanCorals"]
+polygon = PackedVector2Array(577, 845, 594, 825, 645, 825, 662, 845, 654, 859, 630, 882, 609, 882, 586, 859)
+
+[node name="Shape8" type="CollisionPolygon2D" parent="Scenery/FanCorals"]
+polygon = PackedVector2Array(137, 988, 156, 965, 214, 965, 233, 988, 223, 1004, 197, 1030, 173, 1030, 147, 1004)
+
+[node name="Shape9" type="CollisionPolygon2D" parent="Scenery/FanCorals"]
+polygon = PackedVector2Array(215, 1025, 231, 1005, 277, 1005, 293, 1025, 285, 1039, 263, 1062, 245, 1062, 223, 1039)
+
+[node name="Shape10" type="CollisionPolygon2D" parent="Scenery/FanCorals"]
+polygon = PackedVector2Array(0, 980, 19, 955, 78, 955, 97, 980, 87, 997, 60, 1025, 37, 1025, 10, 997)
+
+[node name="Shape11" type="CollisionPolygon2D" parent="Scenery/FanCorals"]
+polygon = PackedVector2Array(0, 670, 17, 640, 66, 640, 83, 670, 75, 691, 51, 725, 32, 725, 8, 691)
+
+[node name="Shape12" type="CollisionPolygon2D" parent="Scenery/FanCorals"]
+polygon = PackedVector2Array(1707, 1013, 1725, 993, 1777, 993, 1795, 1013, 1786, 1027, 1762, 1050, 1740, 1050, 1716, 1027)
+
+[node name="Shape13" type="CollisionPolygon2D" parent="Scenery/FanCorals"]
+polygon = PackedVector2Array(1645, 1036, 1658, 1018, 1697, 1018, 1710, 1036, 1704, 1048, 1685, 1068, 1670, 1068, 1652, 1048)
+
+[node name="BrainCorals" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "CORAL_BRAIN"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/BrainCorals"]
+polygon = PackedVector2Array(413, 1048, 413, 1008, 447, 968, 516, 968, 550, 1008, 550, 1048)
+
+[node name="Shape2" type="CollisionPolygon2D" parent="Scenery/BrainCorals"]
+polygon = PackedVector2Array(1193, 900, 1193, 878, 1211, 855, 1248, 855, 1266, 878, 1266, 900)
+
+[node name="Shape3" type="CollisionPolygon2D" parent="Scenery/BrainCorals"]
+polygon = PackedVector2Array(1495, 868, 1495, 844, 1516, 820, 1556, 820, 1577, 844, 1577, 868)
+
+[node name="Shape4" type="CollisionPolygon2D" parent="Scenery/BrainCorals"]
+polygon = PackedVector2Array(1755, 1023, 1755, 988, 1783, 953, 1840, 953, 1868, 988, 1868, 1023)
+
+[node name="Shape5" type="CollisionPolygon2D" parent="Scenery/BrainCorals"]
+polygon = PackedVector2Array(155, 738, 155, 723, 167, 708, 192, 708, 204, 723, 204, 738)
+
+[node name="Shape6" type="CollisionPolygon2D" parent="Scenery/BrainCorals"]
+polygon = PackedVector2Array(1450, 892, 1450, 877, 1460, 862, 1480, 862, 1490, 877, 1490, 892)
+
+[node name="Shape7" type="CollisionPolygon2D" parent="Scenery/BrainCorals"]
+polygon = PackedVector2Array(1690, 765, 1690, 748, 1703, 732, 1729, 732, 1742, 748, 1742, 765)
+
+[node name="Anchor" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "REEF_ANCHOR"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Anchor"]
+polygon = PackedVector2Array(1445, 785, 1485, 790, 1485, 860, 1440, 870, 1432, 918, 1335, 912, 1320, 870, 1338, 835, 1352, 870, 1395, 895, 1432, 835, 1412, 808)
 
 [node name="Whale" type="Node2D" parent="." groups=["eye_catchers"]]
 modulate = Color(1, 1, 1, 0.5)

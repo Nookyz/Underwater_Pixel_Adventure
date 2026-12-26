@@ -38,6 +38,22 @@ LOOK_REEF_SHELL_RIBBED,So small and so bouncy.,Такая маленькая и 
 LOOK_REEF_SHELL_RIBBED_2,"If you listen closely, you can hear the sea.","Если прислушаться, в ней шумит море."
 LOOK_REEF_SAND_HEAP,Somebody is breathing under there. If only the sand would blow away!,Под песком кто-то дышит. Вот бы сдуть этот песок!
 LOOK_REEF_SAND_HEAP_2,I could puff up right next to it...,А если надуться прямо рядом с ним?
+LOOK_REEF_ANCHOR,So heavy! Who dropped it here?,Какой тяжёлый! Кто его тут уронил?
+LOOK_REEF_ANCHOR_2,Covered in rust from top to bottom.,Весь в ржавчине сверху донизу.
+LOOK_REEF_CRATE,An old crate. The sea has made it its own.,Старый ящик. Море уже считает его своим.
+LOOK_REEF_CRATE_2,"Knock on it and it says: boom, boom.","Если постучать, он отвечает: бум, бум."
+LOOK_REEF_LOST_THINGS,So many things got lost here!,Сколько тут всего растеряли!
+LOOK_REEF_LOST_THINGS_2,Old things are the best places to hide.,В старых вещах удобнее всего прятаться.
+LOOK_CORAL_FAN,"Like lace, only alive.","Как кружево, только живое."
+LOOK_CORAL_FAN_2,A fan for somebody very big.,Веер для кого-то очень большого.
+LOOK_CORAL_BRANCH,"Like a tree, only without leaves.","Как дерево, только без листьев."
+LOOK_CORAL_BRANCH_2,So many branches! You could get lost in them.,Сколько веточек! Можно и заблудиться.
+LOOK_CORAL_BRAIN,It looks as if it is thinking.,"Кажется, он о чём-то думает."
+LOOK_CORAL_BRAIN_2,What a maze! Where is the way out?,Целый лабиринт! А где же выход?
+LOOK_SEAWEED,It tickles when you swim past.,"Щекочется, когда плывёшь мимо."
+LOOK_SEAWEED_2,It dances with the waves.,Танцует вместе с волнами.
+LOOK_STONE,Smooth. The water has been polishing it.,Гладкий. Это вода его отполировала.
+LOOK_STONE_2,"Hello, stone! Not very talkative.","Привет, камень! Неразговорчивый какой."
 LOOK_VINE,Touch it and it rings. Each one in its own way.,"Если её задеть, она звенит. Каждая по-своему."
 LOOK_VINE_2,You could play a whole song on them.,На них можно сыграть целую песню.
 LOOK_WHALE,So big and so far away. How it sings!,Такой большой и такой далёкий. А как поёт!

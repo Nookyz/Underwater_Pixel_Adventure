@@ -2,6 +2,9 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-27: Remarks about the background
+- A right click on the anchor, crates, lost things, corals, seaweed, stones or any part of the ship on the reef brings a remark, two for each kind. Texts are proposals.
+
 ## 2026-12-26: Talking hero
 - The hero opens its mouth while it speaks: new overlays, approved by the user; the old frames are unchanged. It greets the reef in a new game and has a second remark about everything.
 - In the main menu the hero only moves its eyes, as the user asked.

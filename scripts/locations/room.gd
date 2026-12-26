@@ -90,7 +90,8 @@ func _on_interactable_clicked(interactable: Interactable) -> void:
 func _on_looked_at(interactable: Interactable) -> void:
 	var remark := interactable.tell_remark()
 	if remark:
-		_player.glance_at(interactable.global_position, REMARK_GLANCE_TIME)
+		# Not the position of the object: scenery has several things in one.
+		_player.glance_at(get_global_mouse_position(), REMARK_GLANCE_TIME)
 		remark_made.emit(remark)
 
 
