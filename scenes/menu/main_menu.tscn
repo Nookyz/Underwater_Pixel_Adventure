@@ -1,0 +1,477 @@
+[gd_scene load_steps=33 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/main_menu.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/background.png" id="background"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/front.png" id="front"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/title.png" id="title"]
+[ext_resource type="Theme" path="res://resources/ui/menu_theme.tres" id="theme"]
+[ext_resource type="Shader" path="res://shaders/caustics.gdshader" id="caustics"]
+[ext_resource type="Shader" path="res://shaders/ray_shimmer.gdshader" id="rays"]
+[ext_resource type="Shader" path="res://shaders/wave_sway.gdshader" id="sway"]
+[ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="vignette"]
+[ext_resource type="Script" path="res://scripts/effects/wave_sway.gd" id="sway_script"]
+[ext_resource type="Script" path="res://scripts/effects/swimmer.gd" id="swimmer"]
+[ext_resource type="Script" path="res://scripts/effects/drifter.gd" id="drifter"]
+[ext_resource type="Script" path="res://scripts/effects/random_sound.gd" id="random_sound"]
+[ext_resource type="Script" path="res://scripts/interaction/touch_area.gd" id="touch_area"]
+[ext_resource type="SpriteFrames" path="res://assets/creatures/reef_animals.tres" id="animals"]
+[ext_resource type="Texture2D" path="res://assets/effects/bubble_small.png" id="bubble_small"]
+[ext_resource type="Texture2D" path="res://assets/effects/bubble_large.png" id="bubble_large"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screen_fade.tscn" id="fade"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_cursor.tscn" id="cursor"]
+[ext_resource type="AudioStream" path="res://assets/audio/underwater.wav" id="underwater"]
+[ext_resource type="AudioStream" path="res://assets/audio/bubbles_far.wav" id="bubbles_far"]
+[ext_resource type="AudioStream" path="res://assets/audio/whale_song.wav" id="whale_song"]
+[ext_resource type="AudioStream" path="res://assets/audio/swish.wav" id="swish"]
+[ext_resource type="AudioStream" path="res://assets/audio/bubble_pop.wav" id="pop"]
+[ext_resource type="AudioStream" path="res://assets/audio/bubble_grow.wav" id="press"]
+
+[sub_resource type="ShaderMaterial" id="m_floor"]
+shader = ExtResource("caustics")
+shader_parameter/floor_row = 900.0
+shader_parameter/strength = 0.14
+shader_parameter/center_x = 0.5
+
+[sub_resource type="ShaderMaterial" id="m_rays"]
+shader = ExtResource("rays")
+shader_parameter/source_px = Vector2(1853, -1660)
+shader_parameter/reach_px = 3300.0
+shader_parameter/half_angle = 1.1
+shader_parameter/density = 3.0
+shader_parameter/strength = 0.16
+
+[sub_resource type="ShaderMaterial" id="m_sway"]
+shader = ExtResource("sway")
+shader_parameter/idle_px = 8.0
+shader_parameter/surface_height = 135.0
+shader_parameter/plant_count = 34
+shader_parameter/plants = PackedVector4Array(447, 850, 138, 231, 149, 820, 82, 112, 272, 865, 52, 104, 86, 537, 112, 224, 112, 716, 63, 123, 328, 1043, 45, 134, 224, 1036, 97, 119, 104, 969, 67, 67, 417, 1080, 67, 67, 514, 1080, 82, 104, 298, 447, 82, 194, 663, 287, 82, 97, 775, 312, 52, 134, 805, 574, 67, 179, 641, 745, 67, 97, 887, 719, 56, 75, 522, 552, 45, 52, 522, 632, 37, 52, 1275, 493, 60, 194, 1409, 456, 60, 67, 1528, 574, 82, 142, 1327, 820, 112, 179, 1461, 865, 60, 127, 1565, 853, 67, 89, 1841, 827, 253, 365, 1737, 958, 82, 123, 1386, 1021, 82, 119, 1506, 1021, 60, 82, 1099, 984, 52, 104, 1364, 1080, 67, 67, 1662, 399, 82, 246, 1789, 365, 82, 209, 596, 786, 30, 45, 932, 663, 15, 75)
+
+[sub_resource type="ShaderMaterial" id="m_vignette"]
+shader = ExtResource("vignette")
+
+[sub_resource type="ParticleProcessMaterial" id="p_plankton"]
+emission_shape = 3
+emission_box_extents = Vector3(1020, 495, 1.5)
+direction = Vector3(1, 0.3, 0)
+spread = 180.0
+initial_velocity_min = 4.5
+initial_velocity_max = 15.0
+gravity = Vector3(0, 0, 0)
+scale_min = 3.0
+scale_max = 3.0
+color = Color(0.62, 0.95, 1, 0.6)
+
+[sub_resource type="ParticleProcessMaterial" id="p_bub"]
+emission_shape = 3
+emission_box_extents = Vector3(15, 3, 3)
+direction = Vector3(0, -1, 0)
+spread = 6.0
+initial_velocity_min = 78.0
+initial_velocity_max = 120.0
+gravity = Vector3(0, -12.0, 0)
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+turbulence_noise_scale = 2.0
+turbulence_influence_min = 0.02
+turbulence_influence_max = 0.06
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("script")
+
+[node name="Background" type="Sprite2D" parent="."]
+material = SubResource("m_floor")
+texture = ExtResource("background")
+centered = false
+
+[node name="Whale" type="Node2D" parent="." groups=["eye_catchers"]]
+modulate = Color(1, 1, 1, 0.4)
+position = Vector2(-80, 405)
+script = ExtResource("swimmer")
+from_x = -80.0
+to_x = 2000.0
+speed = 34.0
+start_at = 0.0
+pause_min = 25.0
+pause_max = 50.0
+first_pause = 9.0
+bob = 9.0
+bob_period = 11.0
+
+[node name="Whale1" type="AnimatedSprite2D" parent="Whale"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("animals")
+animation = &"whale"
+autoplay = "whale"
+
+[node name="Touch" type="Area2D" parent="Whale"]
+script = ExtResource("touch_area")
+needs_approach = false
+
+[node name="RayShimmer" type="ColorRect" parent="."]
+material = SubResource("m_rays")
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="Fish" type="Node2D" parent="."]
+
+[node name="NavyRight" type="Node2D" parent="Fish" groups=["feels_puff"]]
+position = Vector2(-80, 195)
+script = ExtResource("swimmer")
+from_x = -80.0
+to_x = 2000.0
+speed = 26.0
+start_at = 0.62
+
+[node name="Navy1" type="AnimatedSprite2D" parent="Fish/NavyRight"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("animals")
+animation = &"navy"
+autoplay = "navy"
+
+[node name="Navy2" type="AnimatedSprite2D" parent="Fish/NavyRight"]
+position = Vector2(-84, 39)
+sprite_frames = ExtResource("animals")
+animation = &"navy"
+autoplay = "navy"
+
+[node name="Navy3" type="AnimatedSprite2D" parent="Fish/NavyRight"]
+position = Vector2(-150, -15)
+sprite_frames = ExtResource("animals")
+animation = &"navy"
+autoplay = "navy"
+
+[node name="Shadow4" type="AnimatedSprite2D" parent="Fish/NavyRight"]
+position = Vector2(-216, 30)
+sprite_frames = ExtResource("animals")
+animation = &"shadow"
+autoplay = "shadow"
+
+[node name="Touch" type="Area2D" parent="Fish/NavyRight"]
+script = ExtResource("touch_area")
+needs_approach = false
+
+[node name="Shadows" type="Node2D" parent="Fish" groups=["feels_puff"]]
+position = Vector2(2000, 165)
+script = ExtResource("swimmer")
+from_x = 2000.0
+to_x = -80.0
+speed = 18.0
+start_at = 0.72
+
+[node name="Shadow1" type="AnimatedSprite2D" parent="Fish/Shadows"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("animals")
+animation = &"shadow"
+autoplay = "shadow"
+
+[node name="Shadow2" type="AnimatedSprite2D" parent="Fish/Shadows"]
+position = Vector2(-60, -24)
+sprite_frames = ExtResource("animals")
+animation = &"shadow"
+autoplay = "shadow"
+
+[node name="Shadow3" type="AnimatedSprite2D" parent="Fish/Shadows"]
+position = Vector2(-81, 18)
+sprite_frames = ExtResource("animals")
+animation = &"shadow"
+autoplay = "shadow"
+
+[node name="Shadow4" type="AnimatedSprite2D" parent="Fish/Shadows"]
+position = Vector2(-138, 3)
+sprite_frames = ExtResource("animals")
+animation = &"shadow"
+autoplay = "shadow"
+
+[node name="Shadow5" type="AnimatedSprite2D" parent="Fish/Shadows"]
+position = Vector2(-186, -21)
+sprite_frames = ExtResource("animals")
+animation = &"shadow"
+autoplay = "shadow"
+
+[node name="Shadow6" type="AnimatedSprite2D" parent="Fish/Shadows"]
+position = Vector2(-201, 27)
+sprite_frames = ExtResource("animals")
+animation = &"shadow"
+autoplay = "shadow"
+
+[node name="Touch" type="Area2D" parent="Fish/Shadows"]
+script = ExtResource("touch_area")
+needs_approach = false
+
+[node name="Yellows" type="Node2D" parent="Fish" groups=["feels_puff"]]
+position = Vector2(2000, 300)
+script = ExtResource("swimmer")
+from_x = 2000.0
+to_x = -80.0
+speed = 30.0
+start_at = 0.3
+
+[node name="Yellow1" type="AnimatedSprite2D" parent="Fish/Yellows"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("animals")
+animation = &"yellow"
+autoplay = "yellow"
+
+[node name="Yellow2" type="AnimatedSprite2D" parent="Fish/Yellows"]
+position = Vector2(-105, 36)
+sprite_frames = ExtResource("animals")
+animation = &"yellow"
+autoplay = "yellow"
+
+[node name="Touch" type="Area2D" parent="Fish/Yellows"]
+script = ExtResource("touch_area")
+needs_approach = false
+
+[node name="Striped" type="Node2D" parent="Fish" groups=["feels_puff"]]
+position = Vector2(-80, 232)
+script = ExtResource("swimmer")
+from_x = -80.0
+to_x = 2000.0
+speed = 24.0
+start_at = 0.22
+
+[node name="Striped1" type="AnimatedSprite2D" parent="Fish/Striped"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("animals")
+animation = &"striped"
+autoplay = "striped"
+
+[node name="Striped2" type="AnimatedSprite2D" parent="Fish/Striped"]
+position = Vector2(-72, 48)
+sprite_frames = ExtResource("animals")
+animation = &"striped"
+autoplay = "striped"
+
+[node name="Touch" type="Area2D" parent="Fish/Striped"]
+script = ExtResource("touch_area")
+needs_approach = false
+
+[node name="NavyLeft" type="Node2D" parent="Fish" groups=["feels_puff"]]
+position = Vector2(2000, 360)
+script = ExtResource("swimmer")
+from_x = 2000.0
+to_x = -80.0
+speed = 21.0
+start_at = 0.55
+
+[node name="Navy1" type="AnimatedSprite2D" parent="Fish/NavyLeft"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("animals")
+animation = &"navy"
+autoplay = "navy"
+
+[node name="Violet2" type="AnimatedSprite2D" parent="Fish/NavyLeft"]
+position = Vector2(-90, 24)
+sprite_frames = ExtResource("animals")
+animation = &"violet"
+autoplay = "violet"
+
+[node name="Touch" type="Area2D" parent="Fish/NavyLeft"]
+script = ExtResource("touch_area")
+needs_approach = false
+
+[node name="Front" type="Sprite2D" parent="."]
+texture = ExtResource("front")
+centered = false
+
+[node name="Sway" type="ColorRect" parent="." groups=["feels_puff"]]
+material = SubResource("m_sway")
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+script = ExtResource("sway_script")
+always_on = true
+
+[node name="Bubbles1" type="GPUParticles2D" parent="."]
+position = Vector2(255, 900)
+amount = 5
+texture = ExtResource("bubble_small")
+lifetime = 9.0
+preprocess = 9.0
+randomness = 1.0
+visibility_rect = Rect2(-180, -1260, 360, 1320)
+process_material = SubResource("p_bub")
+
+[node name="Bubbles2" type="GPUParticles2D" parent="."]
+position = Vector2(700, 960)
+amount = 3
+texture = ExtResource("bubble_small")
+lifetime = 10.0
+preprocess = 10.0
+randomness = 1.0
+visibility_rect = Rect2(-180, -1260, 360, 1320)
+process_material = SubResource("p_bub")
+
+[node name="Bubbles3" type="GPUParticles2D" parent="."]
+position = Vector2(1420, 1000)
+amount = 4
+texture = ExtResource("bubble_small")
+lifetime = 9.0
+preprocess = 9.0
+randomness = 1.0
+visibility_rect = Rect2(-180, -1260, 360, 1320)
+process_material = SubResource("p_bub")
+
+[node name="Bubbles4" type="GPUParticles2D" parent="."]
+position = Vector2(1765, 960)
+amount = 3
+texture = ExtResource("bubble_large")
+lifetime = 11.0
+preprocess = 11.0
+randomness = 1.0
+visibility_rect = Rect2(-180, -1260, 360, 1320)
+process_material = SubResource("p_bub")
+
+[node name="Plankton" type="GPUParticles2D" parent="."]
+position = Vector2(960, 480)
+amount = 110
+lifetime = 14.0
+preprocess = 14.0
+randomness = 1.0
+visibility_rect = Rect2(-1200, -750, 2400, 1500)
+process_material = SubResource("p_plankton")
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(477, 510)
+
+[node name="WayOut" type="Marker2D" parent="."]
+position = Vector2(2160, 465)
+
+[node name="Vignette" type="ColorRect" parent="."]
+material = SubResource("m_vignette")
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="FishSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("swish")
+volume_db = -16.0
+
+[node name="MoveSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("pop")
+volume_db = -20.0
+
+[node name="PressSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("press")
+volume_db = -12.0
+
+[node name="Ambience" type="Node" parent="."]
+
+[node name="Water" type="AudioStreamPlayer" parent="Ambience"]
+stream = ExtResource("underwater")
+volume_db = -15.0
+autoplay = true
+bus = &"Ambience"
+
+[node name="Bubbles" type="AudioStreamPlayer" parent="Ambience"]
+stream = ExtResource("bubbles_far")
+volume_db = -24.0
+bus = &"Ambience"
+script = ExtResource("random_sound")
+
+[node name="WhaleSong" type="AudioStreamPlayer" parent="Ambience"]
+stream = ExtResource("whale_song")
+volume_db = -20.0
+bus = &"Ambience"
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Title" type="Node2D" parent="UI"]
+position = Vector2(960, 249)
+script = ExtResource("drifter")
+travel = Vector2(0, 6)
+period = 6.0
+
+[node name="Picture" type="Sprite2D" parent="UI/Title"]
+texture = ExtResource("title")
+
+[node name="Main" type="VBoxContainer" parent="UI"]
+offset_left = 750.0
+offset_top = 438.0
+offset_right = 1170.0
+offset_bottom = 838.0
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="Play" type="Button" parent="UI/Main"]
+custom_minimum_size = Vector2(0, 78)
+mouse_default_cursor_shape = 2
+text = "MENU_PLAY"
+
+[node name="Settings" type="Button" parent="UI/Main"]
+custom_minimum_size = Vector2(0, 78)
+mouse_default_cursor_shape = 2
+text = "MENU_SETTINGS"
+
+[node name="Quit" type="Button" parent="UI/Main"]
+custom_minimum_size = Vector2(0, 78)
+mouse_default_cursor_shape = 2
+text = "MENU_QUIT"
+
+[node name="Settings" type="VBoxContainer" parent="UI"]
+offset_left = 630.0
+offset_top = 438.0
+offset_right = 1290.0
+offset_bottom = 838.0
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="Volume" type="HBoxContainer" parent="UI/Settings"]
+
+[node name="Less" type="Button" parent="UI/Settings/Volume"]
+custom_minimum_size = Vector2(0, 78)
+mouse_default_cursor_shape = 2
+text = "-"
+auto_translate_mode = 2
+
+[node name="Value" type="Button" parent="UI/Settings/Volume"]
+custom_minimum_size = Vector2(0, 78)
+mouse_default_cursor_shape = 2
+text = "SETTING_VOLUME"
+size_flags_horizontal = 3
+auto_translate_mode = 2
+
+[node name="More" type="Button" parent="UI/Settings/Volume"]
+custom_minimum_size = Vector2(0, 78)
+mouse_default_cursor_shape = 2
+text = "+"
+auto_translate_mode = 2
+
+[node name="Fullscreen" type="Button" parent="UI/Settings"]
+custom_minimum_size = Vector2(0, 78)
+mouse_default_cursor_shape = 2
+text = "SETTING_FULLSCREEN_ON"
+
+[node name="Language" type="Button" parent="UI/Settings"]
+custom_minimum_size = Vector2(0, 78)
+mouse_default_cursor_shape = 2
+text = "SETTING_LANGUAGE"
+
+[node name="Back" type="Button" parent="UI/Settings"]
+custom_minimum_size = Vector2(0, 78)
+mouse_default_cursor_shape = 2
+text = "MENU_BACK"
+
+[node name="FadeLayer" parent="." instance=ExtResource("fade")]
+layer = 5
+
+[node name="CursorLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="GameCursor" parent="CursorLayer" instance=ExtResource("cursor")]
+
+[connection signal="crossing_started" from="Whale" to="Ambience/WhaleSong" method="play"]
+[connection signal="touched" from="Whale/Touch" to="Ambience/WhaleSong" method="play"]
+[connection signal="touched" from="Fish/NavyRight/Touch" to="Fish/NavyRight" method="dart"]
+[connection signal="touched" from="Fish/NavyRight/Touch" to="FishSound" method="play"]
+[connection signal="touched" from="Fish/Shadows/Touch" to="Fish/Shadows" method="dart"]
+[connection signal="touched" from="Fish/Shadows/Touch" to="FishSound" method="play"]
+[connection signal="touched" from="Fish/Yellows/Touch" to="Fish/Yellows" method="dart"]
+[connection signal="touched" from="Fish/Yellows/Touch" to="FishSound" method="play"]
+[connection signal="touched" from="Fish/Striped/Touch" to="Fish/Striped" method="dart"]
+[connection signal="touched" from="Fish/Striped/Touch" to="FishSound" method="play"]
+[connection signal="touched" from="Fish/NavyLeft/Touch" to="Fish/NavyLeft" method="dart"]
+[connection signal="touched" from="Fish/NavyLeft/Touch" to="FishSound" method="play"]

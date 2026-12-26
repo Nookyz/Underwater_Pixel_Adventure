@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=46 format=3]
+[gd_resource type="SpriteFrames" load_steps=55 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/creatures/fish/banner_0.png" id="banner_0"]
 [ext_resource type="Texture2D" path="res://assets/creatures/fish/banner_1.png" id="banner_1"]
@@ -45,6 +45,15 @@
 [ext_resource type="Texture2D" path="res://assets/creatures/whale/whale_7.png" id="whale_7"]
 [ext_resource type="Texture2D" path="res://assets/creatures/whale/whale_8.png" id="whale_8"]
 [ext_resource type="Texture2D" path="res://assets/creatures/whale/whale_9.png" id="whale_9"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/yellow_0.png" id="yellow_0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/yellow_1.png" id="yellow_1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/yellow_2.png" id="yellow_2"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/striped_0.png" id="striped_0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/striped_1.png" id="striped_1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/striped_2.png" id="striped_2"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/navy_0.png" id="navy_0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/navy_1.png" id="navy_1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/navy_2.png" id="navy_2"]
 
 [resource]
 animations = [{
@@ -253,4 +262,55 @@ animations = [{
 "loop": true,
 "name": &"whale",
 "speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("yellow_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("yellow_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("yellow_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("yellow_1")
+}],
+"loop": true,
+"name": &"yellow",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("striped_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("striped_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("striped_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("striped_1")
+}],
+"loop": true,
+"name": &"striped",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("navy_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("navy_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("navy_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("navy_1")
+}],
+"loop": true,
+"name": &"navy",
+"speed": 6.0
 }]

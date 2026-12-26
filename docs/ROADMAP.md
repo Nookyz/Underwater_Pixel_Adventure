@@ -19,7 +19,7 @@ Each one is a branch of its own.
 | Puffing up as an ability (click or Space); a heap of sand on the reef teaches it, corals and seaweed sway | Done |
 | The hero shakes its head at an item that does not fit | Done |
 | Arrow cursor over exits; vines on the reef that swing and sound | Done |
-| Right click to look (step 2 below) | Waits for languages and a font |
+| Right click to look (step 2 below) | Waits for languages and approval of the menu font |
 
 ## To do, in proposed order
 Each step is a branch of its own and can be tested alone.
@@ -27,9 +27,9 @@ Each step is a branch of its own and can be tested alone.
 | # | Step | Done when | Needs from the user |
 |---|---|---|---|
 | 1 | Inspect items | A click on an item in the inventory shows it large; the bottle opens and gives the map | Done |
-| 2 | Names and looking | Hovering shows an object's name, right click gives the hero's short remark | Game languages; approval of a pixel font |
+| 2 | Names and looking | Hovering shows an object's name, right click gives the hero's short remark | Game languages; approval of the pixel font made for the menu |
 | 3 | Saving | Progress survives closing the game; continue and new game work | – |
-| 4 | Menus | Title screen, pause, sound volume, quit | Game title |
+| 4 | Menus | Title screen, pause, sound volume, quit | Title screen, volume, fullscreen, language and quit are built; pause and the way back to the menu remain. Game title (a working one is shown) |
 | 5 | Behind the crab: a short passage in the rocks, then the hero's home | The open passage leads there and back; the map shows the fish on the dashed line while in the passage | How the home looks |
 | 6 | First conversation | A character speaks in bubbles and the player picks answers | Who it is and what it wants |
 | 7 | Trader | Pearls found after the crab can be exchanged for an item | Where the trader lives, what is for sale |
@@ -44,7 +44,7 @@ Can be done at any time: automated tests in the repository (framework to be chos
 - What lies in the reef chest.
 - The large map: 10–15 drawn locations and 20–30 passages between them, where the fish shows on the dashed line. The way has short forks. Proposed places and links are in `LOCATIONS.md`. Open: which stay, and whether the player can travel by the map.
 - The main goal of the story: who or what the hero is looking for, and how the map and pearls lead there.
-- Game languages, the title and the hero's final name.
+- Game languages (English and Russian are in the menu for now), the title and the hero's final name.
 
 ## Phase 1: Foundation
 | Milestone | Accepted when | Status |
@@ -78,5 +78,5 @@ Phases 3–5 are split into milestones when they get close.
 
 ## Blockers and risks
 - Missing assets: music.
-- Object names need a pixel font with Cyrillic if the game is in Russian or Ukrainian.
+- The pixel font has capitals only, Latin and Russian. Ukrainian letters and lowercase are missing.
 - Changing the base resolution after backgrounds are drawn means redrawing them.

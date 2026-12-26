@@ -43,6 +43,10 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 - Fish and jellyfish are cut from the twin picture with animals; the whale is a drawn silhouette, half transparent so it stays far away. All of them are in `assets/creatures/reef_animals.tres`.
 - New objects for the reef take their colors from this picture.
 
+## Main menu (the user's own picture)
+- The background is the user's picture reduced to our grid (`tools/locations/reference/main_menu.png`), without its bubbles and fish, which move on their own.
+- Font (PROPOSED): own pixel capitals, `assets/ui/menu/font.fnt`, drawn by `tools/ui/menu.py`.
+
 ## Shipwreck (dark look)
 - Mood: mostly navy and indigo, one bright turquoise opening; light and saturated color mark what matters.
 - Palettes: ramps in `tools/locations/reef_parts.py`, dark to light, 6 steps; water ramp in `coral_reef.py`.
@@ -51,4 +55,4 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 - Interactive objects sit on open sand, away from decoration, and brighten on hover.
 
 ## Still to define
-NPC proportions, UI font, animation timing for NPCs and objects.
+NPC proportions, animation timing for NPCs and objects.

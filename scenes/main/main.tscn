@@ -5,14 +5,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/inventory_ui.tscn" id="3_inventory"]
 [ext_resource type="PackedScene" path="res://scenes/ui/game_cursor.tscn" id="4_cursor"]
 [ext_resource type="Script" uid="uid://blfh8k7723meo" path="res://scripts/locations/room_loader.gd" id="5_loader"]
-[ext_resource type="Shader" uid="uid://de7lfjjbp54gq" path="res://shaders/room_fade.gdshader" id="6_fade"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screen_fade.tscn" id="6_fade"]
 [ext_resource type="PackedScene" path="res://scenes/ui/item_viewer.tscn" id="7_viewer"]
-
-[sub_resource type="ShaderMaterial" id="m_fade"]
-shader = ExtResource("6_fade")
-shader_parameter/amount = 0.0
-shader_parameter/darkness = Color(0.02, 0.03, 0.12, 1)
-shader_parameter/size_px = Vector2(1920, 1080)
 
 [node name="Main" type="Node2D" unique_id=1063200538]
 script = ExtResource("1_main")
@@ -21,13 +15,7 @@ script = ExtResource("1_main")
 script = ExtResource("5_loader")
 first_room = ExtResource("2_reef")
 
-[node name="FadeLayer" type="CanvasLayer" parent="Rooms" unique_id=206002522]
-
-[node name="Fade" type="ColorRect" parent="Rooms/FadeLayer" unique_id=1315685334]
-visible = false
-material = SubResource("m_fade")
-offset_right = 1920.0
-offset_bottom = 1080.0
+[node name="FadeLayer" parent="Rooms" instance=ExtResource("6_fade")]
 
 [node name="InventoryUI" parent="." unique_id=1542958575 instance=ExtResource("3_inventory")]
 layer = 2

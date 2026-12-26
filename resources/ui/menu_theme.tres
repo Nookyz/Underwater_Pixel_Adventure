@@ -1,0 +1,42 @@
+[gd_resource type="Theme" load_steps=6 format=3]
+
+[ext_resource type="FontFile" path="res://assets/ui/menu/font.fnt" id="font"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/button.png" id="button"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/button_active.png" id="active"]
+
+[sub_resource type="StyleBoxTexture" id="normal"]
+texture = ExtResource("button")
+texture_margin_left = 48.0
+texture_margin_top = 36.0
+texture_margin_right = 48.0
+texture_margin_bottom = 36.0
+content_margin_left = 45.0
+content_margin_top = 15.0
+content_margin_right = 45.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="active_style"]
+texture = ExtResource("active")
+texture_margin_left = 48.0
+texture_margin_top = 36.0
+texture_margin_right = 48.0
+texture_margin_bottom = 36.0
+content_margin_left = 45.0
+content_margin_top = 15.0
+content_margin_right = 45.0
+content_margin_bottom = 6.0
+
+[resource]
+default_font = ExtResource("font")
+default_font_size = 42
+Button/colors/font_color = Color(0.87, 0.97, 1, 1)
+Button/colors/font_focus_color = Color(1, 0.91, 0.5, 1)
+Button/colors/font_hover_color = Color(1, 0.91, 0.5, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/styles/focus = SubResource("active_style")
+Button/styles/hover = SubResource("active_style")
+Button/styles/normal = SubResource("normal")
+Button/styles/pressed = SubResource("active_style")
+VBoxContainer/constants/separation = 18
+HBoxContainer/constants/separation = 12

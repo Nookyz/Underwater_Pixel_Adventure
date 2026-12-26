@@ -1,11 +1,13 @@
 # Architecture
 
-Status: accepted 2026-12-25; the user delegated architecture decisions to Claude. Built so far: display setup, Player, Room, Interactable, the coral reef, GameState, ItemData, InventoryUI, RoomLoader, the shipwreck.
+Status: accepted 2026-12-25; the user delegated architecture decisions to Claude. Built so far: display setup, Player, Room, Interactable, the coral reef, GameState, ItemData, InventoryUI, RoomLoader, the shipwreck, the main menu, Settings.
 
 ## Systems
 | System | Responsibility | Form | Phase |
 |---|---|---|---|
 | GameState | All persistent state; the only thing that is saved | Autoload | 2 |
+| Settings | Volume, fullscreen, language; own file `user://settings.cfg`, apart from the progress | Autoload | 2 |
+| Main menu | First scene; opens the game scene `scenes/main/main.tscn` | Scene | 2 |
 | RoomLoader | Loads rooms, transitions, entry points | Node in the main scene | 2 |
 | Player | Movement and animation | Scene | 1–2 |
 | Interaction | Clickable objects, contextual action | Component on Area2D | 2 |
@@ -18,7 +20,7 @@ Status: accepted 2026-12-25; the user delegated architecture decisions to Claude
 | Save / Load | Writes GameState to disk | Script | 3 |
 | Audio | Music and shared sounds | Autoload | 3 |
 
-Phase 2 plays its few sounds with plain AudioStreamPlayer nodes. Ambient sounds of a room sit under its `Ambience` node on the `Ambience` bus, which `RoomLoader` fades together with the picture; `RandomSound` repeats a sound after random pauses. Localization uses Godot's built-in TranslationServer. No separate Game, UI, Story Progression or Presentation managers: GameState flags cover story progression, and the others are added only if a real need appears.
+Phase 2 plays its few sounds with plain AudioStreamPlayer nodes. Ambient sounds of a room sit under its `Ambience` node on the `Ambience` bus, which `ScreenFade` (used by `RoomLoader` and the menu) fades together with the picture; `RandomSound` repeats a sound after random pauses. Localization uses Godot's built-in TranslationServer; interface texts are in `localization/ui.csv`, the look of buttons in `resources/ui/menu_theme.tres`. No separate Game, UI, Story Progression or Presentation managers: GameState flags cover story progression, and the others are added only if a real need appears.
 
 ## Data flow
 ```text
@@ -42,7 +44,7 @@ Rooms read GameState when they load, so a collected item stays gone.
 - `GlanceHint`, created by every Room, waits 20 seconds without clicks, then makes the player look at the next `ItemSource` that is not taken yet.
 - `PlayerSleep` plays `doze` and `sleep` after 50 seconds without the mouse and `wake` on a click. It never holds a click back: a click on an object starts the swim at once.
 - `CuriousFish` is an optional node of a Room: a school that gathers on `Player.fell_asleep` and scatters on `woke_up`. The positions of its children are their places around the hero.
-- A click on the hero, Space (`puff_up`), or a scare makes it puff up. `Player.puffed_up` → Room → every node in the group `feels_puff` gets `feel_puff(center, radius)`: `BuriedItem` loses its sand if it is near, `Swimmer` darts, `WaveSway` bends the corals and plants of the picture (their places are listed in its material). Anything else that should react joins the group.
+- A click on the hero, Space (`puff_up`), or a scare makes it puff up. `Player.puffed_up` → Room → every node in the group `feels_puff` gets `feel_puff(center, radius)`: `BuriedItem` loses its sand if it is near, `Swimmer` darts, `WaveSway` bends the corals and plants of the picture (their places are listed in its material; in the menu they also sway without a wave: `always_on` and `idle_px`). Anything else that should react joins the group.
 - `TouchArea` as a child makes a moving animal clickable and emits `touched`; the scene connects it to `Swimmer.dart()`, `Drifter.flash()` or a sound. Only the topmost object under the cursor gets a click. `HoppingObject` is a `ReactingObject` that hops.
 - `Swimmer` moves its children across the room again and again with pauses: fish, schools and the whale. `Drifter` hovers in place: jellyfish.
 - Draw order in the reef: background, whale, wall, ray shimmer, animals, front, plants, objects, plankton, player, vignette. The shipwreck adds a foreground above the player.

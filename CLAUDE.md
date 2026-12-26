@@ -52,7 +52,7 @@ Godot is not in PATH; use the full path (Git Bash):
 ```bash
 GODOT="D:/Godot_v4.8-stable/Godot_v4.8-stable_win64_console.exe"
 "$GODOT" -e --path .                       # open the editor
-"$GODOT" --path .                          # run the game
+"$GODOT" --path .                          # run the game (opens the menu)
 "$GODOT" --path . scenes/path/to/scene.tscn   # run one scene
 "$GODOT" --headless --path . --import         # import assets and surface errors
 ```
@@ -61,7 +61,7 @@ Art tools need pillow and numpy; use the project venv (`python -m venv .venv`, n
 - `.venv/Scripts/python tools/pufferfish/build.py` overwrites the protagonist's assets. Run it only with approval; `--no-depth` skips the slow `swim_away` and `swim_closer` sheets; naming animations (`build.py sleep`) draws only those. `look.py` draws only the overlay with the eyes; rerun it after any change to idle.
 - `.venv/Scripts/python tools/locations/reef_reference.py [part ...]` cuts the reef background, clam and brain coral out of the user's picture; `coral_reef.py [part ...]` draws small reef objects and shared animals. Both overwrite manual edits, so name only the parts that changed.
 - `.venv/Scripts/python tools/locations/shipwreck.py [part ...]` does the same for the shipwreck and its crab.
-- `tools/ui/map.py [part ...]` draws the map, its ink, the large bottle and the map icon. `tools/ui/build.py` rebuilds other UI and item icons, `tools/audio/build.py` the sounds.
+- `tools/ui/map.py [part ...]` draws the map, its ink, the large bottle and the map icon; `tools/ui/menu.py` the menu font, title and buttons; `tools/locations/menu_reference.py [part ...]` the menu background and its fish. `tools/ui/build.py` rebuilds other UI and item icons, `tools/audio/build.py` the sounds.
 
 ## Finishing a task
 1. Review the diff: complexity, duplication, naming, error handling.

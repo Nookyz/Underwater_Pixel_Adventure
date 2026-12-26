@@ -1,8 +1,12 @@
 extends ColorRect
 ## Lets the corals and plants behind it swing after the hero has puffed up nearby.
-## Hidden the rest of the time, so it costs nothing. The places are listed in the material.
+## Hidden the rest of the time, so it costs nothing, unless [member always_on] is set.
+## The places are listed in the material.
 
 const DURATION := 3.5
+
+## For a material that also moves the plants without a wave (idle_px).
+@export var always_on := false
 
 var _seconds := DURATION
 
@@ -10,15 +14,15 @@ var _seconds := DURATION
 
 
 func _ready() -> void:
-	hide()
+	visible = always_on
 
 
 func _process(delta: float) -> void:
-	if not visible:
+	if _seconds >= DURATION:
 		return
 	_seconds += delta
 	_shader.set_shader_parameter(&"seconds", _seconds)
-	if _seconds >= DURATION:
+	if _seconds >= DURATION and not always_on:
 		hide()
 
 

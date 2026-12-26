@@ -1,0 +1,9 @@
+keys,en,ru
+MENU_PLAY,Play,Играть
+MENU_SETTINGS,Settings,Настройки
+MENU_QUIT,Quit,Выход
+MENU_BACK,Back,Назад
+SETTING_VOLUME,Sound: %d,Звук: %d
+SETTING_FULLSCREEN_ON,Fullscreen: yes,Полный экран: да
+SETTING_FULLSCREEN_OFF,Fullscreen: no,Полный экран: нет
+SETTING_LANGUAGE,Language: English,Язык: русский
