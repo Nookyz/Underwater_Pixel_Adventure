@@ -7,6 +7,7 @@ extends Control
 var _opened_by: Array[Button] = []
 
 @onready var _settings: SettingsPage = $Settings
+@onready var _controls: ControlsPage = $Controls
 @onready var _move_sound: AudioStreamPlayer = $MoveSound
 @onready var _press_sound: AudioStreamPlayer = $PressSound
 
@@ -17,6 +18,8 @@ func _ready() -> void:
 		button.focus_entered.connect(_move_sound.play)
 		button.mouse_entered.connect(button.grab_focus)  # so only one button is lit
 	_settings.back_pressed.connect(go_back)
+	_settings.controls_pressed.connect(open.bind(_controls, _controls.back_button, _settings.controls_button))
+	_controls.back_pressed.connect(go_back)
 
 
 func _unhandled_input(event: InputEvent) -> void:

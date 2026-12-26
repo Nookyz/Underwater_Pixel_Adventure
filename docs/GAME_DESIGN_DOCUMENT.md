@@ -11,8 +11,8 @@ Adventure, exploration, puzzle and mystery in an original underwater world. The 
 | Left click on open water | Nothing: there is no free swimming |
 | Left click on an object or NPC | Swim to it, then contextual action: talk, use or pick up |
 | Left click on an exit | Swim out to the next location |
-| Right click | Look |
-| Hover | Highlight and name |
+| Right click | Look: the hero tells about it |
+| Hover | Highlight, no name |
 
 The cursor is a pointed spiral shell. Over anything clickable it turns gold with a sparkle; over a way to another location it becomes an arrow pointing there (up for the distance). Every click releases a few small bubbles.
 
@@ -20,6 +20,8 @@ The cursor is a pointed spiral shell. Over anything clickable it turns gold with
 Objects offer Look, Talk, Use and Pick Up. Each object defines in data which it supports and which is its default. The character swims to the object before acting and returns to its usual place after taking an item. Playful scenery reacts at once and does not move the character.
 
 **Puffing up:** a click on the resting hero, or Space, makes it puff up and push the water around. Corals and seaweed around sway. It also blows loose sand away and scares fish, but only nearby, so the player first has to bring the hero close. A scare works the same way.
+
+**Remarks:** the hero says short remarks in a bubble, letter by letter with a quiet bubbling voice. By itself: about the first item of a kind, about the locked chest and about the heap of sand. On a right click: about any object or item. A left click hides the bubble. Nothing is written at the cursor, as in Freddi Fish. Built for the reef and all items; the shipwreck waits for its rework.
 
 **Wrong item:** if an object wants an item and the player uses a different one, the hero shakes its head. The item stays in the inventory.
 
@@ -33,7 +35,7 @@ A signature feature: each item floats inside its own bubble. Original art and UI
 **Look:** round transparent bubbles, soft highlights and reflections, subtle floating, smooth hover effect, item icon inside.
 
 **Behaviour**
-- Open and close; select; hover for name; inspect.
+- Open and close; select; inspect.
 - Use an item on an object in the world; combine two items.
 - Items can be removed, or change state after story events.
 - Configurable capacity. No duplicate pickups unless the item allows it.
@@ -123,7 +125,7 @@ The gear bubble under the inventory shell or Esc stops the game: continue, setti
 The title and the buttons Play, Settings and Quit stand in the center over a living sea made from the user's picture. The hero waits there, reacts as in the game and swims off when the game starts. With saved progress the first button is "Continue", and a new game asks before it erases the old one. The title shown is a working one.
 
 ## Settings and accessibility
-Built in the menu: volume, fullscreen, language (English and Russian, PROPOSED). Planned: subtitles. Further accessibility options: undecided.
+Built in the menu: volume, fullscreen, language (English and Russian, PROPOSED). A page lists what the mouse and the keys do; they cannot be changed. Planned: subtitles. Further accessibility options: undecided.
 
 ## Open questions
 - Target audience and approximate length.

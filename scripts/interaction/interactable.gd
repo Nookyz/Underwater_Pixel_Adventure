@@ -7,6 +7,8 @@ extends Area2D
 ## and [method _use_item] if an item from the inventory works here.
 
 signal clicked(interactable: Interactable)
+## A right click.
+signal looked_at(interactable: Interactable)
 ## The player receives [param item]; [param from] is where it was, in global coordinates.
 signal item_given(item: ItemData, from: Vector2)
 ## The player hands over [param count] copies of [param item], flying to [param to].
@@ -18,6 +20,8 @@ signal item_refused
 
 const HOVER_TINT := Color(1.18, 1.18, 1.18)
 
+## Names what the hero says about this object, see [Remarks]. Empty: nothing.
+@export var text_id := ""
 ## Off for scenery that reacts at once while the player stays where it is.
 @export var needs_approach := true
 ## On when there is nothing left to do here after one use, so the player
@@ -36,8 +40,22 @@ func _exit_tree() -> void:
 
 func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
 	var click := event as InputEventMouseButton
-	if click and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+	if click == null or not click.pressed:
+		return
+	if click.button_index == MOUSE_BUTTON_LEFT:
 		clicked.emit(self)
+	elif click.button_index == MOUSE_BUTTON_RIGHT:
+		looked_at.emit(self)
+
+
+## What the hero says about it, or an empty string.
+func get_remark() -> String:
+	return Remarks.find(_get_text_id(), _get_text_state())
+
+
+## Whether the hero says it by itself when used with an empty hand: the player is stuck here.
+func needs_comment() -> bool:
+	return false
 
 
 ## Where the player stops, in global coordinates.
@@ -70,6 +88,15 @@ func _interact() -> void:
 ## Override to accept an item. Returns false when it is of no use here.
 func _use_item(_held_item: ItemData) -> bool:
 	return false
+
+
+func _get_text_id() -> String:
+	return text_id
+
+
+## Override for objects that change: a state may have its own texts.
+func _get_text_state() -> String:
+	return ""
 
 
 ## What the cursor turns into over this object.

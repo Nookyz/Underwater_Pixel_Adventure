@@ -1,7 +1,7 @@
-"""Draws the pixel font, the title and the buttons of the main menu.   python tools/ui/menu.py
+"""Draws the pixel fonts, the title and the buttons of the main menu.   python tools/ui/menu.py
 
 The font has only capitals: small letters show the same pictures. Every glyph is a small bitmap,
-doubled with its corners rounded off. A new language needs only the glyphs that are missing.
+doubled with its corners rounded off; the small font for remarks keeps it as it is. A new language needs only the glyphs that are missing.
 """
 
 from pathlib import Path
@@ -53,8 +53,6 @@ GLYPHS |= {cyrillic: GLYPHS[latin] for cyrillic, latin in zip("АВЕКМНОР�
 ACCENTED = {"Й": ("И", "#...#/.###./....."), "Ё": ("Е", ".#.#./.#.#./.....")}  # the mark stands above the line
 INK = np.array((10, 24, 52))
 
-HEIGHT = 24  # of the picture, with room for marks
-
 
 def glyph(letter):
     if letter in ACCENTED:
@@ -93,26 +91,28 @@ def save(a, name):
     image.resize((image.width * PIXEL, image.height * PIXEL), Image.Resampling.NEAREST).save(OUT / f"{name}.png", optimize=True)
 
 
-def font():
+def font(name, times):
     """A bitmap font: white letters, so that a button can tint them, with a dark outline."""
+    height, line_height, below = 10 * times + 4, 7 * times + 4, 3 if times == 2 else 2
     cells, entries, x = [], [], 0
     for letter in [*GLYPHS, *ACCENTED]:
-        face = np.pad(doubled(glyph(letter)), ((1, 3), (1, 1)))
+        small = glyph(letter)
+        face = np.pad(doubled(small) if times == 2 else small, ((1, below), (1, 1)))
         cell = np.zeros((*face.shape, 4))
         cell[grown(face, 1)] = (*INK, 255)
         cell[face] = (255, 255, 255, 255)
         w, h = face.shape[1], face.shape[0]
-        cells.append(np.pad(cell, ((0, HEIGHT - h), (0, 1), (0, 0))))
+        cells.append(np.pad(cell, ((0, height - h), (0, 1), (0, 0))))
         for code in {ord(letter), ord(letter.lower())}:
-            entries.append(f"char id={code} x={x * PIXEL} y=0 width={w * PIXEL} height={h * PIXEL} xoffset=0 yoffset={(18 - h) * PIXEL} xadvance={w * PIXEL} page=0 chnl=15")
+            entries.append(f"char id={code} x={x * PIXEL} y=0 width={w * PIXEL} height={h * PIXEL} xoffset=0 yoffset={(line_height - h) * PIXEL} xadvance={w * PIXEL} page=0 chnl=15")
         x += w + 1
-    save(np.concatenate(cells, axis=1), "font")
+    save(np.concatenate(cells, axis=1), name)
     head = (
-        f'info face="Menu" size={14 * PIXEL} bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=0 aa=1 padding=0,0,0,0 spacing=0,0\n'
-        f"common lineHeight={18 * PIXEL} base={15 * PIXEL} scaleW={x * PIXEL} scaleH={HEIGHT * PIXEL} pages=1 packed=0\n"
-        f'page id=0 file="font.png"\nchars count={len(entries)}\n'
+        f'info face="Menu" size={7 * times * PIXEL} bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=0 aa=1 padding=0,0,0,0 spacing=0,0\n'
+        f"common lineHeight={line_height * PIXEL} base={(line_height - below) * PIXEL} scaleW={x * PIXEL} scaleH={height * PIXEL} pages=1 packed=0\n"
+        f'page id=0 file="{name}.png"\nchars count={len(entries)}\n'
     )
-    (OUT / "font.fnt").write_text(head + "\n".join(entries) + "\n", encoding="utf8", newline="\n")
+    (OUT / f"{name}.fnt").write_text(head + "\n".join(entries) + "\n", encoding="utf8", newline="\n")
 
 
 def line(text, times, gap):
@@ -170,7 +170,8 @@ def pill(name, fill, rim, shine):
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    font()
+    font("font", 2)
+    font("font_small", 1)
     title()
     pill("button", (18, 74, 112, 200), (96, 196, 214, 255), (140, 222, 232, 220))
     pill("button_active", (30, 126, 156, 235), (255, 226, 112, 255), (214, 250, 246, 255))

@@ -83,6 +83,55 @@ def request_bubble():
     return Image.fromarray(a)
 
 
+def mouse_icon(side):
+    """A computer mouse seen from above with one button in gold: -1 left, 1 right."""
+    w, h = 17, 23
+    Y, X = np.mgrid[:h, :w] + 0.5 - np.array((h / 2, w / 2))[:, None, None]
+    d = np.hypot(X, np.maximum(np.abs(Y) - 4, 0)) - 7.4
+    a = np.zeros((h, w, 4), np.uint8)
+    a[d < 1] = (44, 24, 52, 255)
+    a[d < 0] = (*P.CREAM[3].astype(int), 255)
+    a[(d < 0) & (X > 4)] = (*P.CREAM[2].astype(int), 255)
+    a[(d < 0) & (Y < -1) & (X * side > 0)] = (*P.YELLOW[4].astype(int), 255)
+    a[(d < 0) & ((np.abs(Y + 1) < 0.6) | ((np.abs(X) < 0.6) & (Y < -1)))] = (44, 24, 52, 255)
+    return Image.fromarray(a)
+
+
+def keycap():
+    """A key of the keyboard; its middle stretches."""
+    n = 16
+    a = np.zeros((n, n, 4), np.uint8)
+    a[:, :] = (44, 24, 52, 255)
+    a[1:-1, 1:-1] = (*P.CREAM[2].astype(int), 255)
+    a[1:-4, 1:-1] = (*P.CREAM[3].astype(int), 255)
+    a[1, 1:-1] = (*P.CREAM[4].astype(int), 255)
+    for y, x in ((0, 0), (0, -1), (-1, 0), (-1, -1)):
+        a[y, x] = 0
+    return Image.fromarray(a)
+
+
+def speech_panel():
+    """Rounded body of the hero's speech bubble; its middle stretches."""
+    n, r = 36, 11
+    Y, X = np.mgrid[:n, :n] + 0.5 - n / 2
+    d = np.hypot(np.maximum(np.abs(X) - (n / 2 - r), 0), np.maximum(np.abs(Y) - (n / 2 - r), 0)) - r
+    return water(d, Y > n / 2 - 6)
+
+
+def speech_tail():
+    """Two small bubbles between the speaker and the speech bubble."""
+    Y, X = np.mgrid[:16, :14] + 0.5
+    return water(np.minimum(np.hypot(X - 5, Y - 5) - 4.4, np.hypot(X - 10.5, Y - 12.5) - 2.4), Y > 99)
+
+
+def water(d, light):
+    a = np.zeros((*d.shape, 4), np.uint8)
+    a[d < 0] = (18, 58, 104, 235)
+    a[(d < 0) & light] = (30, 92, 136, 235)
+    a[(d < 0) & (d > -1.2)] = (206, 250, 244, 255)
+    return Image.fromarray(a)
+
+
 def pearl(size):
     c = Canvas(size, size)
     c.new()
@@ -198,6 +247,11 @@ for path, image in {
     "ui/inventory/bubble_toggle": bubble(41 * K, False),
     "ui/inventory/shell_icon": shell_icon(),
     **{f"ui/gear/gear_{i}": gear(i) for i in range(3)},
+    "ui/controls/mouse_left": mouse_icon(-1),
+    "ui/controls/mouse_right": mouse_icon(1),
+    "ui/controls/key": keycap(),
+    "ui/speech/panel": speech_panel(),
+    "ui/speech/tail": speech_tail(),
     "ui/save/bubble": bubble(25 * K, False),
     "ui/save/shell": small_shell(),
     "ui/cursor/default": cursor(False),

@@ -43,6 +43,11 @@ custom_minimum_size = Vector2(0, 78)
 mouse_default_cursor_shape = 2
 text = "SETTING_LANGUAGE"
 
+[node name="Controls" type="Button" parent="."]
+custom_minimum_size = Vector2(0, 78)
+mouse_default_cursor_shape = 2
+text = "SETTING_CONTROLS"
+
 [node name="Back" type="Button" parent="."]
 custom_minimum_size = Vector2(0, 78)
 mouse_default_cursor_shape = 2

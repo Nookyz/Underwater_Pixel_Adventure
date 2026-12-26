@@ -1,10 +1,12 @@
 class_name SettingsPage
 extends VBoxContainer
-## Sound, fullscreen and language. The same page for the main menu and the pause.
+## Sound, fullscreen, language and the way to the controls. The same page for the main menu and the pause.
 
 signal back_pressed
+signal controls_pressed
 
 @onready var first_button: Button = $Volume/Value
+@onready var controls_button: Button = $Controls
 @onready var _fullscreen: Button = $Fullscreen
 @onready var _language: Button = $Language
 
@@ -16,6 +18,7 @@ func _ready() -> void:
 	first_button.pressed.connect(func() -> void: Settings.volume = 0 if Settings.volume else Settings.MAX_VOLUME)
 	_fullscreen.pressed.connect(func() -> void: Settings.set_fullscreen(not Settings.is_fullscreen()))
 	_language.pressed.connect(_choose_next_language)
+	controls_button.pressed.connect(controls_pressed.emit)
 	($Back as Button).pressed.connect(back_pressed.emit)
 	_refresh()
 

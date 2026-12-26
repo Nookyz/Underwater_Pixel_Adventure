@@ -23,6 +23,7 @@ The story is written gradually and is incomplete. Only the user confirms facts.
 - (Claude) Pearls are hidden in several locations, so the trader has more than one exchange.
 - (Claude) The bottle comes from the shipwreck.
 - (Claude) Later the map can also be used to swim straight to a visited place.
+- (Claude) The hero speaks in short, curious and friendly remarks (`localization/remarks.csv`). They state nothing about the story.
 
 ## UNDECIDED
 - Why the crab guards the way and wants pearls.

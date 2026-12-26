@@ -3,6 +3,8 @@ extends Control
 ## One inventory bubble. Floats gently, and grows as equal items gather inside.
 
 signal clicked
+## A right click.
+signal looked_at
 
 const BOB_PX := 4.8
 const BOB_SPEED := 1.8
@@ -49,8 +51,12 @@ func _ready() -> void:
 
 func _gui_input(event: InputEvent) -> void:
 	var click := event as InputEventMouseButton
-	if click and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+	if click == null or not click.pressed:
+		return
+	if click.button_index == MOUSE_BUTTON_LEFT:
 		clicked.emit()
+	elif click.button_index == MOUSE_BUTTON_RIGHT:
+		looked_at.emit()
 
 
 func _process(_delta: float) -> void:

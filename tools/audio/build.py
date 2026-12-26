@@ -94,6 +94,8 @@ SOUNDS = {
         *(tone(240 + i % 4 * 70, 620 + i * 60, 0.09, 30, 0.3 + i * 0.06) for i in range(9)),
     ),
     "puff": mix(tone(170, 520, 0.22, 9, 0, 0.5), tone(420, 240, 0.5, 6, 0.75, 0.3) * 0.5),
+    # the hero's voice, one sound for a few letters
+    **{f"voice_{i}": mix(tone(low, high, 0.11, 24, 0, 0.35), tone(low * 1.5, high * 1.4, 0.06, 40, 0.045) * 0.4) for i, (low, high) in enumerate(((230, 410), (270, 350), (210, 460)))},
     "refuse": mix(tone(300, 235, 0.20, 9, 0, 0.45), tone(245, 175, 0.30, 8, 0.22, 0.45)),
     "vine": mix(tone(392, 394, 1.1, 5, 0, 0.35), tone(587, 588, 0.8, 7, 0.05, 0.2) * 0.4, swish(0.45) * 0.5),
     "eel": mix(knock(240, 0.12, 34), tone(150, 330, 0.45, 7, 0.10, 0.5), tone(330, 210, 0.3, 10, 0.55, 0.4)),

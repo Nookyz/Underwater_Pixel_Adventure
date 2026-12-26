@@ -20,6 +20,7 @@ gravity = Vector3(0, -70, 0)
 
 [node name="HangingVine" type="Area2D" groups=["feels_puff"]]
 script = ExtResource("script")
+text_id = "VINE"
 needs_approach = false
 
 [node name="Picture" type="Sprite2D" parent="."]

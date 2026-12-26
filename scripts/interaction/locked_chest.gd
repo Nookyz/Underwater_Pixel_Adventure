@@ -30,6 +30,10 @@ func is_unlocked() -> bool:
 	return GameState.has_flag(unlocked_flag)
 
 
+func needs_comment() -> bool:
+	return not is_unlocked()
+
+
 func can_be_found() -> bool:
 	return super() and (is_unlocked() or key_item.id in GameState.get_items())
 
@@ -86,3 +90,7 @@ func _rattle() -> void:
 	for x: float in [-3.0, 3.0, -3.0, 3.0, 0.0]:
 		tween.tween_property(_sprite, "position:x", x, 0.0)
 		tween.tween_interval(0.07)
+
+
+func _get_text_state() -> String:
+	return super() if is_unlocked() else "LOCKED"

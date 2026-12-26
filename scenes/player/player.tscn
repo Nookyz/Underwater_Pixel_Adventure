@@ -72,6 +72,7 @@ script = ExtResource("11_wave")
 
 [node name="Touch" type="Area2D" parent="."]
 script = ExtResource("10_touch")
+text_id = "HERO"
 needs_approach = false
 
 [node name="Shape" type="CollisionShape2D" parent="Touch"]

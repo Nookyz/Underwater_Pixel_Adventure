@@ -7,6 +7,9 @@ signal item_given(item: ItemData, from: Vector2)
 signal items_paid(item: ItemData, count: int, to: Vector2)
 signal item_suggested(item: ItemData)
 signal object_used
+signal remark_made(text: String)
+## The player leaves the room, it starts to fade.
+signal room_left
 
 ## The folder and the scene of a room have the name of its ID.
 const ROOM_PATH := "res://scenes/locations/%s/%s.tscn"
@@ -45,6 +48,7 @@ func _enter(scene: PackedScene, entry: StringName) -> void:
 	_room.items_paid.connect(items_paid.emit)
 	_room.item_suggested.connect(item_suggested.emit)
 	_room.object_used.connect(object_used.emit)
+	_room.remark_made.connect(remark_made.emit)
 	_room.exit_used.connect(_on_exit_used)
 	add_child(_room)
 	GameState.enter_room(_room.id)
@@ -62,6 +66,7 @@ func _get_saved_room() -> PackedScene:
 
 
 func _on_exit_used(target_room: String, target_entry: StringName) -> void:
+	room_left.emit()
 	await _fade.close()
 	var scene := load(target_room) as PackedScene
 	if scene:

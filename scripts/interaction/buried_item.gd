@@ -32,6 +32,10 @@ func is_uncovered() -> bool:
 	return GameState.has_flag(uncovered_flag)
 
 
+func needs_comment() -> bool:
+	return not is_uncovered()
+
+
 ## The room calls this when the hero has puffed up. [param center] is in global coordinates.
 func feel_puff(center: Vector2, radius: float) -> void:
 	if is_uncovered():
@@ -65,3 +69,8 @@ func _uncover() -> void:
 		_heap.texture = texture
 		await get_tree().create_timer(FRAME_TIME).timeout
 	_item_sprite.show()
+
+
+## The hero speaks of the heap first, then of what came out of it.
+func _get_text_id() -> String:
+	return item.get_text_id() if is_uncovered() else text_id

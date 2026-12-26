@@ -9,7 +9,12 @@ signal items_paid(item: ItemData, count: int, to: Vector2)
 signal item_suggested(item: ItemData)
 ## The player has used an object, with or without a held item.
 signal object_used
+## The hero has something to say.
+signal remark_made(text: String)
 signal exit_used(target_room: String, target_entry: StringName)
+
+## How long the hero looks at what it talks about.
+const REMARK_GLANCE_TIME := 2.5
 
 ## Unique and permanent: saves and the map refer to it.
 @export var id: StringName
@@ -44,6 +49,8 @@ func _ready() -> void:
 		var scenery := node as ReactingObject
 		if scenery:
 			scenery.player_startled.connect(_player.startle)
+	for interactable: Interactable in find_children("*", "Interactable", true, false):
+		interactable.looked_at.connect(_on_looked_at)
 	if _curious_fish:
 		_player.fell_asleep.connect(func() -> void: _curious_fish.gather(_player.position))
 		_player.woke_up.connect(_curious_fish.scatter)
@@ -80,6 +87,13 @@ func _on_interactable_clicked(interactable: Interactable) -> void:
 	)
 
 
+func _on_looked_at(interactable: Interactable) -> void:
+	var remark := interactable.get_remark()
+	if remark:
+		_player.glance_at(interactable.global_position, REMARK_GLANCE_TIME)
+		remark_made.emit(remark)
+
+
 ## The room starts to fade while the player is still swimming out.
 func _on_player_neared() -> void:
 	var exit := _target as RoomExit
@@ -108,7 +122,10 @@ func _on_player_puffed_up(center: Vector2, radius: float) -> void:
 
 
 func _use(interactable: Interactable) -> void:
+	var comment := interactable.get_remark() if held_item == null and interactable.needs_comment() else ""
 	interactable.interact(held_item)
+	if comment:
+		remark_made.emit(comment)
 	object_used.emit()
 
 

@@ -19,7 +19,7 @@ Each one is a branch of its own.
 | Puffing up as an ability (click or Space); a heap of sand on the reef teaches it, corals and seaweed sway | Done |
 | The hero shakes its head at an item that does not fit | Done |
 | Arrow cursor over exits; vines on the reef that swing and sound | Done |
-| Right click to look (step 2 below) | Waits for languages and approval of the menu font |
+| Right click to look (step 2 below) | Done for the reef and all items; texts wait for approval |
 
 ## To do, in proposed order
 Each step is a branch of its own and can be tested alone.
@@ -27,7 +27,7 @@ Each step is a branch of its own and can be tested alone.
 | # | Step | Done when | Needs from the user |
 |---|---|---|---|
 | 1 | Inspect items | A click on an item in the inventory shows it large; the bottle opens and gives the map | Done |
-| 2 | Names and looking | Hovering shows an object's name, right click gives the hero's short remark | Game languages; approval of the pixel font made for the menu |
+| 2 | Remarks | Right click gives the hero's short remark; no names at the cursor, as the user wants | Done except in the shipwreck, which waits for its rework |
 | 3 | Saving | Progress survives closing the game; continue and new game work | Done |
 | 4 | Menus | Title screen, pause, sound volume, quit | Done, except the game title (a working one is shown) |
 | 5 | Behind the crab: a short passage in the rocks, then the hero's home | The open passage leads there and back; the map shows the fish on the dashed line while in the passage | How the home looks |
@@ -58,9 +58,9 @@ Can be done at any time: automated tests in the repository (framework to be chos
 |---|---|---|
 | M2.1 Movement | Swims to objects and on entry, with correct turning; no free swimming | Done |
 | M2.2 First location | Layers, light, bubbles and water shader; the user approves the look | Done |
-| M2.3 Interaction | Contextual click and look work on test objects | Left click, hover and exits work; object names and right-click look remain |
+| M2.3 Interaction | Contextual click and look work on test objects | Done; the shipwreck has no remarks until its rework |
 | M2.4 Game state | State survives a `to_dict` / `from_dict` round trip in a test | Done; test is not in the repository until a framework is chosen |
-| M2.5 Bubble inventory | Items show in bubbles, no duplicates | Pickup, open and close work; inspecting works for the bottle and the map; selecting and names remain |
+| M2.5 Bubble inventory | Items show in bubbles, no duplicates | Pickup, open and close work; inspecting works for the bottle and the map; remarks work |
 | M2.6 Bottle | Found, picked up with animation and sound, inspected, map discovered | Done |
 | M2.7 NPC and puzzle | One conversation and one simple puzzle, playable start to finish | The crab puzzle works without words; a conversation remains |
 | M2.8 Second location | Swimming there and back without jerks; the user approves the look | Done |

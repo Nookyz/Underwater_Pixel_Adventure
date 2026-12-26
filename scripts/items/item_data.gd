@@ -25,3 +25,12 @@ static func from_id(item_id: StringName) -> ItemData:
 	if item == null:
 		push_error("Unknown item: %s" % item_id)
 	return item
+
+
+## Names what the hero says about it, see [Remarks].
+func get_text_id() -> String:
+	return "ITEM_" + String(id).to_upper()
+
+
+func get_remark() -> String:
+	return Remarks.find(get_text_id())

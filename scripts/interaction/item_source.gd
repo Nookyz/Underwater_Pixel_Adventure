@@ -23,3 +23,7 @@ func give_item(from: Vector2) -> bool:
 	GameState.set_flag(taken_flag)
 	item_given.emit(item, from)
 	return true
+
+
+func _get_text_state() -> String:
+	return "EMPTY" if is_item_taken() else ""

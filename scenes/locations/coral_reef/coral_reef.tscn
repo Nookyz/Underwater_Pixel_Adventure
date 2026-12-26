@@ -370,6 +370,7 @@ autoplay = "whale"
 
 [node name="Touch" type="Area2D" parent="Whale"]
 script = ExtResource("touch_area")
+text_id = "WHALE"
 needs_approach = false
 
 [node name="Wall" type="Sprite2D" parent="."]
@@ -414,6 +415,7 @@ autoplay = "shadow"
 
 [node name="Touch" type="Area2D" parent="Fish/Shadows"]
 script = ExtResource("touch_area")
+text_id = "FISH_SCHOOL"
 needs_approach = false
 
 [node name="Banners" type="Node2D" parent="Fish" groups=["feels_puff"]]
@@ -438,6 +440,7 @@ autoplay = "banner"
 
 [node name="Touch" type="Area2D" parent="Fish/Banners"]
 script = ExtResource("touch_area")
+text_id = "FISH_STRIPED"
 needs_approach = false
 
 [node name="Banner" type="Node2D" parent="Fish" groups=["feels_puff"]]
@@ -457,6 +460,7 @@ autoplay = "banner"
 
 [node name="Touch" type="Area2D" parent="Fish/Banner"]
 script = ExtResource("touch_area")
+text_id = "FISH_STRIPED"
 needs_approach = false
 
 [node name="School" type="Node2D" parent="Fish" groups=["feels_puff"]]
@@ -525,6 +529,7 @@ autoplay = "silver"
 
 [node name="Touch" type="Area2D" parent="Fish/School"]
 script = ExtResource("touch_area")
+text_id = "FISH_SCHOOL"
 needs_approach = false
 
 [node name="Oranges" type="Node2D" parent="Fish" groups=["feels_puff"]]
@@ -556,6 +561,7 @@ autoplay = "orange"
 
 [node name="Touch" type="Area2D" parent="Fish/Oranges"]
 script = ExtResource("touch_area")
+text_id = "FISH_SCHOOL"
 needs_approach = false
 
 [node name="Silver" type="Node2D" parent="Fish" groups=["feels_puff"]]
@@ -575,6 +581,7 @@ autoplay = "silver"
 
 [node name="Touch" type="Area2D" parent="Fish/Silver"]
 script = ExtResource("touch_area")
+text_id = "FISH_SCHOOL"
 needs_approach = false
 
 [node name="JellyfishLarge" type="Node2D" parent="."]
@@ -596,6 +603,7 @@ autoplay = "pale_large"
 
 [node name="Touch" type="Area2D" parent="JellyfishLarge"]
 script = ExtResource("touch_area")
+text_id = "JELLYFISH"
 needs_approach = false
 
 [node name="JellyfishSmall" type="Node2D" parent="."]
@@ -617,6 +625,7 @@ autoplay = "pale_small"
 
 [node name="Touch" type="Area2D" parent="JellyfishSmall"]
 script = ExtResource("touch_area")
+text_id = "JELLYFISH"
 needs_approach = false
 
 [node name="Front" type="Sprite2D" parent="."]
@@ -738,6 +747,7 @@ pitch = 1.498
 [node name="ToShipwreck" type="Area2D" parent="Interactables"]
 position = Vector2(1374, 651)
 script = ExtResource("room_exit")
+text_id = "REEF_SHIPWRECK"
 target_room = "res://scenes/locations/shipwreck/shipwreck.tscn"
 direction = 2
 
@@ -751,6 +761,7 @@ scale = Vector2(0.33333334, 0.33333334)
 [node name="ShyFish" type="Area2D" parent="Interactables"]
 position = Vector2(483, 1008)
 script = ExtResource("shy_fish_script")
+text_id = "REEF_SHY_FISH"
 open_eyes = ExtResource("shy_fish")
 closed_eyes = ExtResource("shy_fish_blink")
 item = ExtResource("pearl")
@@ -791,6 +802,7 @@ volume_db = -9.0
 [node name="Starfish" type="Area2D" parent="Interactables"]
 position = Vector2(972, 1041)
 script = ExtResource("reacting_object")
+text_id = "REEF_STARFISH"
 needs_approach = false
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Starfish"]
@@ -834,6 +846,7 @@ position = Vector2(-150, -108)
 [node name="Clam" type="Area2D" parent="Interactables"]
 position = Vector2(1173, 984)
 script = ExtResource("clam")
+text_id = "REEF_CLAM"
 closed_texture = ExtResource("clam_closed")
 open_texture = ExtResource("clam_open")
 item = ExtResource("pearl")
@@ -878,6 +891,7 @@ process_material = SubResource("p_burst")
 [node name="Chest" type="Area2D" parent="Interactables"]
 position = Vector2(1353, 948)
 script = ExtResource("locked_chest")
+text_id = "REEF_CHEST"
 key_item = ExtResource("key_item")
 unlocked_flag = &"coral_reef.chest_unlocked"
 lid_textures = Array[Texture2D]([ExtResource("chest_1"), ExtResource("chest_2")])
@@ -936,6 +950,7 @@ volume_db = -9.0
 [node name="Amphora" type="Area2D" parent="Interactables"]
 position = Vector2(768, 1026)
 script = ExtResource("reacting_object")
+text_id = "REEF_AMPHORA"
 needs_approach = false
 startling_frame = 7
 
@@ -959,6 +974,7 @@ volume_db = -10.0
 [node name="ShellFan" type="Area2D" parent="Interactables"]
 position = Vector2(1071.0, 930.0)
 script = ExtResource("hopping")
+text_id = "REEF_SHELL_FAN"
 needs_approach = false
 
 [node name="Picture" type="Sprite2D" parent="Interactables/ShellFan"]
@@ -974,6 +990,7 @@ volume_db = -10.0
 [node name="ShellRibbed" type="Area2D" parent="Interactables"]
 position = Vector2(630.0, 1003.5)
 script = ExtResource("hopping")
+text_id = "REEF_SHELL_RIBBED"
 needs_approach = false
 
 [node name="Picture" type="Sprite2D" parent="Interactables/ShellRibbed"]
@@ -989,6 +1006,7 @@ volume_db = -10.0
 [node name="AmphoraRight" type="Area2D" parent="Interactables"]
 position = Vector2(1434, 1035)
 script = ExtResource("reacting_object")
+text_id = "REEF_AMPHORA_RIGHT"
 needs_approach = false
 
 [node name="Picture" type="Sprite2D" parent="Interactables/AmphoraRight"]
@@ -1015,6 +1033,7 @@ volume_db = -9.0
 [node name="BuriedUrchin" type="Area2D" parent="Interactables" groups=["feels_puff"]]
 position = Vector2(957, 915)
 script = ExtResource("buried_item")
+text_id = "REEF_SAND_HEAP"
 uncovered_flag = &"coral_reef.sand_blown_away"
 heap_textures = Array[Texture2D]([ExtResource("buried_0"), ExtResource("buried_1"), ExtResource("buried_2")])
 item = ExtResource("urchin_item")

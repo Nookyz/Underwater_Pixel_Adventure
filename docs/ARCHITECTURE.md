@@ -48,11 +48,12 @@ Rooms read GameState when they load, so a collected item stays gone.
 - `CuriousFish` is an optional node of a Room: a school that gathers on `Player.fell_asleep` and scatters on `woke_up`. The positions of its children are their places around the hero.
 - A click on the hero, Space (`puff_up`), or a scare makes it puff up. `Player.puffed_up` → Room → every node in the group `feels_puff` gets `feel_puff(center, radius)`: `BuriedItem` loses its sand if it is near, `Swimmer` darts, `WaveSway` bends the corals and plants of the picture (their places are listed in its material; in the menu they also sway without a wave: `always_on` and `idle_px`). Anything else that should react joins the group.
 - `TouchArea` as a child makes a moving animal clickable and emits `touched`; the scene connects it to `Swimmer.dart()`, `Drifter.flash()` or a sound. Only the topmost object under the cursor gets a click. `HoppingObject` is a `ReactingObject` that hops.
+- Remarks: `Interactable.text_id` and the ID of an item lead to the key `LOOK_<id>` in `localization/remarks.csv` (`Remarks`). A state such as `_EMPTY` or `_LOCKED` may have its own text; without a text the hero is silent. Room and InventoryUI emit `remark_made` on a right click; Room also when `needs_comment()` says the player is stuck, and Main for the first item of a kind (flag `remarked.<item>`). `SpeechBubble` shows them.
 - `Swimmer` moves its children across the room again and again with pauses: fish, schools and the whale. `Drifter` hovers in place: jellyfish.
 - Draw order in the reef: background, whale, wall, ray shimmer, animals, front, plants, objects, plankton, player, vignette. The shipwreck adds a foreground above the player.
 
 ## Resources
-- `ItemData`: ID, icon, `max_stack` (1 = unique, more = share one growing bubble) with a smaller `stack_icon`. Name and description keys, states and combinations are added when first needed. File name = ID, in `resources/items/`.
+- `ItemData`: ID, icon, `max_stack` (1 = unique, more = share one growing bubble) with a smaller `stack_icon`. States and combinations are added when first needed. File name = ID, in `resources/items/`.
 - `DialogueData`: lines, speakers, conditions, results.
 - `QuestData`: ID, objectives, completion flags.
 

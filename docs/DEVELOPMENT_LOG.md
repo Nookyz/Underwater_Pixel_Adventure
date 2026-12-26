@@ -2,6 +2,11 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-26: Remarks and controls page
+- The hero says short remarks with a bubbling voice, on a right click and by itself at important moments. Texts are proposals.
+- Names at the cursor were tried and removed: the user wants it as in Freddi Fish.
+- The settings list what the mouse and the keys do. New small pixel font.
+
 ## 2026-12-26: Save bubble and sleeping hero
 - A small shell in a bubble shows that the game has saved. In the pause the hero sleeps beside the buttons and wakes when the game goes on.
 

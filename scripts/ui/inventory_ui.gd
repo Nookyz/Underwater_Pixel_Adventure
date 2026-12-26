@@ -7,6 +7,8 @@ extends CanvasLayer
 signal view_requested(item: ItemData)
 ## Null when the hand is empty again.
 signal held_item_changed(item: ItemData)
+## The hero has something to say about an item.
+signal remark_made(text: String)
 
 const SLOT_SCENE := preload("res://scenes/ui/bubble_slot.tscn")
 const SLOT_GAP := 15.0
@@ -43,6 +45,7 @@ func _ready() -> void:
 		var slot: BubbleSlot = SLOT_SCENE.instantiate()
 		slot.phase = i * 0.9
 		slot.clicked.connect(_on_slot_clicked.bind(slot))
+		slot.looked_at.connect(_on_slot_looked_at.bind(slot))
 		_row.add_child(slot)
 		_slots.append(slot)
 		_places.append("")
@@ -236,6 +239,14 @@ func _hold(item: ItemData) -> void:
 	if item:
 		_held_icon.texture = item.icon
 	held_item_changed.emit(item)
+
+
+func _on_slot_looked_at(slot: BubbleSlot) -> void:
+	if slot.stack == null:
+		return
+	var remark := slot.stack.item.get_remark()
+	if remark:
+		remark_made.emit(remark)
 
 
 func _on_slot_clicked(slot: BubbleSlot) -> void:

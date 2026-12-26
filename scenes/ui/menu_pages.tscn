@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/menu_pages.gd" id="script"]
 [ext_resource type="Theme" path="res://resources/ui/menu_theme.tres" id="theme"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_page.tscn" id="settings"]
+[ext_resource type="PackedScene" path="res://scenes/ui/controls_page.tscn" id="controls"]
 [ext_resource type="AudioStream" path="res://assets/audio/bubble_pop.wav" id="pop"]
 [ext_resource type="AudioStream" path="res://assets/audio/bubble_grow.wav" id="press"]
 
@@ -22,4 +23,7 @@ stream = ExtResource("press")
 volume_db = -12.0
 
 [node name="Settings" parent="." instance=ExtResource("settings")]
+visible = false
+
+[node name="Controls" parent="." instance=ExtResource("controls")]
 visible = false

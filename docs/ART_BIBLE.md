@@ -45,7 +45,7 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 
 ## Main menu (the user's own picture)
 - The background is the user's picture reduced to our grid (`tools/locations/reference/main_menu.png`), without its bubbles and fish, which move on their own.
-- Font (PROPOSED): own pixel capitals, `assets/ui/menu/font.fnt`, drawn by `tools/ui/menu.py`.
+- Font (PROPOSED): own pixel capitals, `assets/ui/menu/font.fnt`, drawn by `tools/ui/menu.py`. `font_small.fnt` is the same at half the size, for remarks and small texts.
 
 ## Shipwreck (dark look)
 - Mood: mostly navy and indigo, one bright turquoise opening; light and saturated color mark what matters.
