@@ -41,6 +41,7 @@ var _is_swimming := false
 var _is_turning := false
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
+@onready var _puff_sound: AudioStreamPlayer = $PuffSound
 
 
 func _ready() -> void:
@@ -86,6 +87,14 @@ func swim_to(point: Vector2, look_at := point, end_size := 1.0) -> void:
 ## Darts at the object in front. Swimming away cancels it.
 func play_interact() -> void:
 	_sprite.play(&"interact")
+
+
+## Puffs up for a moment. Only at rest, so it never gets in the way of a task.
+func startle() -> void:
+	if _is_swimming or _sprite.animation != &"idle":
+		return
+	_sprite.play(&"inflate")
+	_puff_sound.play()
 
 
 func _move(delta: float) -> void:
@@ -147,6 +156,9 @@ func _on_animation_finished() -> void:
 	if _sprite.animation == &"interact":
 		_sprite.play(&"idle")
 		interact_finished.emit()
+		return
+	if _sprite.animation == &"inflate":
+		_sprite.play(&"idle")
 		return
 	if _sprite.animation != &"turn":
 		return

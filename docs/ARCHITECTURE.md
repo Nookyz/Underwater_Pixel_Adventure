@@ -37,6 +37,7 @@ Rooms read GameState when they load, so a collected item stays gone.
 - `Entry` (or another named marker) and `Start` define the swim-in. The scale of an entry or `Approach` marker sets the player's size there. The player node is never scaled: `swim_away` and `swim_closer` hold a drawn frame for each of 48 sizes, and the distance left picks the frame.
 - `destination_neared` starts the fade while the player is still swimming out.
 - `Gatekeeper` blocks a way until paid. It sets its flag and emits `items_paid` → Room → RoomLoader → Main → `InventoryUI.hand_over()`, which removes the items from GameState at once and plays the flight. `RequestBubble` shows wanted items as pictures.
+- `PlayerEyes` lies over the idle animation and picks a drawn glance: the cursor, or a crossing `Swimmer` in the group `eye_catchers` once the cursor rests. `ReactingObject` can name a `startling_frame`; Room passes it to `Player.startle()`.
 - `Swimmer` moves its children across the room again and again with pauses: fish, schools and the whale. `Drifter` hovers in place: jellyfish.
 - Draw order in the reef: background, whale, wall, ray shimmer, animals, front, plants, objects, plankton, player, vignette. The shipwreck adds a foreground above the player.
 
