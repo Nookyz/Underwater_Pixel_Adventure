@@ -67,7 +67,7 @@ Art tools need pillow and numpy; use the project venv (`python -m venv .venv`, n
 - `.venv/Scripts/python tools/locations/shipwreck_reference.py [part ...]` cuts the shipwreck out of the user's picture and draws its animations with `animation.py` (the octopus takes a minute); `shipwreck_key.py` draws the rope key.
 - `.venv/Scripts/python tools/characters/ship_crab.py [animation ...] [parts]` cuts the ship's guard crab out of the user's picture (`tools/characters/reference/`) and draws its animations; without names, all of them (run the animations side by side to save time).
 - `.venv/Scripts/python tools/locations/rock_cleft_reference.py [part ...]` cuts the cleft, its clam and lantern out of the user's picture.
-- `.venv/Scripts/python tools/locations/town_square_reference.py [part ...]` cuts the town square out of the user's picture and draws its living objects.
+- `.venv/Scripts/python tools/locations/town_square_reference.py [part ...]` cuts the town square out of the user's picture and draws its living objects; `home_reference.py` does the same for the hero's home.
 - `.venv/Scripts/python tools/locations/to_grid.py picture.png name` brings a generated picture of any location to our pixel grid.
 - `tools/ui/map.py [part ...]` draws the map, its ink, the large bottle and the map icon; `tools/ui/menu.py` the menu font, title and buttons; `tools/locations/menu_reference.py [part ...]` the menu background and its fish. `tools/ui/build.py` rebuilds other UI and item icons, `tools/audio/build.py` the sounds.
 

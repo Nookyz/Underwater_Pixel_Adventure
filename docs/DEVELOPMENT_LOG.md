@@ -2,6 +2,11 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-27: The hero's home
+- The user's picture is in the game as a location behind the door on the square (`home_reference.py`). Bed, toy chest, musical shell, fire, pot, cups and the kelp curtain are alive; the class photo can be taken. What the objects do and all remarks are proposals.
+- The faces on the photo are silhouettes until the missing one is decided. Mum is missing: she needs the user's wishes and a picture.
+- On the map the home is a point under the square, without a drawing of its own. An extension for Mum's bedroom on the square was tried and dropped at the user's wish. Waits for the user's approval.
+
 ## 2026-12-27: Town square
 - The user's picture is in the game as a location behind the arch of the cleft (`town_square_reference.py`). Clock, notice, lamp, bench, houses, cart and snail are alive; painted fish are replaced by swimming ones. What the objects do and all remarks are proposals.
 - The portrait on the notice is a placeholder. Home and street only bring remarks until they exist.
