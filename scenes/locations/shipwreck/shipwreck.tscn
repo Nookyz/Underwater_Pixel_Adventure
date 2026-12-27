@@ -320,9 +320,9 @@ mouse_filter = 2
 [node name="Fish" type="Node2D" parent="."]
 
 [node name="Shadows" type="Node2D" parent="Fish" groups=["feels_puff"]]
-position = Vector2(1150, 560)
+position = Vector2(1290, 560)
 script = ExtResource("swimmer")
-from_x = 1150.0
+from_x = 1290.0
 to_x = -150.0
 speed = 17.0
 start_at = 0.5
@@ -355,7 +355,7 @@ needs_approach = false
 position = Vector2(-150, 470)
 script = ExtResource("swimmer")
 from_x = -150.0
-to_x = 1200.0
+to_x = 1260.0
 speed = 36.0
 start_at = 0.35
 pause_max = 14.0
@@ -393,7 +393,7 @@ needs_approach = false
 position = Vector2(1250, 250)
 script = ExtResource("swimmer")
 from_x = 1250.0
-to_x = 350.0
+to_x = 240.0
 speed = 24.0
 start_at = 0.4
 pause_max = 16.0

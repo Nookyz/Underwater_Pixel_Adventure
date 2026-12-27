@@ -1,6 +1,6 @@
 # Roadmap
 
-**Now:** playable from the reef through the ship and the cleft to the town square and the hero's home. The hero talks with Mum there. **Next:** the street, which waits for the user's wishes and picture; the soup can be finished once the school and the ray stop exist.
+**Now:** playable from the reef through the ship and the cleft to the town square, the hero's home and the street. The hero talks with Mum at home. **Next:** the hermit crab of the street, who waits for the user's picture, then the school and the ray stop; the soup can be finished once the school and the ray stop exist.
 
 ## Reef improvements, approved 2026-12-26
 Each one is a branch of its own.

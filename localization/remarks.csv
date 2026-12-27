@@ -90,8 +90,32 @@ LOOK_SQUARE_CART,"A cart full of something. It rattles!","Тележка, а в 
 LOOK_SQUARE_CART_2,"Shells! They cannot sit still.","Ракушки! Им не сидится на месте."
 LOOK_SQUARE_HOUSES,"Houses with shells for roofs. So cosy!","Домики под ракушками. Как уютно!"
 LOOK_SQUARE_HOME,"My home! The light is on.","Мой дом! Свет горит."
-LOOK_SQUARE_STREET,"The street goes on there. I will look later.","Там дальше улица. Загляну попозже."
+LOOK_SQUARE_STREET,"Our street starts there. Off I go!","Там начинается наша улица. Поплыли!"
 LOOK_SQUARE_GARLANDS,"Little shells on a string. Is there a holiday?","Ракушки на верёвочке. У нас праздник?"
+LOOK_STREET_SQUARE,The square is that way. You can see the tower.,Там площадь. Отсюда видно башню.
+LOOK_STREET_SHELLS,Shell lamps. They can ring!,Фонарики-ракушки. Они умеют звенеть!
+LOOK_STREET_SCARVES,Scarves drying under water. How clever!,Шарфы сушатся под водой. Вот это да!
+LOOK_STREET_SCARVES_2,If I puff up they will fly!,"Если надуться, они взлетят!"
+LOOK_STREET_SOCKS,Three socks. Who has three legs?,Три носка. У кого же три ноги?
+LOOK_STREET_SOCKS_2,And all three are different!,Да ещё и все разные!
+LOOK_STREET_WINDOW,"Closed. But I am being watched, I can feel it!","Закрыто. Но за мной следят, я чувствую!"
+LOOK_STREET_WINDOW_2,A real spyglass! So curious.,Настоящая подзорная труба! Вот любопытный.
+LOOK_STREET_LETTER_BOX,A letter box. It looks hungry.,"Почтовый ящик. Кажется, он голодный."
+LOOK_STREET_LETTER_BOX_2,"Hey, give the letter back!","Эй, отдай письмо!"
+LOOK_STREET_SIGNPOST,"The book is the school, the clock is the square.","Книжка — это школа, часы — это площадь."
+LOOK_STREET_SIGNPOST_2,"Now it is all mixed up. No, it is fine!","Всё перепуталось! А нет, всё на месте."
+LOOK_STREET_SCHOOL,My school is up there. I will look later.,Там моя школа. Загляну попозже.
+LOOK_STREET_RAY_STOP,The stop of the rays. I will look later.,Там остановка скатов. Загляну попозже.
+LOOK_STREET_HOUSE,A house like a snail shell. So pretty!,Домик как улиткина ракушка. Красивый!
+LOOK_STREET_SMALL_HOUSE,Dark inside. Everybody is out.,"В окошке темно. Наверное, все гуляют."
+LOOK_STREET_DOOR,Knock-knock! Nobody opens.,Тук-тук! Не открывают.
+LOOK_STREET_HOOK,A hook with nothing on it.,"Крючок, а на нём ничего."
+LOOK_STREET_TREASURES,"A button, a marble, a mirror. Somebody's treasures!","Пуговица, шарик, зеркальце. Чьи-то сокровища!"
+LOOK_STREET_TREASURES_2,Everything is polished until it shines.,Всё начищено до блеска.
+LOOK_STREET_YARD,What a tidy little yard!,Какой аккуратный дворик!
+LOOK_STREET_POSTS,Two stone posts. Like a gate to the sea.,Два каменных столбика. Как ворота в море.
+LOOK_RAYS,Rays! As if they were flying.,Скаты! Как будто летят.
+LOOK_RAYS_2,I wish I could ride on one!,Вот бы на них прокатиться!
 LOOK_HOME_PHOTO,Our class! I will ask Mum if I may take it.,"Наш класс! Спрошу у мамы, можно ли взять."
 LOOK_HOME_MOTHER,Mum! She always smells of something tasty.,Мама! От неё всегда вкусно пахнет.
 LOOK_ITEM_CLASS_PHOTO,Our whole class. Maybe somebody knows something.,"Весь наш класс. Вдруг кто-то что-то знает?"
