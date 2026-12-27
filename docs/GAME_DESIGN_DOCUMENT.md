@@ -80,7 +80,7 @@ Rooms are connected and can be locked or unlocked. The player swims in from an e
 | Brain coral | A shy fish peeks out and gives a pearl the first time; until then it shows itself with the pearl every few seconds |
 | Bottle | Half buried and sparkling; picked up into its own bubble |
 | Heap of sand | Lets out bubbles now and then; a click only stirs it, and the hero stays beside it. When the hero puffs up there, the sand flies off and a sea urchin appears |
-| Two sea urchins (a third is under the sand) | Collected into one shared bubble, like pearls; their use is undecided |
+| Two sea urchins (a third is under the sand) | Collected into one shared bubble, like pearls; later the trader gives the key to the chest for them |
 | Chest | Locked: only rattles. The key opens it with bubbles; inside is a pearl for now |
 | Left amphora | An eel peeks out and hides again; the hero puffs up |
 | Right amphora | Lets out bubbles |
