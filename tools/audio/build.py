@@ -140,6 +140,8 @@ SOUNDS = {
     "drawers": mix(*(part for i, at in enumerate((0.08, 0.58, 1.08, 1.58)) for part in (np.concatenate([np.zeros(int(RATE * at)), swish(0.2) * 0.6]), knock(260 - i * 18, 0.14, 34, at + 0.12, i))), *(knock(300 - i * 40, 0.16, 30, 2.7 + i * 0.03, i) * 0.8 for i in range(4)), *(knock(230 - i * 25, 0.2, 26, 3.5 + i * 0.03, i + 4) * 0.8 for i in range(4))),
     "skeleton": mix(*(tone(f, f * 1.02, 0.9, 5, 0.1 + i * 0.16, 0.2) * 0.7 for i, f in enumerate((784, 988, 1175))), *(knock(900 + i % 4 * 140, 0.05, 90, 0.8 + i * 0.21, i) * 0.7 for i in range(24)), *(np.concatenate([np.zeros(int(RATE * (0.9 + i * 1.2))), swish(1.0) * 0.6]) for i in range(4)), *(knock(480, 0.10, 50, at, 7) for at in (5.92, 6.25))),
     "seashell": mix(knock(620, 0.08, 60, 0.1), tone(420, 700, 0.12, 20, 0.35) * 0.7, *(knock(1100 + i % 2 * 160, 0.04, 100, at, i) * 0.7 for i, at in enumerate([1.25 + k * 0.1 for k in range(12)] + [3.35 + k * 0.1 for k in range(12)])), tone(640, 900, 0.10, 20, 2.95) * 0.6, knock(520, 0.10, 50, 4.85, 3)),
+    # the pearl clicks into the clip of the betta girl, then she spins around twice
+    "pearl_set": mix(knock(1150, 0.06, 80), knock(760, 0.08, 60, 0.05, 2), *(tone(f, f * 1.01, 0.7, 6, 0.10 + i * 0.09, 0.2) * 0.7 for i, f in enumerate((1047, 1319, 1568, 2093))), *(np.concatenate([np.zeros(int(RATE * at)), swish(0.5) * 0.6]) for at in (1.35, 1.95, 2.55))),
     "item_pickup": mix(
         *(tone(f, f, 0.6, 7, i * 0.075, 0.25) for i, f in enumerate((659, 880, 1109, 1319)))
     ),
