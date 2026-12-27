@@ -1,6 +1,6 @@
 # UNDERWATER LOCATION: {{LOCATION NAME}}
 
-Style: HI-RES PIXEL ART on a grid of 640×360 art pixels, with balanced, clean detail.
+Style: HI-RES PIXEL ART on a grid of 960×540 art pixels, with balanced, clean detail.
 Output: Full HD, 1920×1080 pixels, horizontal 16:9.
 
 Create ONE finished 2D game background for an original underwater point-and-click adventure. It must look placed by hand, pixel by pixel, by an experienced environment artist, with the richness and polish of a premium indie game. The world, its architecture and its objects are original: do not reproduce assets, places or compositions from existing games.
@@ -23,7 +23,7 @@ This list decides what is in the picture. Do not add other major structures, cha
 
 ## 2. Style reference (attached: a cleft in the rocks)
 
-The attached picture belongs to the same game and is the standard for drawing. Match its pixel size, amount of detail, outlines, shading and light. Do not copy its composition, objects or colors: this is a different place in the same world.
+The attached picture belongs to the same game and is the standard for drawing. Match its outlines, shapes, shading and light. Do not copy its composition, objects or colors: this is a different place in the same world. Its pixels are LARGER than those you are to draw: take the style from it, not the pixel size.
 
 ## 3. Layout reference (attached: {{WHAT THE IMAGE SHOWS}})
 
@@ -31,9 +31,9 @@ Keep its composition, main silhouettes, proportions, placement of objects and mo
 
 ## 4. Pixel art
 
-- **The grid:** exactly 640×360 art pixels. The picture is 1920×1080, so each art pixel is a sharp square block of 3×3. The attached style picture has exactly this grid: copy its pixel size. 480 across is too coarse, 960 or more is too fine.
+- **The grid:** exactly 960×540 art pixels. The picture is 1920×1080, so each art pixel is a sharp square block of 2×2. 640 across is too coarse, 1280 or more is too fine.
 - **One size:** every art pixel is the same size, in near and far objects alike. Nothing is drawn finer than one art pixel.
-- **Balanced detail:** as much as in the style picture, or slightly more. A rock is a few large planes of light and shadow with some cracks and chips, not a texture all over. Lines and highlights are one or two art pixels wide.
+- **Balanced detail:** somewhat more than in the style picture, as the finer grid allows. A rock is a few large planes of light and shadow with some cracks and chips, not a texture all over. Lines and highlights are one or two art pixels wide.
 - **Calm surfaces:** clusters of at least three or four pixels of one color. No single scattered pixels, no speckles, no noise. Four to six shades for each material.
 - Crisp edges and deliberate pixel clusters. Color changes in steps, from a limited palette, with a little dithering where water fades.
 - Dark outlines on near objects; far objects lose the outline and dissolve into the color of the water.

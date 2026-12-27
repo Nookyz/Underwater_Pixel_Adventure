@@ -30,8 +30,8 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 - Large expressive eyes, readable silhouette.
 
 ## Working rules
-- Base resolution 1920×1080. **One art pixel is a 3×3 block of screen pixels** (640×360 art pixels per screen, exactly 4×4 on 1440p). Shaders and effects move in the same blocks. This includes the pufferfish.
-- **Standard for generated pictures** (the user's decision): the balance of the cleft, with slightly more pixels. 640×360 art pixels, detail between the cleft and the reef. `tools/locations/reference/style.png` is attached to every prompt; `tools/locations/to_grid.py` brings whatever a generator returns to this grid and measures the detail.
+- Base resolution 1920×1080. **One art pixel is a 3×3 block of screen pixels** (640×360 art pixels per screen, exactly 4×4 on 1440p); in locations from the library on it is a 2×2 block. Shaders and effects move in the same blocks. This includes the pufferfish.
+- **Standard for generated pictures** (the user's decision): the balance of the cleft, with slightly more pixels. Detail between the cleft and the reef. Prompts for new locations ask for 960×540 art pixels (the user's decision, from the library on), and the library is shown in the game on that grid, 2×2 screen pixels per art pixel, finer than the hero and all earlier art (the user's decision). UNDECIDED: whether earlier places and the characters follow. `tools/locations/reference/style.png` is attached to every prompt; `tools/locations/to_grid.py` brings whatever a generator returns to this grid and measures the detail.
 - **Nothing floats.** Everything that grows or lies must touch its support, with a contact shadow and a crust or sand around the base. Place parts with `plant()` in `tools/locations/reef_parts.py`: it finds the support and stops the build if there is none.
 - Backgrounds stay cooler and lower in contrast than characters and interactive objects.
 - Rooms use several background layers, light from above, bubbles, particles and small ambient animation.

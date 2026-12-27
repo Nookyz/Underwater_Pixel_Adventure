@@ -1,8 +1,8 @@
 """Brings any picture of a location to the one pixel standard of the game.
 
-python tools/locations/to_grid.py picture.png name
+python tools/locations/to_grid.py picture.png name [960]
 
-Writes `reference/<name>.png`, 640x360, one pixel per art pixel, and says whether the picture
+Writes `reference/<name>.png`, 640x360 or with the last word 960x540, one pixel per art pixel, and says whether the picture
 is as detailed as the approved ones. Whatever program drew it, the size of the pixels is the same afterwards:
 - drawn on the grid of 640: taken over pixel by pixel;
 - drawn on a coarser grid: taken over and enlarged with clean edges;
@@ -82,8 +82,9 @@ def typical(fine):
     return np.take_along_axis(cells, unlike.argmin(axis=2)[..., None, None], axis=2)[:, :, 0]
 
 
-def redraw(image):
-    fine = np.array(image.resize((WIDTH * FINE, HEIGHT * FINE), Image.Resampling.BOX))
+def redraw(image, width=WIDTH):
+    size = width * FINE, width * 9 // 16 * FINE
+    fine = np.array(image.resize(size, Image.Resampling.BOX if image.width > size[0] else Image.Resampling.BICUBIC))
     return without_strays(typical(fine).astype(np.uint8))
 
 
@@ -91,24 +92,24 @@ def detail(a):
     return np.abs(np.diff(luma(a), axis=1)).mean()
 
 
-def to_grid(image):
+def to_grid(image, width=WIDTH):
     """Returns the picture on our grid and what was done to it."""
     image = crop_wide(image.convert("RGB"))
     a = np.array(image)
     across = pixels_across(a)
-    if across is None or across > WIDTH * 1.02:
-        return redraw(image), "no grid or a finer one: reduced"
+    if across is None or across > width * 1.02:
+        return redraw(image, width), "no grid or a finer one: reduced"
     if across < COARSEST:
         raise SystemExit(f"Too coarse: {across} art pixels across, at least {COARSEST} are needed. Generate it again.")
-    if abs(across - WIDTH) <= WIDTH * 0.02:
-        return sample(a, WIDTH), f"{across} art pixels across: taken over"
+    if abs(across - width) <= width * 0.02:
+        return sample(a, width), f"{across} art pixels across: taken over"
     from menu_reference import enlarge  # not above: it needs the reef, which needs this file
 
-    return enlarge(sample(a, across), WIDTH)[:HEIGHT], f"{across} art pixels across, coarser than ours: enlarged"
+    return enlarge(sample(a, across), width)[: width * 9 // 16], f"{across} art pixels across, coarser than ours: enlarged"
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if sys.argv[3:] not in ([], ["960"]) or len(sys.argv) < 3:
         raise SystemExit(__doc__)
     picture = Image.open(sys.argv[1])
     target = Path(__file__).parent / "reference" / f"{sys.argv[2]}.png"
@@ -116,7 +117,7 @@ if __name__ == "__main__":
         raise SystemExit(f"{target} exists already. Choose another name or remove it first.")
     if min(picture.width / WIDTH, picture.height / HEIGHT) < 1:
         raise SystemExit(f"Too small: {picture.size}")
-    result, done = to_grid(picture)
+    result, done = to_grid(picture, 960 if sys.argv[3:] else WIDTH)
     Image.fromarray(result).save(target, optimize=True)
     amount = detail(result)
     verdict = "too plain" if amount < CALM else "too busy" if amount > BUSY else "in balance"

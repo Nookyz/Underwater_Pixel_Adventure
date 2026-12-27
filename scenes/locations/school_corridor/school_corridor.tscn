@@ -149,13 +149,6 @@ centered = false
 
 [node name="Scenery" type="Node2D" parent="."]
 
-[node name="Library" type="Area2D" parent="Scenery"]
-script = ExtResource("scenery")
-text_id = "SCHOOL_LIBRARY"
-
-[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Library"]
-polygon = PackedVector2Array(1698, 740, 1698, 470, 1750, 385, 1745, 310, 1805, 268, 1868, 310, 1865, 385, 1920, 460, 1920, 770, 1820, 770)
-
 [node name="Windows" type="Area2D" parent="Scenery"]
 script = ExtResource("scenery")
 text_id = "SCHOOL_WINDOWS"
@@ -258,6 +251,19 @@ direction = 2
 polygon = PackedVector2Array(-97, 105, -97, -150, -45, -240, -45, -340, 20, -372, 87, -340, 87, -240, 141, -150, 141, 105)
 
 [node name="Approach" type="Marker2D" parent="Interactables/ToClassroom"]
+scale = Vector2(0.6666667, 0.6666667)
+
+[node name="ToLibrary" type="Area2D" parent="Interactables"]
+position = Vector2(1790, 640)
+script = ExtResource("room_exit")
+text_id = "SCHOOL_LIBRARY"
+target_room = "res://scenes/locations/library/library.tscn"
+direction = 1
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/ToLibrary"]
+polygon = PackedVector2Array(-92, 100, -92, -170, -40, -255, -45, -330, 15, -372, 78, -330, 75, -255, 130, -180, 130, 130, 30, 130)
+
+[node name="Approach" type="Marker2D" parent="Interactables/ToLibrary"]
 scale = Vector2(0.6666667, 0.6666667)
 
 [node name="Bell" type="Area2D" parent="Interactables" groups=["feels_puff"]]
@@ -569,6 +575,10 @@ scale = Vector2(0.6666667, 0.6666667)
 
 [node name="EntryFromClassroom" type="Marker2D" parent="."]
 position = Vector2(1475, 630)
+scale = Vector2(0.6666667, 0.6666667)
+
+[node name="EntryFromLibrary" type="Marker2D" parent="."]
+position = Vector2(1790, 640)
 scale = Vector2(0.6666667, 0.6666667)
 
 [node name="Start" type="Marker2D" parent="."]

@@ -148,11 +148,17 @@ The path in the depth leads to the school corridor. **Not built:** the way to th
 - Trophies jump, then the empty round place in the cabinet lights up. What stood there is UNDECIDED.
 - Scarves and bags swing, also from a puff; the ball bounces; the red crayon draws a fish that swims off the sheet.
 
-**Not built:** the library, which only brings a remark so far; fitting the clapper into the bell.
+**Not built:** fitting the clapper into the bell.
 
 **The classroom** (behind the middle door of the corridor): the user's picture of a biology lesson. Ten things react to a click: chart, books, skull, drawers, the chalk skeleton that swims around the board, three jars, a seashell and a blue notebook with crosses like those on the hero's map. What they do, the notebook, the empty desk and all remarks are proposals.
 
 The red betta girl (the user's picture) floats in the middle. The user decided that she first tells about the missing pupil, then trades her shell for one pearl and wears the pearl in her clip for good. The shell lies on the desk below her; a click on it starts the talk too. She takes the pearl by an answer or from the inventory, spins around with it and then gives the shell. All texts are proposals. **Not built:** the teacher, the seahorse and the angelfish.
+
+**The library** (behind the right door of the corridor, its only exit so far): the user's picture. The user chose the magical mood, the high shelves, the librarian and the objects; what the objects do and all remarks are proposals:
+- Four shining books slip out of their rows, open and fly a round like butterflies. Three lamps shaped like jellyfish swim a few strokes.
+- Cabinet: the book about the map rises, its compass races, the lock rattles and stays shut. The hero notices the compass of its own map. Three empty places on the shelves show that books are missing.
+- Globe, ladder on wheels, bell on the desk, wobbly stack, armchair and lamp react to a click. Stack, books and jellyfish also feel a puff.
+- **Not built:** the librarian, an elderly octopus, who will sit in the armchair and answer the bell; his quest about books; opening the cabinet.
 
 **The hero's home**: the user's picture, one shared room with the child's corner on the left, the hearth and kitchen in the middle and Mum's bedroom behind a curtain of kelp at the far right. The door on the left leads to the square. The user chose the objects and the class photo as the only thing to get; what the others do is a proposal:
 - Mum (the user's picture) floats by the stove. The user chose the way of talking: phrases in a bubble and two or three answers. She tells the news, gives the class photo and asks for three seasonings from the ship, the school and the ray stop. Every answer leads there. The texts are proposals. **Not built:** the seasonings and the end of the soup, for which she gives a pearl and a hint where to go next (the user's decision).

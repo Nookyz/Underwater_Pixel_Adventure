@@ -29,7 +29,7 @@ Give the twin prompt (end of `prompt.md`) only after the user has chosen the mai
 ## 3. Check the picture the user brings
 Run `.venv/Scripts/python tools/locations/to_grid.py <picture> <name>_check` first: it measures the pixels and the detail and writes the picture on our grid. Look at that result, delete the check file when it is not chosen, and report briefly what passes and what fails:
 - horizontal 16:9, at least 1920×1080 (check the file itself);
-- the verdict of `to_grid.py`: a coarse grid of 480 or a painting without a grid can still be used if the converted picture looks good;
+- the verdict of `to_grid.py`: a coarser grid than the 960 of the prompt or a painting without a grid can still be used if the converted picture looks good;
 - one pixel size everywhere, no blur, no text or watermark;
 - no hero, no animals, no bubbles in the main picture;
 - every usable object is whole, apart from its neighbours and standing on something;
@@ -41,7 +41,7 @@ If something fails, give a short correction prompt, not the whole one again. Wai
 
 ## 4. Bring it into the game
 Only when the user asks for it, on a branch of its own:
-1. `tools/locations/to_grid.py <picture> <name>` writes `tools/locations/reference/<name>.png`, 640×360, one pixel per art pixel. Show the result. The layers need a margin that is never seen, 16 pixels left and right and 8 above and below: see `layer()` in `rock_cleft_reference.py`.
-2. Cut the background, front layer and live objects in `tools/locations/<name>_reference.py`, following `shipwreck_reference.py`. Every interactive object meets the standard in `docs/ART_BIBLE.md`, "Interactive objects": detailed, many frames, creatures with an idle loop; use `animation.py`. Look at the sheets before building the scene.
+1. `tools/locations/to_grid.py <picture> <name>` writes `tools/locations/reference/<name>.png`, 640×360; with `960` as the last word 960×540, the grid of all places from the library on. Show the result. The layers need a margin that is never seen, 24 pixels left and right and 12 above and below at 960×540: see `layer()` in `library_reference.py`.
+2. Cut the background, front layer and live objects in `tools/locations/<name>_reference.py`, following `library_reference.py` (`SCALE = 2`; the sway shader needs `block = 2.0`). Every interactive object meets the standard in `docs/ART_BIBLE.md`, "Interactive objects": detailed, many frames, creatures with an idle loop; use `animation.py`. Look at the sheets before building the scene.
 3. Render to `assets/locations/<name>/`, then build the scene by the project rules.
 4. Where the picture shows the water surface, make it move: a `WaterSurface` node with `shaders/water_surface.gdshader` right above the background, as on the reef.

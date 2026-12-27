@@ -2,6 +2,12 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-28: The library
+- The user's picture is in the game behind the right door of the corridor (`library_reference.py`). It is the first place on a grid of 960×540, as the user decided; hero and other places stay at 640×360. The globe keeps its real map with the user's consent.
+- After the first look the user wanted the water in the window as bright as in the other school windows, the open door leaf gone (it opens into the corridor) and the real wall of the corridor in the doorway: window, scarves, bags and bench.
+- Fourteen things are alive, with eight new sounds. What they do and all remarks are proposals.
+- The librarian, his quest and the key to the cabinet are missing: he needs the user's picture (the prompt is ready). At 1440p the 2×2 pixels are scaled by 1.33 and come out uneven. Waits for the user's approval.
+
 ## 2026-12-27: The betta girl
 - The red betta girl from the user's picture floats in the classroom (`betta_classmate.py`): a waiting loop, five moods, silent and speaking, and `wear`, in which she puts on the pearl. The user chose the size, the pearl in the clip and the news of the missing pupil before the trade. All texts are proposals.
 - The trade of the hermit crab became a class of its own, `Trader`, used by both. `ShellForTesting` is gone from the street; an old save that already has its shell can get a second one, which does no harm.
