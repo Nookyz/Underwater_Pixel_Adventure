@@ -9,6 +9,8 @@ signal player_startled
 
 ## Frame of the "react" animation that startles the player; -1 if none does.
 @export var startling_frame := -1
+## The hero also says its remark on a left click, for things that carry a message.
+@export var speaks_when_used := false
 
 @onready var _animation := get_node_or_null(^"Sprite") as AnimatedSprite2D
 @onready var _bubbles := get_node_or_null(^"Bubbles") as GPUParticles2D
@@ -22,6 +24,10 @@ func _ready() -> void:
 		if _animation.sprite_frames.has_animation(&"idle"):
 			_animation.animation_finished.connect(_animation.play.bind(&"idle"))
 			_animation.play(&"idle")
+
+
+func needs_comment() -> bool:
+	return speaks_when_used
 
 
 func _interact() -> void:

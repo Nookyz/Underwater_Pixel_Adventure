@@ -120,7 +120,16 @@ Once the crab is paid, the far opening of the hull leads on to the cleft.
 | Clam on the ledge | Opens, then gives a pearl for the trader |
 | Shell lantern | The hero lights it or puts it out; it is unlit again on the next visit |
 
-**Not built:** the town square. The lit arch on the right only brings a remark so far.
+The lit arch on the right leads to the town square.
+
+**Town square**: the user's picture, without a crowd; the townsfolk appear only in the user's later cutscene. The arch on the left leads back to the cleft. The user chose the objects; what each one does is a proposal:
+- Clock on the shell tower: the hands race around, the bell rings.
+- Notice post: the sheet flutters and the hero says the goal. The portrait is a PLACEHOLDER with a question mark until the missing one is decided.
+- Lamp: lights up and goes out. Bench: a small fish looks out from under it. Snail: hides in its shell.
+- Door and round window of the left house, window of the middle house: somebody with bright eyes looks out. Who lives there is UNDECIDED.
+- Cart: the lid opens and shells hop inside.
+
+**Not built:** the hero's home on the right and the street in the depth. Both only bring a remark so far, and nothing on the square can be picked up yet.
 
 ## Progression and saves
 Tracked and saved: discovered objects, collected items and their states, completed quests, unlocked locations, dialogue choices, solved puzzles, story events, viewed cutscenes.

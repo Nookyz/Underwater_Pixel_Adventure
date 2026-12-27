@@ -231,6 +231,41 @@ def shipwreck():
     return c.image()
 
 
+SQUARE = 112, 100  # smaller than the others: it lies between the ship and the octopus
+
+
+def town_square():
+    """The clock tower of the town with two shell houses."""
+    c = Canvas(*SQUARE)
+    pink, wall, wood = aged(P.PINK, 0.35), aged(P.CREAM, 0.2), aged(P.WOOD, 0.3)
+    ground(c, 56, 82, 50, 11, aged(P.CREAM[1:], 0.25))
+    for x, y, r in ((24, 78, 15), (89, 80, 17)):
+        c.new()
+        c.ball(x, y - 6, 0, r * 0.86, 12, wall, floor=y + 3)
+        c.new()
+        c.limb((x, y - 5), (x, y + 2), r * 0.27, r * 0.27, 14, wood)
+        for k, (up, wide) in enumerate(((13, 1.12), (19, 0.84), (25, 0.5), (29, 0.22))):
+            c.new()
+            c.ball(x, y - up, 20 + k * 3, r * wide, 5.4 - k * 0.7, pink)
+    for k in range(8):  # the tower, a twisted shell
+        c.new()
+        wide = 15.5 - k * 1.75
+        c.limb((56 - wide * 0.5, 74 - k * 8.4), (56 + wide * 0.5, 70 - k * 8.4), wide * 0.62, wide * 0.62, 30 - k, pink)
+    c.new()
+    c.limb((44, 80), (68, 80), 5, 5, 34, aged(P.ROCK, 0.45))
+    c.new()
+    c.ball(57, 45, 60, 11, 11.5, wood)
+    c.new()
+    c.dot(57, 45, 8.6, "#fbeec8", z=900)
+    dark = ramp("#4a2c1e")
+    c.limb((57, 45), (57, 38.6), 0.9, 0.9, 960, dark)
+    c.limb((57, 45), (61.4, 47), 0.9, 0.9, 960, dark)
+    P.branch_coral(c, 40, 90, 14, aged(P.PURPLE, 0.25), 70, 4)
+    P.grass(c, 72, 90, 13, aged(P.GREEN, 0.25), 70, 2)
+    c.outline()
+    return c.image()
+
+
 # ---------------------------------------------------------------------- ink
 def puddle(shape, blobs, seed, rough=0.75):
     """Field of merged drops: above 0 is ink, higher is deeper."""
@@ -333,6 +368,13 @@ def octopus_ink():
         pupil = np.hypot((X - x - 1) / 5, (Y - hy - 6) / 2) < 1
         a[eye & ~pupil] = 0
     return Image.fromarray(a)
+
+
+def square_ink():
+    s = SQUARE[::-1]
+    f = puddle(s, ((30, 62, 24, 22), (56, 38, 22, 28), (82, 64, 24, 22), (56, 78, 40, 14)), 61, 0.55)
+    f = np.maximum(f, splashes(s, 56, 52, (52, 46), 12))
+    return stain(np.maximum.reduce([f, cover(town_square()), drops(s, 9, 10, (4, 4, 108, 96), 2.6)]), 62)
 
 
 # -------------------------------------------------------------- fish marker
@@ -455,6 +497,7 @@ FOLDERS = {
     "ui/map": {
         "sheet": sheet, "roll": roll, "coral_reef": reef, "coral_reef_ink": reef_ink,
         "shipwreck": shipwreck, "shipwreck_ink": ship_ink, "octopus_ink": octopus_ink,
+        "town_square": town_square, "town_square_ink": square_ink,
         "here_00": lambda: here(-1), "here_01": lambda: here(1),
     },
     "ui/bottle": {"bottle_full": lambda: bottle(True), "bottle_empty": lambda: bottle(False), "cork": cork, "scroll": scroll},
