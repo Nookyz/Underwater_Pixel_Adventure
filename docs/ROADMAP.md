@@ -32,7 +32,7 @@ Each step is a branch of its own and can be tested alone.
 | 4 | Menus | Title screen, pause, sound volume, quit | Done, except the game title (a working one is shown) |
 | 5 | Behind the crab: a short passage in the rocks to the town square; the hero's home comes after the square | The open passage leads there and back; the map shows the fish on the dashed line while in the passage | Done; the arch opens when the square exists |
 | 6 | First conversation | A character speaks in bubbles and the player picks answers | Who it is and what it wants |
-| 7 | Trader | Pearls found after the crab can be exchanged for an item | Where the trader lives, what is for sale |
+| 7 | Trader | Pearls found after the crab can be exchanged for an item | What is for sale (the trader has a shop, a location of its own) |
 | 8 | Music and ambience | Each location has its own calm loop and water sounds | Mood, or approval of samples |
 
 Can be done at any time: automated tests in the repository (framework to be chosen), a test build for Windows outside the editor.
@@ -40,9 +40,9 @@ Can be done at any time: automated tests in the repository (framework to be chos
 **The shipwreck is rebuilt from the user's picture**, and the reef's live objects are redrawn in the same detail. Its guard crab is rebuilt from the user's picture too.
 
 ## Decisions waiting for the user
-- Which places of `LOCATIONS.md` stay, and why the hero is not at home when the game starts.
+- Whether the six newest places of `LOCATIONS.md` stay, and why the hero is not at home when the game starts.
 - What lies in the reef chest.
-- The large map: 10–15 drawn locations and 20–30 passages between them, where the fish shows on the dashed line. The way has short forks. Proposed places and links are in `LOCATIONS.md`. Open: which stay, and whether the player can travel by the map.
+- The large map: 29 drawn locations and 17 passages, see `LOCATIONS.md`. Rays carry the player to visited places. The map picture has to be laid out for that many places.
 - The main goal of the story: who or what the hero is looking for, and how the map and pearls lead there.
 - Game languages (English and Russian are in the menu for now), the title and the hero's final name.
 
