@@ -1,6 +1,6 @@
 class_name PauseMenu
 extends CanvasLayer
-## Stops the game and dims it: go on, settings, or leave for the main menu.
+## Stops the game and dims it: go on, settings, leave for the main menu or quit.
 ## The progress is saved all the time, so leaving needs no question.
 ## The hero swims over from the room and sleeps beside the buttons until the game goes on.
 
@@ -29,6 +29,7 @@ func _ready() -> void:
 	_resume.pressed.connect(close)
 	_settings.pressed.connect(_pages.open_settings.bind(_settings))
 	($Screen/Pages/Main/Leave as Button).pressed.connect(_leave)
+	($Screen/Pages/Main/Quit as Button).pressed.connect(_quit)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -82,6 +83,14 @@ func _leave() -> void:
 	var tree := get_tree()
 	tree.change_scene_to_file(MENU_SCENE)
 	tree.paused = false
+
+
+func _quit() -> void:
+	if _is_busy:
+		return
+	_is_busy = true
+	await _fade.close()
+	get_tree().quit()
 
 
 func _fade_screen(from: float, to: float) -> Tween:
