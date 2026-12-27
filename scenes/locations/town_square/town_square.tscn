@@ -625,6 +625,20 @@ stream = ExtResource("snd_chest_open")
 volume_db = -10.0
 pitch_scale = 1.1
 
+[node name="ToHome" type="Area2D" parent="Interactables"]
+position = Vector2(1760, 700)
+script = ExtResource("room_exit")
+text_id = "SQUARE_HOME"
+target_room = "res://scenes/locations/home/home.tscn"
+direction = 1
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/ToHome"]
+polygon = PackedVector2Array(-72, 122, -72, -60, -40, -118, 5, -142, 48, -120, 78, -60, 80, 124)
+
+[node name="Approach" type="Marker2D" parent="Interactables/ToHome"]
+position = Vector2(-24, 0)
+scale = Vector2(0.6666667, 0.6666667)
+
 [node name="Lamp" type="Area2D" parent="Interactables"]
 position = Vector2(1146, 555)
 script = ExtResource("lantern")
@@ -652,6 +666,10 @@ volume_db = -9.0
 
 [node name="Entry" type="Marker2D" parent="."]
 position = Vector2(40, 600)
+scale = Vector2(0.6666667, 0.6666667)
+
+[node name="EntryFromHome" type="Marker2D" parent="."]
+position = Vector2(1736, 700)
 scale = Vector2(0.6666667, 0.6666667)
 
 [node name="Start" type="Marker2D" parent="."]

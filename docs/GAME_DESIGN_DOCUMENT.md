@@ -129,7 +129,14 @@ The lit arch on the right leads to the town square.
 - Door and round window of the left house, window of the middle house: somebody with bright eyes looks out. Who lives there is UNDECIDED.
 - Cart: the lid opens and shells hop inside.
 
-**Not built:** the hero's home on the right and the street in the depth. Both only bring a remark so far, and nothing on the square can be picked up yet.
+The door of the hero's home on the right leads inside. **Not built:** the street in the depth, which only brings a remark so far. Nothing on the square can be picked up yet.
+
+**The hero's home**: the user's picture, one shared room with the child's corner on the left, the hearth and kitchen in the middle and Mum's bedroom behind a curtain of kelp at the far right. The door on the left leads to the square. Mum lives here but is not made yet. The user chose the objects and the class photo as the only thing to take; what the others do is a proposal:
+- Class photo above the toy chest: goes into the inventory, a nail and a pale patch stay on the wall. The silhouettes on it are a PLACEHOLDER until the missing one is decided.
+- Bed: springs. Toy chest: a toy octopus jumps out on a spring. Musical shell: turns its crank and plays a tune.
+- Pot: the lid hops over the bubbles. Cups: ring one after another. Fire: flares up.
+- Kelp curtain: sways, and the hero says that one does not go in without asking.
+- The empty lower shelf waits for finds.
 
 ## Progression and saves
 Tracked and saved: discovered objects, collected items and their states, completed quests, unlocked locations, dialogue choices, solved puzzles, story events, viewed cutscenes.
