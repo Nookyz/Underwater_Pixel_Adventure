@@ -55,7 +55,8 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 ## Shipwreck (the user's own picture)
 - The picture was reduced to our grid by `to_grid.py`; `shipwreck_reference.py` cuts it into `ship.png` (moving things taken out, the holes filled from their surroundings) and `front.png` (the hull; animals outside show through its holes).
 - Mood: turquoise light through the broken deck, warm wood, one amber lantern.
-- The crab and the rope key are still the older, coarser drawings (`shipwreck_crab.py`). The crab will be redone.
+- The rope key is still an older, coarser drawing (`shipwreck_key.py`).
+- The guard crab comes from the user's picture: parts are cut out and moved, eyes and mouth are drawn anew. Each animation has its own folder in `assets/characters/ship_crab/` with the sheet and a GIF to look at.
 
 ## Interactive objects (standard for all new ones, the user's decision)
 - As detailed as the picture around them: cut from the picture, or drawn four times finer and reduced, with `tools/locations/animation.py`. The octopus in the barrel is the model.

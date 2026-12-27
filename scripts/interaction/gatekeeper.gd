@@ -4,9 +4,6 @@ extends Interactable
 ## aside to the "Aside" marker for good. Shows what it wants without words.
 
 const WALK_SPEED := 130.0
-## Time for the items to fly over before the guard is pleased.
-const RECEIVE_TIME := 1.3
-const JOY_TIME := 1.0
 
 @export var wanted_item: ItemData
 @export var wanted_count := 3
@@ -14,6 +11,8 @@ const JOY_TIME := 1.0
 @export var paid_flag: StringName
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
+## Where the handed over items land. The animation `receive` shows them piling up there.
+@onready var _bowl: Marker2D = $Bowl
 @onready var _request: RequestBubble = $Request
 @onready var _sound: AudioStreamPlayer = $Sound
 @onready var _greeting: Timer = $Greeting
@@ -67,15 +66,17 @@ func _ask() -> void:
 
 func _accept() -> void:
 	GameState.set_flag(paid_flag)
-	items_paid.emit(wanted_item, wanted_count, _sprite.global_position)
 	needs_approach = false
 	_request.hide()
 	input_pickable = false
+	_sprite.play(&"receive")
+	items_paid.emit(wanted_item, wanted_count, _bowl.global_position)
+	# `_rest` hears the same signal first; the next animation replaces it before it is drawn.
+	await _sprite.animation_finished
+	_be_happy()
+	await _sprite.animation_finished
+	_sprite.play(&"walk")
 	var tween := create_tween()
-	tween.tween_interval(RECEIVE_TIME)
-	tween.tween_callback(_be_happy)
-	tween.tween_interval(JOY_TIME)
-	tween.tween_callback(_sprite.play.bind(&"walk"))
 	tween.tween_property(self, "position", _aside, position.distance_to(_aside) / WALK_SPEED)
 	tween.tween_callback(_rest)
 	tween.tween_callback(set_pickable.bind(true))

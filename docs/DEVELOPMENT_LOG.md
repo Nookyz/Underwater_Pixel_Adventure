@@ -2,6 +2,11 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-27: New guard crab with a bowl
+- The ship's crab now comes from the user's picture (`tools/characters/ship_crab.py`): idle, ask, receive, happy, walk, calm. The old drawings are removed.
+- The user's idea: the pearls handed over pile up in the bowl on its head and stay there, also after loading. Puzzle, flags and saves are unchanged. Waits for the user's approval.
+- At the user's wish each animation has its own folder with a sheet and a GIF, so that one can be found and redone alone.
+
 ## 2026-12-27: Moving water surface
 - On the reef, the ship and the cleft the surface at the top of the picture heaves slowly and faint light runs along its waves (`water_surface.gdshader`); rocks, vines and threads stay still. Approved by the user, who wants it in every location where the surface is seen.
 - Only one shader in a room may read the screen (`wave_sway`): a second one before it gives it an old picture, and everything drawn in between disappears.

@@ -21,7 +21,8 @@ const AUTO_CLOSE_DELAY := 2.2
 const SUGGESTION_TIME := 6.0
 ## From the tip of the cursor to the middle of the held item.
 const HELD_OFFSET := Vector2(48, 51)
-const HAND_OVER_GAP := 0.16
+## Long enough to see every item land; the crab's animation `receive` counts on it.
+const HAND_OVER_GAP := 0.42
 
 var _is_open := false
 var _slots: Array[BubbleSlot] = []
