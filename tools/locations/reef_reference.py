@@ -10,12 +10,15 @@ The results are meant to be touched up by hand: rebuilding overwrites such edits
 
 import math
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
 
+from animation import Armed, arm_masks
 from canvas import Canvas, ramp, save_parts
+from reef_roots import rooted
 
 REFERENCE = Path(__file__).parent / "reference"
 PICTURE = np.array(Image.open(REFERENCE / "coral_reef.png").convert("RGB"))
@@ -24,6 +27,7 @@ H, W = PICTURE.shape[:2]
 R, G, B = (PICTURE[..., i].astype(int) for i in range(3))
 LUMA = (R * 3 + G * 6 + B) / 10
 Y, X = np.mgrid[:H, :W]
+FULL = np.array(Image.fromarray(PICTURE).resize((W * 4, H * 4), Image.BICUBIC)).astype(float)  # for `animation.py`
 
 CLAM = 377, 303, 60, 66  # left, top, width, height; leaves room for the raised shell
 CORAL = 150, 327, 54, 34
@@ -42,6 +46,55 @@ PLANTS = {  # outlines of the plants that sway
     "kelp_ship": ((531, 214), (547, 216), (553, 236), (552, 256), (541, 263), (532, 256)),
 }  # fmt: skip
 
+
+def coral_colors(r, g, b):
+    return (r > g + 8) & (r > b - 4) & (r > 62)
+
+
+# fmt: off
+CORALS = {
+    "coral_peach": Armed(
+        box=(22, 290, 68, 44),
+        body=((45, 329), (46.5, 324), (47, 320), (50, 316.5), (55, 313.5), (61, 313), (65, 315.5), (67, 320), (66, 324), (69, 328.5), (66, 329.5), (50, 329.5)),
+        crown=(57, 317, 4.0),
+        arms=(
+            ((47.5, 320.5), (35, 315.5), (27, 311.5)),
+            ((49, 319), (41, 312), (35, 308.4), (31, 306)),
+            ((50.5, 317), (44, 310.5), (38.3, 303.8)),
+            ((52.5, 316.5), (47.5, 308), (41.8, 299.8)),
+            ((54, 314.7), (51.5, 307), (48.3, 299)),
+            ((55.8, 314), (54, 305.5), (52, 296.8)),
+            ((57.5, 314), (56.6, 305.5), (56.2, 297.3)),
+            ((59.6, 314), (60.4, 306), (60.5, 297.8)),
+            ((61.6, 314), (64.2, 306), (66.5, 296.5)),
+            ((63.3, 314.5), (68, 308), (71.3, 299.7)),
+            ((64, 316), (70, 309.5), (75.3, 304.6)),
+            ((65, 319.7), (73.3, 313.8), (83.5, 309.8)),
+        ),
+        colors=coral_colors,
+        reach=2.3,
+    ),
+    "coral_salmon": Armed(
+        box=(180, 250, 52, 36),
+        body=((198.2, 282), (198, 276), (199, 272), (203, 269.5), (209, 269.5), (213, 272.5), (214, 277), (213.8, 282)),
+        crown=(206, 272.5, 3.5),
+        arms=(
+            ((198, 274.7), (191.3, 271.3), (184.8, 268)),
+            ((198.8, 273), (193, 267), (187, 261.7)),
+            ((199.7, 271.3), (195.5, 265.5), (191, 259.7)),
+            ((201, 270.5), (197.6, 263.8), (194.5, 258.6)),
+            ((202, 269.7), (201, 263), (199.5, 257.3)),
+            ((204.2, 269.7), (204.2, 263), (204.3, 256.2)),
+            ((207.2, 269.7), (208, 263), (208.5, 256.8)),
+            ((208.8, 269.7), (211.3, 263.8), (213, 257.2)),
+            ((210.5, 271.3), (215.5, 264.7), (219.8, 257.6)),
+            ((213, 273.8), (219.7, 268.8), (227.4, 265.3)),
+        ),
+        colors=coral_colors,
+        reach=2.1,
+    ),
+}
+# fmt: on
 
 
 def polygon(*points):
@@ -76,11 +129,6 @@ def solid(mask):
     return ~flood(border, ~mask)
 
 
-def with_outline(mask, limit):
-    """Adds the dark line around a shape."""
-    return mask | (grow(mask) & (LUMA < limit))
-
-
 def cut(mask, picture=PICTURE):
     return np.dstack([picture, mask * np.uint8(255)])
 
@@ -95,6 +143,37 @@ def heal(picture, mask):
     return out.astype(np.uint8)
 
 
+def armed_place(own, picture):
+    """Everything an anemone or a soft coral covers in the picture, with its dark edge."""
+    still, arms = arm_masks(own, picture)
+    x, y, w, h = own.box
+    place = np.zeros((len(picture) // 4, picture.shape[1] // 4), bool)
+    place[y : y + h, x : x + w] = np.logical_or.reduce([still, *arms]).reshape(h, 4, w, 4).any(axis=(1, 3))
+    return grow(place)
+
+
+def calm(picture, hole, source):
+    """Fills a hole evenly from its edges, with the colors of `source` that are around it."""
+    near = grow(grow(grow(hole))) & ~hole & source
+    rows, columns = np.nonzero(hole | near)
+    part = np.s_[max(0, rows.min() - 1) : rows.max() + 2, max(0, columns.min() - 1) : columns.max() + 2]
+    whole = picture.copy()
+    picture, hole, near = picture[part], hole[part], near[part]  # the rest stays as it is
+    out = picture.astype(float)
+    out[hole] = out[near].mean(axis=0)
+    weight = (hole | near).astype(float)
+    for _ in range(400):
+        total, count = np.zeros(out.shape), np.zeros(hole.shape)
+        for shift, axis in ((1, 0), (-1, 0), (1, 1), (-1, 1)):
+            total += np.roll(out * weight[..., None], shift, axis)
+            count += np.roll(weight, shift, axis)
+        out[hole] = (total / np.maximum(count, 1)[..., None])[hole]
+    colors = picture[near].astype(float)  # no new shades
+    out[hole] = colors[np.abs(out[hole][:, None] - colors[None]).sum(axis=2).argmin(axis=1)]
+    whole[part] = out
+    return whole
+
+
 def clam_masks():
     """The blue upper shell and the pink lower one."""
     whole = polygon(
@@ -107,6 +186,7 @@ def clam_masks():
     return upper, whole & ~upper
 
 
+@lru_cache  # the front layer is cut from it too
 def background():
     """The whole picture without the clam and the painted bubbles, which are live here."""
     upper, lower = clam_masks()
@@ -119,7 +199,9 @@ def background():
         healed = heal(healed, polygon(*points))
     for name in PLANTS:
         healed = heal(healed, grow(plant_mask(name)))
-    return Image.fromarray(healed)
+    for own in CORALS.values():
+        healed = calm(healed, armed_place(own, FULL), (R < G + 8) & (LUMA < 90))
+    return Image.fromarray(rooted(healed, PICTURE))
 
 
 def plant_mask(name):
@@ -169,41 +251,6 @@ def brain_coral():
     return crop(Image.fromarray(cut(body | (grow(body) & (LUMA < 60)))), CORAL)
 
 
-def clam_closed():
-    upper, lower = clam_masks()
-    return crop(Image.fromarray(cut(upper | lower)), CLAM)
-
-
-def clam_open():
-    """The upper shell tilts back: it looks taller and shows its pink inside."""
-    upper, lower = clam_masks()
-    pink = np.array([[66, 30, 66], [112, 56, 96], [160, 90, 122], [204, 134, 150], [238, 186, 184]])
-    blue = np.array([[28, 78, 104], [62, 142, 172], [108, 206, 214], [178, 244, 236]])
-    hinge, stretch = 356, 1.7
-    shell = np.zeros((H, W), bool)
-    ribs = np.zeros((H, W))
-    for x in np.flatnonzero((upper | lower).any(axis=0)):
-        top = np.argmax((upper | lower)[:, x])
-        lip = np.argmax(lower[:, x]) if lower[:, x].any() else hinge
-        raised = int(round(hinge - (hinge - top) * stretch))
-        shell[raised : lip + 1, x] = True
-        ribs[:, x] = LUMA[top + 2 : hinge - 3, x].mean() if top + 2 < hinge - 3 else 100
-    ribs = (ribs - ribs[shell].min()) / np.ptp(ribs[shell])
-    whole = shell | lower
-    rims = [whole]
-    for _ in range(4):
-        rims.append(rims[-1] & ~grow(~rims[-1]))
-    out = np.zeros((H, W, 3), np.uint8)
-    out[shell] = blue[np.clip(1 + ribs * 2.4, 0, 3).astype(int)][shell]
-    inside = shell & rims[4]
-    shade = 0.8 + ribs * 2.2 + np.clip((348 - Y) / 14, -1.2, 1)
-    out[inside] = pink[np.clip(shade, 0, 4).astype(int)][inside]
-    out[shell & rims[3] & ~rims[4]] = pink[0]
-    out[shell & ~rims[1]] = blue[0]
-    out[lower] = PICTURE[lower]
-    return crop(Image.fromarray(cut(whole, out)), CLAM)
-
-
 def chest_masks():
     """The lid and the box under it."""
     whole = polygon(
@@ -213,47 +260,6 @@ def chest_masks():
     )  # fmt: skip
     seam = np.where(X < 471, 328 + (X - 436) * 0.2, 335 - (X - 471) * 0.25)
     return whole & (Y < seam), whole & (Y >= seam)
-
-
-def chest(angle):
-    """The lid turned back by `angle` degrees around the far edge of the box; 0 is the picture itself."""
-    lid, box = chest_masks()
-    if angle == 0:
-        return crop(Image.fromarray(cut(lid | box)), CHEST)
-    left, right = np.array([455.0, 321.0]), np.array([489.0, 329.0])  # the far edge
-    forward, up = np.array([-19.0, 6.0]), np.array([0.0, -23.0])
-    cos, sin = math.cos(math.radians(angle)), math.sin(math.radians(angle))
-    reach, bulge = forward * cos + up * sin, up * 0.42 * cos - forward * 0.42 * sin
-    image = Image.fromarray(cut(box))
-    draw = ImageDraw.Draw(image)
-    ink, iron, light, wood = (24, 26, 42), (62, 80, 98), (128, 150, 158), ((44, 32, 38), (62, 44, 46), (84, 58, 52))
-
-    def quad(points, fill, outline=None):
-        draw.polygon([(round(x), round(y)) for x, y in points], fill=(*fill, 255), outline=(*(outline or fill), 255))
-
-    def arc(end):
-        return [end + reach * k + bulge * math.sin(math.pi * k) for k in np.linspace(0, 1, 9)]
-
-    # the hollow of the box, then the outside of the lid and its inside in front of it
-    quad([left, right, right + forward, left + forward], (22, 20, 34), ink)
-    for a, b in zip(np.linspace(0, 1, 13), np.linspace(0, 1, 13)[1:]):
-        near, far = left + (right - left) * a, left + (right - left) * b
-        quad(arc(near) + arc(far)[::-1], wood[2])
-    quad(arc(right), iron, ink)
-    quad(arc(left), iron, ink)
-    quad([left, right, right + reach, left + reach], iron, ink)
-    along, inner = (right - left) / np.hypot(*(right - left)), reach / np.hypot(*reach)
-    a, b, c, d = left + along * 3 + inner, right - along * 3 + inner, right + reach - along * 3 - inner * 3, left + reach + along * 3 - inner * 3
-    planks = 4
-    for i in range(planks):
-        k, n = i / planks, (i + 1) / planks
-        quad([a + (d - a) * k, b + (c - b) * k, b + (c - b) * n, a + (d - a) * n], wood[(i % 2) + (i == planks - 1)])
-    draw.line([tuple(np.round(p)) for p in (left + reach + (1, 1), right + reach + (-1, 1))], fill=(*light, 255))
-    # the box stays in front
-    out = np.array(image)
-    front_edge = box & (Y >= np.where(X < 471, 329 + (X - 436) * 0.2, 335 - (X - 471) * 0.25))
-    out[front_edge] = cut(box)[front_edge]
-    return crop(Image.fromarray(out), CHEST)
 
 
 def amphora_mask():
@@ -284,41 +290,6 @@ def shell(name):
     box = columns[0], rows[0], np.ptp(columns) + 1, np.ptp(rows) + 1
     print(f"{name}: put its top left corner at {(box[0] - 16) * 3}, {(box[1] - 8) * 3}")
     return crop(Image.fromarray(cut(mask)), box)
-
-
-EEL = ramp("#0f2430", "#1b4644", "#2e7154", "#5aa35c", "#a3cf72", "#e4efa4")
-
-
-def eel(out, blink=False):
-    """Its head `out` pixels from the mouth of the amphora; what is inside is left out."""
-    c = Canvas(AMPHORA[2], AMPHORA[3])
-
-    def path(s):  # leaves along the neck, then bends toward the viewer's left
-        bend = max(0.0, s - 4)
-        return 28.5 - 0.70 * s - 0.035 * bend**2, 20.5 - 0.70 * s + 0.045 * bend**2
-
-    c.new()
-    points = [path(s) for s in np.arange(-8, out - 2, 1.0)]
-    for i, (a, b) in enumerate(zip(points, points[1:])):
-        c.limb(a, b, 2.9, 2.9, 0, EEL, tex=lambda _, i=i: -0.10 if i % 4 < 2 else 0.04)
-    x, y = path(out - 2)
-    tip = path(out + 3)
-    c.limb((x, y), tip, 3.8, 2.5, 2, EEL)
-    ink = "#101a28"
-    if blink:
-        c.limb((x - 2.2, y - 1.4), (x + 0.6, y - 1.4), 0.4, 0.4, 900, ramp(ink))
-    else:
-        c.dot(x - 0.6, y - 1.4, 1.7, "#fff6c8")
-        c.dot(x - 1.1, y - 1.3, 0.9, ink, z=905)
-    c.limb((tip[0] - 1.6, tip[1] + 1.0), (x + 0.6, y + 2.0), 0.4, 0.4, 900, ramp(ink))
-    c.outline()
-    image = np.array(c.image())
-    ax, ay, w, h = AMPHORA
-    image[amphora_mask()[ay : ay + h, ax : ax + w]] = 0
-    # nothing may stick out behind the rim
-    yy, xx = np.mgrid[:h, :w]
-    image[(xx - 28.5) + (yy - 20.5) > 1] = 0
-    return Image.fromarray(image)
 
 
 def urchin(width, on_ground=False):
@@ -378,7 +349,7 @@ def pale_jellyfish(frame, box, bell):
     """The bell tightens while a wave runs down the tentacles. `bell` is its height."""
     image = animal(box, threshold=18, connected=False)
     h, w = image.shape[:2]
-    turn = frame / 6 * 2 * np.pi
+    turn = frame / 18 * 2 * np.pi
     middle = np.flatnonzero(image[:bell, :, 3].any(axis=0)).mean() + 5
     source = np.pad(image, ((0, 0), (5, 5), (0, 0)))
     out = np.zeros((h + 2, w + 10, 4), np.uint8)
@@ -410,16 +381,12 @@ FOLDERS = {
     f"{REEF}/plants": {name: lambda name=name: plant(name) for name in PLANTS},
     "creatures/fish": {f"{n}_{i}": lambda i=i, a=a: fish(i, *a) for n, a in FISH.items() for i in range(3)},
     "creatures/jellyfish": {
-        f"{n}_{i}": lambda i=i, a=a: pale_jellyfish(i, *a) for n, a in JELLYFISH.items() for i in range(6)
+        f"{n}_{i}": lambda i=i, a=a: pale_jellyfish(i, *a) for n, a in JELLYFISH.items() for i in range(18)
     },
     f"{REEF}/background": {"reef": background, "front": front, "wall": wall},
-    f"{REEF}/clam": {"clam_closed": clam_closed, "clam_open": clam_open},
-    f"{REEF}/chest": {f"chest_{i}": lambda a=a: chest(a) for i, a in enumerate((0, 32, 68, 104))},
     f"{REEF}/amphora": {
         "amphora": amphora,
         "amphora_right": amphora_right,
-        **{f"eel_{i}": lambda s=s: eel(s) for i, s in enumerate((-8, 0, 2, 4, 6, 8, 10))},
-        "eel_blink": lambda: eel(10, True),
     },
     f"{REEF}/shells": {name: lambda name=name: shell(name) for name in SHELLS},
     f"{REEF}/urchin": {"urchin_near": lambda: urchin(31, True), "urchin_far": lambda: urchin(23, True)},

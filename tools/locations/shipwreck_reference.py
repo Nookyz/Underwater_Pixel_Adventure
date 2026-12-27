@@ -11,15 +11,14 @@ import math
 import sys
 from functools import lru_cache
 from pathlib import Path
-from typing import Callable, NamedTuple
 
 import numpy as np
 from numpy.lib.stride_tricks import sliding_window_view
 from PIL import Image
 
-from animation import Paint, curl, ellipse, limb, melt, save_animations
+from animation import INK, Armed, Paint, curl, ease, ellipse, eye, limb, melt, save_animations, sway_arms
 from canvas import ramp, save_parts
-from reef_reference import flood, grow
+from reef_reference import armed_place, calm, flood, grow
 
 REFERENCE = Path(__file__).parent / "reference"
 PICTURE = np.array(Image.open(REFERENCE / "shipwreck.png").convert("RGB"))
@@ -28,11 +27,9 @@ H, W = PICTURE.shape[:2]
 SHIP = "locations/shipwreck"
 FPS = 12
 
-INK = (26, 14, 34)
 WOOD = ramp("#24140f", "#4a2c1e", "#75492c", "#a06c3e", "#c8935a", "#e6bd84")
 PURPLE = ramp("#35124a", "#5b2170", "#86358f", "#b04fae", "#d678c4", "#f4b0dc")
 SUCKER = ramp("#a04a86", "#e08fb4", "#ffd2dc")
-EYE = ramp("#8f9fc0", "#dfe6f0", "#ffffff", "#ffffff")
 
 BELL_BOX = 196, 84, 78, 88
 BELL_HOOK = 234.4, 90
@@ -89,31 +86,6 @@ def mend(picture, mask, patch=4, reach=38, avoid=False):
     return out.astype(np.uint8)
 
 
-def anemone_place(name):
-    still, arms = anemone_masks(name)
-    x, y, w, h = ANEMONES[name].box
-    place = np.zeros((H, W), bool)
-    place[y : y + h, x : x + w] = np.logical_or.reduce([still, *arms]).reshape(h, 4, w, 4).any(axis=(1, 3))
-    return grow(place)
-
-
-def calm(picture, hole, source):
-    """Fills a hole evenly from its edges, with the colors of `source` that are around it."""
-    near = grow(grow(grow(hole))) & ~hole & source
-    out = picture.astype(float)
-    out[hole] = out[near].mean(axis=0)
-    weight = (hole | near).astype(float)
-    for _ in range(400):
-        total, count = np.zeros(out.shape), np.zeros((H, W))
-        for shift, axis in ((1, 0), (-1, 0), (1, 1), (-1, 1)):
-            total += np.roll(out * weight[..., None], shift, axis)
-            count += np.roll(weight, shift, axis)
-        out[hole] = (total / np.maximum(count, 1)[..., None])[hole]
-    colors = picture[near].astype(float)  # no new shades
-    out[hole] = colors[np.abs(out[hole][:, None] - colors[None]).sum(axis=2).argmin(axis=1)]
-    return out.astype(np.uint8)
-
-
 def without_anemones(picture):
     """What is behind them shows between the moving arms."""
     rows, columns = np.mgrid[:H, :W]
@@ -121,18 +93,18 @@ def without_anemones(picture):
     dull = picture.max(axis=2).astype(int) - picture.min(axis=2) < 28
     dark, pale = dull & (r < 72), dull & (r >= 72)
 
-    place = anemone_place("anemone_sand")
+    place = armed_place(ANEMONES["anemone_sand"], FULL)
     wood = place & (rows < 280)
     picture = calm(calm(picture, wood, dark), place & ~wood, pale)
 
-    place = anemone_place("anemone_teal_left")
+    place = armed_place(ANEMONES["anemone_teal_left"], FULL)
     sand = place & ((rows < 318) | (columns > 65)) & (rows < 328)
     picture = calm(calm(picture, sand, pale), place & ~sand, r < 60)
 
     bright = picture.max(axis=2).astype(int) - picture.min(axis=2) > 62
-    picture = mend(picture, anemone_place("anemone_teal_right"), avoid=bright)
+    picture = mend(picture, armed_place(ANEMONES["anemone_teal_right"], FULL), avoid=bright)
 
-    place = anemone_place("anemone")
+    place = armed_place(ANEMONES["anemone"], FULL)
     water = place & (columns >= np.where(rows > 185, 56, 53))
     return mend(calm(picture, water, b > r + 48), place & ~water)
 
@@ -217,26 +189,6 @@ def poses(draw, largest, step):
 
 
 # ----------------------------------------------------------------- octopus
-def eye(paint, x, y, rx, ry, look, look_up, closed, iris, skin, only):
-    if closed > 0.85:  # a happy arc
-        arc = np.abs(np.hypot((paint.X - x) / rx, (paint.Y - y - 2) / (ry * 0.75)) - 0.8) * rx < 0.75
-        paint.fill(arc & (paint.Y < y + 1) & only, INK)
-        return
-    ball = ellipse(paint.X, paint.Y, x, y, rx, ry)
-    paint.solid(ball, EYE, 4, 0.12, only=only, dark=INK)
-    white = (ball < 0) & only
-    px, py = x + look * rx * 0.34, y + 0.4 + look_up * ry * 0.3
-    paint.fill(white & (ellipse(paint.X, paint.Y, px, py, rx * 0.66, ry * 0.68) < 0), iris[0])
-    paint.fill(white & (ellipse(paint.X, paint.Y, px, py + 0.5, rx * 0.54, ry * 0.52) < 0), iris[1])
-    paint.fill(white & (ellipse(paint.X, paint.Y, px, py, rx * 0.40, ry * 0.46) < 0), INK)
-    paint.fill(white & (ellipse(paint.X, paint.Y, px - rx * 0.24, py - ry * 0.26, rx * 0.21, ry * 0.19) < 0), (255, 255, 255))
-    paint.fill(white & (ellipse(paint.X, paint.Y, px + rx * 0.2, py + ry * 0.24, rx * 0.12, ry * 0.1) < 0), (255, 255, 255))
-    if closed > 0.02:
-        edge = y - ry + 2 * ry * closed
-        paint.fill(white & (paint.Y < edge), skin)
-        paint.fill(white & (np.abs(paint.Y - edge) < 0.5), INK)
-
-
 def arm(paint, points, radii, only=None, suckers=0):
     """`suckers` tells the side they sit on: 1 or -1."""
     paint.solid(limb(paint.X, paint.Y, points, radii), PURPLE, 3.4, only=only)
@@ -331,10 +283,6 @@ def octopus(up=0.0, lid=(0.0, 0.0, 0.0), look=0.0, look_up=0.0, closed=0.0, rais
         hidden = ~((Y > my + 2) & (np.abs(X - mx) < mrx))
         arm(paint, points, list(np.linspace(4.2, 1.9, 13)), hidden, suckers=-1)
     return paint.frame()
-
-
-def ease(t):
-    return t * t * (3 - 2 * t)
 
 
 def octopus_react():
@@ -585,20 +533,9 @@ def teal_colors(r, g, b):
     return (g > r + 22) & (b > r + 18)
 
 
-class Anemone(NamedTuple):
-    """One painted in the picture; it stays as it is, only its arms are bent, each on its own."""
-
-    box: tuple
-    body: tuple
-    crown: tuple  # center and radius of the part that stays still
-    arms: tuple  # each from the root to the tip
-    colors: Callable  # tells it from what is behind it
-    reach: float  # half the width of an arm with its outline
-
-
 # fmt: off
 ANEMONES = {
-    "anemone": Anemone(  # on the left rib; its mirror image sits on the right one
+    "anemone": Armed(  # on the left rib; its mirror image sits on the right one
         box=(40, 158, 40, 40),
         body=((45.8, 180.8), (46.2, 178.8), (47.4, 177.1), (49.9, 175.8), (52.8, 175.0), (57.0, 176.7), (59.1, 179.2), (59.6, 181.7), (58.9, 184.9), (57.5, 186.9), (56.1, 189.0), (54.7, 190.1), (52.8, 190.6), (50.8, 189.7), (48.2, 187.2), (46.4, 184.4)),
         crown=(57.8, 177.1, 5.6),
@@ -618,7 +555,7 @@ ANEMONES = {
         colors=pink_colors,
         reach=1.7,
     ),
-    "anemone_sand": Anemone(
+    "anemone_sand": Armed(
         box=(112, 262, 32, 30),
         body=((118.1, 284.2), (118.8, 282.0), (119.0, 278.5), (120.2, 277.2), (122.5, 277.2), (125.0, 278.2), (128.0, 278.8), (131.8, 280.0), (133.2, 282.0), (133.8, 284.5), (133.5, 287.0), (132.0, 288.2), (130.0, 288.8), (129.0, 288.4), (127.0, 286.8), (124.5, 285.8), (122.0, 284.6)),
         crown=(126.8, 278.2, 3.0),
@@ -637,7 +574,7 @@ ANEMONES = {
         colors=pink_colors,
         reach=1.5,
     ),
-    "anemone_teal_left": Anemone(
+    "anemone_teal_left": Armed(
         box=(46, 304, 32, 30),
         body=((55.1, 318.7), (58.4, 317.6), (63.4, 317.6), (65.7, 318.7), (65.7, 322.0), (64.6, 323.9), (64.0, 327.0), (63.2, 329.2), (60.9, 329.5), (57.9, 330.1), (56.8, 327.0), (56.2, 322.6), (54.6, 320.3)),
         crown=(60.7, 320.1, 3.5),
@@ -659,7 +596,7 @@ ANEMONES = {
         colors=teal_colors,
         reach=1.45,
     ),
-    "anemone_teal_right": Anemone(
+    "anemone_teal_right": Armed(
         box=(554, 256, 32, 30),
         body=((566.1, 268.7), (568.7, 267.7), (571.3, 268.7), (573.2, 270.8), (572.4, 273.5), (570.0, 274.8), (567.4, 275.1), (565.8, 272.9), (565.5, 270.8)),
         crown=(568.9, 271.6, 5.2),
@@ -685,83 +622,7 @@ ANEMONES = {
     ),
 }
 # fmt: on
-ANEMONE_FRAMES = 72
 MIRRORED = 633, 29  # x + x of the anemone on the left rib and its image, and how much lower that is
-
-
-def along(points, count=16):
-    """The same line with evenly spaced points."""
-    points = np.array(points, float)
-    far = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(points, axis=0).T))])
-    steps = np.linspace(0, far[-1], count + 1)
-    return np.column_stack([np.interp(steps, far, points[:, i]) for i in (0, 1)])
-
-
-def beside(points, X, Y):
-    """For every sample the nearest place on the line: distance, piece, how far along it, how far beside it."""
-    nearest = np.full(X.shape, 1e9)
-    piece, share, side = np.zeros(X.shape, int), np.zeros(X.shape), np.zeros(X.shape)
-    for i, ((ax, ay), (bx, by)) in enumerate(zip(points, points[1:])):
-        dx, dy = bx - ax, by - ay
-        length = math.hypot(dx, dy)
-        t = ((X - ax) * dx + (Y - ay) * dy) / length**2
-        t = np.clip(t, 0, 1 if i < len(points) - 2 else 1 + 0.8 / length)
-        off = np.hypot(X - ax - dx * t, Y - ay - dy * t)
-        closer = off < nearest
-        nearest[closer], piece[closer], share[closer] = off[closer], i, t[closer]
-        side[closer] = (((Y - ay) * dx - (X - ax) * dy) / length)[closer]
-    return nearest, piece, share, side
-
-
-def bent(points, angles):
-    out = [points[0]]
-    for (dx, dy), angle in zip(np.diff(points, axis=0), np.radians(angles)):
-        c, s = math.cos(angle), math.sin(angle)
-        out.append(out[-1] + np.array((dx * c - dy * s, dx * s + dy * c)))
-    return np.array(out)
-
-
-@lru_cache
-def anemone_masks(name):
-    """What of the fine picture inside the box belongs to the still part and to every arm."""
-    own = ANEMONES[name]
-    paint = Paint(own.box)
-    x, y, w, h = own.box
-    fine = FULL[y * 4 : (y + h) * 4, x * 4 : (x + w) * 4]
-    colored = own.colors(*(fine[..., i] for i in range(3)))
-    x, y, radius = own.crown
-    still = paint.polygon(own.body) | (colored & (np.hypot(paint.X - x, paint.Y - y) < radius))
-    far = np.array([beside(along(arm), paint.X, paint.Y)[0] for arm in own.arms])
-    return still, [colored & (far.argmin(axis=0) == i) & (far[i] < own.reach) for i in range(len(own.arms))]
-
-
-def anemone(name, t):
-    """`t` runs once around the clock."""
-    own = ANEMONES[name]
-    still, arms = anemone_masks(name)
-    paint = Paint(own.box)
-    x, y, w, h = own.box
-    paint.picture(still, FULL)
-    for i, (points, mask) in enumerate(zip(own.arms, arms)):
-        rest = along(points)
-        s = np.linspace(0, 1, len(rest) - 1)
-        # the current runs around the crown and out to the tips, which follow late
-        turn = 30 * np.sin(2 * t - i * 0.75 - s * 2.2) + 15 * np.sin(t + i * 2.3 - s * 1.4) + 7 * np.sin(3 * t + i * 1.3 - s * 3)
-        moved = bent(rest, turn * s**1.2)
-        off, piece, share, side = beside(moved, paint.X, paint.Y)
-        start, way = rest[piece], np.diff(rest, axis=0)[piece]
-        length = np.hypot(way[..., 0], way[..., 1])
-        at = (
-            start[..., 0] + way[..., 0] * share - way[..., 1] / length * side,
-            start[..., 1] + way[..., 1] * share + way[..., 0] / length * side,
-        )
-        rows, columns = (np.clip((v * 4).astype(int), 0, n * 4 - 1) for v, n in ((at[1] - y, h), (at[0] - x, w)))
-        paint.picture((off < own.reach) & mask[rows, columns], FULL, at)
-    return paint.frame()
-
-
-def anemone_idle(name):
-    return {"idle": ([anemone(name, i / ANEMONE_FRAMES * math.tau) for i in range(ANEMONE_FRAMES)], FPS, True)}
 
 
 ANIMATIONS = {
@@ -769,7 +630,7 @@ ANIMATIONS = {
     "scallop": lambda: {"react": (scallop_react(), FPS, False)},
     "hermit": lambda: {"react": (hermit_react(), FPS, False), "idle": (hermit_idle(), FPS, True)},
 }
-ANIMATIONS |= {name: lambda name=name: anemone_idle(name) for name in ANEMONES}
+ANIMATIONS |= {name: lambda own=own: {"idle": (sway_arms(own, FULL), FPS, True)} for name, own in ANEMONES.items()}
 PARTS = {
     f"{SHIP}/background": {"ship": background, "front": front},
     f"{SHIP}/bell": {

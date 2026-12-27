@@ -37,7 +37,7 @@ Each step is a branch of its own and can be tested alone.
 
 Can be done at any time: automated tests in the repository (framework to be chosen), a test build for Windows outside the editor.
 
-**The shipwreck is rebuilt from the user's picture** and waits for approval. Its crab comes next: prompts are in `tools/characters/prompts/ship_guard_crab.md`; keep its puzzle as it is.
+**The shipwreck is rebuilt from the user's picture**, and the reef's live objects are redrawn in the same detail. Its crab comes next: prompts are in `tools/characters/prompts/ship_guard_crab.md`; keep its puzzle as it is.
 
 ## Decisions waiting for the user
 - Which places of `LOCATIONS.md` stay, and why the hero is not at home when the game starts.

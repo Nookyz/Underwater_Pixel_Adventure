@@ -15,8 +15,6 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from menu_reference import enlarge
-
 WIDTH, HEIGHT = 640, 360
 COARSEST = 460  # art pixels across; below that the enlarged picture looks crude
 FINE = 4  # samples across one art pixel, for pictures without a grid
@@ -104,6 +102,8 @@ def to_grid(image):
         raise SystemExit(f"Too coarse: {across} art pixels across, at least {COARSEST} are needed. Generate it again.")
     if abs(across - WIDTH) <= WIDTH * 0.02:
         return sample(a, WIDTH), f"{across} art pixels across: taken over"
+    from menu_reference import enlarge  # not above: it needs the reef, which needs this file
+
     return enlarge(sample(a, across), WIDTH)[:HEIGHT], f"{across} art pixels across, coarser than ours: enlarged"
 
 

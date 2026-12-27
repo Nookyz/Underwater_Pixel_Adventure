@@ -2,6 +2,14 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-27: Corals of the reef stand on the rocks
+- At the user's request the corals of the picture got wider feet, a few young shoots and ledges of rock or sand under them (`reef_roots.py`). The corals themselves are unchanged. Approved by the user; the rule is now in the prompt template for all locations.
+- `tools/locations/prompts/coral_reef.md` is ready for a new picture of the reef.
+
+## 2026-12-27: Reef animations in the detail of the ship
+- Starfish, eel and shy fish are drawn anew with many frames; starfish and eel also live between clicks. Clam and chest look as before when closed and open in ten pictures. Two finger corals move their arms, the other corals sway a little, the sand heap and the pale jellyfish have more frames. The old pictures are removed; behaviour, flags and saves are unchanged. Waits for the user's approval.
+- The shy fish stays out a little longer, and its pearl no longer sparkles from behind the coral.
+
 ## 2026-12-27: Shipwreck rebuilt
 - New look from the user's generated picture. Bell, octopus, scallop, hermit crab and barrel are redrawn in detail with many frames; octopus and hermit crab also live on their own between clicks. The old pictures of these objects are removed. The puzzle, flags and saves are unchanged.
 - The user decided: detailed objects with many frames are the standard from now on (`ART_BIBLE.md`).

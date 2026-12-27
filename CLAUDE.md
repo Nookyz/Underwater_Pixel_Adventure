@@ -8,6 +8,7 @@ Original 2D underwater point-and-click adventure for Windows PC. Gameplay inspir
 - Work in small, independently testable increments. Never build the whole game in one step.
 - Explain purpose and architecture before a major system. Ask before major architectural changes.
 - Never modify, regenerate or replace existing artwork without approval.
+- Every location and every character gets a prompt for its picture (`tools/locations/prompts/`, `tools/characters/prompts/`). Before writing one, always ask the user what they want to see there; never fill the gaps silently.
 - The story is unfinished. Never invent facts; label them CONFIRMED / PROPOSED / UNDECIDED.
 - When the user brings a new idea, check how it fits the design and architecture, and point out conflicts.
 - Report incomplete work, blockers and unverified results. Never present placeholders as finished.
@@ -61,7 +62,7 @@ GODOT="D:/Godot_v4.8-stable/Godot_v4.8-stable_win64_console.exe"
 
 Art tools need pillow and numpy; use the project venv (`python -m venv .venv`, not in git):
 - `.venv/Scripts/python tools/pufferfish/build.py` overwrites the protagonist's assets. Run it only with approval; `--no-depth` skips the slow `swim_away` and `swim_closer` sheets; naming animations (`build.py sleep`) draws only those. `look.py` draws only the overlay with the eyes, `talk.py` those with the mouth, `mood.py` those with the moods; rerun them after any change to idle or swim.
-- `.venv/Scripts/python tools/locations/reef_reference.py [part ...]` cuts the reef background, clam and brain coral out of the user's picture; `coral_reef.py [part ...]` draws small reef objects and shared animals. Both overwrite manual edits, so name only the parts that changed.
+- `.venv/Scripts/python tools/locations/reef_reference.py [part ...]` cuts the reef background and brain coral out of the user's picture; `reef_animation.py [part ...]` draws its clam, chest, starfish, eel, shy fish and moving corals; `coral_reef.py [part ...]` draws small reef objects and shared animals. Both overwrite manual edits, so name only the parts that changed.
 - `.venv/Scripts/python tools/locations/shipwreck_reference.py [part ...]` cuts the shipwreck out of the user's picture and draws its animations with `animation.py` (the octopus takes a minute); `shipwreck_crab.py` draws its older crab and the rope key.
 - `.venv/Scripts/python tools/locations/rock_cleft_reference.py [part ...]` cuts the cleft, its clam and lantern out of the user's picture.
 - `.venv/Scripts/python tools/locations/to_grid.py picture.png name` brings a generated picture of any location to our pixel grid.

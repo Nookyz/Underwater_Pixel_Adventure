@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=55 format=3]
+[gd_resource type="SpriteFrames" load_steps=79 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/creatures/fish/banner_0.png" id="banner_0"]
 [ext_resource type="Texture2D" path="res://assets/creatures/fish/banner_1.png" id="banner_1"]
@@ -27,12 +27,36 @@
 [ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_3.png" id="pale_large_3"]
 [ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_4.png" id="pale_large_4"]
 [ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_5.png" id="pale_large_5"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_6.png" id="pale_large_6"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_7.png" id="pale_large_7"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_8.png" id="pale_large_8"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_9.png" id="pale_large_9"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_10.png" id="pale_large_10"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_11.png" id="pale_large_11"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_12.png" id="pale_large_12"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_13.png" id="pale_large_13"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_14.png" id="pale_large_14"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_15.png" id="pale_large_15"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_16.png" id="pale_large_16"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_17.png" id="pale_large_17"]
 [ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_0.png" id="pale_small_0"]
 [ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_1.png" id="pale_small_1"]
 [ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_2.png" id="pale_small_2"]
 [ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_3.png" id="pale_small_3"]
 [ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_4.png" id="pale_small_4"]
 [ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_5.png" id="pale_small_5"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_6.png" id="pale_small_6"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_7.png" id="pale_small_7"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_8.png" id="pale_small_8"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_9.png" id="pale_small_9"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_10.png" id="pale_small_10"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_11.png" id="pale_small_11"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_12.png" id="pale_small_12"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_13.png" id="pale_small_13"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_14.png" id="pale_small_14"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_15.png" id="pale_small_15"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_16.png" id="pale_small_16"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_17.png" id="pale_small_17"]
 [ext_resource type="Texture2D" path="res://assets/creatures/whale/whale_0.png" id="whale_0"]
 [ext_resource type="Texture2D" path="res://assets/creatures/whale/whale_1.png" id="whale_1"]
 [ext_resource type="Texture2D" path="res://assets/creatures/whale/whale_10.png" id="whale_10"]
@@ -194,10 +218,46 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("pale_large_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_17")
 }],
 "loop": true,
 "name": &"pale_large",
-"speed": 4.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -217,10 +277,46 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("pale_small_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_17")
 }],
 "loop": true,
 "name": &"pale_small",
-"speed": 4.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,

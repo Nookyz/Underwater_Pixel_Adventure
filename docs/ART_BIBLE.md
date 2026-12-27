@@ -39,7 +39,7 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 - The map is warm parchment with sepia lines; places on it are small faded drawings, ink is dark blue-violet.
 
 ## Coral reef (the user's own picture)
-- The background is the user's picture itself, reduced to our pixel grid: `tools/locations/reference/coral_reef.png`. `reef_reference.py` cuts it into `reef.png`, `front.png` (what animals swim behind) and the live clam and brain coral.
+- The background is the user's picture itself, reduced to our pixel grid: `tools/locations/reference/coral_reef.png`. `reef_reference.py` cuts it into `reef.png`, `front.png` (what animals swim behind), the brain coral and other live parts. `reef_animation.py` draws what moves: the closed clam and chest are the picture itself, two finger corals bend their painted arms, `reef_roots.py` adds the feet and ledges under the corals, the starfish, eel and shy fish are drawn.
 - Mood: teal water, painted sun shafts, light sand, pink, violet and orange corals between dark rocks.
 - Fish and jellyfish are cut from the twin picture with animals; the whale is a drawn silhouette, half transparent so it stays far away. All of them are in `assets/creatures/reef_animals.tres`.
 - New objects for the reef take their colors from this picture.
