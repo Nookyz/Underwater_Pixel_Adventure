@@ -4,7 +4,7 @@ render_mode unshaded;
 // passes and, if idle_px is set, all the time. Lies over the whole view; only the listed places move, and their foot stays rooted.
 
 const int MAX_PLANTS = 40;
-const float BLOCK = 3.0; // screen pixels per art pixel
+uniform float block = 3.0; // screen pixels per art pixel
 
 uniform sampler2D screen : hint_screen_texture, repeat_disable, filter_nearest;
 uniform vec2 view_px = vec2(1920.0, 1080.0);
@@ -40,7 +40,7 @@ float swing(vec4 plant) {
 }
 
 void fragment() {
-	vec2 at = (floor(UV * view_px / BLOCK) + 0.5) * BLOCK;
+	vec2 at = (floor(UV * view_px / block) + 0.5) * block;
 	float strongest = 0.0;
 	vec4 plant = vec4(0.0);
 	for (int i = 0; i < plant_count; i++) {
@@ -57,6 +57,6 @@ void fragment() {
 	} else if (at.y < surface_height) {
 		shift = sin(at.y * 0.11 + TIME * 1.1) * 7.0 * (1.0 - at.y / surface_height);
 	}
-	float moved = round(shift / BLOCK) * BLOCK;
+	float moved = round(shift / block) * block;
 	COLOR = texture(screen, SCREEN_UV - vec2(moved / view_px.x, 0.0));
 }

@@ -16,7 +16,7 @@ Original 2D underwater point-and-click adventure for Windows PC. Gameplay inspir
 - Do not commit unless asked. After a task, suggest a commit message.
 
 ## Design decisions
-- **Display:** starts fullscreen, F11 toggles a window. Base 1920×1080, one art pixel is a 3×3 block, scaled to the screen (×1 on 1080p, ×1.33 on 1440p, ×2 on 4K).
+- **Display:** starts fullscreen, F11 toggles a window. Base 1920×1080, one art pixel is a 3×3 block (2×2 in locations from the library on), scaled to the screen (×1 on 1080p, ×1.33 on 1440p, ×2 on 4K).
 - **Camera:** fixed during play; moves only in cutscenes. No parallax: background layers stay still.
 - **Input:** left click = contextual action (talk / use / pick up), right click = look. No verb menu.
 - **Movement:** no free swimming. The player swims only to an object it will use or when changing location; clicks on empty water do nothing.
@@ -68,8 +68,8 @@ Art tools need pillow and numpy; use the project venv (`python -m venv .venv`, n
 - `.venv/Scripts/python tools/characters/ship_crab.py [animation ...] [parts]` cuts the ship's guard crab out of the user's picture (`tools/characters/reference/`) and draws its animations; without names, all of them (run the animations side by side to save time).
 - `.venv/Scripts/python tools/characters/hero_mother.py [animation ...]` does the same for the hero's mother, `hermit_crab.py` for the hermit crab of the street (`move` is its change of home, `in_shell/<animation>` the new home, `props` the things around; the shell is in `crab_shell.py`), `betta_classmate.py` for the betta girl (`wear` puts on the pearl, `pearl` is its layer; all of it takes two minutes).
 - `.venv/Scripts/python tools/locations/rock_cleft_reference.py [part ...]` cuts the cleft, its clam and lantern out of the user's picture.
-- `.venv/Scripts/python tools/locations/town_square_reference.py [part ...]` cuts the town square out of the user's picture and draws its living objects; `home_reference.py` does the same for the hero's home, `street_reference.py` for the street and the far rays, `school_corridor_reference.py` for the school corridor, `classroom_reference.py` for the classroom.
-- `.venv/Scripts/python tools/locations/to_grid.py picture.png name` brings a generated picture of any location to our pixel grid.
+- `.venv/Scripts/python tools/locations/town_square_reference.py [part ...]` cuts the town square out of the user's picture and draws its living objects; `home_reference.py` does the same for the hero's home, `street_reference.py` for the street and the far rays, `school_corridor_reference.py` for the school corridor, `classroom_reference.py` for the classroom, `library_reference.py` for the library (grid 960×540, all parts take a minute side by side).
+- `.venv/Scripts/python tools/locations/to_grid.py picture.png name` brings a generated picture of any location to our pixel grid; add `960` for the finer grid.
 - `tools/ui/map.py [part ...]` draws the map, its ink, the large bottle and the map icon; `tools/ui/menu.py` the menu font, title and buttons; `tools/locations/menu_reference.py [part ...]` the menu background and its fish. `tools/ui/build.py` rebuilds other UI and item icons, `tools/audio/build.py` the sounds.
 
 ## Finishing a task

@@ -142,6 +142,15 @@ SOUNDS = {
     "seashell": mix(knock(620, 0.08, 60, 0.1), tone(420, 700, 0.12, 20, 0.35) * 0.7, *(knock(1100 + i % 2 * 160, 0.04, 100, at, i) * 0.7 for i, at in enumerate([1.25 + k * 0.1 for k in range(12)] + [3.35 + k * 0.1 for k in range(12)])), tone(640, 900, 0.10, 20, 2.95) * 0.6, knock(520, 0.10, 50, 4.85, 3)),
     # the pearl clicks into the clip of the betta girl, then she spins around twice
     "pearl_set": mix(knock(1150, 0.06, 80), knock(760, 0.08, 60, 0.05, 2), *(tone(f, f * 1.01, 0.7, 6, 0.10 + i * 0.09, 0.2) * 0.7 for i, f in enumerate((1047, 1319, 1568, 2093))), *(np.concatenate([np.zeros(int(RATE * at)), swish(0.5) * 0.6]) for at in (1.35, 1.95, 2.55))),
+    # the library
+    "globe": mix(swish(1.6) * 0.6, *(knock(700, 0.05, 90, 0.25 + 5.0 * (1 - (1 - i / 27) ** 0.42), i) * (0.5 + i / 54) for i in range(27)), tone(520, 660, 0.2, 14, 5.4, 0.3) * 0.4),
+    "ladder": mix(*(knock(170 + i % 3 * 22, 0.09, 46, 0.3 + i * 0.105, i) * 0.55 for i in range(18)), knock(230, 0.25, 22, 2.35, 3), knock(340, 0.12, 40, 2.5, 4) * 0.6, *(knock(160 + i % 3 * 22, 0.09, 46, 3.75 + i * 0.11, i) * 0.55 for i in range(19)), knock(210, 0.25, 22, 5.95, 5)),
+    "cabinet": mix(*(tone(f, f * 1.01, 2.6, 1.5, i * 0.28, 0.2) * 0.6 for i, f in enumerate((294, 440, 587, 880))), *(knock(1500, 0.03, 120, 0.4 + (i / 22) ** 1.4 * 3.0, i) * 0.5 for i in range(22)), *(knock(f, 0.09, 60, at + k * 0.09, k) * 0.9 for at in (1.95, 3.8) for k, f in enumerate((430, 360, 430, 300))), *(tone(f, f * 0.99, 1.4, 3, 5.4 + i * 0.16, 0.2) * 0.5 for i, f in enumerate((880, 587, 294)))),
+    "desk_bell": mix(knock(900, 0.04, 100, 0.08), *(tone(f, f, 2.2, d, 0.2) * a for f, d, a in ((1760, 2.4, 1), (3530, 4, 0.4), (4870, 6, 0.2)))),
+    "stack": mix(*(tone(200 + i % 2 * 50, 235 - i % 2 * 45, 0.3, 8, 0.4 + i * 0.62, 0.7) * min(0.25 + i * 0.12, 0.7) for i in range(6)), tone(300, 620, 0.16, 16, 3.15, 0.4), *(knock(280 - i * 40, 0.14, 34, 3.9 + i * 0.09, i) for i in range(2)), knock(190, 0.16, 30, 4.4, 4) * 0.5),
+    "chair": mix(knock(170, 0.2, 28), *(tone(160 - i * 8, 340 - i * 34, 0.24, 11, 0.05 + i * 0.34, 0.5) * 0.7**i for i in range(4)), *(tone(300 + (i * 97) % 220, 600 + (i * 131) % 300, 0.09, 30, 0.25 + i * 0.17) * 0.5 for i in range(9))),
+    "lamp": mix(*(knock(1300, 0.04, 110, at, i) for i, at in enumerate((0.06, 0.33, 0.6, 3.98))), *(tone(f, f, 1.2, 4, 0.66 + i * 0.07, 0.15) * 0.6 for i, f in enumerate((523, 659, 784)))),
+    "flying_book": mix(swish(0.35) * 0.6, *(np.concatenate([np.zeros(int(RATE * (0.95 + i * 0.455))), swish(0.26) * (0.6 + i % 2 * 0.25)]) for i in range(8)), *(tone(f, f * 1.01, 0.9, 5, 0.9 + i * 0.5, 0.2) * 0.45 for i, f in enumerate((784, 988, 1175, 1480, 1319, 1175, 988))), knock(260, 0.12, 40, 4.85, 2)),
     "item_pickup": mix(
         *(tone(f, f, 0.6, 7, i * 0.075, 0.25) for i, f in enumerate((659, 880, 1109, 1319)))
     ),

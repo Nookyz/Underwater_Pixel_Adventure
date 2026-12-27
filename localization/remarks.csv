@@ -190,7 +190,7 @@ LOOK_SCHOOL_TROPHIES_2,One place is empty. What stood there?,Одно место
 LOOK_SCHOOL_BALL,"A ball! Balls are my friends, we are alike.",Мячик! Мы с ним даже похожи.
 LOOK_SCHOOL_SHEET,A clean sheet. The crayon wants to draw!,Чистый листок. А мелок так и рвётся рисовать!
 LOOK_SCHOOL_CLASSROOM,My class is there.,Там мой класс.
-LOOK_SCHOOL_LIBRARY,The library. So many books! I will look later.,Библиотека. Сколько книг! Загляну попозже.
+LOOK_SCHOOL_LIBRARY,The library. So many books!,Библиотека. Сколько книг!
 LOOK_SCHOOL_WINDOWS,It is more fun outside. But not much!,За окном весело. Но и тут неплохо!
 LOOK_SCHOOL_FLAGS,Flags! Was there a party?,Флажки! Тут был праздник?
 LOOK_SCHOOL_LAMPS,Lamps like sea urchins without spines.,"Лампы как морские ежи, только без иголок."
@@ -220,3 +220,27 @@ LOOK_CLASS_EMPTY_DESK,This desk is empty now.,А эта парта теперь 
 LOOK_CLASS_BETTA,My classmate. What fins!,Моя одноклассница. Какие плавники!
 LOOK_CLASS_BETTA_2,Something is missing in the clip.,В заколке чего-то не хватает.
 LOOK_CLASS_BETTA_PAID,The pearl suits her so well!,Жемчужина ей очень идёт!
+LOOK_LIB_CORRIDOR,The way back to the corridor.,Там школьный коридор.
+LOOK_LIB_SHELVES,Books right up to the ceiling!,Книги до самого потолка!
+LOOK_LIB_SHELVES_2,Even a hundred years are not enough to read them all.,Тут и за сто лет всё не прочитаешь.
+LOOK_LIB_WINDOW,Fish swim past. They are not allowed to make noise either.,Рыбки плывут мимо. И тоже не шумят.
+LOOK_LIB_GAPS,An empty place. A book is missing here.,Пустое место. Тут не хватает книги.
+LOOK_LIB_GAPS_2,Three books are gone. Who took them?,Трёх книг нет. Кто же их взял?
+LOOK_LIB_COUNTER,The desk of the librarian. Nobody is here.,Стойка библиотекаря. Никого нет.
+LOOK_LIB_BLUE_BOOK,Somebody has not finished reading it.,Кто-то её не дочитал.
+LOOK_LIB_RUG,A soft rug with a shell.,Мягкий коврик с ракушкой.
+LOOK_LIB_GLOBE,A globe! I want to spin it!,Глобус! Хочу его покрутить!
+LOOK_LIB_GLOBE_2,So much water! I like it.,Сколько воды! Мне нравится.
+LOOK_LIB_LADDER,A ladder on wheels. All aboard!,Лесенка на колёсиках. Поехали!
+LOOK_LIB_CABINET,My map has a compass like this! But it is locked.,"Компас, как на моей карте! Но тут замок."
+LOOK_LIB_CABINET_2,Who has the key to this cabinet?,У кого же ключ от этой витрины?
+LOOK_LIB_BELL,A little bell. Shall I ring it?,Звоночек. Позвонить?
+LOOK_LIB_STACK,It is about to fall!,Сейчас упадёт!
+LOOK_LIB_STACK_2,I had better not breathe.,Лучше не дышать.
+LOOK_LIB_CHAIR,The softest chair of all. Somebody often sits here.,Самое мягкое кресло. Тут часто сидят.
+LOOK_LIB_LAMP,A lamp like a shell. It is nice to read by it.,Лампа-ракушка. С ней уютно читать.
+LOOK_LIB_JELLY,A lamp like a jellyfish. Or a jellyfish like a lamp?,Лампа как медуза. Или медуза как лампа?
+LOOK_LIB_BOOK_WAVE,This book glows like the sea at night.,"Эта книга светится, как море ночью."
+LOOK_LIB_BOOK_SUN,"It is warm, as if there were a sun inside.","Тёплая, будто внутри солнышко."
+LOOK_LIB_BOOK_NIGHT,"A book of dreams, I think.","Наверное, это книга снов."
+LOOK_LIB_BOOK_TIDE,It cannot keep still!,Ей на месте не сидится!
