@@ -31,7 +31,7 @@ Each step is a branch of its own and can be tested alone.
 | 3 | Saving | Progress survives closing the game; continue and new game work | Done |
 | 4 | Menus | Title screen, pause, sound volume, quit | Done, except the game title (a working one is shown) |
 | 5 | Behind the crab: a short passage in the rocks to the town square; the hero's home comes after the square | The open passage leads there and back; the map shows the fish on the dashed line while in the passage | Done; the arch leads to the town square, and from there to the hero's home, which waits for the user's approval |
-| 6 | First conversation | A character speaks in bubbles and the player picks answers | Who it is and what it wants |
+| 6 | First conversation: the hero's mother | She talks, gives the class photo and asks for three seasonings; the photo no longer hangs there to be picked up | Her picture (`tools/characters/prompts/hero_mother.md`); how characters talk: phrases with answers, or pictures and short phrases |
 | 7 | Trader | Pearls found after the crab can be exchanged for an item | What is for sale (the trader has a shop, a location of its own) |
 | 8 | Music and ambience | Each location has its own calm loop and water sounds | Mood, or approval of samples |
 
