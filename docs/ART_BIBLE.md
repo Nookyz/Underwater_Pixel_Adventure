@@ -57,6 +57,7 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 - Mood: turquoise light through the broken deck, warm wood, one amber lantern.
 - The rope key is still an older, coarser drawing (`shipwreck_key.py`).
 - The hero's mother comes from the user's picture: 97 art pixels long, the size the user chose (the hero has 70). Body and fins are cut out; eyes, glasses, brows and lips are drawn anew after the picture. Each animation has its own folder in `assets/characters/hero_mother/`.
+- The hermit crab comes from the user's picture: 90 art pixels long without the antennae. Eyes, mouth and antennae are drawn anew, the white dots are larger and the label shows a wave. The clapper on the antenna can be left out (`hermit_crab.py`). The new shell is drawn by us as a real spiral (`crab_shell.py`), mother of pearl in mint with gold; it is a layer of its own and can be replaced by a picture.
 - The guard crab comes from the user's picture: parts are cut out and moved, eyes and mouth are drawn anew. Each animation has its own folder in `assets/characters/ship_crab/` with the sheet and a GIF to look at.
 
 ## Interactive objects (standard for all new ones, the user's decision)

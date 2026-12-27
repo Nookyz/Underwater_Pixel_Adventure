@@ -1,0 +1,136 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_part.gd" id="part"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="data"]
+
+[sub_resource type="Resource" id="hello_line_1"]
+script = ExtResource("line")
+text = "HERMIT_HELLO"
+mood = &"proud"
+
+[sub_resource type="Resource" id="hello_line_2"]
+script = ExtResource("line")
+text = "HERMIT_JEWEL"
+mood = &"happy"
+
+[sub_resource type="Resource" id="hello_choice_1"]
+script = ExtResource("choice")
+text = "HERMIT_A_PRETTY"
+next = &"praise"
+
+[sub_resource type="Resource" id="hello_choice_2"]
+script = ExtResource("choice")
+text = "HERMIT_A_WHAT"
+next = &"what"
+
+[sub_resource type="Resource" id="hello_choice_3"]
+script = ExtResource("choice")
+text = "HERMIT_A_CAN"
+next = &"can"
+
+[sub_resource type="Resource" id="hello"]
+script = ExtResource("part")
+id = &"hello"
+lines = Array[ExtResource("line")]([SubResource("hello_line_1"), SubResource("hello_line_2")])
+choices = Array[ExtResource("choice")]([SubResource("hello_choice_1"), SubResource("hello_choice_2"), SubResource("hello_choice_3")])
+
+[sub_resource type="Resource" id="praise_line_1"]
+script = ExtResource("line")
+text = "HERMIT_PRAISE"
+mood = &"happy"
+
+[sub_resource type="Resource" id="praise_choice_1"]
+script = ExtResource("choice")
+text = "HERMIT_A_CAN"
+next = &"can"
+
+[sub_resource type="Resource" id="praise"]
+script = ExtResource("part")
+id = &"praise"
+lines = Array[ExtResource("line")]([SubResource("praise_line_1")])
+choices = Array[ExtResource("choice")]([SubResource("praise_choice_1")])
+
+[sub_resource type="Resource" id="what_line_1"]
+script = ExtResource("line")
+text = "HERMIT_WHAT"
+mood = &"proud"
+
+[sub_resource type="Resource" id="what_choice_1"]
+script = ExtResource("choice")
+text = "HERMIT_A_CAN"
+next = &"can"
+
+[sub_resource type="Resource" id="what"]
+script = ExtResource("part")
+id = &"what"
+lines = Array[ExtResource("line")]([SubResource("what_line_1")])
+choices = Array[ExtResource("choice")]([SubResource("what_choice_1")])
+
+[sub_resource type="Resource" id="can_line_1"]
+script = ExtResource("line")
+text = "HERMIT_CAN"
+mood = &"embarrassed"
+
+[sub_resource type="Resource" id="can_line_2"]
+script = ExtResource("line")
+text = "HERMIT_GREW"
+mood = &"embarrassed"
+
+[sub_resource type="Resource" id="can_line_3"]
+script = ExtResource("line")
+text = "HERMIT_WISH"
+mood = &"calm"
+
+[sub_resource type="Resource" id="can_choice_1"]
+script = ExtResource("choice")
+text = "HERMIT_A_HELP"
+next = &"promise"
+
+[sub_resource type="Resource" id="can_choice_2"]
+script = ExtResource("choice")
+text = "HERMIT_A_NICE"
+next = &"noisy"
+
+[sub_resource type="Resource" id="can"]
+script = ExtResource("part")
+id = &"can"
+lines = Array[ExtResource("line")]([SubResource("can_line_1"), SubResource("can_line_2"), SubResource("can_line_3")])
+choices = Array[ExtResource("choice")]([SubResource("can_choice_1"), SubResource("can_choice_2")])
+
+[sub_resource type="Resource" id="promise_line_1"]
+script = ExtResource("line")
+text = "HERMIT_PROMISE"
+mood = &"happy"
+
+[sub_resource type="Resource" id="promise_line_2"]
+script = ExtResource("line")
+text = "HERMIT_REWARD"
+mood = &"proud"
+
+[sub_resource type="Resource" id="promise"]
+script = ExtResource("part")
+id = &"promise"
+lines = Array[ExtResource("line")]([SubResource("promise_line_1"), SubResource("promise_line_2")])
+choices = Array[ExtResource("choice")]([])
+
+[sub_resource type="Resource" id="noisy_line_1"]
+script = ExtResource("line")
+text = "HERMIT_NOISY"
+mood = &"embarrassed"
+
+[sub_resource type="Resource" id="noisy_line_2"]
+script = ExtResource("line")
+text = "HERMIT_REWARD"
+mood = &"calm"
+
+[sub_resource type="Resource" id="noisy"]
+script = ExtResource("part")
+id = &"noisy"
+lines = Array[ExtResource("line")]([SubResource("noisy_line_1"), SubResource("noisy_line_2")])
+choices = Array[ExtResource("choice")]([])
+
+[resource]
+script = ExtResource("data")
+parts = Array[ExtResource("part")]([SubResource("hello"), SubResource("praise"), SubResource("what"), SubResource("can"), SubResource("promise"), SubResource("noisy")])

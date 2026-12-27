@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_part.gd" id="part"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="data"]
+
+[sub_resource type="Resource" id="hello_line_1"]
+script = ExtResource("line")
+text = "HERMIT_AGAIN"
+mood = &"calm"
+
+[sub_resource type="Resource" id="hello_choice_1"]
+script = ExtResource("choice")
+text = "HERMIT_A_HERE"
+next = &"give"
+
+[sub_resource type="Resource" id="hello_choice_2"]
+script = ExtResource("choice")
+text = "HERMIT_A_WHICH"
+next = &"which"
+
+[sub_resource type="Resource" id="hello"]
+script = ExtResource("part")
+id = &"hello"
+lines = Array[ExtResource("line")]([SubResource("hello_line_1")])
+choices = Array[ExtResource("choice")]([SubResource("hello_choice_1"), SubResource("hello_choice_2")])
+
+[sub_resource type="Resource" id="give_line_1"]
+script = ExtResource("line")
+text = "HERMIT_FOR_ME"
+mood = &"happy"
+gives_item = true
+
+[sub_resource type="Resource" id="give"]
+script = ExtResource("part")
+id = &"give"
+lines = Array[ExtResource("line")]([SubResource("give_line_1")])
+choices = Array[ExtResource("choice")]([])
+
+[sub_resource type="Resource" id="which_line_1"]
+script = ExtResource("line")
+text = "HERMIT_WHICH"
+mood = &"proud"
+
+[sub_resource type="Resource" id="which_choice_1"]
+script = ExtResource("choice")
+text = "HERMIT_A_HERE"
+next = &"give"
+
+[sub_resource type="Resource" id="which"]
+script = ExtResource("part")
+id = &"which"
+lines = Array[ExtResource("line")]([SubResource("which_line_1")])
+choices = Array[ExtResource("choice")]([SubResource("which_choice_1")])
+
+[resource]
+script = ExtResource("data")
+parts = Array[ExtResource("part")]([SubResource("hello"), SubResource("give"), SubResource("which")])
