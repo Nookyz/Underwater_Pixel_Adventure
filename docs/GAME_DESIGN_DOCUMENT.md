@@ -109,9 +109,18 @@ Life in the background: fish, jellyfish, and now and then a whale far behind the
 
 The wheel, half buried in the sand, is scenery only.
 
-**Crab, the first puzzle.** No words: a bubble over the crab shows three pearls, bright for those the player has and dark for the missing ones. It appears once on arrival and on every click. If the player has enough pearls but an empty hand, the inventory opens and the pearl bubble hops. The player chooses the pearls in the inventory and then clicks the crab; it is pleased and steps aside for good. There are four pearls so far: clam, shy fish, barrel, chest. Nothing else takes them, so there is no dead end.
+**Crab, the first puzzle.** No words: a bubble over the crab shows three pearls, bright for those the player has and dark for the missing ones. It appears once on arrival and on every click. If the player has enough pearls but an empty hand, the inventory opens and the pearl bubble hops. The player chooses the pearls in the inventory and then clicks the crab; it is pleased and steps aside for good. There are four pearls up to here: clam, shy fish, barrel, chest. Nothing else takes them, so there is no dead end.
 
-**Not built:** the location behind the crab. The passage is open but not clickable yet.
+Once the crab is paid, the far opening of the hull leads on to the cleft.
+
+**Cleft in the rocks** (a passage between the ship and the town square): the user's picture. A dark hole on the left leads back to the ship. The user approved the uses of the objects:
+
+| Object | On click |
+|---|---|
+| Clam on the ledge | Opens, then gives a pearl for the trader |
+| Shell lantern | The hero lights it or puts it out; it is unlit again on the next visit |
+
+**Not built:** the town square. The lit arch on the right only brings a remark so far.
 
 ## Progression and saves
 Tracked and saved: discovered objects, collected items and their states, completed quests, unlocked locations, dialogue choices, solved puzzles, story events, viewed cutscenes.

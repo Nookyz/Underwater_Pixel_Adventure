@@ -1,4 +1,4 @@
-[gd_scene load_steps=88 format=3]
+[gd_scene load_steps=89 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/effects/curious_fish.tscn" id="curious_fish"]
 [ext_resource type="AudioStream" path="res://assets/audio/underwater.wav" id="underwater_sound"]
@@ -388,6 +388,9 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="RectangleShape2D" id="s_exit_far"]
+size = Vector2(360, 390)
+
 [sub_resource type="RectangleShape2D" id="s_exit"]
 size = Vector2(300, 330)
 
@@ -499,6 +502,20 @@ target_entry = &"EntryFromShipwreck"
 shape = SubResource("s_exit")
 
 [node name="Approach" type="Marker2D" parent="Interactables/ToReef"]
+scale = Vector2(0.33333334, 0.33333334)
+
+[node name="ToRockCleft" type="Area2D" parent="Interactables"]
+position = Vector2(990, 510)
+script = ExtResource("room_exit")
+target_room = "res://scenes/locations/rock_cleft/rock_cleft.tscn"
+direction = 2
+required_flag = &"shipwreck.crab_paid"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/ToRockCleft"]
+shape = SubResource("s_exit_far")
+
+[node name="Approach" type="Marker2D" parent="Interactables/ToRockCleft"]
+position = Vector2(0, 30)
 scale = Vector2(0.33333334, 0.33333334)
 
 [node name="Crab" type="Area2D" parent="Interactables"]
@@ -697,6 +714,10 @@ position = Vector2(-192, -120)
 
 [node name="Entry" type="Marker2D" parent="."]
 position = Vector2(225, 560)
+scale = Vector2(0.33333334, 0.33333334)
+
+[node name="EntryFromRockCleft" type="Marker2D" parent="."]
+position = Vector2(990, 540)
 scale = Vector2(0.33333334, 0.33333334)
 
 [node name="Start" type="Marker2D" parent="."]

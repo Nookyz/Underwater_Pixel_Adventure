@@ -47,6 +47,9 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 - The background is the user's picture reduced to our grid (`tools/locations/reference/main_menu.png`), without its bubbles and fish, which move on their own.
 - Font (PROPOSED): own pixel capitals, `assets/ui/menu/font.fnt`, drawn by `tools/ui/menu.py`. `font_small.fnt` is the same at half the size, for remarks and small texts.
 
+## Cleft in the rocks (the user's own picture)
+- The picture has its own pixels, 480×270, coarser than the reef. The user accepted it as it is; it is enlarged to our grid with clean edges, like the main menu. The open clam and the lit lantern are drawn after it.
+
 ## Shipwreck (dark look)
 - Mood: mostly navy and indigo, one bright turquoise opening; light and saturated color mark what matters.
 - Palettes: ramps in `tools/locations/reef_parts.py`, dark to light, 6 steps; water ramp in `coral_reef.py`.

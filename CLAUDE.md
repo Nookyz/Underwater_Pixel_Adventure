@@ -62,6 +62,7 @@ Art tools need pillow and numpy; use the project venv (`python -m venv .venv`, n
 - `.venv/Scripts/python tools/pufferfish/build.py` overwrites the protagonist's assets. Run it only with approval; `--no-depth` skips the slow `swim_away` and `swim_closer` sheets; naming animations (`build.py sleep`) draws only those. `look.py` draws only the overlay with the eyes, `talk.py` those with the mouth, `mood.py` those with the moods; rerun them after any change to idle or swim.
 - `.venv/Scripts/python tools/locations/reef_reference.py [part ...]` cuts the reef background, clam and brain coral out of the user's picture; `coral_reef.py [part ...]` draws small reef objects and shared animals. Both overwrite manual edits, so name only the parts that changed.
 - `.venv/Scripts/python tools/locations/shipwreck.py [part ...]` does the same for the shipwreck and its crab.
+- `.venv/Scripts/python tools/locations/rock_cleft_reference.py [part ...]` cuts the cleft, its clam and lantern out of the user's picture.
 - `tools/ui/map.py [part ...]` draws the map, its ink, the large bottle and the map icon; `tools/ui/menu.py` the menu font, title and buttons; `tools/locations/menu_reference.py [part ...]` the menu background and its fish. `tools/ui/build.py` rebuilds other UI and item icons, `tools/audio/build.py` the sounds.
 
 ## Finishing a task

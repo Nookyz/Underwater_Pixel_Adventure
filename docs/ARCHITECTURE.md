@@ -38,7 +38,7 @@ Rooms read GameState when they load, so a collected item stays gone.
 - An object extends `Interactable` and overrides `_interact()`. With `needs_approach` off it reacts at once and the player stays.
 - `ItemSource` is the base for anything that gives an item once (`Openable` for the clam and the barrel, `Pickup`, `ShyFish`). `ReactingObject` covers scenery with sound, bubbles or an animation and needs no code.
 - `Sparkle` scene draws attention to items.
-- `RoomExit` names a target scene and an entry marker there. On arrival the room emits `exit_used`; `RoomLoader` fades out, swaps the room and fades in, blocking clicks meanwhile.
+- `RoomExit` names a target scene and an entry marker there. On arrival the room emits `exit_used`; `RoomLoader` fades out, swaps the room and fades in, blocking clicks meanwhile. With a `required_flag` the way stays closed until GameState has that flag.
 - `Entry` (or another named marker) and `Start` define the swim-in. The scale of an entry or `Approach` marker sets the player's size there. The player node is never scaled: `swim_away` and `swim_closer` hold a drawn frame for each of 48 sizes, and the distance left picks the frame.
 - `destination_neared` starts the fade while the player is still swimming out.
 - `Gatekeeper` blocks a way until paid with the item the player has chosen. It sets its flag and emits `items_paid` → Room → RoomLoader → Main → `InventoryUI.hand_over()`, which removes the items from GameState at once and plays the flight. `RequestBubble` shows wanted items as pictures.
@@ -72,7 +72,7 @@ Object checks `GameState.can_add_item()` and sets its own "taken" flag → emits
 ## Item views and the map
 - `ItemData.view_scene` names an `ItemView` scene. A click on such an item: `InventoryUI.view_requested` → Main → `ItemViewer.open()`. The key M (`open_map`) goes the same way through `InventoryUI.view_item()`. A click outside, Esc or M closes it. A view that turns its item into another one calls `GameState.replace_item()` at once and emits `replaced` after its animation.
 - `Room.id` is the stable ID of a location. `GameState.enter_room()` stores it as `current_room` and sets `visited.<id>`.
-- The map scene holds one `MapPlace` per location: drawing, ink stain, `Here` marker, `room_id`, and `hinted_by`, the room after which the place shows faintly through its ink. The ink melts at the first look after a visit and sets `map_cleared.<id>`. A new location needs two pictures from `tools/ui/map.py` and one more `MapPlace`, no code.
+- The map scene holds one `MapPlace` per location: drawing, ink stain, `Here` marker, `room_id`, and `hinted_by`, the room after which the place shows faintly through its ink. The ink melts at the first look after a visit and sets `map_cleared.<id>`. A new location needs two pictures from `tools/ui/map.py` and one more `MapPlace`, no code. A passage that is not drawn gets a `MapPassage` marker on the dashed line instead.
 
 ## State and saves
 Main saves after every `GameState.changed` and shows `SaveBubble`; there is one save and no button for it. The menu loads it, "Continue" opens the saved room at its `Entry` marker. The folder and the scene of a room must be named like its ID. An unreadable file is kept as `progress.json.broken`. Tests set `SaveGame.path` to leave the real progress alone.
