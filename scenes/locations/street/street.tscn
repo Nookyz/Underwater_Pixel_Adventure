@@ -138,13 +138,6 @@ mouse_filter = 2
 
 [node name="Scenery" type="Node2D" parent="."]
 
-[node name="School" type="Area2D" parent="Scenery"]
-script = ExtResource("scenery")
-text_id = "STREET_SCHOOL"
-
-[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/School"]
-polygon = PackedVector2Array(1080, 170, 1150, 170, 1155, 250, 1235, 310, 1235, 370, 1130, 375, 1220, 460, 1130, 520, 1100, 640, 1010, 640, 1010, 520, 1090, 440, 1060, 380, 1020, 370, 1020, 310, 1080, 250)
-
 [node name="RayStop" type="Area2D" parent="Scenery"]
 script = ExtResource("scenery")
 text_id = "STREET_RAY_STOP"
@@ -505,6 +498,19 @@ polygon = PackedVector2Array(-60, -160, -15, -190, 35, -175, 90, -80, 105, 20, 9
 position = Vector2(-16, 20)
 scale = Vector2(0.6666667, 0.6666667)
 
+[node name="ToSchool" type="Area2D" parent="Interactables"]
+position = Vector2(1130, 382)
+script = ExtResource("room_exit")
+text_id = "STREET_SCHOOL"
+target_room = "res://scenes/locations/school_corridor/school_corridor.tscn"
+direction = 2
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/ToSchool"]
+polygon = PackedVector2Array(-50, -212, 20, -212, 25, -132, 105, -72, 105, -12, 0, -7, 90, 78, 0, 138, -30, 258, -120, 258, -120, 138, -40, 58, -70, -2, -110, -12, -110, -72, -50, -132)
+
+[node name="Approach" type="Marker2D" parent="Interactables/ToSchool"]
+scale = Vector2(0.33333334, 0.33333334)
+
 [node name="ShellLamps" type="Area2D" parent="Interactables" groups=["feels_puff"]]
 position = Vector2(402, 303)
 script = ExtResource("reacting")
@@ -707,6 +713,10 @@ position = Vector2(-186, -66)
 [node name="Entry" type="Marker2D" parent="."]
 position = Vector2(44, 475)
 scale = Vector2(0.6666667, 0.6666667)
+
+[node name="EntryFromSchool" type="Marker2D" parent="."]
+position = Vector2(1130, 382)
+scale = Vector2(0.33333334, 0.33333334)
 
 [node name="Start" type="Marker2D" parent="."]
 position = Vector2(1590, 330)

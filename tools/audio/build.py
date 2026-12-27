@@ -122,6 +122,17 @@ SOUNDS = {
     "cups": mix(*(tone(f, f, 0.7, 8, at, 0.15) for f, at in ((1175, 0.12), (1319, 0.29), (1480, 0.46), (1760, 0.62), (1480, 0.98), (1319, 1.15), (1175, 1.32)))),
     # a tune of our own for the musical shell: note, beat
     "music": mix(*(tone(f, f, 1.0, 4.2, beat * 0.19, 0.25) for f, beat in ((523, 0), (659, 2), (784, 3), (880, 4), (784, 6), (659, 8), (587, 10), (698, 11), (880, 12), (784, 14), (659, 16), (587, 18), (659, 20), (523, 22))), *(tone(f, f, 1.2, 3.5, beat * 0.19, 0.1) * 0.45 for f, beat in ((131, 0), (196, 4), (175, 8), (147, 12), (196, 16), (131, 22)))),
+    # the school corridor; the times follow the animations
+    "bell_empty": mix(*(np.concatenate([np.zeros(int(RATE * at)), swish(0.4) * 0.5 * 0.8**i]) for i, at in enumerate((0.05, 0.5, 0.97, 1.44, 1.9))), *(tone(190 - i % 2 * 30, 230 - i % 2 * 50, 0.2, 12, 0.18 + i * 0.47, 0.7) * 0.6 * 0.75**i for i in range(6))),
+    "bags": mix(swish(0.4) * 0.6, *(knock(150 + i % 2 * 40, 0.14, 34, 0.62 + i * 0.62, i) * 0.7**i for i in range(5))),
+    "locker_eyes": mix(knock(420, 0.10, 44), tone(230, 330, 0.3, 9, 0.06, 0.6) * 0.5, tone(520, 760, 0.12, 20, 1.55), *(tone(700, 980, 0.09, 24, at) * 0.6 for at in (2.3, 3.0)), tone(620, 900, 0.10, 18, 4.3), tone(900, 640, 0.14, 16, 4.45), knock(300, 0.16, 30, 6.0, 2)),
+    "locker_bubbles": mix(knock(420, 0.10, 44), *(tone(260 + (i * 97) % 260, 560 + (i * 131) % 420, 0.10, 30, 0.12 + i * 0.088) * 0.7 for i in range(38)), knock(300, 0.16, 30, 5.1, 2)),
+    "locker_tentacle": mix(knock(420, 0.10, 44), tone(150, 420, 0.4, 7, 0.95, 0.5), *(tone(300 + i % 2 * 90, 390 - i % 2 * 90, 0.2, 9, 1.65 + i * 0.35, 0.4) * 0.7 for i in range(8)), np.concatenate([np.zeros(int(RATE * 5.0)), swish(0.45) * 0.8]), knock(270, 0.2, 26, 5.45, 2)),
+    "locker_sock": mix(knock(420, 0.10, 44), *(tone(330 - i * 22, 250 - i * 24, 0.5, 5, 0.75 + i * 0.75, 0.6) * 0.7 for i in range(4)), *(tone(170 + i % 3 * 30, 260 + i % 3 * 40, 0.12, 22, 1.0 + i * 0.4) * 0.4 for i in range(10)), knock(300, 0.16, 30, 6.0, 2)),
+    "drawn_waves": mix(*(np.concatenate([np.zeros(int(RATE * i * 0.95)), swish(1.1) * (0.9 - i * 0.12)]) for i in range(5)), *(tone(240, 200, 0.18, 12, 0.5 + i * 0.95, 0.6) * 0.35 for i in range(5))),
+    "trophies": mix(*(tone(f, f, 0.8, 7, at, 0.15) for f, at in ((880, 1.0), (1109, 1.5), (1319, 2.0))), *(tone(f, f, 0.9, 6, 3.0, 0.15) * 0.7 for f in (880, 1109, 1319)), *(tone(f, f * 1.01, 1.1, 3.5, 3.9 + i * 0.12, 0.2) * 0.7 for i, f in enumerate((988, 1319, 1661, 1976)))),
+    "ball": mix(tone(180, 420, 0.2, 14, 0, 0.5), *(tone(190, 90 + i * 20, 0.16, 22, at, 0.5) * 0.85**i for i, at in enumerate((1.65, 2.75, 3.5, 4.0)))),
+    "crayon": mix(tone(300, 700, 0.14, 18, 0.1), *(np.concatenate([np.zeros(int(RATE * (1.1 + i * 0.29))), swish(0.2 + i % 3 * 0.05) * (0.7 + i % 2 * 0.3)]) for i in range(12)), tone(700, 300, 0.14, 18, 4.9), *(tone(320 + i * 70, 560 + i * 90, 0.12, 18, 6.2 + i * 0.16) * 0.7 for i in range(6))),
     "item_pickup": mix(
         *(tone(f, f, 0.6, 7, i * 0.075, 0.25) for i, f in enumerate((659, 880, 1109, 1319)))
     ),

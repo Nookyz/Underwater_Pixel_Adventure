@@ -139,7 +139,16 @@ The door of the hero's home on the right leads inside, the lane in the depth lea
 
 - Hermit crab in the yard: lives in a tin can, boasts of the treasures on the bench, is ashamed of the can and asks for a beautiful shell. The clapper of the school bell hangs on an antenna as a jewel. When the player hands the shell over, by an answer in the talk or from the inventory, the crab jumps out of the can, blushes without a home, backs into the shell and gives the clapper away; the empty can stays in the yard. The user chose the crab and the exchange; all words are proposals.
 
-**Not built:** the ways to the school and to the ray stop, which only bring remarks so far, and the classmate at school who trades the shell for one pearl (the user's decision). **Temporary:** until then the shell lies in the middle of the street (`ShellForTesting`).
+The path in the depth leads to the school corridor. **Not built:** the way to the ray stop, which only brings a remark so far, and the classmate at school who trades the shell for one pearl (the user's decision). **Temporary:** until then the shell lies in the middle of the street (`ShellForTesting`).
+
+**The school corridor** (a passage between the street, the classroom and the library): the user's picture. The door on the left leads back to the street. The user chose the objects and wanted the bell smaller than in the picture and without its clapper; what the objects do and all remarks are proposals:
+- Bell: swings without a sound, the hero notices that the clapper is gone.
+- Four lockers open on a click: two eyes in the dark, a crowd of bubbles, a tentacle that waves and pulls the door shut, a forgotten sock that smells. The yellow locker of the missing pupil stands apart under algae and only rattles.
+- Drawings on the board: the sun smiles and turns, the octopus jumps, the crab dances, the boat rocks on its waves.
+- Trophies jump, then the empty round place in the cabinet lights up. What stood there is UNDECIDED.
+- Scarves and bags swing, also from a puff; the ball bounces; the red crayon draws a fish that swims off the sheet.
+
+**Not built:** the classroom and the library, which only bring remarks so far; fitting the clapper into the bell; the classmate, for whom there is room in front of the bench.
 
 **The hero's home**: the user's picture, one shared room with the child's corner on the left, the hearth and kitchen in the middle and Mum's bedroom behind a curtain of kelp at the far right. The door on the left leads to the square. The user chose the objects and the class photo as the only thing to get; what the others do is a proposal:
 - Mum (the user's picture) floats by the stove. The user chose the way of talking: phrases in a bubble and two or three answers. She tells the news, gives the class photo and asks for three seasonings from the ship, the school and the ray stop. Every answer leads there. The texts are proposals. **Not built:** the seasonings and the end of the soup, for which she gives a pearl and a hint where to go next (the user's decision).
