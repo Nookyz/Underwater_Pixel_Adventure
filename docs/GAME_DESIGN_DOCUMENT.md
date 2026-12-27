@@ -148,7 +148,9 @@ The path in the depth leads to the school corridor. **Not built:** the way to th
 - Trophies jump, then the empty round place in the cabinet lights up. What stood there is UNDECIDED.
 - Scarves and bags swing, also from a puff; the ball bounces; the red crayon draws a fish that swims off the sheet.
 
-**Not built:** the classroom and the library, which only bring remarks so far; fitting the clapper into the bell; the classmate, for whom there is room in front of the bench.
+**Not built:** the library, which only brings a remark so far; fitting the clapper into the bell.
+
+**The classroom** (behind the middle door of the corridor): the user's picture of a biology lesson. Ten things react to a click: chart, books, skull, drawers, the chalk skeleton that swims around the board, three jars, a seashell and a blue notebook with crosses like those on the hero's map. What they do, the notebook, the empty desk and all remarks are proposals. **Not built:** the teacher and the three classmates.
 
 **The hero's home**: the user's picture, one shared room with the child's corner on the left, the hearth and kitchen in the middle and Mum's bedroom behind a curtain of kelp at the far right. The door on the left leads to the square. The user chose the objects and the class photo as the only thing to get; what the others do is a proposal:
 - Mum (the user's picture) floats by the stove. The user chose the way of talking: phrases in a bubble and two or three answers. She tells the news, gives the class photo and asks for three seasonings from the ship, the school and the ray stop. Every answer leads there. The texts are proposals. **Not built:** the seasonings and the end of the soup, for which she gives a pearl and a hint where to go next (the user's decision).

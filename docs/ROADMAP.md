@@ -1,6 +1,6 @@
 # Roadmap
 
-**Now:** playable from the reef through the ship and the cleft to the town square, the hero's home, the street and the school corridor. The hero talks with Mum at home and with the hermit crab on the street. **Next:** the classmate in the school corridor who trades the shell for a pearl (then remove `ShellForTesting` from the street), the bell that gets its clapper back, the classroom, the library and the ray stop; the soup can be finished once the school and the ray stop exist.
+**Now:** playable from the reef through the ship and the cleft to the town square, the hero's home, the street, the school corridor and the classroom, still without people. The hero talks with Mum at home and with the hermit crab on the street. **Next:** the people of the classroom, the teacher, a turtle, and three classmates, one of whom, the betta girl, trades the shell for a pearl (then remove `ShellForTesting` from the street), the bell that gets its clapper back, the library and the ray stop; the soup can be finished once the school and the ray stop exist.
 
 ## Reef improvements, approved 2026-12-26
 Each one is a branch of its own.
