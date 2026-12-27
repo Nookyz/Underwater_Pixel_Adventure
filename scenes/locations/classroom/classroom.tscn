@@ -36,6 +36,22 @@
 [ext_resource type="AudioStream" path="res://assets/audio/skeleton.wav" id="snd_skeleton"]
 [ext_resource type="AudioStream" path="res://assets/audio/skull.wav" id="snd_skull"]
 [ext_resource type="AudioStream" path="res://assets/audio/toy.wav" id="snd_toy"]
+[ext_resource type="PackedScene" path="res://scenes/effects/sparkle.tscn" id="sparkle"]
+[ext_resource type="Script" path="res://scripts/interaction/betta_classmate.gd" id="betta_script"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/betta_classmate/betta_classmate_frames.tres" id="betta"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/betta_classmate/pearl/pearl_frames.tres" id="betta_pearl"]
+[ext_resource type="Texture2D" path="res://assets/items/crab_shell.png" id="shell"]
+[ext_resource type="Resource" path="res://resources/items/crab_shell.tres" id="shell_item"]
+[ext_resource type="Resource" path="res://resources/items/pearl.tres" id="pearl_item"]
+[ext_resource type="Resource" path="res://resources/dialogues/betta_first.tres" id="talk_first"]
+[ext_resource type="Resource" path="res://resources/dialogues/betta_later.tres" id="talk_later"]
+[ext_resource type="Resource" path="res://resources/dialogues/betta_trade.tres" id="talk_trade"]
+[ext_resource type="Resource" path="res://resources/dialogues/betta_thanks.tres" id="talk_thanks"]
+[ext_resource type="Resource" path="res://resources/dialogues/betta_paid.tres" id="talk_paid"]
+[ext_resource type="AudioStream" path="res://assets/audio/pearl_set.wav" id="snd_pearl"]
+
+[sub_resource type="RectangleShape2D" id="s_shell"]
+size = Vector2(84, 72)
 
 [sub_resource type="ShaderMaterial" id="m_sway"]
 shader = ExtResource("wave_sway")
@@ -291,7 +307,7 @@ animation = &"idle"
 polygon = PackedVector2Array(-269, -148, 263, -148, 263, 152, -269, 152)
 
 [node name="Approach" type="Marker2D" parent="Interactables/Skeleton"]
-position = Vector2(79, 359)
+position = Vector2(409, 284)
 
 [node name="Sound" type="AudioStreamPlayer" parent="Interactables/Skeleton"]
 stream = ExtResource("snd_skeleton")
@@ -392,19 +408,83 @@ animation = &"idle"
 polygon = PackedVector2Array(-79, 16, 29, 4, 74, 36, 74, 72, -46, 78, -79, 44)
 
 [node name="Approach" type="Marker2D" parent="Interactables/Notebook"]
-position = Vector2(-266, -91)
+position = Vector2(-221, -91)
 
 [node name="Sound" type="AudioStreamPlayer" parent="Interactables/Notebook"]
 stream = ExtResource("snd_paper")
 volume_db = -9.0
 pitch_scale = 1.0
 
+[node name="Betta" type="Area2D" parent="Interactables" node_paths=PackedStringArray("item_place")]
+position = Vector2(960, 780)
+script = ExtResource("betta_script")
+wanted_item = ExtResource("pearl_item")
+paid_flag = &"classroom.betta_pearl_given"
+receive_animation = &"wear"
+trade_talk = ExtResource("talk_trade")
+thanks_talk = ExtResource("talk_thanks")
+paid_talk = ExtResource("talk_paid")
+first_talk = ExtResource("talk_first")
+later_talk = ExtResource("talk_later")
+item_place = NodePath("../CrabShell")
+met_flag = &"classroom.betta_met"
+item = ExtResource("shell_item")
+taken_flag = &"classroom.crab_shell_taken"
+text_id = "CLASS_BETTA"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Betta"]
+sprite_frames = ExtResource("betta")
+animation = &"idle"
+flip_h = true
+
+[node name="Pearl" type="AnimatedSprite2D" parent="Interactables/Betta/Sprite"]
+visible = false
+position = Vector2(75, -51)
+sprite_frames = ExtResource("betta_pearl")
+animation = &"idle"
+flip_h = true
+
+[node name="Sparkle" parent="Interactables/Betta/Sprite/Pearl" instance=ExtResource("sparkle")]
+points = PackedVector2Array(-6, 0)
+interval = 3.0
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/Betta"]
+polygon = PackedVector2Array(-160, -20, -120, -95, -40, -70, -20, -125, 70, -130, 85, -60, 150, -10, 160, 30, 120, 75, 80, 130, -60, 130, -110, 110)
+
+[node name="ShellShape" type="CollisionShape2D" parent="Interactables/Betta"]
+position = Vector2(20, 176)
+shape = SubResource("s_shell")
+
+[node name="Hand" type="Marker2D" parent="Interactables/Betta"]
+position = Vector2(150, 75)
+
+[node name="SpeechPoint" type="Marker2D" parent="Interactables/Betta"]
+position = Vector2(135, -75)
+
+[node name="ItemSpot" type="Marker2D" parent="Interactables/Betta"]
+position = Vector2(73, -45)
+
+[node name="Approach" type="Marker2D" parent="Interactables/Betta"]
+position = Vector2(300, 35)
+
+[node name="PearlSound" type="AudioStreamPlayer" parent="Interactables/Betta"]
+stream = ExtResource("snd_pearl")
+volume_db = -8.0
+
+[node name="CrabShell" type="Sprite2D" parent="Interactables"]
+position = Vector2(980, 956)
+texture = ExtResource("shell")
+
+[node name="Sparkle" parent="Interactables/CrabShell" instance=ExtResource("sparkle")]
+points = PackedVector2Array(-21, -18, 21, -12, 3, 12)
+interval = 2.5
+
 [node name="Entry" type="Marker2D" parent="."]
 position = Vector2(1682, 600)
 scale = Vector2(0.6666667, 0.6666667)
 
 [node name="Start" type="Marker2D" parent="."]
-position = Vector2(1230, 825)
+position = Vector2(1410, 825)
 
 [node name="Plankton" type="GPUParticles2D" parent="."]
 position = Vector2(960, 480)
@@ -418,7 +498,7 @@ process_material = SubResource("p_plankton")
 [node name="CuriousFish" parent="." instance=ExtResource("curious_fish")]
 
 [node name="Player" parent="." instance=ExtResource("player")]
-position = Vector2(1230, 825)
+position = Vector2(1410, 825)
 
 [node name="Ambience" type="Node" parent="."]
 

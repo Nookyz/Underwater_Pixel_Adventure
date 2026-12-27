@@ -45,11 +45,8 @@
 [ext_resource type="SpriteFrames" path="res://assets/characters/hermit_crab/in_shell/in_shell_frames.tres" id="hermit_in_shell"]
 [ext_resource type="Texture2D" path="res://assets/characters/hermit_crab/props/old_can.png" id="old_can"]
 [ext_resource type="Texture2D" path="res://assets/characters/hermit_crab/props/clapper.png" id="clapper"]
-[ext_resource type="Texture2D" path="res://assets/characters/hermit_crab/props/shell.png" id="shell"]
 [ext_resource type="Resource" path="res://resources/items/crab_shell.tres" id="shell_item"]
 [ext_resource type="Resource" path="res://resources/items/bell_clapper.tres" id="clapper_item"]
-[ext_resource type="Script" path="res://scripts/interaction/pickup.gd" id="pickup"]
-[ext_resource type="PackedScene" path="res://scenes/effects/sparkle.tscn" id="sparkle"]
 [ext_resource type="AudioStream" path="res://assets/audio/cork.wav" id="snd_cork"]
 [ext_resource type="AudioStream" path="res://assets/audio/shell.wav" id="snd_shell"]
 
@@ -104,9 +101,6 @@ turbulence_noise_strength = 0.6
 turbulence_noise_scale = 2.0
 turbulence_influence_min = 0.02
 turbulence_influence_max = 0.06
-
-[sub_resource type="RectangleShape2D" id="s_shell"]
-size = Vector2(140, 112)
 
 [sub_resource type="RectangleShape2D" id="s_scarves"]
 size = Vector2(168, 132)
@@ -640,10 +634,11 @@ position = Vector2(588, 624)
 script = ExtResource("hermit_script")
 wanted_item = ExtResource("shell_item")
 paid_flag = &"street.hermit_shell_given"
+receive_animation = &"move"
 new_home = ExtResource("hermit_in_shell")
 thanks_talk = ExtResource("talk_thanks")
 trade_talk = ExtResource("talk_trade")
-home_talk = ExtResource("talk_home")
+paid_talk = ExtResource("talk_home")
 old_home = NodePath("../../OldCan")
 item_place = NodePath("../Jewel")
 item = ExtResource("clapper_item")
@@ -669,7 +664,7 @@ position = Vector2(14, -92)
 [node name="Approach" type="Marker2D" parent="Interactables/Hermit"]
 position = Vector2(345, -8)
 
-[node name="ShellSpot" type="Marker2D" parent="Interactables/Hermit"]
+[node name="ItemSpot" type="Marker2D" parent="Interactables/Hermit"]
 position = Vector2(-95, -133)
 
 [node name="PopSound" type="AudioStreamPlayer" parent="Interactables/Hermit"]
@@ -689,26 +684,6 @@ pitch_scale = 1.4
 visible = false
 position = Vector2(724.5, 723)
 texture = ExtResource("clapper")
-
-[node name="ShellForTesting" type="Area2D" parent="Interactables"]
-editor_description = "Temporary: a classmate at school will trade this shell for a pearl. Remove it from the street then."
-position = Vector2(1065, 936)
-script = ExtResource("pickup")
-item = ExtResource("shell_item")
-taken_flag = &"street.test_shell_taken"
-
-[node name="Sprite" type="Sprite2D" parent="Interactables/ShellForTesting"]
-texture = ExtResource("shell")
-
-[node name="Sparkle" parent="Interactables/ShellForTesting/Sprite" instance=ExtResource("sparkle")]
-points = PackedVector2Array(-33, -36, 30, -42, 3, 12)
-interval = 1.5
-
-[node name="Shape" type="CollisionShape2D" parent="Interactables/ShellForTesting"]
-shape = SubResource("s_shell")
-
-[node name="Approach" type="Marker2D" parent="Interactables/ShellForTesting"]
-position = Vector2(-186, -66)
 
 [node name="Entry" type="Marker2D" parent="."]
 position = Vector2(44, 475)

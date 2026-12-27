@@ -2,6 +2,11 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-27: The betta girl
+- The red betta girl from the user's picture floats in the classroom (`betta_classmate.py`): a waiting loop, five moods, silent and speaking, and `wear`, in which she puts on the pearl. The user chose the size, the pearl in the clip and the news of the missing pupil before the trade. All texts are proposals.
+- The trade of the hermit crab became a class of its own, `Trader`, used by both. `ShellForTesting` is gone from the street; an old save that already has its shell can get a second one, which does no harm.
+- The answers of the player cover her lower fins and the shell while one picks. Waits for the user's approval.
+
 ## 2026-12-27: The classroom
 - The user's picture is in the game behind the middle door of the corridor (`classroom_reference.py`). At the user's wish the lockers seen through the door and the hand bell are gone; the skull stays as it is.
 - Chart, books, skull, drawers, chalk skeleton, three jars, seashell and notebook are alive, with six new sounds. What the objects do, the crosses in the notebook, the empty desk and all remarks are proposals.

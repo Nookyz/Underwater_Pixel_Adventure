@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_part.gd" id="part"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="data"]
+
+[sub_resource type="Resource" id="hello_line_1"]
+script = ExtResource("line")
+text = "BETTA_AGAIN"
+mood = &"calm"
+
+[sub_resource type="Resource" id="hello_choice_1"]
+script = ExtResource("choice")
+text = "BETTA_A_HERE"
+next = &"give"
+
+[sub_resource type="Resource" id="hello_choice_2"]
+script = ExtResource("choice")
+text = "BETTA_A_REALLY"
+next = &"really"
+
+[sub_resource type="Resource" id="hello"]
+script = ExtResource("part")
+id = &"hello"
+lines = Array[ExtResource("line")]([SubResource("hello_line_1")])
+choices = Array[ExtResource("choice")]([SubResource("hello_choice_1"), SubResource("hello_choice_2")])
+
+[sub_resource type="Resource" id="really_line_1"]
+script = ExtResource("line")
+text = "BETTA_REALLY"
+mood = &"proud"
+
+[sub_resource type="Resource" id="really_choice_1"]
+script = ExtResource("choice")
+text = "BETTA_A_HERE"
+next = &"give"
+
+[sub_resource type="Resource" id="really"]
+script = ExtResource("part")
+id = &"really"
+lines = Array[ExtResource("line")]([SubResource("really_line_1")])
+choices = Array[ExtResource("choice")]([SubResource("really_choice_1")])
+
+[sub_resource type="Resource" id="give_line_1"]
+script = ExtResource("line")
+text = "BETTA_FOR_ME"
+mood = &"happy"
+gives_item = true
+
+[sub_resource type="Resource" id="give"]
+script = ExtResource("part")
+id = &"give"
+lines = Array[ExtResource("line")]([SubResource("give_line_1")])
+choices = Array[ExtResource("choice")]([])
+
+[resource]
+script = ExtResource("data")
+parts = Array[ExtResource("part")]([SubResource("hello"), SubResource("really"), SubResource("give")])
