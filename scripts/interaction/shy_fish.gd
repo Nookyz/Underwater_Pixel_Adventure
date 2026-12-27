@@ -6,15 +6,12 @@ extends ItemSource
 
 const RISE_PX := 69.0
 const RISE_TIME := 0.28
-const LOOK_TIME := 0.45
-
-@export var open_eyes: Texture2D
-@export var closed_eyes: Texture2D
+const LOOK_TIME := 0.7
 
 var _is_answering := false
 var _tween: Tween = null
 
-@onready var _fish: Sprite2D = $Fish
+@onready var _fish: AnimatedSprite2D = $Fish
 @onready var _item_sprite: Sprite2D = $Fish/Item
 @onready var _fish_shape: CollisionShape2D = $FishShape
 @onready var _sound: AudioStreamPlayer = $Sound
@@ -43,7 +40,9 @@ func _interact() -> void:
 func _peek() -> void:
 	if _tween:
 		_tween.kill()
-	_fish.texture = open_eyes
+	_fish.show()
+	_fish.play(&"look")
+	_fish.frame = 0
 	_fish_shape.set_deferred(&"disabled", false)
 	_tween = create_tween()
 	_tween.tween_property(_fish, "position:y", _hidden_y - RISE_PX, RISE_TIME).set_trans(
@@ -52,9 +51,7 @@ func _peek() -> void:
 	_tween.tween_interval(LOOK_TIME)
 	if _is_answering:
 		_tween.tween_callback(_give)
-	_tween.tween_callback(_fish.set_texture.bind(closed_eyes))
-	_tween.tween_interval(0.14)
-	_tween.tween_callback(_fish.set_texture.bind(open_eyes))
+		_tween.tween_callback(_fish.play.bind(&"happy"))
 	_tween.tween_interval(LOOK_TIME)
 	_tween.tween_property(_fish, "position:y", _hidden_y, RISE_TIME).set_trans(Tween.TRANS_SINE)
 	_tween.tween_callback(_on_hidden)
@@ -66,6 +63,8 @@ func _give() -> void:
 
 
 func _on_hidden() -> void:
+	_fish.stop()
+	_fish.hide()
 	_is_answering = false
 	_fish_shape.set_deferred(&"disabled", true)
 	if not is_item_taken():

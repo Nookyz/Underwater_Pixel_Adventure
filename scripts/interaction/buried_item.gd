@@ -2,7 +2,7 @@ class_name BuriedItem
 extends ItemSource
 ## An item under a heap of sand. Touching the heap only stirs it; the hero has to puff up nearby.
 
-const FRAME_TIME := 0.1
+const FRAME_TIME := 0.05
 
 ## Unique flag that remembers the sand is gone.
 @export var uncovered_flag: StringName

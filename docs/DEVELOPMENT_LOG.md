@@ -2,6 +2,25 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-27: Moving water surface
+- On the reef, the ship and the cleft the surface at the top of the picture heaves slowly and faint light runs along its waves (`water_surface.gdshader`); rocks, vines and threads stay still. Approved by the user, who wants it in every location where the surface is seen.
+- Only one shader in a room may read the screen (`wave_sway`): a second one before it gives it an old picture, and everything drawn in between disappears.
+
+## 2026-12-27: Corals of the reef stand on the rocks
+- At the user's request the corals of the picture got wider feet, a few young shoots and ledges of rock or sand under them (`reef_roots.py`). The corals themselves are unchanged. Approved by the user; the rule is now in the prompt template for all locations.
+- `tools/locations/prompts/coral_reef.md` is ready for a new picture of the reef.
+
+## 2026-12-27: Reef animations in the detail of the ship
+- Starfish, eel and shy fish are drawn anew with many frames; starfish and eel also live between clicks. Clam and chest look as before when closed and open in ten pictures. Two finger corals move their arms, the other corals sway a little, the sand heap and the pale jellyfish have more frames. The old pictures are removed; behaviour, flags and saves are unchanged. Waits for the user's approval.
+- The shy fish stays out a little longer, and its pearl no longer sparkles from behind the coral.
+
+## 2026-12-27: Shipwreck rebuilt
+- New look from the user's generated picture. Bell, octopus, scallop, hermit crab and barrel are redrawn in detail with many frames; octopus and hermit crab also live on their own between clicks. The old pictures of these objects are removed. The puzzle, flags and saves are unchanged.
+- The user decided: detailed objects with many frames are the standard from now on (`ART_BIBLE.md`).
+- After the user's review: four anemones of the picture move their arms and one is mirrored onto the right rib (the user approved this way; eight newly drawn ones were rejected), a new inside of the barrel, and a bell that swings by a spring. Fixed: clicking the bell again made its clapper jump; clicks during other reactions restarted their sound.
+- `to_grid.py` brings pictures of any generator to one pixel grid; `animation.py` draws the moving parts.
+- Remarks for the ship are proposals. The crab and the rope key are still the old drawings; the user will redo the crab next.
+
 ## 2026-12-27: Cleft in the rocks
 - New passage behind the paid crab, from the user's generated picture: clam with a pearl, shell lantern, remarks, swaying plants, animals behind the walls. The map shows the fish on the dashed line there.
 - The user decided: the cleft leads straight to the square, and home is reached from the square. The arch waits for the square.

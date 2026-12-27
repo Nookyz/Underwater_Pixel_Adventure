@@ -1,7 +1,8 @@
 class_name ReactingObject
 extends Interactable
 ## Scenery that answers a click with a sound, bubbles or an animation.
-## The children "Sprite" (with a "react" animation) and "Bubbles" are optional.
+## The children "Sprite" and "Bubbles" are optional. The sprite plays "react" when clicked and,
+## if it has one, "idle" the rest of the time.
 
 ## Something sudden happened; the player puffs up.
 signal player_startled
@@ -18,9 +19,14 @@ func _ready() -> void:
 	super()
 	if _animation:
 		_animation.frame_changed.connect(_on_frame_changed)
+		if _animation.sprite_frames.has_animation(&"idle"):
+			_animation.animation_finished.connect(_animation.play.bind(&"idle"))
+			_animation.play(&"idle")
 
 
 func _interact() -> void:
+	if _animation and _animation.animation == &"react" and _animation.is_playing():
+		return  # it answers the next click once it is done
 	_sound.play()
 	if _bubbles:
 		_bubbles.restart()
@@ -29,5 +35,5 @@ func _interact() -> void:
 
 
 func _on_frame_changed() -> void:
-	if _animation.is_playing() and _animation.frame == startling_frame:
+	if _animation.animation == &"react" and _animation.is_playing() and _animation.frame == startling_frame:
 		player_startled.emit()

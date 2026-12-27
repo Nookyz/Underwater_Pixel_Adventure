@@ -13,22 +13,23 @@ The master prompt is `prompt.md` in this folder. The user talks Russian; the pro
 ## 1. Fill in the configuration
 1. Without a place in the request, list the places in `docs/LOCATIONS.md` that are not made yet and ask which one.
 2. Read the place's row and links in `docs/LOCATIONS.md`, its facts in `docs/STORY_BIBLE.md`, and `docs/ART_BIBLE.md`. The user's words in the request come first, then ТВОЁ and CONFIRMED.
-3. Fill every `{{FIELD}}` in `prompt.md`. Where the sources are silent, choose something that fits and list it to the user as your proposal. Never record such choices as facts. If the missing answer would change the whole picture, ask first.
-4. Exits: one for each link in the scheme of `docs/LOCATIONS.md`. Every exit is visible and reachable.
-5. A passage gets one screen, one joke or find, and few objects. A place on the map gets one landmark and three to six usable objects.
-6. Delete the reference section that does not apply. No `{{` may remain.
+3. Ask the user what they want in the picture before writing the prompt, also for a place that already exists: mood and light, landmark, objects to keep, add or drop, composition and exits. Offer two to four fitting answers for each question and skip what the user has already said.
+4. Fill every `{{FIELD}}` in `prompt.md` from the answers. List any small gap you filled yourself as your proposal. Never record such choices as facts.
+5. Exits: one for each link in the scheme of `docs/LOCATIONS.md`. Every exit is visible and reachable.
+6. A passage gets one screen, one joke or find, and few objects. A place on the map gets one landmark and three to six usable objects.
+7. Delete the reference section that does not apply. No `{{` may remain.
 
 ## 2. Make the picture
-- **An image generation tool is available in the session:** use it with the filled prompt and `tools/locations/reference/coral_reef.png` as the style reference. Sending the picture to an outside service needs the user's consent.
-- **No such tool (the usual case):** you cannot make this picture yourself; say so. Save the filled prompt to `tools/locations/prompts/<name>.md`, show it in one copyable block, and tell the user to attach `coral_reef.png` as the style reference and bring the result back.
-- **The request says `draw` or "нарисуй сам":** draw it in Python, as in `shipwreck.py`, with the filled configuration as the brief. Reuse `canvas.py` and `reef_parts.py`. Tell the user beforehand that the result is simpler than a generated picture.
+- **An image generation tool is available in the session:** use it with the filled prompt and `tools/locations/reference/style.png` as the style reference. Sending the picture to an outside service needs the user's consent.
+- **No such tool (the usual case):** you cannot make this picture yourself; say so. Save the filled prompt to `tools/locations/prompts/<name>.md`, show it in one copyable block, and tell the user to attach `tools/locations/reference/style.png` as the style reference and bring the result back.
+- **The request says `draw` or "нарисуй сам":** draw it in Python, as in `coral_reef.py`, with the filled configuration as the brief. Reuse `canvas.py` and `reef_parts.py`. Tell the user beforehand that the result is simpler than a generated picture.
 
 Give the twin prompt (end of `prompt.md`) only after the user has chosen the main picture.
 
 ## 3. Check the picture the user brings
-Look at it and report briefly what passes and what fails:
+Run `.venv/Scripts/python tools/locations/to_grid.py <picture> <name>_check` first: it measures the pixels and the detail and writes the picture on our grid. Look at that result, delete the check file when it is not chosen, and report briefly what passes and what fails:
 - horizontal 16:9, at least 1920×1080 (check the file itself);
-- pixels as fine as in the reef (about 640 across) and near surfaces fully worked, no chunky blocks or flat patches;
+- the verdict of `to_grid.py`: a coarse grid of 480 or a painting without a grid can still be used if the converted picture looks good;
 - one pixel size everywhere, no blur, no text or watermark;
 - no hero, no animals, no bubbles in the main picture;
 - every usable object is whole, apart from its neighbours and standing on something;
@@ -40,6 +41,7 @@ If something fails, give a short correction prompt, not the whole one again. Wai
 
 ## 4. Bring it into the game
 Only when the user asks for it, on a branch of its own:
-1. Crop to 16:9 and reduce to 640×360, one pixel per art pixel; a Full HD picture is exactly three times that. If the source has a clear pixel grid, sample along it; if that grid is coarser than ours and the user accepts it, keep its own pixels and enlarge them as in `rock_cleft_reference.py`. Then extend the edges by 16 pixels left and right and 8 above and below, to the 672×376 the layers need; this margin is never seen. Save as `tools/locations/reference/<name>.png`. Show the result: detail smaller than one art pixel is lost here.
-2. Cut the background, front layer and live objects in `tools/locations/<name>_reference.py`, following `reef_reference.py`.
+1. `tools/locations/to_grid.py <picture> <name>` writes `tools/locations/reference/<name>.png`, 640×360, one pixel per art pixel. Show the result. The layers need a margin that is never seen, 16 pixels left and right and 8 above and below: see `layer()` in `rock_cleft_reference.py`.
+2. Cut the background, front layer and live objects in `tools/locations/<name>_reference.py`, following `shipwreck_reference.py`. Every interactive object meets the standard in `docs/ART_BIBLE.md`, "Interactive objects": detailed, many frames, creatures with an idle loop; use `animation.py`. Look at the sheets before building the scene.
 3. Render to `assets/locations/<name>/`, then build the scene by the project rules.
+4. Where the picture shows the water surface, make it move: a `WaterSurface` node with `shaders/water_surface.gdshader` right above the background, as on the reef.

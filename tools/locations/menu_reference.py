@@ -54,8 +54,11 @@ def scene():
     return heal(clean, fish & grow(swimming))
 
 
-def enlarge(a):
-    """Four thirds larger: doubled twice with corners rounded off, then every third pixel."""
+def enlarge(a, width=None):
+    """Larger with clean edges: doubled twice with corners rounded off, then thinned out evenly.
+    Four thirds larger unless the new width is given."""
+    height, old_width = a.shape[:2]
+    width = width or old_width * 4 // 3
     for _ in range(2):
         p = np.pad(a.astype(int), ((1, 1), (1, 1), (0, 0)), "edge")
         same = lambda m, n: np.abs(m - n).sum(axis=2) < 30
@@ -65,7 +68,8 @@ def enlarge(a):
             corner = same(v, h) & ~same(v, h2) & ~same(h, v2)
             out[dy::2, dx::2][corner] = v[corner]
         a = out
-    return a[1::3, 1::3]
+    rows, columns = (((np.arange(n) + 0.5) * 4 * old_width / width).astype(int) for n in (round(height * width / old_width), width))
+    return a[rows][:, columns]
 
 
 def background():

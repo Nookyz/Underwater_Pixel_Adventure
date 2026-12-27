@@ -28,53 +28,6 @@ def view(x, y):
     return x + MX, y + MY
 
 
-def starfish(frame):
-    """0 rests; 1 and 2 wake up and wave an arm."""
-    c = Canvas(33, 29)
-    c.new()
-    x, y, r = 16.5, 16, 12
-    for i in range(5):
-        a = math.pi / 2 + i * math.tau / 5
-        ln, sy = r, 0.80
-        if frame and i == 4:  # the waving arm, on the right
-            a += (0.30, 0.75)[frame - 1]
-            ln, sy = r * 1.12, 1.0
-        c.limb((x, y), (x + math.cos(a) * ln, y - math.sin(a) * ln * sy), r * 0.36, r * 0.15, i * 0.1, P.RED)
-    ink = "#2e1530"
-    for dx in (-3, 3):
-        if frame:
-            c.dot(x + dx, y - 2, 1.6, ink, ry=2.1)
-            c.dot(x + dx - 0.4, y - 3, 0.7, "#ffffff", z=905)
-        else:  # asleep
-            c.limb((x + dx - 1.4, y - 1.5), (x + dx + 1.4, y - 1.5), 0.45, 0.45, 900, ramp(ink))
-    if frame:
-        c.dot(x, y + 2.2, 1.5, "#7a1f3a", ry=1.2)
-        c.dot(x, y + 2.8, 0.9, "#ff9a6b", z=905, ry=0.6)
-    c.outline()
-    return c.image()
-
-
-def shy_fish(blink):
-    c = Canvas(29, 21)
-    c.new()
-    for dy in (-5, 5):
-        c.limb((8, 11), (2.5, 11 + dy), 2.4, 1.6, -2, P.PURPLE[1:5])
-    c.limb((12, 6), (17, 3.5), 2.4, 1.2, -1, P.PURPLE[1:5])
-    c.ball(16, 11, 0, 9.5, 7, P.YELLOW)
-    c.limb((12, 5.5), (12, 16.5), 1.3, 1.3, 9, P.PURPLE[1:4])
-    c.limb((14, 13), (10.5, 15), 1.6, 1.2, 14, P.YELLOW[1:4])
-    ink = "#2e1530"
-    if blink:
-        c.limb((18, 9.6), (22, 9.6), 0.5, 0.5, 900, ramp(ink))
-    else:
-        c.dot(20, 8.6, 3.0, "#ffffff")
-        c.dot(20.7, 8.7, 1.9, ink, z=905)
-        c.dot(20.0, 7.8, 0.7, "#ffffff", z=910)
-    c.limb((22.5, 14), (24.3, 13.2), 0.45, 0.45, 900, ramp(ink))
-    c.outline()
-    return c.image()
-
-
 OLD_GLASS = ramp("#0c2433", "#123f4c", "#1d5e63", "#31807a", "#58a692", "#9ad3b8")
 OLD_PAPER = ramp("#5d4a48", "#8a6f5a", "#b39872", "#d3bd92")
 OLD_CORK = ramp("#33262c", "#5a4036", "#80604a")
@@ -116,6 +69,7 @@ def buried_bottle():
     return Image.fromarray(a)
 
 
+HEAP_STAGES = 8
 # the sand of the background around the bottle and the heap
 BED = ramp("#41697d", "#557f8f", "#6b979e", "#82aba9", "#9abfb3", "#b4d0bd")
 
@@ -195,17 +149,17 @@ def vine(kind):
 
 
 def buried(stage):
-    """Heap of loose sand: 0 whole, 1 half blown away, 2 a hollow with a low rim."""
-    if stage < 2:
-        high = (11.0, 6.0)[stage]
-        a = heap((54, 24), ((23, 20, 20, high), (37, 20, 14, high * 0.6), (11, 20, 11, high * 0.4)), 14)
-    else:
-        a = heap((54, 24), ((26, 20, 25, 6.4), (14, 20, 13, 5.0), (39, 20, 13, 4.6)), 14)
-        Y, X = np.mgrid[:24, :54]
-        deep = ((X - 26) / 16) ** 2 + ((Y - 17) / 2.9) ** 2
+    """Heap of loose sand: whole at stage 0, then it is blown away until a hollow with a low rim is left."""
+    t = stage / (HEAP_STAGES - 1)
+    whole = ((23, 20, 20, 11.0), (37, 20, 14, 6.6), (11, 20, 11, 4.4))
+    rim = ((26, 20, 25, 6.4), (39, 20, 13, 4.6), (14, 20, 13, 5.0))
+    a = heap((54, 24), [[p + (q - p) * t for p, q in zip(*lumps)] for lumps in zip(whole, rim)], 14)
+    Y, X = np.mgrid[:24, :54]
+    opened = min(1.0, max(0.0, t - 0.3) / 0.7)
+    if opened:
+        deep = ((X - 26) / (16 * opened)) ** 2 + ((Y - 17) / (2.9 * opened)) ** 2
         for limit, color in ((1.25, BED[4]), (1.0, BED[1]), (0.6, BED[0])):
             a[deep < limit] = (*np.asarray(color).astype(int), 255)
-    Y, X = np.mgrid[:24, :54]
     shade = (((X - 31) / 22) ** 2 + ((Y - 20.5) / 2.4) ** 2 < 1) & (a[..., 3] == 0)
     a[shade] = (30, 66, 88, 90)
     return Image.fromarray(a)
@@ -344,9 +298,7 @@ def sleep_bubble():
 
 
 FOLDERS = {
-    f"{REEF}/shy_fish": {"shy_fish": lambda: shy_fish(False), "shy_fish_blink": lambda: shy_fish(True)},
-    f"{REEF}/starfish": {f"starfish_{i}": lambda i=i: starfish(i) for i in range(3)},
-    f"{REEF}/buried": {f"buried_{i}": lambda i=i: buried(i) for i in range(3)},
+    f"{REEF}/buried": {f"buried_{i}": lambda i=i: buried(i) for i in range(HEAP_STAGES)},
     f"{REEF}/bottle": {"bottle": buried_bottle, "sand_mound": sand_mound},
     f"{REEF}/vines": {f"vine_{kind}": lambda kind=kind: vine(kind) for kind in ("long", "round", "bud")},
     # shared by all locations

@@ -73,6 +73,31 @@ LOOK_CLEFT_ARCH_2,I want to go where it is warm.,"Хочу туда, где те
 LOOK_CLEFT_PLANKS,Planks from the ship. They got this far!,Доски с корабля. Вон куда добрались!
 LOOK_CLEFT_ROPE,A rope along the wall. You cannot get lost with it.,Верёвка вдоль стены. С ней не заблудишься.
 LOOK_CLEFT_ROCK,So high! I can hardly see the top.,Какие высокие! Верх еле видно.
+LOOK_SHIP_CRAB,"He will not let me by. Three pearls, he says.",Не пропускает. Просит три жемчужины.
+LOOK_SHIP_CRAB_2,Such big claws! Better be polite.,Какие клешни! Лучше вести себя вежливо.
+LOOK_SHIP_CRAB_PAID,We are friends now. The way is free!,Теперь мы друзья. Путь открыт!
+LOOK_SHIP_BELL,The ship's bell. It can still ring!,Корабельный колокол. Он ещё звонит!
+LOOK_SHIP_BELL_2,Ding-dong! Everybody on deck!,Дин-дон! Все на палубу!
+LOOK_SHIP_OCTOPUS,Somebody is looking at me from that barrel.,Из бочки на меня кто-то смотрит.
+LOOK_SHIP_OCTOPUS_2,Fine hat! It used to be a lid.,Отличная шляпа! Раньше была крышкой.
+LOOK_SHIP_BARREL,Something is rolling around in there.,Внутри что-то перекатывается.
+LOOK_SHIP_BARREL_EMPTY,An empty barrel. You could live in it.,Пустая бочка. В ней можно жить.
+LOOK_SHIP_HERMIT,It carries its house on its back.,Носит свой домик на спине.
+LOOK_SHIP_HERMIT_2,"Do not hide, I only want to say hello!","Не прячься, я только поздороваться!"
+LOOK_SHIP_SCALLOP,It holds on to the wall and never lets go.,Держится за стену и не отпускает.
+LOOK_SHIP_SCALLOP_2,I saw eyes in there!,Там были глаза!
+LOOK_SHIP_WHEEL,I am the captain now! Full speed ahead!,Теперь я капитан! Полный вперёд!
+LOOK_SHIP_WHEEL_2,Stuck in the sand. We are not going anywhere.,Застрял в песке. Никуда мы не плывём.
+LOOK_SHIP_LANTERN,It is still burning. Who lights it?,До сих пор горит. Кто же его зажигает?
+LOOK_SHIP_ROPE,"Such a long rope, and not one knot.","Такая длинная верёвка, и ни одного узла."
+LOOK_SHIP_CHAIN,A chain with no anchor. Where did it go?,Цепь без якоря. Куда же он делся?
+LOOK_SHIP_PLANKS,The ship is losing its planks.,Корабль теряет доски.
+LOOK_SHIP_HULL,It creaks a little. As if it were talking.,Чуть-чуть скрипит. Будто разговаривает.
+LOOK_SHIP_HULL_2,More holes than ship!,"Дырок больше, чем корабля!"
+LOOK_SHIP_HOLE,My reef is over there.,Там мой риф.
+LOOK_SHIP_STERN,Rocks behind the ship. What is beyond them?,За кораблём скалы. А что за ними?
+LOOK_ANEMONE,"Looks like a flower, but it is an animal!","Похожа на цветок, а на самом деле зверёк!"
+LOOK_ANEMONE_2,It is waving at me. I will wave back!,Она мне машет. Помашу в ответ!
 LOOK_SPONGE,Like chimneys. But no smoke.,Как трубы. Только без дыма.
 LOOK_HERO,That is me! Round and prickly.,Это же я! Кругляш с колючками.
 LOOK_HERO_2,Click me and see how I can puff up!,"Нажми на меня, и я надуюсь!"

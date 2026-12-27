@@ -1,34 +1,35 @@
-[gd_scene load_steps=89 format=3]
+[gd_scene load_steps=94 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/effects/curious_fish.tscn" id="curious_fish"]
+[ext_resource type="PackedScene" path="res://scenes/effects/sparkle.tscn" id="sparkle"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="Script" path="res://scripts/locations/room.gd" id="room"]
+[ext_resource type="Script" path="res://scripts/interaction/room_exit.gd" id="room_exit"]
+[ext_resource type="Script" path="res://scripts/interaction/openable.gd" id="openable"]
+[ext_resource type="Script" path="res://scripts/interaction/scenery.gd" id="scenery"]
+[ext_resource type="Script" path="res://scripts/interaction/touch_area.gd" id="touch_area"]
+[ext_resource type="Script" path="res://scripts/effects/swimmer.gd" id="swimmer"]
+[ext_resource type="Script" path="res://scripts/effects/drifter.gd" id="drifter"]
+[ext_resource type="Script" path="res://scripts/effects/wave_sway.gd" id="wave_sway_script"]
+[ext_resource type="Script" path="res://scripts/effects/random_sound.gd" id="random_sound"]
+[ext_resource type="Shader" path="res://shaders/caustics.gdshader" id="caustics"]
+[ext_resource type="Shader" path="res://shaders/ray_shimmer.gdshader" id="ray_shimmer"]
+[ext_resource type="Shader" path="res://shaders/water_surface.gdshader" id="water_surface"]
+[ext_resource type="Shader" path="res://shaders/wave_sway.gdshader" id="wave_sway"]
+[ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="vignette"]
+[ext_resource type="SpriteFrames" path="res://assets/creatures/reef_animals.tres" id="animals"]
+[ext_resource type="Resource" path="res://resources/items/pearl.tres" id="pearl"]
+[ext_resource type="Texture2D" path="res://assets/effects/bubble_small.png" id="bubble_small"]
+[ext_resource type="Texture2D" path="res://assets/effects/glow.png" id="glow"]
+[ext_resource type="Texture2D" path="res://assets/effects/glow_pale.png" id="glow_pale"]
 [ext_resource type="AudioStream" path="res://assets/audio/underwater.wav" id="underwater_sound"]
 [ext_resource type="AudioStream" path="res://assets/audio/bubbles_far.wav" id="bubbles_sound"]
-[ext_resource type="Script" path="res://scripts/effects/random_sound.gd" id="random_sound"]
-[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/bell/bell_0.png" id="bell_0"]
-[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/bell/bell_1.png" id="bell_1"]
-[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/bell/bell_2.png" id="bell_2"]
-[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/bell/bell_3.png" id="bell_3"]
-[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/bell/bell_4.png" id="bell_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/swish.wav" id="swish_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/jellyfish.wav" id="jellyfish_sound"]
 [ext_resource type="AudioStream" path="res://assets/audio/bell.wav" id="snd_bell"]
-[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/octopus/octopus_0.png" id="octopus_0"]
-[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/octopus/octopus_1.png" id="octopus_1"]
-[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/octopus/octopus_2.png" id="octopus_2"]
-[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/octopus/octopus_3.png" id="octopus_3"]
-[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/octopus/octopus_4.png" id="octopus_4"]
 [ext_resource type="AudioStream" path="res://assets/audio/octopus.wav" id="snd_octopus"]
-[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/hermit/hermit_0.png" id="hermit_0"]
-[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/hermit/hermit_1.png" id="hermit_1"]
-[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/hermit/hermit_2.png" id="hermit_2"]
 [ext_resource type="AudioStream" path="res://assets/audio/hermit.wav" id="snd_hermit"]
-[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/scallop/scallop_0.png" id="scallop_0"]
-[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/scallop/scallop_1.png" id="scallop_1"]
-[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/scallop/scallop_2.png" id="scallop_2"]
 [ext_resource type="AudioStream" path="res://assets/audio/scallop.wav" id="snd_scallop"]
-[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/background/outside.png" id="outside"]
-[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/background/inside.png" id="inside"]
-[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/background/foreground.png" id="foreground"]
-[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/barrel/barrel_closed.png" id="barrel_closed"]
-[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/barrel/barrel_open.png" id="barrel_open"]
 [ext_resource type="Texture2D" path="res://assets/locations/shipwreck/crab/crab_idle_0.png" id="crab_idle_0"]
 [ext_resource type="Texture2D" path="res://assets/locations/shipwreck/crab/crab_idle_1.png" id="crab_idle_1"]
 [ext_resource type="Texture2D" path="res://assets/locations/shipwreck/crab/crab_idle_2.png" id="crab_idle_2"]
@@ -42,58 +43,67 @@
 [ext_resource type="Texture2D" path="res://assets/locations/shipwreck/crab/crab_walk_1.png" id="crab_walk_1"]
 [ext_resource type="Texture2D" path="res://assets/locations/shipwreck/crab/crab_walk_2.png" id="crab_walk_2"]
 [ext_resource type="Texture2D" path="res://assets/locations/shipwreck/crab/crab_walk_3.png" id="crab_walk_3"]
-[ext_resource type="Texture2D" path="res://assets/effects/bubble_small.png" id="bubble_small"]
-[ext_resource type="Texture2D" path="res://assets/creatures/fish/small_fish.png" id="small_fish"]
-[ext_resource type="Texture2D" path="res://assets/creatures/fish/tiny_fish.png" id="tiny_fish"]
 [ext_resource type="Texture2D" path="res://assets/ui/request_bubble.png" id="request_bubble"]
-[ext_resource type="Shader" path="res://shaders/water_wobble.gdshader" id="water_wobble"]
-[ext_resource type="Shader" path="res://shaders/light_rays.gdshader" id="light_rays"]
-[ext_resource type="Shader" path="res://shaders/caustics.gdshader" id="caustics"]
-[ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="vignette"]
-[ext_resource type="Resource" path="res://resources/items/pearl.tres" id="pearl"]
 [ext_resource type="AudioStream" path="res://assets/audio/barrel_open.wav" id="snd_barrel_open"]
 [ext_resource type="AudioStream" path="res://assets/audio/crab.wav" id="snd_crab"]
-[ext_resource type="Script" path="res://scripts/locations/room.gd" id="room"]
-[ext_resource type="Script" path="res://scripts/interaction/openable.gd" id="openable"]
 [ext_resource type="Script" path="res://scripts/interaction/reacting_object.gd" id="reacting_object"]
-[ext_resource type="Script" path="res://scripts/interaction/room_exit.gd" id="room_exit"]
 [ext_resource type="Script" path="res://scripts/interaction/gatekeeper.gd" id="gatekeeper"]
 [ext_resource type="Script" path="res://scripts/ui/request_bubble.gd" id="request_script"]
-[ext_resource type="PackedScene" path="res://scenes/effects/sparkle.tscn" id="sparkle"]
-[ext_resource type="PackedScene" path="res://scenes/effects/jellyfish.tscn" id="jellyfish"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
 [ext_resource type="Script" path="res://scripts/interaction/pickup.gd" id="pickup"]
 [ext_resource type="Resource" path="res://resources/items/reef_chest_key.tres" id="key_item"]
 [ext_resource type="Texture2D" path="res://assets/locations/shipwreck/key/key.png" id="key"]
+[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/background/ship.png" id="ship"]
+[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/background/front.png" id="front"]
+[ext_resource type="Script" path="res://scripts/interaction/swinging_bell.gd" id="swinging_bell"]
+[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/bell/bell_body.png" id="bell_body"]
+[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/bell/bell_clapper.png" id="bell_clapper"]
+[ext_resource type="SpriteFrames" path="res://assets/locations/shipwreck/anemone/anemone_frames.tres" id="anemone"]
+[ext_resource type="SpriteFrames" path="res://assets/locations/shipwreck/anemone/anemone_sand_frames.tres" id="anemone_sand"]
+[ext_resource type="SpriteFrames" path="res://assets/locations/shipwreck/anemone/anemone_teal_left_frames.tres" id="anemone_teal_left"]
+[ext_resource type="SpriteFrames" path="res://assets/locations/shipwreck/anemone/anemone_teal_right_frames.tres" id="anemone_teal_right"]
+[ext_resource type="SpriteFrames" path="res://assets/locations/shipwreck/octopus/octopus_frames.tres" id="octopus_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/locations/shipwreck/hermit/hermit_frames.tres" id="hermit_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/locations/shipwreck/scallop/scallop_frames.tres" id="scallop_frames"]
+[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/barrel/barrel_0.png" id="barrel_0"]
+[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/barrel/barrel_1.png" id="barrel_1"]
+[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/barrel/barrel_2.png" id="barrel_2"]
+[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/barrel/barrel_3.png" id="barrel_3"]
+[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/barrel/barrel_4.png" id="barrel_4"]
+[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/barrel/barrel_5.png" id="barrel_5"]
+[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/barrel/barrel_6.png" id="barrel_6"]
+[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/barrel/barrel_7.png" id="barrel_7"]
+[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/barrel/barrel_8.png" id="barrel_8"]
+[ext_resource type="Texture2D" path="res://assets/locations/shipwreck/barrel/barrel_9.png" id="barrel_9"]
 
-[sub_resource type="RectangleShape2D" id="s_key"]
-size = Vector2(120, 84)
+[sub_resource type="ShaderMaterial" id="m_ship"]
+shader = ExtResource("caustics")
+shader_parameter/floor_row = 790.0
+shader_parameter/strength = 0.14
+shader_parameter/center_x = 0.52
 
-[sub_resource type="ShaderMaterial" id="m_outside"]
-shader = ExtResource("water_wobble")
-shader_parameter/amplitude_px = 3.0
-shader_parameter/wave_length_px = 240.0
-shader_parameter/speed = 0.6
+[sub_resource type="ShaderMaterial" id="m_surface"]
+shader = ExtResource("water_surface")
+shader_parameter/background = ExtResource("ship")
+shader_parameter/darkest = 0.42
 
 [sub_resource type="ShaderMaterial" id="m_rays"]
-shader = ExtResource("light_rays")
-shader_parameter/strength = 0.3
-shader_parameter/center_x = 0.58
-shader_parameter/half_width = 0.26
-shader_parameter/reach = 0.95
+shader = ExtResource("ray_shimmer")
+shader_parameter/source_px = Vector2(1010, -220)
+shader_parameter/reach_px = 900.0
+shader_parameter/half_angle = 0.5
 
-[sub_resource type="ShaderMaterial" id="m_inside"]
-shader = ExtResource("caustics")
-shader_parameter/floor_row = 850.0
-shader_parameter/strength = 0.22
-shader_parameter/center_x = 0.5
+[sub_resource type="ShaderMaterial" id="m_sway"]
+shader = ExtResource("wave_sway")
+shader_parameter/plant_count = 10
+shader_parameter/plants = PackedVector4Array(95, 960, 90, 290, 295, 870, 70, 225, 325, 1040, 45, 150, 450, 780, 45, 95, 1820, 900, 75, 255, 1785, 1035, 85, 150, 1690, 775, 35, 80, 727, 730, 25, 90, 1142, 705, 20, 80, 1480, 1070, 65, 65)
+shader_parameter/idle_px = 4.0
 
 [sub_resource type="ShaderMaterial" id="m_vignette"]
 shader = ExtResource("vignette")
 
 [sub_resource type="ParticleProcessMaterial" id="p_plankton"]
 emission_shape = 3
-emission_box_extents = Vector3(960, 495, 1.5)
+emission_box_extents = Vector3(1020, 495, 1.5)
 direction = Vector3(1, 0.3, 0)
 spread = 180.0
 initial_velocity_min = 4.5
@@ -103,24 +113,6 @@ scale_min = 3.0
 scale_max = 3.0
 color = Color(0.62, 0.95, 1, 0.6)
 
-[sub_resource type="ParticleProcessMaterial" id="p_fish"]
-emission_shape = 3
-emission_box_extents = Vector3(90, 150, 3)
-direction = Vector3(-1, 0, 0)
-spread = 2.0
-initial_velocity_min = 27.0
-initial_velocity_max = 39.0
-gravity = Vector3(0, 0, 0)
-
-[sub_resource type="ParticleProcessMaterial" id="p_school"]
-emission_shape = 3
-emission_box_extents = Vector3(60, 90, 3)
-direction = Vector3(-1, 0, 0)
-spread = 3.0
-initial_velocity_min = 42.0
-initial_velocity_max = 54.0
-gravity = Vector3(0, 0, 0)
-
 [sub_resource type="ParticleProcessMaterial" id="p_bub"]
 emission_shape = 3
 emission_box_extents = Vector3(15, 3, 3)
@@ -128,7 +120,12 @@ direction = Vector3(0, -1, 0)
 spread = 6.0
 initial_velocity_min = 78.0
 initial_velocity_max = 120.0
-gravity = Vector3(0, -12, 0)
+gravity = Vector3(0, -12.0, 0)
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+turbulence_noise_scale = 2.0
+turbulence_influence_min = 0.02
+turbulence_influence_max = 0.06
 
 [sub_resource type="ParticleProcessMaterial" id="p_burst"]
 emission_shape = 3
@@ -137,7 +134,7 @@ direction = Vector3(0, -1, 0)
 spread = 24.0
 initial_velocity_min = 90.0
 initial_velocity_max = 186.0
-gravity = Vector3(0, -42, 0)
+gravity = Vector3(0, -42.0, 0)
 
 [sub_resource type="SpriteFrames" id="crab_frames"]
 animations = [{
@@ -245,244 +242,390 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="SpriteFrames" id="bell_frames"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("bell_1")
-}, {
-"duration": 1.4,
-"texture": ExtResource("bell_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("bell_1")
-}, {
-"duration": 0.9,
-"texture": ExtResource("bell_0")
-}, {
-"duration": 1.0,
-"texture": ExtResource("bell_3")
-}, {
-"duration": 1.4,
-"texture": ExtResource("bell_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("bell_3")
-}, {
-"duration": 0.9,
-"texture": ExtResource("bell_0")
-}, {
-"duration": 1.0,
-"texture": ExtResource("bell_1")
-}, {
-"duration": 1.2,
-"texture": ExtResource("bell_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("bell_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("bell_0")
-}, {
-"duration": 1.2,
-"texture": ExtResource("bell_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("bell_0")
-}, {
-"duration": 1.3,
-"texture": ExtResource("bell_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("bell_0")
-}],
-"loop": false,
-"name": &"react",
-"speed": 10.0
-}]
-
-[sub_resource type="SpriteFrames" id="octopus_frames"]
-animations = [{
-"frames": [{
-"duration": 1.4,
-"texture": ExtResource("octopus_1")
-}, {
-"duration": 5.0,
-"texture": ExtResource("octopus_2")
-}, {
-"duration": 2.0,
-"texture": ExtResource("octopus_3")
-}, {
-"duration": 1.4,
-"texture": ExtResource("octopus_4")
-}, {
-"duration": 1.4,
-"texture": ExtResource("octopus_3")
-}, {
-"duration": 1.4,
-"texture": ExtResource("octopus_4")
-}, {
-"duration": 1.4,
-"texture": ExtResource("octopus_3")
-}, {
-"duration": 1.4,
-"texture": ExtResource("octopus_4")
-}, {
-"duration": 3.0,
-"texture": ExtResource("octopus_2")
-}, {
-"duration": 1.2,
-"texture": ExtResource("octopus_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("octopus_0")
-}],
-"loop": false,
-"name": &"react",
-"speed": 10.0
-}]
-
-[sub_resource type="SpriteFrames" id="hermit_frames"]
-animations = [{
-"frames": [{
-"duration": 0.7,
-"texture": ExtResource("hermit_1")
-}, {
-"duration": 16.0,
-"texture": ExtResource("hermit_2")
-}, {
-"duration": 3.0,
-"texture": ExtResource("hermit_1")
-}, {
-"duration": 1.5,
-"texture": ExtResource("hermit_2")
-}, {
-"duration": 4.0,
-"texture": ExtResource("hermit_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("hermit_0")
-}],
-"loop": false,
-"name": &"react",
-"speed": 10.0
-}]
-
-[sub_resource type="SpriteFrames" id="scallop_frames"]
-animations = [{
-"frames": [{
-"duration": 1.2,
-"texture": ExtResource("scallop_1")
-}, {
-"duration": 14.0,
-"texture": ExtResource("scallop_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("scallop_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("scallop_0")
-}],
-"loop": false,
-"name": &"react",
-"speed": 10.0
-}]
-
-[sub_resource type="RectangleShape2D" id="s_exit_far"]
-size = Vector2(360, 390)
-
-[sub_resource type="RectangleShape2D" id="s_exit"]
-size = Vector2(300, 330)
-
-[sub_resource type="RectangleShape2D" id="s_barrel"]
-size = Vector2(192, 171)
-
-[sub_resource type="RectangleShape2D" id="s_bell"]
-size = Vector2(120, 130)
-
-[sub_resource type="RectangleShape2D" id="s_octopus"]
-size = Vector2(126, 150)
-
-[sub_resource type="RectangleShape2D" id="s_hermit"]
-size = Vector2(150, 96)
-
-[sub_resource type="RectangleShape2D" id="s_scallop"]
-size = Vector2(132, 120)
+[sub_resource type="RectangleShape2D" id="s_key"]
+size = Vector2(120, 84)
 
 [sub_resource type="RectangleShape2D" id="s_crab"]
 size = Vector2(300, 225)
+
+[sub_resource type="RectangleShape2D" id="s_holes"]
+size = Vector2(300, 300)
+
+[sub_resource type="RectangleShape2D" id="s_porthole"]
+size = Vector2(106, 270)
+
+[sub_resource type="RectangleShape2D" id="s_exit_far"]
+size = Vector2(240, 330)
+
+[sub_resource type="RectangleShape2D" id="s_barrel"]
+size = Vector2(264, 186)
+
+[sub_resource type="RectangleShape2D" id="s_bell"]
+size = Vector2(126, 200)
+
+[sub_resource type="RectangleShape2D" id="s_octopus"]
+size = Vector2(170, 230)
+
+[sub_resource type="RectangleShape2D" id="s_hermit"]
+size = Vector2(165, 100)
+
+[sub_resource type="RectangleShape2D" id="s_scallop"]
+size = Vector2(100, 108)
 
 [node name="Shipwreck" type="Node2D"]
 script = ExtResource("room")
 id = &"shipwreck"
 
-[node name="Outside" type="Sprite2D" parent="."]
-material = SubResource("m_outside")
+[node name="Background" type="Sprite2D" parent="."]
+material = SubResource("m_ship")
 position = Vector2(-48, -24)
-texture = ExtResource("outside")
+texture = ExtResource("ship")
 centered = false
 
-[node name="SmallFish" type="GPUParticles2D" parent="Outside"]
-position = Vector2(2100, 480)
-amount = 10
-texture = ExtResource("small_fish")
-lifetime = 70.0
-preprocess = 70.0
-randomness = 1.0
-visibility_rect = Rect2(-2700, -360, 3000, 720)
-process_material = SubResource("p_fish")
+[node name="WaterSurface" type="ColorRect" parent="."]
+material = SubResource("m_surface")
+offset_right = 1920.0
+offset_bottom = 210.0
+mouse_filter = 2
 
-[node name="LightRays" type="ColorRect" parent="."]
+[node name="Scenery" type="Node2D" parent="."]
+
+[node name="Hull" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "SHIP_HULL"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Hull"]
+polygon = PackedVector2Array(0, 0, 790, 0, 900, 80, 930, 190, 960, 280, 940, 420, 760, 440, 640, 330, 500, 340, 360, 390, 100, 390, 0, 340)
+
+[node name="Shape2" type="CollisionPolygon2D" parent="Scenery/Hull"]
+polygon = PackedVector2Array(1010, 40, 1920, 40, 1920, 900, 1680, 860, 1480, 760, 1330, 740, 1120, 460, 1030, 290)
+
+[node name="Shape3" type="CollisionPolygon2D" parent="Scenery/Hull"]
+polygon = PackedVector2Array(60, 580, 290, 580, 290, 760, 60, 760)
+
+[node name="Lantern" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "SHIP_LANTERN"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Lantern"]
+polygon = PackedVector2Array(1125, 330, 1215, 330, 1215, 520, 1125, 520)
+
+[node name="Wheel" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "SHIP_WHEEL"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Wheel"]
+polygon = PackedVector2Array(1340, 960, 1330, 820, 1440, 730, 1580, 730, 1680, 860, 1640, 980, 1400, 980)
+
+[node name="Rope" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "SHIP_ROPE"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Rope"]
+polygon = PackedVector2Array(1030, 970, 1140, 915, 1290, 915, 1360, 1030, 1200, 1035, 1090, 1010)
+
+[node name="Chain" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "SHIP_CHAIN"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Chain"]
+polygon = PackedVector2Array(590, 890, 720, 870, 800, 870, 900, 920, 880, 940, 780, 905, 600, 915)
+
+[node name="Planks" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "SHIP_PLANKS"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Planks"]
+polygon = PackedVector2Array(645, 765, 740, 770, 760, 705, 930, 775, 870, 785, 790, 760, 825, 825, 650, 820)
+
+[node name="Seaweed" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "SEAWEED"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(10, 670, 185, 670, 185, 930, 10, 930)
+
+[node name="Shape2" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(240, 640, 365, 640, 365, 870, 240, 870)
+
+[node name="Shape3" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(290, 880, 365, 880, 365, 1035, 290, 1035)
+
+[node name="Shape4" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(1745, 640, 1885, 640, 1885, 860, 1745, 860)
+
+[node name="Shape5" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(705, 630, 750, 630, 750, 730, 705, 730)
+
+[node name="Shape6" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(1420, 1010, 1540, 1010, 1540, 1070, 1420, 1070)
+
+[node name="BranchingCorals" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "CORAL_BRANCH"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(410, 670, 495, 670, 495, 780, 410, 780)
+
+[node name="Shape2" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(1700, 875, 1870, 875, 1870, 1035, 1700, 1035)
+
+[node name="Shape3" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(1655, 685, 1720, 685, 1720, 780, 1655, 780)
+
+[node name="Shape4" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(380, 560, 430, 560, 430, 620, 380, 620)
+
+[node name="BrainCoral" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "CORAL_BRAIN"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/BrainCoral"]
+polygon = PackedVector2Array(1587, 986, 1732, 986, 1732, 1071, 1587, 1071)
+
+[node name="Sponges" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "SPONGE"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Sponges"]
+polygon = PackedVector2Array(180, 970, 310, 970, 310, 1050, 180, 1050)
+
+[node name="Shape2" type="CollisionPolygon2D" parent="Scenery/Sponges"]
+polygon = PackedVector2Array(380, 1025, 475, 1025, 475, 1080, 380, 1080)
+
+[node name="Stones" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "STONE"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Stones"]
+polygon = PackedVector2Array(845, 970, 895, 970, 895, 995, 845, 995)
+
+[node name="Shape2" type="CollisionPolygon2D" parent="Scenery/Stones"]
+polygon = PackedVector2Array(505, 1020, 555, 1020, 555, 1045, 505, 1045)
+
+[node name="Shape3" type="CollisionPolygon2D" parent="Scenery/Stones"]
+polygon = PackedVector2Array(990, 770, 1055, 770, 1055, 805, 990, 805)
+
+[node name="Shape4" type="CollisionPolygon2D" parent="Scenery/Stones"]
+polygon = PackedVector2Array(885, 735, 935, 735, 935, 760, 885, 760)
+
+[node name="Anemones" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "ANEMONE"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Anemones"]
+polygon = PackedVector2Array(340, 795, 425, 795, 425, 865, 340, 865)
+
+[node name="Shape2" type="CollisionPolygon2D" parent="Scenery/Anemones"]
+polygon = PackedVector2Array(140, 895, 235, 895, 235, 960, 140, 960)
+
+[node name="Shape3" type="CollisionPolygon2D" parent="Scenery/Anemones"]
+polygon = PackedVector2Array(1665, 790, 1750, 790, 1750, 855, 1665, 855)
+
+[node name="Shape4" type="CollisionPolygon2D" parent="Scenery/Anemones"]
+polygon = PackedVector2Array(105, 470, 225, 470, 225, 580, 105, 580)
+
+[node name="Shape5" type="CollisionPolygon2D" parent="Scenery/Anemones"]
+polygon = PackedVector2Array(1670, 570, 1765, 570, 1765, 690, 1670, 690)
+
+[node name="RayShimmer" type="ColorRect" parent="."]
 material = SubResource("m_rays")
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 
-[node name="Inside" type="Sprite2D" parent="."]
-material = SubResource("m_inside")
+[node name="Fish" type="Node2D" parent="."]
+
+[node name="Shadows" type="Node2D" parent="Fish" groups=["feels_puff"]]
+position = Vector2(1150, 560)
+script = ExtResource("swimmer")
+from_x = 1150.0
+to_x = -150.0
+speed = 17.0
+start_at = 0.5
+bob = 3.0
+
+[node name="Fish1" type="AnimatedSprite2D" parent="Fish/Shadows"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("animals")
+animation = &"shadow"
+autoplay = "shadow"
+
+[node name="Fish2" type="AnimatedSprite2D" parent="Fish/Shadows"]
+position = Vector2(84, -27)
+sprite_frames = ExtResource("animals")
+animation = &"shadow"
+autoplay = "shadow"
+
+[node name="Fish3" type="AnimatedSprite2D" parent="Fish/Shadows"]
+position = Vector2(150, 15)
+sprite_frames = ExtResource("animals")
+animation = &"shadow"
+autoplay = "shadow"
+
+[node name="Touch" type="Area2D" parent="Fish/Shadows"]
+script = ExtResource("touch_area")
+text_id = "FISH_SCHOOL"
+needs_approach = false
+
+[node name="School" type="Node2D" parent="Fish" groups=["feels_puff"]]
+position = Vector2(-150, 470)
+script = ExtResource("swimmer")
+from_x = -150.0
+to_x = 1200.0
+speed = 36.0
+start_at = 0.35
+pause_max = 14.0
+
+[node name="Fish1" type="AnimatedSprite2D" parent="Fish/School"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("animals")
+animation = &"silver"
+autoplay = "silver"
+
+[node name="Fish2" type="AnimatedSprite2D" parent="Fish/School"]
+position = Vector2(-57, -33)
+sprite_frames = ExtResource("animals")
+animation = &"silver"
+autoplay = "silver"
+
+[node name="Fish3" type="AnimatedSprite2D" parent="Fish/School"]
+position = Vector2(-75, 21)
+sprite_frames = ExtResource("animals")
+animation = &"violet"
+autoplay = "violet"
+
+[node name="Fish4" type="AnimatedSprite2D" parent="Fish/School"]
+position = Vector2(-126, -6)
+sprite_frames = ExtResource("animals")
+animation = &"silver"
+autoplay = "silver"
+
+[node name="Touch" type="Area2D" parent="Fish/School"]
+script = ExtResource("touch_area")
+text_id = "FISH_SCHOOL"
+needs_approach = false
+
+[node name="Banner" type="Node2D" parent="Fish" groups=["feels_puff"]]
+position = Vector2(1250, 250)
+script = ExtResource("swimmer")
+from_x = 1250.0
+to_x = 350.0
+speed = 24.0
+start_at = 0.4
+pause_max = 16.0
+
+[node name="Fish1" type="AnimatedSprite2D" parent="Fish/Banner"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("animals")
+animation = &"banner"
+autoplay = "banner"
+
+[node name="Touch" type="Area2D" parent="Fish/Banner"]
+script = ExtResource("touch_area")
+text_id = "FISH_STRIPED"
+needs_approach = false
+
+[node name="Jellyfish" type="Node2D" parent="."]
+position = Vector2(975, 330)
+script = ExtResource("drifter")
+period = 11.0
+phase = 1.2
+rest_glow = 0.0
+
+[node name="Glow" type="Sprite2D" parent="Jellyfish"]
+position = Vector2(0, -21)
+texture = ExtResource("glow_pale")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Jellyfish"]
+sprite_frames = ExtResource("animals")
+animation = &"pale_small"
+autoplay = "pale_small"
+
+[node name="Touch" type="Area2D" parent="Jellyfish"]
+script = ExtResource("touch_area")
+text_id = "JELLYFISH"
+needs_approach = false
+
+[node name="Front" type="Sprite2D" parent="."]
 position = Vector2(-48, -24)
-texture = ExtResource("inside")
+texture = ExtResource("front")
 centered = false
 
-[node name="ShaftsInside" type="ColorRect" parent="."]
-modulate = Color(0.45, 0.45, 0.45, 1)
-material = SubResource("m_rays")
+[node name="PlantSway" type="ColorRect" parent="." groups=["feels_puff"]]
+material = SubResource("m_sway")
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
+script = ExtResource("wave_sway_script")
+always_on = true
 
-[node name="School" type="GPUParticles2D" parent="."]
-position = Vector2(2040, 480)
-amount = 12
-texture = ExtResource("tiny_fish")
-lifetime = 48.0
-preprocess = 48.0
-randomness = 0.6
-visibility_rect = Rect2(-2400, -360, 2700, 720)
-process_material = SubResource("p_school")
+[node name="Anemones" type="Node2D" parent="."]
 
-[node name="Jellyfish1" parent="." instance=ExtResource("jellyfish")]
-position = Vector2(1350, 420)
-period = 10.0
+[node name="LeftRib" type="AnimatedSprite2D" parent="Anemones"]
+position = Vector2(180, 534)
+sprite_frames = ExtResource("anemone")
+animation = &"idle"
+autoplay = "idle"
+frame = 0
+speed_scale = 1.0
 
-[node name="Jellyfish2" parent="." instance=ExtResource("jellyfish")]
-position = Vector2(1536, 255)
-period = 12.0
-phase = 2.4
+[node name="RightRib" type="AnimatedSprite2D" parent="Anemones"]
+position = Vector2(1719, 621)
+sprite_frames = ExtResource("anemone")
+animation = &"idle"
+autoplay = "idle"
+frame = 31
+speed_scale = 0.92
+flip_h = true
+
+[node name="Sand" type="AnimatedSprite2D" parent="Anemones"]
+position = Vector2(384, 831)
+sprite_frames = ExtResource("anemone_sand")
+animation = &"idle"
+autoplay = "idle"
+frame = 12
+speed_scale = 1.0
+
+[node name="TealLeft" type="AnimatedSprite2D" parent="Anemones"]
+position = Vector2(186, 957)
+sprite_frames = ExtResource("anemone_teal_left")
+animation = &"idle"
+autoplay = "idle"
+frame = 47
+speed_scale = 0.95
+
+[node name="TealRight" type="AnimatedSprite2D" parent="Anemones"]
+position = Vector2(1710, 813)
+sprite_frames = ExtResource("anemone_teal_right")
+animation = &"idle"
+autoplay = "idle"
+frame = 60
+speed_scale = 0.9
+
+[node name="LanternGlow" type="Node2D" parent="."]
+position = Vector2(1170, 473)
+script = ExtResource("drifter")
+travel = Vector2(0, 0)
+period = 5.0
+rest_glow = 0.75
+
+[node name="Glow" type="Sprite2D" parent="LanternGlow"]
+texture = ExtResource("glow")
 
 [node name="Bubbles1" type="GPUParticles2D" parent="."]
-position = Vector2(300, 960)
-amount = 4
+position = Vector2(250, 880)
+amount = 3
 texture = ExtResource("bubble_small")
-lifetime = 9.0
-preprocess = 9.0
+lifetime = 10.0
+preprocess = 10.0
 randomness = 1.0
 visibility_rect = Rect2(-180, -1260, 360, 1320)
 process_material = SubResource("p_bub")
 
 [node name="Bubbles2" type="GPUParticles2D" parent="."]
-position = Vector2(1755, 870)
-amount = 3
+position = Vector2(1640, 900)
+amount = 4
 texture = ExtResource("bubble_small")
 lifetime = 10.0
 preprocess = 10.0
@@ -493,20 +636,27 @@ process_material = SubResource("p_bub")
 [node name="Interactables" type="Node2D" parent="."]
 
 [node name="ToReef" type="Area2D" parent="Interactables"]
-position = Vector2(225, 560)
+position = Vector2(500, 490)
 script = ExtResource("room_exit")
+text_id = "SHIP_HOLE"
 target_room = "res://scenes/locations/coral_reef/coral_reef.tscn"
 target_entry = &"EntryFromShipwreck"
 
 [node name="Shape" type="CollisionShape2D" parent="Interactables/ToReef"]
-shape = SubResource("s_exit")
+position = Vector2(10, 0)
+shape = SubResource("s_holes")
+
+[node name="Shape2" type="CollisionShape2D" parent="Interactables/ToReef"]
+position = Vector2(-230, 10)
+shape = SubResource("s_porthole")
 
 [node name="Approach" type="Marker2D" parent="Interactables/ToReef"]
 scale = Vector2(0.33333334, 0.33333334)
 
 [node name="ToRockCleft" type="Area2D" parent="Interactables"]
-position = Vector2(990, 510)
+position = Vector2(982, 520)
 script = ExtResource("room_exit")
+text_id = "SHIP_STERN"
 target_room = "res://scenes/locations/rock_cleft/rock_cleft.tscn"
 direction = 2
 required_flag = &"shipwreck.crab_paid"
@@ -519,8 +669,9 @@ position = Vector2(0, 30)
 scale = Vector2(0.33333334, 0.33333334)
 
 [node name="Crab" type="Area2D" parent="Interactables"]
-position = Vector2(990, 693)
+position = Vector2(985, 672)
 script = ExtResource("gatekeeper")
+text_id = "SHIP_CRAB"
 wanted_item = ExtResource("pearl")
 paid_flag = &"shipwreck.crab_paid"
 sends_player_back = true
@@ -542,7 +693,7 @@ shape = SubResource("s_crab")
 position = Vector2(-294, -15)
 
 [node name="Aside" type="Marker2D" parent="Interactables/Crab"]
-position = Vector2(-300, 45)
+position = Vector2(-250, 85)
 
 [node name="Greeting" type="Timer" parent="Interactables/Crab"]
 wait_time = 3.6
@@ -553,37 +704,43 @@ stream = ExtResource("snd_crab")
 volume_db = -8.0
 
 [node name="Bell" type="Area2D" parent="Interactables"]
-position = Vector2(558, 120)
-script = ExtResource("reacting_object")
+position = Vector2(705, 384)
+script = ExtResource("swinging_bell")
+text_id = "SHIP_BELL"
 needs_approach = false
 
-[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Bell"]
-sprite_frames = SubResource("bell_frames")
-animation = &"react"
-frame = 15
-frame_progress = 1.0
+[node name="Body" type="Sprite2D" parent="Interactables/Bell"]
+texture = ExtResource("bell_body")
+hframes = 33
+frame = 16
+
+[node name="Clapper" type="Sprite2D" parent="Interactables/Bell"]
+position = Vector2(-3, 69)
+texture = ExtResource("bell_clapper")
+hframes = 33
+frame = 16
 
 [node name="Shape" type="CollisionShape2D" parent="Interactables/Bell"]
-position = Vector2(0, 10)
+position = Vector2(-5, 16)
 shape = SubResource("s_bell")
 
 [node name="Sound" type="AudioStreamPlayer" parent="Interactables/Bell"]
 stream = ExtResource("snd_bell")
+max_polyphony = 4
 volume_db = -10.0
 
 [node name="OctopusBarrel" type="Area2D" parent="Interactables"]
-position = Vector2(1356, 756)
+position = Vector2(1200, 705)
 script = ExtResource("reacting_object")
+text_id = "SHIP_OCTOPUS"
 needs_approach = false
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Interactables/OctopusBarrel"]
-sprite_frames = SubResource("octopus_frames")
-animation = &"react"
-frame = 10
-frame_progress = 1.0
+sprite_frames = ExtResource("octopus_frames")
+animation = &"idle"
 
 [node name="Shape" type="CollisionShape2D" parent="Interactables/OctopusBarrel"]
-position = Vector2(0, 51)
+position = Vector2(15, 69)
 shape = SubResource("s_octopus")
 
 [node name="Sound" type="AudioStreamPlayer" parent="Interactables/OctopusBarrel"]
@@ -591,7 +748,7 @@ stream = ExtResource("snd_octopus")
 volume_db = -8.0
 
 [node name="Bubbles" type="GPUParticles2D" parent="Interactables/OctopusBarrel"]
-position = Vector2(0, -126)
+position = Vector2(12, -20)
 emitting = false
 amount = 8
 texture = ExtResource("bubble_small")
@@ -601,34 +758,16 @@ explosiveness = 0.8
 visibility_rect = Rect2(-360, -1200, 720, 1260)
 process_material = SubResource("p_burst")
 
-[node name="HermitCrab" type="Area2D" parent="Interactables"]
-position = Vector2(1038, 1005)
-script = ExtResource("reacting_object")
-needs_approach = false
-
-[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/HermitCrab"]
-sprite_frames = SubResource("hermit_frames")
-animation = &"react"
-frame = 5
-frame_progress = 1.0
-
-[node name="Shape" type="CollisionShape2D" parent="Interactables/HermitCrab"]
-position = Vector2(0, 0)
-shape = SubResource("s_hermit")
-
-[node name="Sound" type="AudioStreamPlayer" parent="Interactables/HermitCrab"]
-stream = ExtResource("snd_hermit")
-volume_db = -10.0
-
 [node name="Scallop" type="Area2D" parent="Interactables"]
-position = Vector2(1641, 540)
+position = Vector2(1677, 528)
 script = ExtResource("reacting_object")
+text_id = "SHIP_SCALLOP"
 needs_approach = false
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Scallop"]
-sprite_frames = SubResource("scallop_frames")
+sprite_frames = ExtResource("scallop_frames")
 animation = &"react"
-frame = 3
+frame = 35
 frame_progress = 1.0
 
 [node name="Shape" type="CollisionShape2D" parent="Interactables/Scallop"]
@@ -651,19 +790,21 @@ visibility_rect = Rect2(-360, -1200, 720, 1260)
 process_material = SubResource("p_burst")
 
 [node name="Barrel" type="Area2D" parent="Interactables"]
-position = Vector2(480, 951)
+position = Vector2(540, 894)
 script = ExtResource("openable")
-closed_texture = ExtResource("barrel_closed")
-open_texture = ExtResource("barrel_open")
+text_id = "SHIP_BARREL"
+closed_texture = ExtResource("barrel_0")
+open_texture = ExtResource("barrel_9")
+opening_textures = Array[Texture2D]([ExtResource("barrel_1"), ExtResource("barrel_2"), ExtResource("barrel_3"), ExtResource("barrel_4"), ExtResource("barrel_5"), ExtResource("barrel_6"), ExtResource("barrel_7"), ExtResource("barrel_8")])
 item = ExtResource("pearl")
 taken_flag = &"shipwreck.barrel_pearl_taken"
 
 [node name="Sprite" type="Sprite2D" parent="Interactables/Barrel"]
-texture = ExtResource("barrel_closed")
+texture = ExtResource("barrel_0")
 
 [node name="Item" type="Sprite2D" parent="Interactables/Barrel"]
 visible = false
-position = Vector2(-21, 33)
+position = Vector2(78, 33)
 
 [node name="Sparkle" parent="Interactables/Barrel/Item" instance=ExtResource("sparkle")]
 points = PackedVector2Array(18, -18, -18, -9)
@@ -680,10 +821,10 @@ wait_time = 8.0
 shape = SubResource("s_barrel")
 
 [node name="Approach" type="Marker2D" parent="Interactables/Barrel"]
-position = Vector2(192, -90)
+position = Vector2(265, -75)
 
 [node name="Bubbles" type="GPUParticles2D" parent="Interactables/Barrel"]
-position = Vector2(-21, -12)
+position = Vector2(78, 24)
 emitting = false
 amount = 12
 texture = ExtResource("bubble_small")
@@ -693,8 +834,26 @@ explosiveness = 0.8
 visibility_rect = Rect2(-360, -1200, 720, 1260)
 process_material = SubResource("p_burst")
 
+[node name="HermitCrab" type="Area2D" parent="Interactables"]
+position = Vector2(966, 993)
+script = ExtResource("reacting_object")
+text_id = "SHIP_HERMIT"
+needs_approach = false
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/HermitCrab"]
+sprite_frames = ExtResource("hermit_frames")
+animation = &"idle"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/HermitCrab"]
+position = Vector2(0, 5)
+shape = SubResource("s_hermit")
+
+[node name="Sound" type="AudioStreamPlayer" parent="Interactables/HermitCrab"]
+stream = ExtResource("snd_hermit")
+volume_db = -10.0
+
 [node name="Key" type="Area2D" parent="Interactables"]
-position = Vector2(1236, 975)
+position = Vector2(1209, 963)
 script = ExtResource("pickup")
 item = ExtResource("key_item")
 taken_flag = &"shipwreck.chest_key_taken"
@@ -713,15 +872,15 @@ shape = SubResource("s_key")
 position = Vector2(-192, -120)
 
 [node name="Entry" type="Marker2D" parent="."]
-position = Vector2(225, 560)
+position = Vector2(500, 490)
 scale = Vector2(0.33333334, 0.33333334)
 
 [node name="EntryFromRockCleft" type="Marker2D" parent="."]
-position = Vector2(990, 540)
+position = Vector2(982, 520)
 scale = Vector2(0.33333334, 0.33333334)
 
 [node name="Start" type="Marker2D" parent="."]
-position = Vector2(615, 480)
+position = Vector2(765, 565)
 
 [node name="Plankton" type="GPUParticles2D" parent="."]
 position = Vector2(960, 480)
@@ -735,12 +894,15 @@ process_material = SubResource("p_plankton")
 [node name="CuriousFish" parent="." instance=ExtResource("curious_fish")]
 
 [node name="Player" parent="." instance=ExtResource("player")]
-position = Vector2(615, 480)
+position = Vector2(765, 565)
 
-[node name="Foreground" type="Sprite2D" parent="."]
-position = Vector2(-48, -24)
-texture = ExtResource("foreground")
-centered = false
+[node name="FishSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("swish_sound")
+volume_db = -16.0
+
+[node name="JellyfishSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("jellyfish_sound")
+volume_db = -16.0
 
 [node name="Ambience" type="Node" parent="."]
 
@@ -762,3 +924,12 @@ material = SubResource("m_vignette")
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
+
+[connection signal="touched" from="Fish/Shadows/Touch" to="Fish/Shadows" method="dart"]
+[connection signal="touched" from="Fish/Shadows/Touch" to="FishSound" method="play"]
+[connection signal="touched" from="Fish/School/Touch" to="Fish/School" method="dart"]
+[connection signal="touched" from="Fish/School/Touch" to="FishSound" method="play"]
+[connection signal="touched" from="Fish/Banner/Touch" to="Fish/Banner" method="dart"]
+[connection signal="touched" from="Fish/Banner/Touch" to="FishSound" method="play"]
+[connection signal="touched" from="Jellyfish/Touch" to="Jellyfish" method="flash"]
+[connection signal="touched" from="Jellyfish/Touch" to="JellyfishSound" method="play"]

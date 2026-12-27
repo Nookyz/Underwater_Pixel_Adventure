@@ -3,7 +3,6 @@ extends Openable
 ## An Openable that only rattles until the player uses the right key on it.
 ## The key leaves the inventory and the chest stays unlocked for good.
 
-const FRAME_TIME := 0.07
 ## Until the key has flown over from its bubble.
 const KEY_FLIGHT_TIME := 0.8
 const UNLOCK_TIME := 0.45
@@ -11,8 +10,6 @@ const UNLOCK_TIME := 0.45
 @export var key_item: ItemData
 ## Unique flag that remembers the lock is open.
 @export var unlocked_flag: StringName
-## The lid on its way up, between the closed and the open picture.
-@export var lid_textures: Array[Texture2D]
 
 @onready var _lock: Marker2D = $Lock
 @onready var _locked_sound: AudioStreamPlayer = $LockedSound
@@ -65,23 +62,6 @@ func _unlock() -> void:
 	await get_tree().create_timer(UNLOCK_TIME).timeout
 	_toggle()
 	input_pickable = true
-
-
-func _toggle() -> void:
-	super()
-	var opens := _is_open
-	var last := _sprite.texture
-	var frames := lid_textures.duplicate()
-	if not opens:
-		frames.reverse()
-	_item_sprite.hide()
-	for texture in frames:
-		_sprite.texture = texture
-		await get_tree().create_timer(FRAME_TIME).timeout
-		if _is_open != opens:
-			return
-	_sprite.texture = last
-	_item_sprite.visible = opens and not is_item_taken()
 
 
 func _rattle() -> void:
