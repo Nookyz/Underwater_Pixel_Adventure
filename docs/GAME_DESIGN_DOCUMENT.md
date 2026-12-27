@@ -21,7 +21,7 @@ Objects offer Look, Talk, Use and Pick Up. Each object defines in data which it 
 
 **Puffing up:** a click on the resting hero, or Space, makes it puff up and push the water around. Corals and seaweed around sway. It also blows loose sand away and scares fish, but only nearby, so the player first has to bring the hero close. A scare works the same way.
 
-**Remarks:** the hero says short remarks in a bubble, letter by letter with a quiet bubbling voice. By itself: a few words when a new game starts, about the first item of a kind, about the locked chest and about the heap of sand. On a right click: about any object, item or striking part of the background (anchor, crates, corals, seaweed, stones); a second click brings another remark. The background changes neither the cursor nor its brightness, so it is not mistaken for something usable. Its mouth moves while it speaks, and its eyes fit the remark: thoughtful, surprised or happy. A left click hides the bubble. Nothing is written at the cursor, as in Freddi Fish. Built for the reef and all items; the shipwreck waits for its rework.
+**Remarks:** the hero says short remarks in a bubble, letter by letter with a quiet bubbling voice. By itself: a few words when a new game starts, about the first item of a kind, about the locked chest and about the heap of sand. On a right click: about any object, item or striking part of the background (anchor, crates, corals, seaweed, stones); a second click brings another remark. The background changes neither the cursor nor its brightness, so it is not mistaken for something usable. Its mouth moves while it speaks, and its eyes fit the remark: thoughtful, surprised or happy. A left click hides the bubble. Nothing is written at the cursor, as in Freddi Fish. Built for all locations and items.
 
 **Wrong item:** if an object wants an item and the player uses a different one, the hero shakes its head. The item stays in the inventory.
 
@@ -94,20 +94,20 @@ Rooms are connected and can be locked or unlocked. The player swims in from an e
 
 Life in the background: fish, jellyfish, and now and then a whale far behind the ship. Its song starts as it sets off.
 
-**Shipwreck** (second location): inside of the hull, deck gone, light falling through.
+**Shipwreck** (second location): the user's picture. Inside of the hull, deck gone, light falling through.
 
 | Object | Reaction |
 |---|---|
-| Hole in the left side | Exit back to the reef |
+| Holes in the left side | Exit back to the reef |
 | Crab | Guards the passage at the far end; see below |
 | Barrel | Opens like the clam and gives the third pearl |
-| Ship's bell | Swings and rings |
-| Standing barrel | An octopus lifts the lid, looks around and waves |
+| Ship's bell | Swings and rings; every further click pushes it again |
+| Standing barrel | An octopus comes out with the lid on its head, looks around, waves and lifts the lid like a hat; now and then it peeks out by itself |
 | Coil of rope | The key to the reef chest lies in it, for now |
 | Hermit crab | Hides in its shell, then looks out again |
-| Large scallop on the wall | Opens and lets out bubbles |
+| Large scallop on the wall | Opens; somebody shy looks out |
 
-The wheel, half buried in the sand, is scenery only.
+Five sea anemones move their arms all the time. The wheel, the lantern, the chain, the planks and the hull are scenery with remarks.
 
 **Crab, the first puzzle.** No words: a bubble over the crab shows three pearls, bright for those the player has and dark for the missing ones. It appears once on arrival and on every click. If the player has enough pearls but an empty hand, the inventory opens and the pearl bubble hops. The player chooses the pearls in the inventory and then clicks the crab; it is pleased and steps aside for good. There are four pearls up to here: clam, shy fish, barrel, chest. Nothing else takes them, so there is no dead end.
 

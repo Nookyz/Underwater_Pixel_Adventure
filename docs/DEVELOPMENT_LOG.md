@@ -2,6 +2,13 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-27: Shipwreck rebuilt
+- New look from the user's generated picture. Bell, octopus, scallop, hermit crab and barrel are redrawn in detail with many frames; octopus and hermit crab also live on their own between clicks. The old pictures of these objects are removed. The puzzle, flags and saves are unchanged.
+- The user decided: detailed objects with many frames are the standard from now on (`ART_BIBLE.md`).
+- After the user's review: four anemones of the picture move their arms and one is mirrored onto the right rib (the user approved this way; eight newly drawn ones were rejected), a new inside of the barrel, and a bell that swings by a spring. Fixed: clicking the bell again made its clapper jump; clicks during other reactions restarted their sound.
+- `to_grid.py` brings pictures of any generator to one pixel grid; `animation.py` draws the moving parts.
+- Remarks for the ship are proposals. The crab and the rope key are still the old drawings; the user will redo the crab next.
+
 ## 2026-12-27: Cleft in the rocks
 - New passage behind the paid crab, from the user's generated picture: clam with a pearl, shell lantern, remarks, swaying plants, animals behind the walls. The map shows the fish on the dashed line there.
 - The user decided: the cleft leads straight to the square, and home is reached from the square. The arch waits for the square.

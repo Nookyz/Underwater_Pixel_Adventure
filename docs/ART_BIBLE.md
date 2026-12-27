@@ -31,6 +31,7 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 
 ## Working rules
 - Base resolution 1920×1080. **One art pixel is a 3×3 block of screen pixels** (640×360 art pixels per screen, exactly 4×4 on 1440p). Shaders and effects move in the same blocks. This includes the pufferfish.
+- **Standard for generated pictures** (the user's decision): the balance of the cleft, with slightly more pixels. 640×360 art pixels, detail between the cleft and the reef. `tools/locations/reference/style.png` is attached to every prompt; `tools/locations/to_grid.py` brings whatever a generator returns to this grid and measures the detail.
 - **Nothing floats.** Everything that grows or lies must touch its support, with a contact shadow and a crust or sand around the base. Place parts with `plant()` in `tools/locations/reef_parts.py`: it finds the support and stops the build if there is none.
 - Backgrounds stay cooler and lower in contrast than characters and interactive objects.
 - Rooms use several background layers, light from above, bubbles, particles and small ambient animation.
@@ -50,12 +51,19 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 ## Cleft in the rocks (the user's own picture)
 - The picture has its own pixels, 480×270, coarser than the reef. The user accepted it as it is; it is enlarged to our grid with clean edges, like the main menu. The open clam and the lit lantern are drawn after it.
 
-## Shipwreck (dark look)
-- Mood: mostly navy and indigo, one bright turquoise opening; light and saturated color mark what matters.
-- Palettes: ramps in `tools/locations/reef_parts.py`, dark to light, 6 steps; water ramp in `coral_reef.py`.
-- Depth: full color and dark outlines on the ground layer; middle layer slightly blue; far walls dissolve into the turquoise; almost black foreground rim.
-- Builders count in art pixels and save files three times larger (`SCALE` in `canvas.py`). Layers are 2016×1128 px, placed at −48,−24; the margin is never seen.
-- Interactive objects sit on open sand, away from decoration, and brighten on hover.
+## Shipwreck (the user's own picture)
+- The picture was reduced to our grid by `to_grid.py`; `shipwreck_reference.py` cuts it into `ship.png` (moving things taken out, the holes filled from their surroundings) and `front.png` (the hull; animals outside show through its holes).
+- Mood: turquoise light through the broken deck, warm wood, one amber lantern.
+- The crab and the rope key are still the older, coarser drawings (`shipwreck_crab.py`). The crab will be redone.
+
+## Interactive objects (standard for all new ones, the user's decision)
+- As detailed as the picture around them: cut from the picture, or drawn four times finer and reduced, with `tools/locations/animation.py`. The octopus in the barrel is the model.
+- What is already in the picture is animated itself, not redrawn: its arms are cut out and bent one by one (the anemone).
+- Animations run at 12 frames per second with a separate drawing for each change. A reaction has 20 to 80 frames: getting ready, the action with small overshoots, a pause, the way back.
+- Creatures also have a looping `idle`: they blink, look around, peek out.
+- Openings (lids, shells) get about 8 pictures between closed and open.
+- The first and last frame of a reaction match the picture at rest, so nothing jumps.
+- Something the player may push again while it moves (the bell) is drawn as a row of poses, and a script picks the pose.
 
 ## Still to define
-NPC proportions, animation timing for NPCs and objects.
+NPC proportions, animation timing for NPCs.

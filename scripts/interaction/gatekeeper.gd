@@ -88,3 +88,7 @@ func _be_happy() -> void:
 
 func _rest() -> void:
 	_sprite.play(&"calm" if is_paid() else &"idle")
+
+
+func _get_text_state() -> String:
+	return "PAID" if is_paid() else ""
