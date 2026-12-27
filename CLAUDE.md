@@ -46,7 +46,7 @@ Rules in `.claude/rules/` load when a matching file is read. Before creating the
 - `assets/` art and audio; a location has one folder per object plus `background/`, shared animals are in `assets/creatures/`, bubbles and glow in `assets/effects/`; `assets/characters/pufferfish/` is the finished protagonist
 - `scenes/`, `scripts/`, `resources/`, `shaders/`, `localization/`, `tests/`: create when first needed
 - `tools/pufferfish/` Python generator for the protagonist's sprites
-- `tools/characters/prompts/` prompts for pictures of characters other than the protagonist
+- `tools/characters/` generators for the other characters, with `prompts/` and `reference/` (the user's pictures)
 - `tools/locations/` Python generators for location art (`canvas.py` drawing core, `reef_parts.py` reusable corals and rocks, one script per location)
 
 ## Commands
@@ -63,7 +63,8 @@ GODOT="D:/Godot_v4.8-stable/Godot_v4.8-stable_win64_console.exe"
 Art tools need pillow and numpy; use the project venv (`python -m venv .venv`, not in git):
 - `.venv/Scripts/python tools/pufferfish/build.py` overwrites the protagonist's assets. Run it only with approval; `--no-depth` skips the slow `swim_away` and `swim_closer` sheets; naming animations (`build.py sleep`) draws only those. `look.py` draws only the overlay with the eyes, `talk.py` those with the mouth, `mood.py` those with the moods; rerun them after any change to idle or swim.
 - `.venv/Scripts/python tools/locations/reef_reference.py [part ...]` cuts the reef background and brain coral out of the user's picture; `reef_animation.py [part ...]` draws its clam, chest, starfish, eel, shy fish and moving corals; `coral_reef.py [part ...]` draws small reef objects and shared animals. Both overwrite manual edits, so name only the parts that changed.
-- `.venv/Scripts/python tools/locations/shipwreck_reference.py [part ...]` cuts the shipwreck out of the user's picture and draws its animations with `animation.py` (the octopus takes a minute); `shipwreck_crab.py` draws its older crab and the rope key.
+- `.venv/Scripts/python tools/locations/shipwreck_reference.py [part ...]` cuts the shipwreck out of the user's picture and draws its animations with `animation.py` (the octopus takes a minute); `shipwreck_key.py` draws the rope key.
+- `.venv/Scripts/python tools/characters/ship_crab.py [animation ...] [parts]` cuts the ship's guard crab out of the user's picture (`tools/characters/reference/`) and draws its animations; without names, all of them (run the animations side by side to save time).
 - `.venv/Scripts/python tools/locations/rock_cleft_reference.py [part ...]` cuts the cleft, its clam and lantern out of the user's picture.
 - `.venv/Scripts/python tools/locations/to_grid.py picture.png name` brings a generated picture of any location to our pixel grid.
 - `tools/ui/map.py [part ...]` draws the map, its ink, the large bottle and the map icon; `tools/ui/menu.py` the menu font, title and buttons; `tools/locations/menu_reference.py [part ...]` the menu background and its fish. `tools/ui/build.py` rebuilds other UI and item icons, `tools/audio/build.py` the sounds.
