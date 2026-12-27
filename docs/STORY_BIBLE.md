@@ -14,15 +14,14 @@ The story is written gradually and is incomplete. Only the user confirms facts.
 - The chest on the reef is locked. Its key is found later in the game, beyond the second location; until that place exists, a temporary key lies in the shipwreck. There will be an item in the chest.
 - The map is stained with ink. Only the reef, the ship and a mark at the far edge can be made out; the ink over a place clears when the hero gets there. One stain is shaped like an octopus, a hint at who spilled the ink.
 - Behind the crab lies a short passage in the rocks that leads straight to the town square. The hero's home is reached from the square. What follows is open.
-- The world also has a school, a casino, a gym and a foundry, whose smith is a hammerhead shark. Their order is open.
-- The way has short forks.
+- The world also has a school, a casino, a gym and a foundry, whose smith is a hammerhead shark. Their order is in `LOCATIONS.md`.
+- The way has short forks: at most one way back and two onward from any place. The home is a dead end. Rays stop near the square and carry the hero to places it has already visited; from there the way parts into the town and the wild places.
 
 ## PROPOSED
 - (Claude) The crab took over the passage while the hero was away from home, so getting home is the first goal.
 - The protagonist's working name is Pip. The user may change it, so keep it out of code, IDs and file names.
 - (Claude) Pearls are hidden in several locations, so the trader has more than one exchange.
 - (Claude) The bottle comes from the shipwreck.
-- (Claude) Later the map can also be used to swim straight to a visited place.
 - (Claude) The hero speaks in short, curious and friendly remarks (`localization/remarks.csv`). They state nothing about the story.
 
 ## UNDECIDED

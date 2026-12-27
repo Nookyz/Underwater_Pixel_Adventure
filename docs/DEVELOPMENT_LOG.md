@@ -2,6 +2,9 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-27: Plan of the world
+- The user wants 28 places, passages between them and at most three ways per location. `LOCATIONS.md` has the new scheme in four parts with new numbers; the user accepted 22 places, the other six are proposals. This replaces 10–15 places and 20–30 passages.
+
 ## 2026-12-27: New guard crab with a bowl
 - The ship's crab now comes from the user's picture (`tools/characters/ship_crab.py`): idle, ask, receive, happy, walk, calm. The old drawings are removed.
 - The user's idea: the pearls handed over pile up in the bowl on its head and stay there, also after loading. Puzzle, flags and saves are unchanged. Waits for the user's approval.
