@@ -153,7 +153,7 @@ Tracked and saved: discovered objects, collected items and their states, complet
 The game saves itself after every change; there is one save. A shell in a small bubble rises in the lower right corner each time. The hero returns to the location where the player stopped.
 
 ## Pause
-The gear bubble under the inventory shell or Esc stops the game: continue, settings, main menu. The hero swims to the buttons and sleeps there until the game goes on. Esc first empties the hand or closes the map.
+The gear bubble under the inventory shell or Esc stops the game: continue, settings, main menu, quit. The hero swims to the buttons and sleeps there until the game goes on. Esc first empties the hand or closes the map.
 
 ## Main menu
 The title and the buttons Play, Settings and Quit stand in the center over a living sea made from the user's picture. The hero waits there, only follows the cursor with its eyes and swims off when the game starts. With saved progress the first button is "Continue", and a new game asks before it erases the old one. The title shown is a working one.
