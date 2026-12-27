@@ -257,9 +257,9 @@ mouse_filter = 2
 [node name="Fish" type="Node2D" parent="."]
 
 [node name="Shadows" type="Node2D" parent="Fish" groups=["feels_puff"]]
-position = Vector2(1520, 300)
+position = Vector2(1600, 300)
 script = ExtResource("swimmer")
-from_x = 1520.0
+from_x = 1600.0
 to_x = 720.0
 speed = 17.0
 start_at = 0.5

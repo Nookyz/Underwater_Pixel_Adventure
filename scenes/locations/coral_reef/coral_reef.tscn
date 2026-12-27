@@ -474,10 +474,10 @@ polygon = PackedVector2Array(1445, 785, 1485, 790, 1485, 860, 1440, 870, 1432, 9
 
 [node name="Whale" type="Node2D" parent="." groups=["eye_catchers"]]
 modulate = Color(1, 1, 1, 0.5)
-position = Vector2(495, 396)
+position = Vector2(305, 396)
 script = ExtResource("swimmer")
-from_x = 495.0
-to_x = 2010.0
+from_x = 305.0
+to_x = 2070.0
 speed = 36.0
 pause_min = 25.0
 pause_max = 50.0
@@ -511,9 +511,9 @@ mouse_filter = 2
 [node name="Fish" type="Node2D" parent="."]
 
 [node name="Shadows" type="Node2D" parent="Fish" groups=["feels_puff"]]
-position = Vector2(1960, 396)
+position = Vector2(2080, 396)
 script = ExtResource("swimmer")
-from_x = 1960.0
+from_x = 2080.0
 to_x = 420.0
 speed = 17.0
 start_at = 0.3
@@ -546,7 +546,7 @@ needs_approach = false
 position = Vector2(420, 345)
 script = ExtResource("swimmer")
 from_x = 420.0
-to_x = 1960.0
+to_x = 1980.0
 speed = 24.0
 start_at = 0.1
 
@@ -591,7 +591,7 @@ needs_approach = false
 position = Vector2(2060, 480)
 script = ExtResource("swimmer")
 from_x = 2060.0
-to_x = 260.0
+to_x = 150.0
 speed = 42.0
 start_at = 0.38
 bob = 6.0

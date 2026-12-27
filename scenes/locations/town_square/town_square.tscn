@@ -275,9 +275,9 @@ mouse_filter = 2
 [node name="Fish" type="Node2D" parent="."]
 
 [node name="Shadows" type="Node2D" parent="Fish" groups=["feels_puff"]]
-position = Vector2(1480, 400)
+position = Vector2(1840, 400)
 script = ExtResource("swimmer")
-from_x = 1480.0
+from_x = 1840.0
 to_x = -150.0
 speed = 14.0
 start_at = 0.35
@@ -307,12 +307,12 @@ text_id = "FISH_SCHOOL"
 needs_approach = false
 
 [node name="GoldenSchool" type="Node2D" parent="Fish" groups=["feels_puff"]]
-position = Vector2(650, 252)
+position = Vector2(-60, 252)
 script = ExtResource("swimmer")
-from_x = 650.0
-to_x = 1900.0
+from_x = -60.0
+to_x = 2160.0
 speed = 30.0
-start_at = 0.4
+start_at = 0.55
 pause_max = 12.0
 
 [node name="Fish1" type="AnimatedSprite2D" parent="Fish/GoldenSchool"]
@@ -357,9 +357,9 @@ text_id = "FISH_SCHOOL"
 needs_approach = false
 
 [node name="PaleFish" type="Node2D" parent="Fish" groups=["feels_puff"]]
-position = Vector2(640, 270)
+position = Vector2(690, 270)
 script = ExtResource("swimmer")
-from_x = 640.0
+from_x = 690.0
 to_x = -120.0
 speed = 22.0
 start_at = 0.45
@@ -383,9 +383,9 @@ text_id = "FISH_SCHOOL"
 needs_approach = false
 
 [node name="Banner" type="Node2D" parent="Fish" groups=["feels_puff"]]
-position = Vector2(1780, 170)
+position = Vector2(1980, 170)
 script = ExtResource("swimmer")
-from_x = 1780.0
+from_x = 1980.0
 to_x = 640.0
 speed = 22.0
 start_at = 0.7
