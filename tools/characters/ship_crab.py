@@ -11,7 +11,8 @@ Outlines are measured on the picture enlarged four times, from its point 100, 60
 import math
 import re
 import sys
-from functools import lru_cache
+from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache, partial
 from pathlib import Path
 
 import numpy as np
@@ -309,7 +310,7 @@ def glide(i, *marks):
     return marks[-1][1]
 
 
-def idle():
+def idle(count=0):
     """On guard: it breathes, watches both sides without trust and clicks its claw."""
     out = []
     for i in range(96):
@@ -319,13 +320,13 @@ def idle():
         down = breath(i, 32)
         snap = glide(i, (0, 0), (50, 0), (53, 16), (55, 0), (58, 16), (60, 0), (96, 0))
         out.append(
-            pose(y=down, squash=0.02 * down, raise_=round(2 * down), snap=snap, look=look, bowl=(-0.5 * breath(i - 3, 32), 0.0), lids=(max(closed, doubt), closed))
+            pose(y=down, squash=0.02 * down, raise_=round(2 * down), snap=snap, look=look, bowl=(-0.5 * breath(i - 3, 32), 0.0), lids=(max(closed, doubt), closed), pearls=PEARLS[:count])
         )
     return out
 
 
-def ask():
-    """Raises the claw, snaps it, then nods with the empty bowl: put it here."""
+def ask(count=0):
+    """Raises the claw, snaps it, then nods with the bowl: put it here."""
     out = []
     for i in range(46):
         raised = glide(i, (0, 0), (2, -5), (7, 34), (9, 30), (32, 30), (38, -3), (41, 0))
@@ -336,20 +337,23 @@ def ask():
         look = glide(i, (0, 0), (4, -1), (17, -1), (20, 0), (30, 0), (33, -0.6), (41, 0), (46, 0))
         look_up = glide(i, (0, 0), (17, 0), (20, -1), (30, -1), (33, 0), (46, 0))
         out.append(
-            pose(y=up, tilt=nod * 0.35, raise_=raised, wrist=raised * 0.4, snap=snap, look=look, look_up=look_up, lids=(brow, brow * 0.35), bowl=(0.0, nod), mouth="oh" if 7 <= i < 10 or 12 <= i < 15 else "frown")
+            pose(y=up, tilt=nod * 0.35, raise_=raised, wrist=raised * 0.4, snap=snap, look=look, look_up=look_up, lids=(brow, brow * 0.35), bowl=(0.0, nod), mouth="oh" if 7 <= i < 10 or 12 <= i < 15 else "frown", pearls=PEARLS[:count])
         )
     return out
 
 
-LANDINGS = 9, 14, 19  # the frames in which the pearls arrive, see `Gatekeeper` and `InventoryUI`
-
-
-def receive():
-    """Holds the bowl still; it dips under each pearl, and the eyes grow."""
+def receive(before, after):
+    """Holds the bowl still; it dips under each pearl, and the eyes grow. Fewer than three do not
+    please it: it gives the player a doubtful look."""
     out = []
-    for i in range(34):
-        lying, dip, shake = [], 0.0, 0.0
-        for k, start in enumerate(LANDINGS):
+    # the frames in which the flying pearls arrive, see `Gatekeeper` and `InventoryUI`
+    landings = {k: 9 + 5 * (k - before) for k in range(before, after)}
+    enough = after == len(PEARLS)
+    last = max(landings.values())
+    count = last + (15 if enough else 23)
+    for i in range(count):
+        lying, dip, shake = list(PEARLS[:before]), 0.0, 0.0
+        for k, start in landings.items():
             t = i - start
             if t < 0:
                 continue
@@ -359,11 +363,20 @@ def receive():
             lying.append((round(px + (BOWL_POINT[0] - px) * roll), round(py - hop + (BOWL_POINT[1] - 30 - py) * roll * (k < 2))))
             if t < 6:
                 dip, shake = (2.0, 2.5, 1.0, -0.8, 0.5, 0)[t], (0, 4, -3, 2, -1, 0)[t] * (1, -1, 1)[k]
-        wide = glide(i, (0, 0), (3, -0.35), (8, -0.45), (19, -0.6), (34, -0.6))
-        mouth = "frown" if i < 9 else "flat" if i < 14 else "oh" if i < 24 else "smile"
-        out.append(
-            pose(y=dip, squash=0.02 * max(dip, 0), look=glide(i, (0, 0), (3, -0.5), (9, 0)), look_up=glide(i, (0, 0), (4, -1), (34, -1)), lids=(blink(i, 27) or wide,) * 2, bowl=(0.0, shake), mouth=mouth, pearls=tuple(lying), raise_=glide(i, (0, 0), (5, 8), (28, 8), (34, 0)))
-        )
+        raised = glide(i, (0, 0), (5, 8), (last + 9, 8), (count, 0))
+        if enough:
+            wide = glide(i, (0, 0), (3, -0.35), (8, -0.45), (last, -0.6), (count, -0.6))
+            lids = (blink(i, last + 8) or wide,) * 2
+            look, look_up = glide(i, (0, 0), (3, -0.5), (9, 0)), glide(i, (0, 0), (4, -1), (count, -1))
+            mouth = "frown" if i < 9 else "flat" if i < last - 5 else "oh" if i < last + 5 else "smile"
+        else:
+            wide = glide(i, (0, 0), (3, -0.35), (last + 6, -0.45), (last + 10, 0.1), (count, 0))
+            brow = glide(i, (0, 0), (last + 9, 0), (last + 12, -0.6), (count - 5, -0.6), (count, 0))
+            lids = (blink(i, last + 7) or wide + brow, blink(i, last + 7) or wide)
+            look = glide(i, (0, 0), (3, -0.5), (9, 0), (last + 8, 0), (last + 11, -1), (count - 5, -1), (count, 0))
+            look_up = glide(i, (0, 0), (4, -1), (last + 7, -1), (last + 10, 0), (count, 0))
+            mouth = "frown" if i < 9 or i > last + 8 else "flat"
+        out.append(pose(y=dip, squash=0.02 * max(dip, 0), look=look, look_up=look_up, lids=lids, bowl=(0.0, shake), mouth=mouth, pearls=tuple(lying), raise_=raised))
     return out
 
 
@@ -424,7 +437,12 @@ def calm():
     return out
 
 
-ANIMATIONS = {"idle": (idle, True), "ask": (ask, False), "receive": (receive, False), "happy": (happy, False), "walk": (walk, True), "calm": (calm, True)}
+ANIMATIONS = {
+    "idle": (idle, True), "ask": (ask, False),
+    **{f"receive_{a}_{b}": (partial(receive, a, b), False) for a, b in ((0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3))},
+    "happy": (happy, False), "walk": (walk, True), "calm": (calm, True),
+}  # fmt: skip
+PILE = 54, 0, 102, 44  # the part of a frame in which pearls can lie; `Pile` in the scene stands at its middle
 
 
 def save_gif(path, frames):
@@ -435,6 +453,34 @@ def save_gif(path, frames):
         shown.alpha_composite(Image.fromarray(frame))
         pictures.append(shown.convert("RGB").resize((W * 4, H * 4), Image.NEAREST))
     pictures[0].save(path, save_all=True, append_images=pictures[1:], duration=round(1000 / FPS), loop=0)
+
+
+def save_pile():
+    """Until it is paid in full, the pearls of idle and ask are a layer of their own over the crab."""
+    left, top, right, bottom = PILE
+    wanted = [(draw, count) for draw in (idle, ask) for count in (0, 1, 2)]
+    with ProcessPoolExecutor(6) as pool:
+        drawn = dict(zip(wanted, pool.map(run, *zip(*wanted))))
+    layers = {}
+    for draw, count in wanted:
+        if count == 0:
+            continue
+        name = f"{draw.__name__}_{count}"
+        shown = []
+        for bare, full in zip(drawn[draw, 0], drawn[draw, count]):
+            changed = (bare != full).any(axis=2)
+            layer = np.where(changed[..., None], full, 0).astype(np.uint8)
+            assert changed.sum() == changed[top:bottom, left:right].sum() and (full[changed, 3] > 0).all()
+            shown.append(layer[top:bottom, left:right])
+        layers[name] = (shown, FPS, draw is idle)
+    save_animations(f"{FOLDER}/pile", "pile", layers)
+    for (draw, count), frames in drawn.items():
+        if count:
+            save_gif(ASSETS / FOLDER / "pile" / f"{draw.__name__}_{count}.gif", frames)
+
+
+def run(draw, count):
+    return draw(count)
 
 
 def join_animations():
@@ -463,9 +509,11 @@ def save_parts_apart():
 
 
 if __name__ == "__main__":
-    wanted = sys.argv[1:] or [*ANIMATIONS, "parts"]
+    wanted = sys.argv[1:] or [*ANIMATIONS, "pile", "parts"]
     if "parts" in wanted:
         save_parts_apart()
+    if "pile" in wanted:
+        save_pile()
     for name, (draw, loops) in ANIMATIONS.items():
         if name in wanted:
             frames = draw()

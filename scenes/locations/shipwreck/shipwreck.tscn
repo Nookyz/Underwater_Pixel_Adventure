@@ -31,6 +31,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/hermit.wav" id="snd_hermit"]
 [ext_resource type="AudioStream" path="res://assets/audio/scallop.wav" id="snd_scallop"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/ship_crab/ship_crab_frames.tres" id="crab_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/ship_crab/pile/pile_frames.tres" id="crab_pile"]
 [ext_resource type="Texture2D" path="res://assets/ui/request_bubble.png" id="request_bubble"]
 [ext_resource type="AudioStream" path="res://assets/audio/barrel_open.wav" id="snd_barrel_open"]
 [ext_resource type="AudioStream" path="res://assets/audio/crab.wav" id="snd_crab"]
@@ -561,6 +562,12 @@ sends_player_back = true
 [node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Crab"]
 sprite_frames = ExtResource("crab_frames")
 animation = &"idle"
+
+[node name="Pile" type="AnimatedSprite2D" parent="Interactables/Crab/Sprite"]
+visible = false
+position = Vector2(0, -90)
+sprite_frames = ExtResource("crab_pile")
+animation = &"idle_1"
 
 [node name="Bowl" type="Marker2D" parent="Interactables/Crab"]
 position = Vector2(-3, -60)

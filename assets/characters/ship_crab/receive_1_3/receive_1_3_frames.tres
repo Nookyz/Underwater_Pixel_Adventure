@@ -1,6 +1,6 @@
-[gd_resource type="SpriteFrames" load_steps=35 format=3]
+[gd_resource type="SpriteFrames" load_steps=30 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/characters/ship_crab/receive/receive.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/characters/ship_crab/receive_1_3/receive_1_3.png" id="sheet"]
 
 [sub_resource type="AtlasTexture" id="frame_0"]
 atlas = ExtResource("sheet")
@@ -114,26 +114,6 @@ region = Rect2(936, 936, 468, 312)
 atlas = ExtResource("sheet")
 region = Rect2(1404, 936, 468, 312)
 
-[sub_resource type="AtlasTexture" id="frame_28"]
-atlas = ExtResource("sheet")
-region = Rect2(1872, 936, 468, 312)
-
-[sub_resource type="AtlasTexture" id="frame_29"]
-atlas = ExtResource("sheet")
-region = Rect2(2340, 936, 468, 312)
-
-[sub_resource type="AtlasTexture" id="frame_30"]
-atlas = ExtResource("sheet")
-region = Rect2(2808, 936, 468, 312)
-
-[sub_resource type="AtlasTexture" id="frame_31"]
-atlas = ExtResource("sheet")
-region = Rect2(3276, 936, 468, 312)
-
-[sub_resource type="AtlasTexture" id="frame_32"]
-atlas = ExtResource("sheet")
-region = Rect2(0, 1248, 468, 312)
-
 [resource]
 animations = [{
 "frames": [{
@@ -201,6 +181,9 @@ animations = [{
 "texture": SubResource("frame_20")
 }, {
 "duration": 1.0,
+"texture": SubResource("frame_20")
+}, {
+"duration": 1.0,
 "texture": SubResource("frame_21")
 }, {
 "duration": 1.0,
@@ -216,30 +199,12 @@ animations = [{
 "texture": SubResource("frame_25")
 }, {
 "duration": 1.0,
-"texture": SubResource("frame_25")
-}, {
-"duration": 1.0,
 "texture": SubResource("frame_26")
 }, {
 "duration": 1.0,
 "texture": SubResource("frame_27")
-}, {
-"duration": 1.0,
-"texture": SubResource("frame_28")
-}, {
-"duration": 1.0,
-"texture": SubResource("frame_29")
-}, {
-"duration": 1.0,
-"texture": SubResource("frame_30")
-}, {
-"duration": 1.0,
-"texture": SubResource("frame_31")
-}, {
-"duration": 1.0,
-"texture": SubResource("frame_32")
 }],
 "loop": false,
-"name": &"receive",
+"name": &"receive_1_3",
 "speed": 12.0
 }]

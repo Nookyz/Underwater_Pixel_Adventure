@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://prsyafeipaa3"
-path="res://.godot/imported/receive.png-4148b45a846d0ae2416486c2a0aa4405.ctex"
+path="res://.godot/imported/receive_0_3.png-803679523c4314d79c189282af1f5753.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/ship_crab/receive/receive.png"
-dest_files=["res://.godot/imported/receive.png-4148b45a846d0ae2416486c2a0aa4405.ctex"]
+source_file="res://assets/characters/ship_crab/receive_0_3/receive_0_3.png"
+dest_files=["res://.godot/imported/receive_0_3.png-803679523c4314d79c189282af1f5753.ctex"]
 
 [params]
 

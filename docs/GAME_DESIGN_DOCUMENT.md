@@ -109,7 +109,7 @@ Life in the background: fish, jellyfish, and now and then a whale far behind the
 
 Five sea anemones move their arms all the time. The wheel, the lantern, the chain, the planks and the hull are scenery with remarks.
 
-**Crab, the first puzzle.** No words: a bubble over the crab shows three pearls, bright for those the player has and dark for the missing ones. It appears once on arrival and on every click. If the player has enough pearls but an empty hand, the inventory opens and the pearl bubble hops. The player chooses the pearls in the inventory and then clicks the crab; the pearls fly one by one into the bowl on its head and pile up there. It is pleased, steps aside for good and keeps the pearls in the bowl. There are four pearls up to here: clam, shy fish, barrel, chest. Nothing else takes them, so there is no dead end.
+**Crab, the first puzzle.** No words: a bubble over the crab shows the pearls it still wants, three at first, bright for those the player has and dark for the missing ones. It appears once on arrival and on every click. The crab takes any number: it keeps one or two pearls in its bowl, looks doubtful and asks for the rest. If the player has a pearl but an empty hand, the inventory opens and the pearl bubble hops. The player chooses the pearls in the inventory and then clicks the crab; all carried pearls it still needs fly one by one into the bowl on its head and pile up there. With three it is pleased, steps aside for good and keeps the pearls in the bowl. There are four pearls up to here: clam, shy fish, barrel, chest. Nothing else takes them, so there is no dead end.
 
 Once the crab is paid, the far opening of the hull leads on to the cleft.
 
