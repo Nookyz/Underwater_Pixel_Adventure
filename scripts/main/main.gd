@@ -18,6 +18,7 @@ var _is_new_game := false
 @onready var _pause: PauseMenu = $PauseMenu
 @onready var _save_bubble: SaveBubble = $Hud/SaveBubble
 @onready var _speech: SpeechBubble = $Hud/SpeechBubble
+@onready var _dialogue: Dialogue = $Hud/Dialogue
 
 
 ## Before the first room is entered and the game stops being new.
@@ -32,6 +33,7 @@ func _ready() -> void:
 	_rooms.object_used.connect(_inventory.release_item)
 	_rooms.remark_made.connect(_say)
 	_rooms.room_left.connect(_speech.stop)
+	_rooms.talk_started.connect(_on_talk_started)
 	_inventory.remark_made.connect(_say)
 	_speech.syllable_spoken.connect(func() -> void: _rooms.get_player().say_syllable())
 	_speech.hidden.connect(func() -> void: _rooms.get_player().show_mood(RemarkMoods.Mood.CALM))
@@ -65,9 +67,16 @@ func _on_item_given(item: ItemData, from: Vector2) -> void:
 	var flag := StringName(REMARKED_FLAG % item.id)
 	if not GameState.has_flag(flag):
 		GameState.set_flag(flag)
+		if _dialogue.visible:  # the hero does not interrupt
+			await _dialogue.hidden
 		var remark := item.tell_remark()
 		if remark:
 			_say(remark)
+
+
+func _on_talk_started(talk: DialogueData, talker: Talker) -> void:
+	_speech.stop(true)
+	_dialogue.start(talk, talker)
 
 
 ## [param key] is one of localization/remarks.csv.

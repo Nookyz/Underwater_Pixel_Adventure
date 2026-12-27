@@ -96,7 +96,7 @@ open_map={
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://localization/ui.en.translation", "res://localization/ui.ru.translation", "res://localization/remarks.en.translation", "res://localization/remarks.ru.translation")
+locale/translations=PackedStringArray("res://localization/ui.en.translation", "res://localization/ui.ru.translation", "res://localization/remarks.en.translation", "res://localization/remarks.ru.translation", "res://localization/dialogues.en.translation", "res://localization/dialogues.ru.translation")
 
 [rendering]
 

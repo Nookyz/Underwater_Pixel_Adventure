@@ -1,0 +1,206 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_part.gd" id="part"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="data"]
+
+[sub_resource type="Resource" id="hello_line_1"]
+script = ExtResource("line")
+text = "MOTHER_SOUP"
+mood = &"happy"
+
+
+[sub_resource type="Resource" id="hello_line_2"]
+script = ExtResource("line")
+text = "MOTHER_MISSING"
+mood = &"worried"
+
+
+[sub_resource type="Resource" id="hello_choice_1"]
+script = ExtResource("choice")
+text = "MOTHER_A_FIND"
+next = &"brave"
+
+
+[sub_resource type="Resource" id="hello_choice_2"]
+script = ExtResource("choice")
+text = "MOTHER_A_WHAT"
+next = &"unknown"
+
+
+[sub_resource type="Resource" id="hello_choice_3"]
+script = ExtResource("choice")
+text = "MOTHER_A_EAT"
+next = &"not_ready"
+
+
+[sub_resource type="Resource" id="hello"]
+script = ExtResource("part")
+id = &"hello"
+lines = Array[ExtResource("line")]([SubResource("hello_line_1"), SubResource("hello_line_2")])
+choices = Array[ExtResource("choice")]([SubResource("hello_choice_1"), SubResource("hello_choice_2"), SubResource("hello_choice_3")])
+
+
+[sub_resource type="Resource" id="brave_line_1"]
+script = ExtResource("line")
+text = "MOTHER_BRAVE"
+mood = &"happy"
+
+
+[sub_resource type="Resource" id="brave_line_2"]
+script = ExtResource("line")
+text = "MOTHER_PHOTO"
+mood = &"give"
+gives_item = true
+
+
+[sub_resource type="Resource" id="brave_choice_1"]
+script = ExtResource("choice")
+text = "MOTHER_A_THANKS"
+next = &"soup"
+
+
+[sub_resource type="Resource" id="brave_choice_2"]
+script = ExtResource("choice")
+text = "MOTHER_A_HELP"
+next = &"soup"
+
+
+[sub_resource type="Resource" id="brave"]
+script = ExtResource("part")
+id = &"brave"
+lines = Array[ExtResource("line")]([SubResource("brave_line_1"), SubResource("brave_line_2")])
+choices = Array[ExtResource("choice")]([SubResource("brave_choice_1"), SubResource("brave_choice_2")])
+
+
+[sub_resource type="Resource" id="unknown_line_1"]
+script = ExtResource("line")
+text = "MOTHER_UNKNOWN"
+mood = &"worried"
+
+
+[sub_resource type="Resource" id="unknown_line_2"]
+script = ExtResource("line")
+text = "MOTHER_PHOTO"
+mood = &"give"
+gives_item = true
+
+
+[sub_resource type="Resource" id="unknown_choice_1"]
+script = ExtResource("choice")
+text = "MOTHER_A_THANKS"
+next = &"soup"
+
+
+[sub_resource type="Resource" id="unknown_choice_2"]
+script = ExtResource("choice")
+text = "MOTHER_A_HELP"
+next = &"soup"
+
+
+[sub_resource type="Resource" id="unknown"]
+script = ExtResource("part")
+id = &"unknown"
+lines = Array[ExtResource("line")]([SubResource("unknown_line_1"), SubResource("unknown_line_2")])
+choices = Array[ExtResource("choice")]([SubResource("unknown_choice_1"), SubResource("unknown_choice_2")])
+
+
+[sub_resource type="Resource" id="not_ready_line_1"]
+script = ExtResource("line")
+text = "MOTHER_NOT_READY"
+mood = &"calm"
+
+
+[sub_resource type="Resource" id="not_ready_line_2"]
+script = ExtResource("line")
+text = "MOTHER_PHOTO"
+mood = &"give"
+gives_item = true
+
+
+[sub_resource type="Resource" id="not_ready_choice_1"]
+script = ExtResource("choice")
+text = "MOTHER_A_THANKS"
+next = &"soup"
+
+
+[sub_resource type="Resource" id="not_ready_choice_2"]
+script = ExtResource("choice")
+text = "MOTHER_A_HELP"
+next = &"soup"
+
+
+[sub_resource type="Resource" id="not_ready"]
+script = ExtResource("part")
+id = &"not_ready"
+lines = Array[ExtResource("line")]([SubResource("not_ready_line_1"), SubResource("not_ready_line_2")])
+choices = Array[ExtResource("choice")]([SubResource("not_ready_choice_1"), SubResource("not_ready_choice_2")])
+
+
+[sub_resource type="Resource" id="soup_line_1"]
+script = ExtResource("line")
+text = "MOTHER_SEASONING"
+mood = &"worried"
+
+
+[sub_resource type="Resource" id="soup_line_2"]
+script = ExtResource("line")
+text = "MOTHER_WHERE"
+mood = &"calm"
+
+
+[sub_resource type="Resource" id="soup_choice_1"]
+script = ExtResource("choice")
+text = "MOTHER_A_BRING"
+next = &"tasty"
+
+
+[sub_resource type="Resource" id="soup_choice_2"]
+script = ExtResource("choice")
+text = "MOTHER_A_FAR"
+next = &"near"
+
+
+[sub_resource type="Resource" id="soup"]
+script = ExtResource("part")
+id = &"soup"
+lines = Array[ExtResource("line")]([SubResource("soup_line_1"), SubResource("soup_line_2")])
+choices = Array[ExtResource("choice")]([SubResource("soup_choice_1"), SubResource("soup_choice_2")])
+
+
+[sub_resource type="Resource" id="tasty_line_1"]
+script = ExtResource("line")
+text = "MOTHER_TASTY"
+mood = &"happy"
+
+
+[sub_resource type="Resource" id="tasty"]
+script = ExtResource("part")
+id = &"tasty"
+lines = Array[ExtResource("line")]([SubResource("tasty_line_1")])
+choices = Array[ExtResource("choice")]([])
+
+
+[sub_resource type="Resource" id="near_line_1"]
+script = ExtResource("line")
+text = "MOTHER_NEAR"
+mood = &"calm"
+
+
+[sub_resource type="Resource" id="near_line_2"]
+script = ExtResource("line")
+text = "MOTHER_CAREFUL"
+mood = &"happy"
+
+
+[sub_resource type="Resource" id="near"]
+script = ExtResource("part")
+id = &"near"
+lines = Array[ExtResource("line")]([SubResource("near_line_1"), SubResource("near_line_2")])
+choices = Array[ExtResource("choice")]([])
+
+
+[resource]
+script = ExtResource("data")
+parts = Array[ExtResource("part")]([SubResource("hello"), SubResource("brave"), SubResource("unknown"), SubResource("not_ready"), SubResource("soup"), SubResource("tasty"), SubResource("near")])
