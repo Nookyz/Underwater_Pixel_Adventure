@@ -49,12 +49,13 @@ Keep its composition, main silhouettes, proportions, placement of objects and mo
 - Keep the middle of the picture as calm open water: a round orange fish about one tenth of the picture's width will swim there.
 - Usable objects are shown whole, on open ground, apart from each other and from the scenery, never cut by the frame or covered by the foreground. They are a little brighter and warmer than what surrounds them.
 - Everything rests on something or grows from it. Nothing hangs in the water without support.
+- Corals and plants grow out of the ground and never look pasted on top or hovering over it. The base widens into a thick foot that follows the shape of the stone, with one or two small young shoots, some algae or sand around it, so that coral passes into rock gradually, and a contact shadow below. They stand on ledges, in cracks or on top of stones. Every foot is visible and joined to the ground.
 - Keep important things away from the outer 5% of the picture.
 - Most detail on the landmark and the usable objects, less on walls and ground, least in the distance and the open water.
 
 ## 6. Leave out
 
-Animals, characters, fish and bubbles (they are animated separately), text, letters, interface, frames, watermarks, blur, smooth gradients, photographic or 3D-rendered surfaces, 8-bit or 16-bit retro look, large chunky blocks, texture on every surface, random noise, mixed pixel sizes.
+Corals or plants that float above the rocks, thin stems that end in the air, corals cut off flat at the bottom. Animals, characters, fish and bubbles (they are animated separately), text, letters, interface, frames, watermarks, blur, smooth gradients, photographic or 3D-rendered surfaces, 8-bit or 16-bit retro look, large chunky blocks, texture on every surface, random noise, mixed pixel sizes.
 
 ---
 

@@ -13,10 +13,11 @@ The master prompt is `prompt.md` in this folder. The user talks Russian; the pro
 ## 1. Fill in the configuration
 1. Without a place in the request, list the places in `docs/LOCATIONS.md` that are not made yet and ask which one.
 2. Read the place's row and links in `docs/LOCATIONS.md`, its facts in `docs/STORY_BIBLE.md`, and `docs/ART_BIBLE.md`. The user's words in the request come first, then ТВОЁ and CONFIRMED.
-3. Fill every `{{FIELD}}` in `prompt.md`. Where the sources are silent, choose something that fits and list it to the user as your proposal. Never record such choices as facts. If the missing answer would change the whole picture, ask first.
-4. Exits: one for each link in the scheme of `docs/LOCATIONS.md`. Every exit is visible and reachable.
-5. A passage gets one screen, one joke or find, and few objects. A place on the map gets one landmark and three to six usable objects.
-6. Delete the reference section that does not apply. No `{{` may remain.
+3. Ask the user what they want in the picture before writing the prompt, also for a place that already exists: mood and light, landmark, objects to keep, add or drop, composition and exits. Offer two to four fitting answers for each question and skip what the user has already said.
+4. Fill every `{{FIELD}}` in `prompt.md` from the answers. List any small gap you filled yourself as your proposal. Never record such choices as facts.
+5. Exits: one for each link in the scheme of `docs/LOCATIONS.md`. Every exit is visible and reachable.
+6. A passage gets one screen, one joke or find, and few objects. A place on the map gets one landmark and three to six usable objects.
+7. Delete the reference section that does not apply. No `{{` may remain.
 
 ## 2. Make the picture
 - **An image generation tool is available in the session:** use it with the filled prompt and `tools/locations/reference/style.png` as the style reference. Sending the picture to an outside service needs the user's consent.
