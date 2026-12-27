@@ -1,4 +1,4 @@
-[gd_scene load_steps=92 format=3]
+[gd_scene load_steps=94 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/effects/curious_fish.tscn" id="curious_fish"]
 [ext_resource type="PackedScene" path="res://scenes/effects/sparkle.tscn" id="sparkle"]
@@ -14,6 +14,7 @@
 [ext_resource type="Script" path="res://scripts/effects/random_sound.gd" id="random_sound"]
 [ext_resource type="Shader" path="res://shaders/caustics.gdshader" id="caustics"]
 [ext_resource type="Shader" path="res://shaders/ray_shimmer.gdshader" id="ray_shimmer"]
+[ext_resource type="Shader" path="res://shaders/water_surface.gdshader" id="water_surface"]
 [ext_resource type="Shader" path="res://shaders/wave_sway.gdshader" id="wave_sway"]
 [ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="vignette"]
 [ext_resource type="SpriteFrames" path="res://assets/creatures/reef_animals.tres" id="animals"]
@@ -79,6 +80,11 @@ shader = ExtResource("caustics")
 shader_parameter/floor_row = 790.0
 shader_parameter/strength = 0.14
 shader_parameter/center_x = 0.52
+
+[sub_resource type="ShaderMaterial" id="m_surface"]
+shader = ExtResource("water_surface")
+shader_parameter/background = ExtResource("ship")
+shader_parameter/darkest = 0.42
 
 [sub_resource type="ShaderMaterial" id="m_rays"]
 shader = ExtResource("ray_shimmer")
@@ -275,6 +281,12 @@ material = SubResource("m_ship")
 position = Vector2(-48, -24)
 texture = ExtResource("ship")
 centered = false
+
+[node name="WaterSurface" type="ColorRect" parent="."]
+material = SubResource("m_surface")
+offset_right = 1920.0
+offset_bottom = 210.0
+mouse_filter = 2
 
 [node name="Scenery" type="Node2D" parent="."]
 

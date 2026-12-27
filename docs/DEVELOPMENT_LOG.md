@@ -2,8 +2,8 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
-## 2026-12-27: Moving water surface on the reef
-- The surface at the top of the picture heaves slowly and faint light runs along its waves (`water_surface.gdshader`); rocks, vines and threads stay still. Approved by the user, who wants it in every location where the surface is seen.
+## 2026-12-27: Moving water surface
+- On the reef, the ship and the cleft the surface at the top of the picture heaves slowly and faint light runs along its waves (`water_surface.gdshader`); rocks, vines and threads stay still. Approved by the user, who wants it in every location where the surface is seen.
 - Only one shader in a room may read the screen (`wave_sway`): a second one before it gives it an old picture, and everything drawn in between disappears.
 
 ## 2026-12-27: Corals of the reef stand on the rocks

@@ -11,6 +11,7 @@ uniform vec2 size_px = vec2(1920.0, 210.0);
 uniform vec2 heave_px = vec2(9.0, 4.0); // how far the picture moves, across and up
 uniform float speed = 1.0;
 uniform float light = 0.10;
+uniform float darkest = 0.32; // brightness of the darkest water; whatever is darker stays still
 const float BLOCK = 3.0; // screen pixels per art pixel
 const float STEPS = 4.0;
 
@@ -25,7 +26,7 @@ bool is_water(vec2 place) {
 	vec2 next = vec2(BLOCK / float(textureSize(background, 0).x), 0.0);
 	float beside = min(blueness(place - next), blueness(place + next));
 	bool thread = blueness(place) + 0.028 < beside;
-	return dot(color, vec3(0.3, 0.6, 0.1)) > 0.32 && color.b > color.g * 0.95 && !thread;
+	return dot(color, vec3(0.3, 0.6, 0.1)) > darkest && color.b > color.g * 0.95 && !thread;
 }
 
 void fragment() {

@@ -44,3 +44,4 @@ Only when the user asks for it, on a branch of its own:
 1. `tools/locations/to_grid.py <picture> <name>` writes `tools/locations/reference/<name>.png`, 640×360, one pixel per art pixel. Show the result. The layers need a margin that is never seen, 16 pixels left and right and 8 above and below: see `layer()` in `rock_cleft_reference.py`.
 2. Cut the background, front layer and live objects in `tools/locations/<name>_reference.py`, following `shipwreck_reference.py`. Every interactive object meets the standard in `docs/ART_BIBLE.md`, "Interactive objects": detailed, many frames, creatures with an idle loop; use `animation.py`. Look at the sheets before building the scene.
 3. Render to `assets/locations/<name>/`, then build the scene by the project rules.
+4. Where the picture shows the water surface, make it move: a `WaterSurface` node with `shaders/water_surface.gdshader` right above the background, as on the reef.
