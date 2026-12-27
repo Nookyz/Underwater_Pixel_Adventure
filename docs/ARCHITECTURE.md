@@ -58,7 +58,7 @@ Rooms read GameState when they load, so a collected item stays gone.
 - `QuestData`: ID, objectives, completion flags.
 
 ## Talks
-- `Talker` is an `ItemSource` with a character: it emits `talk_started` → Room → RoomLoader → Main → `Dialogue.start()`. The first talk is repeated until its item was given (it may not fit into the inventory); afterwards the later talk is played.
+- `Talker` is an `ItemSource` with a character: it emits `talk_started` → Room → RoomLoader → Main → `Dialogue.start()`. The first talk is repeated until its item was given (it may not fit into the inventory); afterwards the later talk is played. A character that gives its item later remembers the finished first talk in its `met_flag`. `HermitCrab` is a `Talker` that takes an item, plays `move`, swaps its `SpriteFrames` for the new home and then gives its own item.
 - Every line names a mood: the loops `<mood>_talk` while the letters appear and `<mood>` afterwards. All loops of a character move alike for 24 frames, so they can be swapped at any frame.
 - A line with `gives_item` lets the character fetch the item from `item_place` and hand it over. Flag and item are set together at the end of that.
 - `Dialogue` covers the screen, so nothing else can be clicked, and hears Space and M before the game does; Esc still pauses. It has its own `SpeechBubble` with `waits` on: a click completes the line, the next one goes on.

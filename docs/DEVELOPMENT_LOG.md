@@ -2,10 +2,15 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-27: The hermit crab
+- The violet hermit crab from the user's picture lives in the yard of the street (`hermit_crab.py`): a waiting loop and four moods, silent and speaking. It boasts, is ashamed of its can and asks for a shell. All texts are proposals.
+- The exchange works: shell against clapper, with the crab moving house in one long animation. The shell is drawn by us (`crab_shell.py`).
+- The user decided that a classmate at school trades the shell for one pearl; before, it was to lie at the ray stop. Until the school exists it lies in the street for testing (`ShellForTesting`, flag `street.test_shell_taken`). The clapper has no use yet. Waits for the user's approval.
+
 ## 2026-12-27: The street
 - The user's picture is in the game as it is, as a passage behind the square (`street_reference.py`). Laundry, shell lamps, letter box, window, signpost and seaweed flag are alive; three manta rays, drawn by us, glide past far away. What the objects do and all remarks are proposals.
 - Any `ReactingObject` in the group `feels_puff` now also reacts to the hero's puff.
-- The prompt for the hermit crab is ready (`tools/characters/prompts/hermit_crab.md`). The ways to the school and the ray stop only bring remarks. Waits for the user's approval.
+- The ways to the school and the ray stop only bring remarks. Waits for the user's approval.
 
 ## 2026-12-27: Mum and the first conversation
 - Mum is cut out of the user's picture (`hero_mother.py`) and has a waiting loop and four moods, silent and speaking. The user chose the larger size and phrases with two or three answers.

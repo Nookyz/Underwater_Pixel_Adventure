@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_part.gd" id="part"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="data"]
+
+[sub_resource type="Resource" id="hello_line_1"]
+script = ExtResource("line")
+text = "HERMIT_AGAIN"
+mood = &"calm"
+
+[sub_resource type="Resource" id="hello_choice_1"]
+script = ExtResource("choice")
+text = "HERMIT_A_SEARCH"
+next = &"wait"
+
+[sub_resource type="Resource" id="hello_choice_2"]
+script = ExtResource("choice")
+text = "HERMIT_A_WHICH"
+next = &"which"
+
+[sub_resource type="Resource" id="hello_choice_3"]
+script = ExtResource("choice")
+text = "HERMIT_A_JEWEL"
+next = &"jewel"
+
+[sub_resource type="Resource" id="hello"]
+script = ExtResource("part")
+id = &"hello"
+lines = Array[ExtResource("line")]([SubResource("hello_line_1")])
+choices = Array[ExtResource("choice")]([SubResource("hello_choice_1"), SubResource("hello_choice_2"), SubResource("hello_choice_3")])
+
+[sub_resource type="Resource" id="wait_line_1"]
+script = ExtResource("line")
+text = "HERMIT_WAIT"
+mood = &"embarrassed"
+
+[sub_resource type="Resource" id="wait"]
+script = ExtResource("part")
+id = &"wait"
+lines = Array[ExtResource("line")]([SubResource("wait_line_1")])
+choices = Array[ExtResource("choice")]([])
+
+[sub_resource type="Resource" id="which_line_1"]
+script = ExtResource("line")
+text = "HERMIT_WHICH"
+mood = &"proud"
+
+[sub_resource type="Resource" id="which"]
+script = ExtResource("part")
+id = &"which"
+lines = Array[ExtResource("line")]([SubResource("which_line_1")])
+choices = Array[ExtResource("choice")]([])
+
+[sub_resource type="Resource" id="jewel_line_1"]
+script = ExtResource("line")
+text = "HERMIT_SCHOOL"
+mood = &"proud"
+
+[sub_resource type="Resource" id="jewel_line_2"]
+script = ExtResource("line")
+text = "HERMIT_RANG"
+mood = &"calm"
+
+[sub_resource type="Resource" id="jewel"]
+script = ExtResource("part")
+id = &"jewel"
+lines = Array[ExtResource("line")]([SubResource("jewel_line_1"), SubResource("jewel_line_2")])
+choices = Array[ExtResource("choice")]([])
+
+[resource]
+script = ExtResource("data")
+parts = Array[ExtResource("part")]([SubResource("hello"), SubResource("wait"), SubResource("which"), SubResource("jewel")])
