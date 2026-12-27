@@ -137,13 +137,6 @@ polygon = PackedVector2Array(600, 0, 944, 0, 912, 200, 848, 380, 856, 480, 800, 
 [node name="Shape3" type="CollisionPolygon2D" parent="Scenery/Rocks"]
 polygon = PackedVector2Array(1340, 0, 1720, 0, 1720, 440, 1540, 460, 1380, 600, 1408, 352)
 
-[node name="Arch" type="Area2D" parent="Scenery"]
-script = ExtResource("scenery")
-text_id = "CLEFT_ARCH"
-
-[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Arch"]
-polygon = PackedVector2Array(1580, 500, 1720, 500, 1784, 660, 1744, 820, 1540, 832, 1472, 780, 1472, 600)
-
 [node name="Rope" type="Area2D" parent="Scenery"]
 script = ExtResource("scenery")
 text_id = "CLEFT_ROPE"
@@ -422,6 +415,19 @@ shape = SubResource("s_ship")
 position = Vector2(0, 0)
 scale = Vector2(0.33333334, 0.33333334)
 
+[node name="ToTownSquare" type="Area2D" parent="Interactables"]
+position = Vector2(1626, 660)
+script = ExtResource("room_exit")
+text_id = "CLEFT_ARCH"
+target_room = "res://scenes/locations/town_square/town_square.tscn"
+direction = 1
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/ToTownSquare"]
+polygon = PackedVector2Array(-46, -160, 94, -160, 158, 0, 118, 160, -86, 172, -154, 120, -154, -60)
+
+[node name="Approach" type="Marker2D" parent="Interactables/ToTownSquare"]
+scale = Vector2(0.33333334, 0.33333334)
+
 [node name="Clam" type="Area2D" parent="Interactables"]
 position = Vector2(798, 738)
 script = ExtResource("openable")
@@ -494,6 +500,10 @@ volume_db = -9.0
 
 [node name="Entry" type="Marker2D" parent="."]
 position = Vector2(270, 720)
+scale = Vector2(0.33333334, 0.33333334)
+
+[node name="EntryFromTownSquare" type="Marker2D" parent="."]
+position = Vector2(1626, 660)
 scale = Vector2(0.33333334, 0.33333334)
 
 [node name="Start" type="Marker2D" parent="."]

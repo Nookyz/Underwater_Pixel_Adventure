@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/map_view.gd" id="script"]
 [ext_resource type="Script" path="res://scripts/ui/map_place.gd" id="place"]
@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" path="res://assets/ui/map/coral_reef_ink.png" id="coral_reef_ink"]
 [ext_resource type="Texture2D" path="res://assets/ui/map/shipwreck.png" id="shipwreck"]
 [ext_resource type="Texture2D" path="res://assets/ui/map/shipwreck_ink.png" id="shipwreck_ink"]
+[ext_resource type="Texture2D" path="res://assets/ui/map/town_square.png" id="town_square"]
+[ext_resource type="Texture2D" path="res://assets/ui/map/town_square_ink.png" id="town_square_ink"]
 [ext_resource type="Texture2D" path="res://assets/ui/map/octopus_ink.png" id="octopus_ink"]
 [ext_resource type="Texture2D" path="res://assets/ui/map/here_00.png" id="here_00"]
 [ext_resource type="Texture2D" path="res://assets/ui/map/here_01.png" id="here_01"]
@@ -27,6 +29,13 @@ shader_parameter/melted = 0.0
 resource_local_to_scene = true
 shader = ExtResource("ink")
 shader_parameter/drawing = ExtResource("shipwreck")
+shader_parameter/hint = 0.0
+shader_parameter/melted = 0.0
+
+[sub_resource type="ShaderMaterial" id="ink_town_square"]
+resource_local_to_scene = true
+shader = ExtResource("ink")
+shader_parameter/drawing = ExtResource("town_square")
 shader_parameter/hint = 0.0
 shader_parameter/melted = 0.0
 
@@ -102,6 +111,25 @@ centered = false
 [node name="Here" type="Marker2D" parent="Paper/Content/Places/Shipwreck"]
 position = Vector2(222, 228)
 
+[node name="TownSquare" type="Node2D" parent="Paper/Content/Places"]
+z_index = 1
+position = Vector2(972, 504)
+script = ExtResource("place")
+room_id = &"town_square"
+hinted_by = &"rock_cleft"
+
+[node name="Drawing" type="Sprite2D" parent="Paper/Content/Places/TownSquare"]
+texture = ExtResource("town_square")
+centered = false
+
+[node name="Ink" type="Sprite2D" parent="Paper/Content/Places/TownSquare"]
+material = SubResource("ink_town_square")
+texture = ExtResource("town_square_ink")
+centered = false
+
+[node name="Here" type="Marker2D" parent="Paper/Content/Places/TownSquare"]
+position = Vector2(222, 264)
+
 [node name="Passages" type="Node2D" parent="Paper/Content"]
 
 [node name="RockCleft" type="Marker2D" parent="Paper/Content/Passages"]
@@ -115,6 +143,7 @@ texture = ExtResource("octopus_ink")
 centered = false
 
 [node name="Fish" type="AnimatedSprite2D" parent="Paper/Content"]
+z_index = 2
 sprite_frames = SubResource("fish")
 autoplay = "default"
 

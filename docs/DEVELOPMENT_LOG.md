@@ -2,6 +2,11 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-27: Town square
+- The user's picture is in the game as a location behind the arch of the cleft (`town_square_reference.py`). Clock, notice, lamp, bench, houses, cart and snail are alive; painted fish are replaced by swimming ones. What the objects do and all remarks are proposals.
+- The portrait on the notice is a placeholder. Home and street only bring remarks until they exist.
+- The map has the square under its own ink next to the octopus. The whole map must be redrawn later for 29 places. Waits for the user's approval.
+
 ## 2026-12-27: Draft of the story and quests
 - The user set the main story: the town looks for a missing fish, which sits in a prison under the cross on the map. `QUESTS.md` builds 16 main and 12 side quests, 14 mini-games and the inhabitants around it; all of that is a proposal except the lines marked ТВОЁ.
 

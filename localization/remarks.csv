@@ -73,6 +73,25 @@ LOOK_CLEFT_ARCH_2,I want to go where it is warm.,"Хочу туда, где те
 LOOK_CLEFT_PLANKS,Planks from the ship. They got this far!,Доски с корабля. Вон куда добрались!
 LOOK_CLEFT_ROPE,A rope along the wall. You cannot get lost with it.,Верёвка вдоль стены. С ней не заблудишься.
 LOOK_CLEFT_ROCK,So high! I can hardly see the top.,Какие высокие! Верх еле видно.
+LOOK_SQUARE_NOTICE,"Somebody is missing! Who will find them? I will!","Кто-то пропал! Кто же его найдёт? Я найду!"
+LOOK_SQUARE_NOTICE_2,"The whole town is looking. I am looking too.","Весь город ищет. И я ищу."
+LOOK_SQUARE_CLOCK,"What time is it? This clock cannot decide.","Который час? Эти часы никак не решат."
+LOOK_SQUARE_CLOCK_2,"The long hand tries so hard to move on!","Длинная стрелка так старается сдвинуться!"
+LOOK_SQUARE_TOWER,"A whole tower made of one shell!","Целая башня из одной ракушки!"
+LOOK_SQUARE_SNAIL,"Good morning, snail! Still on the way?","Доброе утро, улитка! Всё ещё в пути?"
+LOOK_SQUARE_SNAIL_2,"It hurries. It just does not show.","Она спешит. Просто по ней не видно."
+LOOK_SQUARE_DOOR,"Somebody is at home. I heard them blink.","Дома кто-то есть. Я слышу, как там моргают."
+LOOK_SQUARE_SHUTTERS,"Closed. But somebody is peeping through!","Закрыто. Но кто-то подглядывает!"
+LOOK_SQUARE_WINDOW,"Hello in there! I can see you.","Эй, там, в окошке! Я тебя вижу."
+LOOK_SQUARE_BENCH,"A bench. Somebody lives under it.","Скамейка. Под ней кто-то живёт."
+LOOK_SQUARE_LAMP,"A street lamp. It is off.","Уличный фонарь. Не горит."
+LOOK_SQUARE_LAMP_LIT,"Now nobody will get lost on the square.","Теперь на площади никто не заблудится."
+LOOK_SQUARE_CART,"A cart full of something. It rattles!","Тележка, а в ней что-то гремит!"
+LOOK_SQUARE_CART_2,"Shells! They cannot sit still.","Ракушки! Им не сидится на месте."
+LOOK_SQUARE_HOUSES,"Houses with shells for roofs. So cosy!","Домики под ракушками. Как уютно!"
+LOOK_SQUARE_HOME,"My home! The light is on. But first I have something to do.","Мой дом! Свет горит. Но сначала дело."
+LOOK_SQUARE_STREET,"The street goes on there. I will look later.","Там дальше улица. Загляну попозже."
+LOOK_SQUARE_GARLANDS,"Little shells on a string. Is there a holiday?","Ракушки на верёвочке. У нас праздник?"
 LOOK_SHIP_CRAB,"He will not let me by. Three pearls, he says.",Не пропускает. Просит три жемчужины.
 LOOK_SHIP_CRAB_2,Such big claws! Better be polite.,Какие клешни! Лучше вести себя вежливо.
 LOOK_SHIP_CRAB_PART,His bowl is not full yet. I need more pearls.,Чаша ещё не полная. Нужно ещё жемчуга.
