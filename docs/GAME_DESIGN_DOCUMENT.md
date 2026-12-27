@@ -58,7 +58,7 @@ Found in the first location, half buried in sand and sparkling. A click on it in
 
 **The map:** fullscreen parchment, opened from the inventory or with M once the player has it, closed by a click outside it, Esc or M. Every place lies under its own ink stain, which melts when the player looks at the map after the first visit. The next place shows faintly through its ink, a little fish marks where the hero is, and a red cross marks the far edge. The rest is blank under an octopus-shaped stain until new locations exist.
 
-Planned by the user: 28 locations on the map for 6–10 hours of play, and passages between them that are not drawn. A location has at most three ways: one back, two onward. In a passage the little fish is on the dashed line between two places. List: `LOCATIONS.md`.
+Planned by the user: 29 locations on the map for 6–10 hours of play, and passages between them that are not drawn. A location has at most three ways: one back, two onward. In a passage the little fish is on the dashed line between two places. List: `LOCATIONS.md`.
 
 ## Dialogue
 NPC conversations with subtitles. Branching and remembered choices arrive in Phase 3.

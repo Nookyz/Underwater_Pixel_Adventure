@@ -9,7 +9,7 @@ The story is written gradually and is incomplete. Only the user confirms facts.
 - The bottle can be inspected, picked up and added to the inventory.
 - Discovering the map is the initial motivation for the adventure.
 - The first location is a coral reef in a dark grotto with a broken shipwreck in the distance. A clam there holds a pearl.
-- A trader in one of the later locations exchanges items for pearls. It is too early for the trader in the second location.
+- A trader in one of the later locations exchanges items for pearls. The trader has a shop, a location of its own. It is too early for the trader in the second location.
 - The second location is the inside of the sunken ship. A crab there guards the way to the next location and lets the player pass for three pearls.
 - The chest on the reef is locked. Its key is found later in the game, beyond the second location; until that place exists, a temporary key lies in the shipwreck. There will be an item in the chest.
 - The map is stained with ink. Only the reef, the ship and a mark at the far edge can be made out; the ink over a place clears when the hero gets there. One stain is shaped like an octopus, a hint at who spilled the ink.
@@ -29,7 +29,7 @@ The story is written gradually and is incomplete. Only the user confirms facts.
 - What is in the reef chest and where its key finally lies.
 - Whether the eel in the reef's amphora trades a sea urchin for a find. Postponed, may not be needed.
 - What the sea urchins are for.
-- Who the trader is, where they are and what they offer.
+- Who the trader is and what they offer.
 - Protagonist's personality and background.
 - Which octopus spilled the ink on the map, why, and whether it is the one from the ship's barrel.
 - Who made the map, how it got into the bottle, and what the treasure is.
