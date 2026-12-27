@@ -1,7 +1,8 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/map_view.gd" id="script"]
 [ext_resource type="Script" path="res://scripts/ui/map_place.gd" id="place"]
+[ext_resource type="Script" path="res://scripts/ui/map_passage.gd" id="passage"]
 [ext_resource type="Shader" path="res://shaders/ink.gdshader" id="ink"]
 [ext_resource type="Texture2D" path="res://assets/ui/map/sheet.png" id="sheet"]
 [ext_resource type="Texture2D" path="res://assets/ui/map/roll.png" id="roll"]
@@ -100,6 +101,13 @@ centered = false
 
 [node name="Here" type="Marker2D" parent="Paper/Content/Places/Shipwreck"]
 position = Vector2(222, 228)
+
+[node name="Passages" type="Node2D" parent="Paper/Content"]
+
+[node name="RockCleft" type="Marker2D" parent="Paper/Content/Passages"]
+position = Vector2(1011, 507)
+script = ExtResource("passage")
+room_id = &"rock_cleft"
 
 [node name="OctopusInk" type="Sprite2D" parent="Paper/Content"]
 position = Vector2(918, 114)

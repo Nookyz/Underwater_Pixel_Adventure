@@ -1,6 +1,7 @@
 extends ItemView
 ## The treasure map. Unrolls, then the ink melts over places visited since the last look.
-## A new place is one more MapPlace under Places; no code knows any place by name.
+## A new place is one more MapPlace under Places, a new way between places one more MapPassage
+## under Passages; no code knows any of them by name.
 
 const UNROLL_TIME := 0.8
 const PAUSE_BEFORE_MELTING := 0.35
@@ -13,6 +14,7 @@ var _fish_position := Vector2.ZERO
 @onready var _paper: Control = $Paper
 @onready var _content: Node2D = $Paper/Content
 @onready var _places: Node2D = $Paper/Content/Places
+@onready var _passages: Node2D = $Paper/Content/Passages
 @onready var _fish: AnimatedSprite2D = $Paper/Content/Fish
 @onready var _left_roll: Sprite2D = $LeftRoll
 @onready var _right_roll: Sprite2D = $RightRoll
@@ -27,8 +29,10 @@ func _ready() -> void:
 		if place.can_clear():
 			visited_now.append(place)
 		if place.room_id == GameState.current_room:
-			_fish_position = place.get_marker_position()
-			_fish.show()
+			_show_fish(place.get_marker_position())
+	for passage: MapPassage in _passages.get_children():
+		if passage.room_id == GameState.current_room:
+			_show_fish(passage.position)
 	_unroll(0.0)
 	var tween := create_tween()
 	tween.tween_method(_unroll, 0.0, 1.0, UNROLL_TIME).set_trans(Tween.TRANS_CUBIC).set_ease(
@@ -46,6 +50,11 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var bob := roundf(sin(Time.get_ticks_msec() / 1000.0 * BOB_SPEED) * BOB_PX / PIXEL) * PIXEL
 	_fish.position = _fish_position + Vector2(0.0, bob)
+
+
+func _show_fish(at: Vector2) -> void:
+	_fish_position = at
+	_fish.show()
 
 
 ## Opens the paper from its middle; the rolls travel with its edges.

@@ -2,6 +2,12 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-27: Cleft in the rocks
+- New passage behind the paid crab, from the user's generated picture: clam with a pearl, shell lantern, remarks, swaying plants, animals behind the walls. The map shows the fish on the dashed line there.
+- The user decided: the cleft leads straight to the square, and home is reached from the square. The arch waits for the square.
+- The command `/location` fills the prompt for pictures of new locations.
+- The user approved the pearl in the clam and the lantern; the new remarks are still proposals. The picture is coarser than the reef, accepted by the user.
+
 ## 2026-12-27: Moods
 - While speaking the hero squints in thought, opens its eyes wide or beams. New overlays for idle and swim, waiting for approval; the approved frames are unchanged. Which remark has which mood is a proposal.
 

@@ -13,7 +13,7 @@ The story is written gradually and is incomplete. Only the user confirms facts.
 - The second location is the inside of the sunken ship. A crab there guards the way to the next location and lets the player pass for three pearls.
 - The chest on the reef is locked. Its key is found later in the game, beyond the second location; until that place exists, a temporary key lies in the shipwreck. There will be an item in the chest.
 - The map is stained with ink. Only the reef, the ship and a mark at the far edge can be made out; the ink over a place clears when the hero gets there. One stain is shaped like an octopus, a hint at who spilled the ink.
-- Behind the crab lies a short passage in the rocks, then a fork: one way leads to the hero's home, the other to the town square. What follows is open.
+- Behind the crab lies a short passage in the rocks that leads straight to the town square. The hero's home is reached from the square. What follows is open.
 - The world also has a school, a casino, a gym and a foundry, whose smith is a hammerhead shark. Their order is open.
 - The way has short forks.
 
