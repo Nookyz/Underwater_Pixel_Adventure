@@ -1,4 +1,4 @@
-[gd_scene load_steps=132 format=3]
+[gd_scene load_steps=134 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/effects/curious_fish.tscn" id="curious_fish"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/amphora/amphora_right.png" id="amphora_right"]
@@ -45,6 +45,7 @@
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/background/reef.png" id="reef"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/background/front.png" id="front"]
 [ext_resource type="Shader" path="res://shaders/ray_shimmer.gdshader" id="ray_shimmer"]
+[ext_resource type="Shader" path="res://shaders/water_surface.gdshader" id="water_surface"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/clam/clam_0.png" id="clam_0"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/clam/clam_1.png" id="clam_1"]
 [ext_resource type="Texture2D" path="res://assets/locations/coral_reef/clam/clam_2.png" id="clam_2"]
@@ -198,6 +199,10 @@ shader = ExtResource("caustics")
 shader_parameter/floor_row = 975.0
 shader_parameter/strength = 0.12
 
+[sub_resource type="ShaderMaterial" id="m_surface"]
+shader = ExtResource("water_surface")
+shader_parameter/background = ExtResource("reef")
+
 [sub_resource type="ShaderMaterial" id="m_rays"]
 shader = ExtResource("ray_shimmer")
 
@@ -266,6 +271,12 @@ material = SubResource("m_reef")
 position = Vector2(-48, -24)
 texture = ExtResource("reef")
 centered = false
+
+[node name="WaterSurface" type="ColorRect" parent="."]
+material = SubResource("m_surface")
+offset_right = 1920.0
+offset_bottom = 210.0
+mouse_filter = 2
 
 [node name="Scenery" type="Node2D" parent="."]
 

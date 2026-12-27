@@ -2,6 +2,10 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-27: Moving water surface on the reef
+- The surface at the top of the picture heaves slowly and faint light runs along its waves (`water_surface.gdshader`); rocks, vines and threads stay still. Approved by the user, who wants it in every location where the surface is seen.
+- Only one shader in a room may read the screen (`wave_sway`): a second one before it gives it an old picture, and everything drawn in between disappears.
+
 ## 2026-12-27: Corals of the reef stand on the rocks
 - At the user's request the corals of the picture got wider feet, a few young shoots and ledges of rock or sand under them (`reef_roots.py`). The corals themselves are unchanged. Approved by the user; the rule is now in the prompt template for all locations.
 - `tools/locations/prompts/coral_reef.md` is ready for a new picture of the reef.
