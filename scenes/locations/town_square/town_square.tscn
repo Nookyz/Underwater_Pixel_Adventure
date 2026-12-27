@@ -158,13 +158,6 @@ polygon = PackedVector2Array(345, 380, 470, 450, 520, 530, 515, 690, 250, 690, 2
 [node name="Shape2" type="CollisionPolygon2D" parent="Scenery/Houses"]
 polygon = PackedVector2Array(950, 468, 1080, 600, 1070, 690, 840, 690, 822, 550)
 
-[node name="Street" type="Area2D" parent="Scenery"]
-script = ExtResource("scenery")
-text_id = "SQUARE_STREET"
-
-[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Street"]
-polygon = PackedVector2Array(1230, 450, 1300, 520, 1365, 480, 1365, 400, 1470, 335, 1550, 390, 1500, 650, 1400, 720, 1220, 700, 1210, 560)
-
 [node name="Garlands" type="Area2D" parent="Scenery"]
 script = ExtResource("scenery")
 text_id = "SQUARE_GARLANDS"
@@ -639,6 +632,20 @@ polygon = PackedVector2Array(-72, 122, -72, -60, -40, -118, 5, -142, 48, -120, 7
 position = Vector2(-24, 0)
 scale = Vector2(0.6666667, 0.6666667)
 
+[node name="ToStreet" type="Area2D" parent="Interactables"]
+position = Vector2(1305, 600)
+script = ExtResource("room_exit")
+text_id = "SQUARE_STREET"
+target_room = "res://scenes/locations/street/street.tscn"
+direction = 2
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/ToStreet"]
+polygon = PackedVector2Array(-75, -150, -5, -80, 60, -120, 60, -200, 165, -265, 245, -210, 195, 50, 95, 120, -85, 100, -95, -40)
+
+[node name="Approach" type="Marker2D" parent="Interactables/ToStreet"]
+position = Vector2(0, 30)
+scale = Vector2(0.33333334, 0.33333334)
+
 [node name="Lamp" type="Area2D" parent="Interactables"]
 position = Vector2(1146, 555)
 script = ExtResource("lantern")
@@ -671,6 +678,10 @@ scale = Vector2(0.6666667, 0.6666667)
 [node name="EntryFromHome" type="Marker2D" parent="."]
 position = Vector2(1736, 700)
 scale = Vector2(0.6666667, 0.6666667)
+
+[node name="EntryFromStreet" type="Marker2D" parent="."]
+position = Vector2(1305, 630)
+scale = Vector2(0.33333334, 0.33333334)
 
 [node name="Start" type="Marker2D" parent="."]
 position = Vector2(1020, 390)

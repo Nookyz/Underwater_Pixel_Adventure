@@ -1,0 +1,651 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/effects/curious_fish.tscn" id="curious_fish"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="Script" path="res://scripts/locations/room.gd" id="room"]
+[ext_resource type="Script" path="res://scripts/interaction/room_exit.gd" id="room_exit"]
+[ext_resource type="Script" path="res://scripts/interaction/scenery.gd" id="scenery"]
+[ext_resource type="Script" path="res://scripts/interaction/touch_area.gd" id="touch_area"]
+[ext_resource type="Script" path="res://scripts/effects/swimmer.gd" id="swimmer"]
+[ext_resource type="Script" path="res://scripts/effects/wave_sway.gd" id="wave_sway_script"]
+[ext_resource type="Script" path="res://scripts/effects/random_sound.gd" id="random_sound"]
+[ext_resource type="Shader" path="res://shaders/caustics.gdshader" id="caustics"]
+[ext_resource type="Shader" path="res://shaders/ray_shimmer.gdshader" id="ray_shimmer"]
+[ext_resource type="Shader" path="res://shaders/water_surface.gdshader" id="water_surface"]
+[ext_resource type="Shader" path="res://shaders/wave_sway.gdshader" id="wave_sway"]
+[ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="vignette"]
+[ext_resource type="SpriteFrames" path="res://assets/creatures/reef_animals.tres" id="animals"]
+[ext_resource type="Texture2D" path="res://assets/effects/bubble_small.png" id="bubble_small"]
+[ext_resource type="AudioStream" path="res://assets/audio/underwater.wav" id="underwater_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/bubbles_far.wav" id="bubbles_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/swish.wav" id="swish_sound"]
+[ext_resource type="Script" path="res://scripts/interaction/reacting_object.gd" id="reacting"]
+[ext_resource type="Texture2D" path="res://assets/locations/street/background/street.png" id="street"]
+[ext_resource type="Texture2D" path="res://assets/locations/street/background/front.png" id="front"]
+[ext_resource type="AudioStream" path="res://assets/audio/critter.wav" id="snd_critter"]
+[ext_resource type="SpriteFrames" path="res://assets/locations/street/scarves/scarves_frames.tres" id="scarves"]
+[ext_resource type="SpriteFrames" path="res://assets/locations/street/socks/socks_frames.tres" id="socks"]
+[ext_resource type="SpriteFrames" path="res://assets/locations/street/shell_lamps/shell_lamps_frames.tres" id="shell_lamps"]
+[ext_resource type="SpriteFrames" path="res://assets/locations/street/window/window_frames.tres" id="window"]
+[ext_resource type="SpriteFrames" path="res://assets/locations/street/letter_box/letter_box_frames.tres" id="letter_box"]
+[ext_resource type="SpriteFrames" path="res://assets/locations/street/signpost/signpost_frames.tres" id="signpost"]
+[ext_resource type="SpriteFrames" path="res://assets/locations/street/flag/flag_frames.tres" id="flag"]
+[ext_resource type="SpriteFrames" path="res://assets/creatures/ray/ray_frames.tres" id="ray"]
+[ext_resource type="AudioStream" path="res://assets/audio/letter_box.wav" id="snd_letter_box"]
+[ext_resource type="AudioStream" path="res://assets/audio/signpost.wav" id="snd_signpost"]
+[ext_resource type="AudioStream" path="res://assets/audio/shell_lamps.wav" id="snd_shell_lamps"]
+[ext_resource type="AudioStream" path="res://assets/audio/vine.wav" id="snd_vine"]
+
+[sub_resource type="ShaderMaterial" id="m_street"]
+shader = ExtResource("caustics")
+shader_parameter/floor_row = 780.0
+shader_parameter/strength = 0.12
+shader_parameter/center_x = 0.52
+
+[sub_resource type="ShaderMaterial" id="m_surface"]
+shader = ExtResource("water_surface")
+shader_parameter/background = ExtResource("street")
+shader_parameter/darkest = 0.5
+
+[sub_resource type="ShaderMaterial" id="m_rays"]
+shader = ExtResource("ray_shimmer")
+shader_parameter/source_px = Vector2(1500, -260)
+shader_parameter/reach_px = 780.0
+shader_parameter/half_angle = 0.6
+
+[sub_resource type="ShaderMaterial" id="m_sway"]
+shader = ExtResource("wave_sway")
+shader_parameter/plant_count = 35
+shader_parameter/plants = PackedVector4Array(60, 120, 45, 120, 195, 215, 60, 145, 285, 215, 32, 70, 690, 230, 60, 135, 745, 255, 30, 75, 35, 620, 40, 115, 285, 600, 45, 145, 215, 680, 50, 105, 292, 700, 40, 80, 860, 605, 50, 110, 918, 605, 28, 70, 982, 760, 52, 100, 1035, 720, 38, 135, 825, 820, 20, 50, 905, 815, 25, 55, 1035, 445, 35, 65, 995, 520, 28, 55, 1415, 380, 40, 100, 1465, 420, 30, 120, 1507, 445, 28, 60, 1510, 655, 50, 105, 1525, 728, 40, 90, 1428, 690, 28, 50, 1170, 825, 32, 85, 1270, 820, 40, 95, 1900, 605, 35, 115, 1895, 765, 35, 60, 1880, 865, 50, 110, 1790, 990, 60, 140, 1605, 1080, 65, 95, 1880, 1080, 60, 155, 35, 885, 50, 150, 80, 935, 48, 100, 165, 1060, 40, 120, 375, 1075, 80, 115)
+shader_parameter/idle_px = 4.0
+
+[sub_resource type="ShaderMaterial" id="m_vignette"]
+shader = ExtResource("vignette")
+
+[sub_resource type="ParticleProcessMaterial" id="p_plankton"]
+emission_shape = 3
+emission_box_extents = Vector3(1020, 495, 1.5)
+direction = Vector3(1, 0.3, 0)
+spread = 180.0
+initial_velocity_min = 4.5
+initial_velocity_max = 15.0
+gravity = Vector3(0, 0, 0)
+scale_min = 3.0
+scale_max = 3.0
+color = Color(0.62, 0.95, 1, 0.6)
+
+[sub_resource type="ParticleProcessMaterial" id="p_bub"]
+emission_shape = 3
+emission_box_extents = Vector3(15, 3, 3)
+direction = Vector3(0, -1, 0)
+spread = 6.0
+initial_velocity_min = 78.0
+initial_velocity_max = 120.0
+gravity = Vector3(0, -12.0, 0)
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+turbulence_noise_scale = 2.0
+turbulence_influence_min = 0.02
+turbulence_influence_max = 0.06
+
+[sub_resource type="RectangleShape2D" id="s_scarves"]
+size = Vector2(168, 132)
+
+[sub_resource type="RectangleShape2D" id="s_socks"]
+size = Vector2(158, 132)
+
+[sub_resource type="RectangleShape2D" id="s_window"]
+size = Vector2(138, 142)
+
+[sub_resource type="RectangleShape2D" id="s_letter_box"]
+size = Vector2(124, 218)
+
+[node name="Street" type="Node2D"]
+script = ExtResource("room")
+id = &"street"
+
+[node name="Background" type="Sprite2D" parent="."]
+material = SubResource("m_street")
+position = Vector2(-48, -24)
+texture = ExtResource("street")
+centered = false
+
+[node name="WaterSurface" type="ColorRect" parent="."]
+material = SubResource("m_surface")
+offset_right = 1920.0
+offset_bottom = 210.0
+mouse_filter = 2
+
+[node name="Scenery" type="Node2D" parent="."]
+
+[node name="School" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "STREET_SCHOOL"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/School"]
+polygon = PackedVector2Array(1080, 170, 1150, 170, 1155, 250, 1235, 310, 1235, 370, 1130, 375, 1220, 460, 1130, 520, 1100, 640, 1010, 640, 1010, 520, 1090, 440, 1060, 380, 1020, 370, 1020, 310, 1080, 250)
+
+[node name="RayStop" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "STREET_RAY_STOP"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/RayStop"]
+polygon = PackedVector2Array(1700, 405, 1810, 430, 1810, 485, 1725, 485, 1730, 590, 1810, 650, 1800, 740, 1620, 740, 1640, 600, 1695, 590)
+
+[node name="House" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "STREET_HOUSE"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/House"]
+polygon = PackedVector2Array(430, 130, 590, 130, 680, 250, 790, 360, 815, 455, 815, 690, 320, 690, 320, 430, 370, 270)
+
+[node name="SmallHouse" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "STREET_SMALL_HOUSE"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/SmallHouse"]
+polygon = PackedVector2Array(1250, 440, 1320, 370, 1360, 358, 1450, 400, 1512, 480, 1475, 590, 1300, 590)
+
+[node name="Door" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "STREET_DOOR"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Door"]
+polygon = PackedVector2Array(635, 690, 635, 510, 670, 455, 710, 445, 755, 460, 788, 520, 788, 690)
+
+[node name="Hook" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "STREET_HOOK"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Hook"]
+polygon = PackedVector2Array(545, 468, 598, 468, 598, 508, 545, 508)
+
+[node name="Treasures" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "STREET_TREASURES"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Treasures"]
+polygon = PackedVector2Array(332, 565, 622, 565, 622, 690, 332, 690)
+
+[node name="Yard" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "STREET_YARD"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Yard"]
+polygon = PackedVector2Array(165, 650, 330, 700, 770, 700, 792, 700, 792, 860, 390, 855, 165, 750)
+
+[node name="Posts" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "STREET_POSTS"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Posts"]
+polygon = PackedVector2Array(1545, 592, 1620, 592, 1620, 745, 1545, 745)
+
+[node name="Shape2" type="CollisionPolygon2D" parent="Scenery/Posts"]
+polygon = PackedVector2Array(1810, 588, 1885, 588, 1885, 745, 1810, 745)
+
+[node name="Seaweed" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "SEAWEED"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(15, 0, 105, 0, 105, 125, 15, 125)
+
+[node name="Shape2" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(635, 95, 725, 95, 725, 230, 635, 230)
+
+[node name="Shape3" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(240, 455, 335, 455, 335, 595, 240, 595)
+
+[node name="Shape4" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(1000, 585, 1070, 585, 1070, 720, 1000, 720)
+
+[node name="Shape5" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(1375, 275, 1455, 275, 1455, 380, 1375, 380)
+
+[node name="Shape6" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(1735, 850, 1850, 850, 1850, 985, 1735, 985)
+
+[node name="Shape7" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(0, 735, 85, 735, 85, 890, 0, 890)
+
+[node name="Shape8" type="CollisionPolygon2D" parent="Scenery/Seaweed"]
+polygon = PackedVector2Array(125, 935, 205, 935, 205, 1060, 125, 1060)
+
+[node name="BranchingCorals" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "CORAL_BRANCH"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(125, 72, 255, 72, 255, 215, 125, 215)
+
+[node name="Shape2" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(165, 575, 268, 575, 268, 680, 165, 680)
+
+[node name="Shape3" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(255, 620, 335, 620, 335, 700, 255, 700)
+
+[node name="Shape4" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(815, 490, 905, 490, 905, 600, 815, 600)
+
+[node name="Shape5" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(935, 658, 1035, 658, 1035, 760, 935, 760)
+
+[node name="Shape6" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(1232, 725, 1300, 725, 1300, 820, 1232, 820)
+
+[node name="Shape7" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(1455, 555, 1560, 555, 1560, 655, 1455, 655)
+
+[node name="Shape8" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(1490, 635, 1548, 635, 1548, 728, 1490, 728)
+
+[node name="Shape9" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(1842, 755, 1920, 755, 1920, 870, 1842, 870)
+
+[node name="Shape10" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(1540, 985, 1675, 985, 1675, 1080, 1540, 1080)
+
+[node name="Shape11" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(1815, 925, 1920, 925, 1920, 1080, 1815, 1080)
+
+[node name="Shape12" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(35, 835, 122, 835, 122, 935, 35, 935)
+
+[node name="Shape13" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(290, 960, 450, 960, 450, 1075, 290, 1075)
+
+[node name="Shape14" type="CollisionPolygon2D" parent="Scenery/BranchingCorals"]
+polygon = PackedVector2Array(0, 510, 75, 510, 75, 620, 0, 620)
+
+[node name="Stones" type="Area2D" parent="Scenery"]
+script = ExtResource("scenery")
+text_id = "STONE"
+
+[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Stones"]
+polygon = PackedVector2Array(0, 960, 80, 900, 200, 900, 220, 980, 280, 985, 290, 1080, 0, 1080)
+
+[node name="Shape2" type="CollisionPolygon2D" parent="Scenery/Stones"]
+polygon = PackedVector2Array(455, 1022, 555, 1022, 555, 1080, 455, 1080)
+
+[node name="Shape3" type="CollisionPolygon2D" parent="Scenery/Stones"]
+polygon = PackedVector2Array(1640, 1010, 1700, 950, 1810, 1000, 1810, 1080, 1680, 1080)
+
+[node name="Rays" type="Node2D" parent="." groups=["eye_catchers"]]
+modulate = Color(1, 1, 1, 0.85)
+position = Vector2(-120, 255)
+script = ExtResource("swimmer")
+from_x = -120.0
+to_x = 2360.0
+speed = 42.0
+pause_min = 10.0
+pause_max = 25.0
+start_at = 0.42
+height_spread = 40.0
+bob = 9.0
+bob_period = 9.0
+
+[node name="Ray1" type="AnimatedSprite2D" parent="Rays"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("ray")
+animation = &"swim"
+autoplay = "swim"
+
+[node name="Ray2" type="AnimatedSprite2D" parent="Rays"]
+position = Vector2(-186, -66)
+sprite_frames = ExtResource("ray")
+animation = &"swim"
+autoplay = "swim"
+
+[node name="Ray3" type="AnimatedSprite2D" parent="Rays"]
+position = Vector2(-213, 72)
+sprite_frames = ExtResource("ray")
+animation = &"swim"
+autoplay = "swim"
+
+[node name="Touch" type="Area2D" parent="Rays"]
+script = ExtResource("touch_area")
+text_id = "RAYS"
+needs_approach = false
+
+[node name="RayShimmer" type="ColorRect" parent="."]
+material = SubResource("m_rays")
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="Fish" type="Node2D" parent="."]
+
+[node name="Shadows" type="Node2D" parent="Fish" groups=["feels_puff"]]
+position = Vector2(2130, 360)
+script = ExtResource("swimmer")
+from_x = 2130.0
+to_x = -150.0
+speed = 14.0
+start_at = 0.35
+bob = 3.0
+
+[node name="Fish1" type="AnimatedSprite2D" parent="Fish/Shadows"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("animals")
+animation = &"shadow"
+autoplay = "shadow"
+
+[node name="Fish2" type="AnimatedSprite2D" parent="Fish/Shadows"]
+position = Vector2(84, -27)
+sprite_frames = ExtResource("animals")
+animation = &"shadow"
+autoplay = "shadow"
+
+[node name="Fish3" type="AnimatedSprite2D" parent="Fish/Shadows"]
+position = Vector2(150, 15)
+sprite_frames = ExtResource("animals")
+animation = &"shadow"
+autoplay = "shadow"
+
+[node name="Touch" type="Area2D" parent="Fish/Shadows"]
+script = ExtResource("touch_area")
+text_id = "FISH_SCHOOL"
+needs_approach = false
+
+[node name="GoldenSchool" type="Node2D" parent="Fish" groups=["feels_puff"]]
+position = Vector2(-60, 190)
+script = ExtResource("swimmer")
+from_x = -60.0
+to_x = 2160.0
+speed = 30.0
+start_at = 0.55
+pause_max = 12.0
+
+[node name="Fish1" type="AnimatedSprite2D" parent="Fish/GoldenSchool"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("animals")
+animation = &"yellow"
+autoplay = "yellow"
+
+[node name="Fish2" type="AnimatedSprite2D" parent="Fish/GoldenSchool"]
+position = Vector2(-60, -36)
+sprite_frames = ExtResource("animals")
+animation = &"yellow"
+autoplay = "yellow"
+
+[node name="Fish3" type="AnimatedSprite2D" parent="Fish/GoldenSchool"]
+position = Vector2(-72, 24)
+sprite_frames = ExtResource("animals")
+animation = &"yellow"
+autoplay = "yellow"
+
+[node name="Fish4" type="AnimatedSprite2D" parent="Fish/GoldenSchool"]
+position = Vector2(-129, -9)
+sprite_frames = ExtResource("animals")
+animation = &"yellow"
+autoplay = "yellow"
+
+[node name="Fish5" type="AnimatedSprite2D" parent="Fish/GoldenSchool"]
+position = Vector2(-150, 42)
+sprite_frames = ExtResource("animals")
+animation = &"yellow"
+autoplay = "yellow"
+
+[node name="Fish6" type="AnimatedSprite2D" parent="Fish/GoldenSchool"]
+position = Vector2(-195, -39)
+sprite_frames = ExtResource("animals")
+animation = &"yellow"
+autoplay = "yellow"
+
+[node name="Touch" type="Area2D" parent="Fish/GoldenSchool"]
+script = ExtResource("touch_area")
+text_id = "FISH_SCHOOL"
+needs_approach = false
+
+[node name="Banner" type="Node2D" parent="Fish" groups=["feels_puff"]]
+position = Vector2(1980, 470)
+script = ExtResource("swimmer")
+from_x = 1980.0
+to_x = 1300.0
+speed = 22.0
+start_at = 0.7
+pause_max = 18.0
+
+[node name="Fish1" type="AnimatedSprite2D" parent="Fish/Banner"]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("animals")
+animation = &"banner"
+autoplay = "banner"
+
+[node name="Touch" type="Area2D" parent="Fish/Banner"]
+script = ExtResource("touch_area")
+text_id = "FISH_STRIPED"
+needs_approach = false
+
+[node name="Front" type="Sprite2D" parent="."]
+position = Vector2(-48, -24)
+texture = ExtResource("front")
+centered = false
+
+[node name="PlantSway" type="ColorRect" parent="." groups=["feels_puff"]]
+material = SubResource("m_sway")
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+script = ExtResource("wave_sway_script")
+always_on = true
+
+[node name="Bubbles1" type="GPUParticles2D" parent="."]
+position = Vector2(1010, 790)
+amount = 3
+texture = ExtResource("bubble_small")
+lifetime = 10.0
+preprocess = 10.0
+randomness = 1.0
+visibility_rect = Rect2(-180, -1260, 360, 1320)
+process_material = SubResource("p_bub")
+
+[node name="Bubbles2" type="GPUParticles2D" parent="."]
+position = Vector2(1690, 960)
+amount = 3
+texture = ExtResource("bubble_small")
+lifetime = 10.0
+preprocess = 10.0
+randomness = 1.0
+visibility_rect = Rect2(-180, -1260, 360, 1320)
+process_material = SubResource("p_bub")
+
+[node name="Flag" type="AnimatedSprite2D" parent="."]
+position = Vector2(1764, 453)
+sprite_frames = ExtResource("flag")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="ToTownSquare" type="Area2D" parent="Interactables"]
+position = Vector2(60, 455)
+script = ExtResource("room_exit")
+text_id = "STREET_SQUARE"
+target_room = "res://scenes/locations/town_square/town_square.tscn"
+target_entry = &"EntryFromStreet"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/ToTownSquare"]
+polygon = PackedVector2Array(-60, -160, -15, -190, 35, -175, 90, -80, 105, 20, 95, 150, 60, 235, -60, 235)
+
+[node name="Approach" type="Marker2D" parent="Interactables/ToTownSquare"]
+position = Vector2(-16, 20)
+scale = Vector2(0.6666667, 0.6666667)
+
+[node name="ShellLamps" type="Area2D" parent="Interactables" groups=["feels_puff"]]
+position = Vector2(402, 303)
+script = ExtResource("reacting")
+text_id = "STREET_SHELLS"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/ShellLamps"]
+sprite_frames = ExtResource("shell_lamps")
+animation = &"idle"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/ShellLamps"]
+polygon = PackedVector2Array(-177, -81, -127, -81, 18, -3, 173, 25, 173, 79, 68, 73, -32, 49, -122, 19, -177, -23)
+
+[node name="Approach" type="Marker2D" parent="Interactables/ShellLamps"]
+position = Vector2(18, -133)
+
+[node name="Sound" type="AudioStreamPlayer" parent="Interactables/ShellLamps"]
+stream = ExtResource("snd_shell_lamps")
+volume_db = -10.0
+pitch_scale = 1.0
+
+[node name="Scarves" type="Area2D" parent="Interactables" groups=["feels_puff"]]
+position = Vector2(663, 396)
+script = ExtResource("reacting")
+text_id = "STREET_SCARVES"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Scarves"]
+sprite_frames = ExtResource("scarves")
+animation = &"idle"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/Scarves"]
+position = Vector2(1, 0)
+shape = SubResource("s_scarves")
+
+[node name="Approach" type="Marker2D" parent="Interactables/Scarves"]
+position = Vector2(27, -156)
+
+[node name="Sound" type="AudioStreamPlayer" parent="Interactables/Scarves"]
+stream = ExtResource("snd_vine")
+volume_db = -10.0
+pitch_scale = 0.8
+
+[node name="Socks" type="Area2D" parent="Interactables" groups=["feels_puff"]]
+position = Vector2(846, 354)
+script = ExtResource("reacting")
+text_id = "STREET_SOCKS"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Socks"]
+sprite_frames = ExtResource("socks")
+animation = &"idle"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/Socks"]
+position = Vector2(3, 4)
+shape = SubResource("s_socks")
+
+[node name="Approach" type="Marker2D" parent="Interactables/Socks"]
+position = Vector2(4, -164)
+
+[node name="Sound" type="AudioStreamPlayer" parent="Interactables/Socks"]
+stream = ExtResource("snd_vine")
+volume_db = -10.0
+pitch_scale = 1.3
+
+[node name="Window" type="Area2D" parent="Interactables"]
+position = Vector2(444, 492)
+script = ExtResource("reacting")
+text_id = "STREET_WINDOW"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Window"]
+sprite_frames = ExtResource("window")
+animation = &"idle"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/Window"]
+position = Vector2(0, -1)
+shape = SubResource("s_window")
+
+[node name="Approach" type="Marker2D" parent="Interactables/Window"]
+position = Vector2(-182, -22)
+
+[node name="Sound" type="AudioStreamPlayer" parent="Interactables/Window"]
+stream = ExtResource("snd_critter")
+volume_db = -12.0
+pitch_scale = 0.8
+
+[node name="LetterBox" type="Area2D" parent="Interactables"]
+position = Vector2(870, 603)
+script = ExtResource("reacting")
+text_id = "STREET_LETTER_BOX"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/LetterBox"]
+sprite_frames = ExtResource("letter_box")
+animation = &"idle"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/LetterBox"]
+position = Vector2(-2, 108)
+shape = SubResource("s_letter_box")
+
+[node name="Approach" type="Marker2D" parent="Interactables/LetterBox"]
+position = Vector2(166, 77)
+
+[node name="Sound" type="AudioStreamPlayer" parent="Interactables/LetterBox"]
+stream = ExtResource("snd_letter_box")
+volume_db = -8.0
+pitch_scale = 1.0
+
+[node name="Signpost" type="Area2D" parent="Interactables"]
+position = Vector2(1239, 573)
+script = ExtResource("reacting")
+text_id = "STREET_SIGNPOST"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Signpost"]
+sprite_frames = ExtResource("signpost")
+animation = &"idle"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/Signpost"]
+polygon = PackedVector2Array(-54, -133, 11, -133, 11, -108, 36, -103, 41, -33, 86, -33, 116, 2, 86, 39, 36, 42, 33, 112, 6, 117, 6, 227, -39, 227, -39, 117, -89, 107, -114, 72, -89, 39, -49, 37, -49, -33, -109, -68, -89, -108, -54, -108)
+
+[node name="Approach" type="Marker2D" parent="Interactables/Signpost"]
+position = Vector2(261, 17)
+
+[node name="Sound" type="AudioStreamPlayer" parent="Interactables/Signpost"]
+stream = ExtResource("snd_signpost")
+volume_db = -8.0
+pitch_scale = 1.0
+
+[node name="Entry" type="Marker2D" parent="."]
+position = Vector2(44, 475)
+scale = Vector2(0.6666667, 0.6666667)
+
+[node name="Start" type="Marker2D" parent="."]
+position = Vector2(1590, 330)
+
+[node name="Plankton" type="GPUParticles2D" parent="."]
+position = Vector2(960, 480)
+amount = 80
+lifetime = 14.0
+preprocess = 14.0
+randomness = 1.0
+visibility_rect = Rect2(-1200, -750, 2400, 1500)
+process_material = SubResource("p_plankton")
+
+[node name="CuriousFish" parent="." instance=ExtResource("curious_fish")]
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(1590, 330)
+
+[node name="FishSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("swish_sound")
+volume_db = -16.0
+
+[node name="Ambience" type="Node" parent="."]
+
+[node name="Water" type="AudioStreamPlayer" parent="Ambience"]
+stream = ExtResource("underwater_sound")
+volume_db = -15.0
+pitch_scale = 1.0
+autoplay = true
+bus = &"Ambience"
+
+[node name="Bubbles" type="AudioStreamPlayer" parent="Ambience"]
+stream = ExtResource("bubbles_sound")
+volume_db = -24.0
+bus = &"Ambience"
+script = ExtResource("random_sound")
+
+[node name="Vignette" type="ColorRect" parent="."]
+material = SubResource("m_vignette")
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[connection signal="touched" from="Fish/Shadows/Touch" to="Fish/Shadows" method="dart"]
+[connection signal="touched" from="Fish/Shadows/Touch" to="FishSound" method="play"]
+[connection signal="touched" from="Fish/GoldenSchool/Touch" to="Fish/GoldenSchool" method="dart"]
+[connection signal="touched" from="Fish/GoldenSchool/Touch" to="FishSound" method="play"]
+[connection signal="touched" from="Fish/Banner/Touch" to="Fish/Banner" method="dart"]
+[connection signal="touched" from="Fish/Banner/Touch" to="FishSound" method="play"]

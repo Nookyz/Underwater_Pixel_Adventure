@@ -2,6 +2,11 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-27: The street
+- The user's picture is in the game as it is, as a passage behind the square (`street_reference.py`). Laundry, shell lamps, letter box, window, signpost and seaweed flag are alive; three manta rays, drawn by us, glide past far away. What the objects do and all remarks are proposals.
+- Any `ReactingObject` in the group `feels_puff` now also reacts to the hero's puff.
+- The prompt for the hermit crab is ready (`tools/characters/prompts/hermit_crab.md`). The ways to the school and the ray stop only bring remarks. Waits for the user's approval.
+
 ## 2026-12-27: Mum and the first conversation
 - Mum is cut out of the user's picture (`hero_mother.py`) and has a waiting loop and four moods, silent and speaking. The user chose the larger size and phrases with two or three answers.
 - Talks are data (`DialogueData`), played by one `Dialogue` screen. She gives the class photo, which can no longer be taken from the wall. All texts are proposals.

@@ -2,10 +2,14 @@ class_name ReactingObject
 extends Interactable
 ## Scenery that answers a click with a sound, bubbles or an animation.
 ## The children "Sprite" and "Bubbles" are optional. The sprite plays "react" when clicked and,
-## if it has one, "idle" the rest of the time.
+## if it has one, "idle" the rest of the time. In the group "feels_puff" it also reacts when the hero
+## puffs up near it.
 
 ## Something sudden happened; the player puffs up.
 signal player_startled
+
+## The wave of a puff reaches this many times its radius.
+const PUFF_REACH := 2.0
 
 ## Frame of the "react" animation that startles the player; -1 if none does.
 @export var startling_frame := -1
@@ -28,6 +32,12 @@ func _ready() -> void:
 
 func needs_comment() -> bool:
 	return speaks_when_used
+
+
+## See the group "feels_puff".
+func feel_puff(center: Vector2, radius: float) -> void:
+	if global_position.distance_to(center) <= radius * PUFF_REACH:
+		_interact()
 
 
 func _interact() -> void:

@@ -129,7 +129,15 @@ The lit arch on the right leads to the town square.
 - Door and round window of the left house, window of the middle house: somebody with bright eyes looks out. Who lives there is UNDECIDED.
 - Cart: the lid opens and shells hop inside.
 
-The door of the hero's home on the right leads inside. **Not built:** the street in the depth, which only brings a remark so far. Nothing on the square can be picked up yet.
+The door of the hero's home on the right leads inside, the lane in the depth leads to the street. Nothing on the square can be picked up yet.
+
+**The street** (a passage between the square, the school and the ray stop): the user's picture. The arch on the left leads back to the square. The user chose the objects; what each one does is a proposal:
+- Scarves and socks on the line: swing. Shell lamps: light up one after another and ring. All of them also move when the hero puffs up near them.
+- Letter box: spits out a letter and catches it again.
+- Round window: somebody opens the shutters and looks at the hero through a spyglass. Who lives there is UNDECIDED.
+- Signpost: the boards spin and stop where they were. Rays glide past far away.
+
+**Not built:** the ways to the school and to the ray stop, which only bring remarks so far, and the hermit crab in the yard, who waits for its picture. Nothing can be picked up here yet.
 
 **The hero's home**: the user's picture, one shared room with the child's corner on the left, the hearth and kitchen in the middle and Mum's bedroom behind a curtain of kelp at the far right. The door on the left leads to the square. The user chose the objects and the class photo as the only thing to get; what the others do is a proposal:
 - Mum (the user's picture) floats by the stove. The user chose the way of talking: phrases in a bubble and two or three answers. She tells the news, gives the class photo and asks for three seasonings from the ship, the school and the ray stop. Every answer leads there. The texts are proposals. **Not built:** the seasonings and the end of the soup, for which she gives a pearl and a hint where to go next (the user's decision).

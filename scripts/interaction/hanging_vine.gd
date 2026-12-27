@@ -8,8 +8,6 @@ const DAMPING := 1.7
 const MAX_SWING := 33.0
 const MAX_SPEED := 175.0
 const BRUSH_SPEED := 45.0
-## The wave of a puff reaches this many times its radius, getting weaker.
-const PUFF_REACH := 2.0
 ## Empty space beside the picture, not clickable.
 const SIDE_MARGIN := 69.0
 
@@ -50,7 +48,7 @@ func _process(delta: float) -> void:
 	_shader.set_shader_parameter(&"swing_px", _swing)
 
 
-## See the group "feels_puff".
+## See the group "feels_puff". The wave gets weaker on its way.
 func feel_puff(center: Vector2, radius: float) -> void:
 	var strength := 1.0 - global_position.distance_to(center) / (radius * PUFF_REACH)
 	if strength > 0.0:
