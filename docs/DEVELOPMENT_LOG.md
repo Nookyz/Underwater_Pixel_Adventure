@@ -2,6 +2,11 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-27: The classroom
+- The user's picture is in the game behind the middle door of the corridor (`classroom_reference.py`). At the user's wish the lockers seen through the door and the hand bell are gone; the skull stays as it is.
+- Chart, books, skull, drawers, chalk skeleton, three jars, seashell and notebook are alive, with six new sounds. What the objects do, the crosses in the notebook, the empty desk and all remarks are proposals.
+- The turtle teacher and the three classmates are missing: they need the user's pictures (prompts are ready). Waits for the user's approval.
+
 ## 2026-12-27: The school corridor
 - The user put a corridor between the street, the classroom and the library, so the school is no longer entered directly. The second of two pictures is in the game (`school_corridor_reference.py`); the bell is smaller than in the picture and has no clapper, as the user asked.
 - Bell, five lockers, four drawings, trophies, scarves, bags, ball and crayon are alive, with ten new sounds. What the objects do and all remarks are proposals.

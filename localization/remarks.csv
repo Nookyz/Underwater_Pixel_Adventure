@@ -189,7 +189,7 @@ LOOK_SCHOOL_TROPHIES,The cups of our school. How they shine!,Кубки наше
 LOOK_SCHOOL_TROPHIES_2,One place is empty. What stood there?,Одно место пустое. Что же там стояло?
 LOOK_SCHOOL_BALL,"A ball! Balls are my friends, we are alike.",Мячик! Мы с ним даже похожи.
 LOOK_SCHOOL_SHEET,A clean sheet. The crayon wants to draw!,Чистый листок. А мелок так и рвётся рисовать!
-LOOK_SCHOOL_CLASSROOM,My class is there. I will look later.,Там мой класс. Загляну попозже.
+LOOK_SCHOOL_CLASSROOM,My class is there.,Там мой класс.
 LOOK_SCHOOL_LIBRARY,The library. So many books! I will look later.,Библиотека. Сколько книг! Загляну попозже.
 LOOK_SCHOOL_WINDOWS,It is more fun outside. But not much!,За окном весело. Но и тут неплохо!
 LOOK_SCHOOL_FLAGS,Flags! Was there a party?,Флажки! Тут был праздник?
@@ -197,3 +197,23 @@ LOOK_SCHOOL_LAMPS,Lamps like sea urchins without spines.,"Лампы как мо
 LOOK_SCHOOL_BOARD,The board with our drawings.,Доска с нашими рисунками.
 LOOK_SCHOOL_RACK,One peg is free. I have nothing to hang up.,Один крючок свободен. А мне и повесить нечего.
 LOOK_SCHOOL_BENCH,We sit here between the lessons.,Тут мы сидим на переменке.
+LOOK_CLASS_CORRIDOR,The way back to the corridor.,Там школьный коридор.
+LOOK_CLASS_SKELETON,The skeleton of a fish. It glows!,Скелет рыбы. Он светится!
+LOOK_CLASS_SKELETON_2,It winked at me! I saw it!,Он мне подмигнул! Я видел!
+LOOK_CLASS_SKULL,Whose skull is it? Look at those teeth!,Чей это череп? Ну и зубы!
+LOOK_CLASS_SKULL_2,Is that really a fish? I am not so sure.,Это точно рыба? Что-то я сомневаюсь.
+LOOK_CLASS_BOOKS,Thick books. One of them is rustling.,Толстые книги. Одна из них шуршит.
+LOOK_CLASS_BOOKS_2,A real bookworm lives in there!,Там живёт настоящий книжный червь!
+LOOK_CLASS_CHART,A chart of a sea plant. It never hangs still.,Плакат с водорослью. Никак не висит спокойно.
+LOOK_CLASS_DRAWERS,Close one drawer and another one opens.,"Закроешь один ящик, а откроется другой."
+LOOK_CLASS_LIGHT,A little light in a jar. It is dancing!,Огонёк в банке. Он танцует!
+LOOK_CLASS_SNAIL,A spiral shell. Is somebody at home?,Витая ракушка. Есть кто дома?
+LOOK_CLASS_STAR,A starfish. It loves to dance.,Морская звезда. Любит потанцевать.
+LOOK_CLASS_SEASHELL,A shell somebody forgot. Or did it come by itself?,Кто-то забыл ракушку. Или она сама пришла?
+LOOK_CLASS_NOTEBOOK,Crosses! Just like on my map!,Крестики! Прямо как на моей карте!
+LOOK_CLASS_NOTEBOOK_2,Who else is looking for that place?,Кто же ещё ищет это место?
+LOOK_CLASS_WINDOW,How can you study with such a view?,"Ну как учиться, когда за окном такое?"
+LOOK_CLASS_HERB,A green herb. It smells of soup.,Зелёная травка. Пахнет супом.
+LOOK_CLASS_STOOL,The stool of our teacher.,Табуретка нашего учителя.
+LOOK_CLASS_DESKS,Our desks. I sit in the middle.,Наши парты. Я сижу посередине.
+LOOK_CLASS_EMPTY_DESK,This desk is empty now.,А эта парта теперь пустая.
