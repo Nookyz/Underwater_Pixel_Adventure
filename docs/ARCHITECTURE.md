@@ -12,7 +12,7 @@ Status: accepted 2026-12-25; the user delegated architecture decisions to Claude
 | Player | Movement and animation | Scene | 1–2 |
 | Interaction | Clickable objects, contextual action | Component on Area2D | 2 |
 | Inventory | Item rules on top of GameState, plus bubble UI | Script + UI scene | 2 |
-| Dialogue | Plays dialogue data | Script + UI scene | 2 |
+| Dialogue | Plays `DialogueData`: lines in a bubble, up to three answers | UI scene | 2 |
 | Puzzle | Local puzzle logic, result stored in GameState | Per-room scenes | 2 |
 | ItemViewer | Shows one item large, blocks the room behind it | UI scene | 2 |
 | Quest | Objectives driven by story flags | Script + Resources | 3 |
@@ -54,8 +54,14 @@ Rooms read GameState when they load, so a collected item stays gone.
 
 ## Resources
 - `ItemData`: ID, icon, `max_stack` (1 = unique, more = share one growing bubble) with a smaller `stack_icon`. States and combinations are added when first needed. File name = ID, in `resources/items/`.
-- `DialogueData`: lines, speakers, conditions, results.
+- `DialogueData`: a talk of `DialoguePart`s, each with `DialogueLine`s and `DialogueChoice`s that name the next part. In `resources/dialogues/`, texts in `localization/dialogues.csv`. Conditions are added when first needed.
 - `QuestData`: ID, objectives, completion flags.
+
+## Talks
+- `Talker` is an `ItemSource` with a character: it emits `talk_started` → Room → RoomLoader → Main → `Dialogue.start()`. The first talk is repeated until its item was given (it may not fit into the inventory); afterwards the later talk is played.
+- Every line names a mood: the loops `<mood>_talk` while the letters appear and `<mood>` afterwards. All loops of a character move alike for 24 frames, so they can be swapped at any frame.
+- A line with `gives_item` lets the character fetch the item from `item_place` and hand it over. Flag and item are set together at the end of that.
+- `Dialogue` covers the screen, so nothing else can be clicked, and hears Space and M before the game does; Esc still pauses. It has its own `SpeechBubble` with `waits` on: a click completes the line, the next one goes on.
 
 ## Pickup flow
 Object checks `GameState.can_add_item()` and sets its own "taken" flag → emits `item_given` → Room → Main → `InventoryUI.collect()` adds the item to GameState at once and plays the flight. State never waits for animation.

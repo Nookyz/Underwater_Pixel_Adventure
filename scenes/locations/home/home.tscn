@@ -14,7 +14,10 @@
 [ext_resource type="AudioStream" path="res://assets/audio/underwater.wav" id="underwater_sound"]
 [ext_resource type="AudioStream" path="res://assets/audio/bubbles_far.wav" id="bubbles_sound"]
 [ext_resource type="Script" path="res://scripts/interaction/reacting_object.gd" id="reacting"]
-[ext_resource type="Script" path="res://scripts/interaction/pickup.gd" id="pickup"]
+[ext_resource type="Script" path="res://scripts/interaction/talker.gd" id="talker"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/hero_mother/hero_mother_frames.tres" id="mother"]
+[ext_resource type="Resource" path="res://resources/dialogues/mother_first.tres" id="talk_first"]
+[ext_resource type="Resource" path="res://resources/dialogues/mother_later.tres" id="talk_later"]
 [ext_resource type="Resource" path="res://resources/items/class_photo.tres" id="class_photo"]
 [ext_resource type="Texture2D" path="res://assets/locations/home/background/room.png" id="room_picture"]
 [ext_resource type="Texture2D" path="res://assets/locations/home/background/front.png" id="front"]
@@ -289,10 +292,10 @@ scale = Vector2(0.6666667, 0.6666667)
 
 [node name="ClassPhoto" type="Area2D" parent="Interactables"]
 position = Vector2(699, 480)
-script = ExtResource("pickup")
-item = ExtResource("class_photo")
-taken_flag = &"home.class_photo_taken"
+script = ExtResource("reacting")
 text_id = "HOME_PHOTO"
+needs_approach = false
+speaks_when_used = true
 
 [node name="Sprite" type="Sprite2D" parent="Interactables/ClassPhoto"]
 texture = ExtResource("photo")
@@ -301,8 +304,10 @@ texture = ExtResource("photo")
 position = Vector2(-3, -2)
 shape = SubResource("s_photo")
 
-[node name="Approach" type="Marker2D" parent="Interactables/ClassPhoto"]
-position = Vector2(121, 180)
+[node name="Sound" type="AudioStreamPlayer" parent="Interactables/ClassPhoto"]
+stream = ExtResource("snd_toy")
+volume_db = -20.0
+pitch_scale = 1.6
 
 [node name="Fire" type="Area2D" parent="Interactables"]
 position = Vector2(1137, 645)
@@ -402,7 +407,7 @@ position = Vector2(-2, 56.5)
 shape = SubResource("s_pot")
 
 [node name="Approach" type="Marker2D" parent="Interactables/Pot"]
-position = Vector2(11, 280)
+position = Vector2(-194, 100)
 
 [node name="Sound" type="AudioStreamPlayer" parent="Interactables/Pot"]
 stream = ExtResource("snd_pot")
@@ -423,7 +428,7 @@ position = Vector2(9, 35.5)
 shape = SubResource("s_cups")
 
 [node name="Approach" type="Marker2D" parent="Interactables/Cups"]
-position = Vector2(111, 233.5)
+position = Vector2(151, 143.5)
 
 [node name="Sound" type="AudioStreamPlayer" parent="Interactables/Cups"]
 stream = ExtResource("snd_cups")
@@ -445,12 +450,38 @@ position = Vector2(2, -13)
 shape = SubResource("s_curtain")
 
 [node name="Approach" type="Marker2D" parent="Interactables/Curtain"]
-position = Vector2(-204, 212)
+position = Vector2(-124, 242)
 
 [node name="Sound" type="AudioStreamPlayer" parent="Interactables/Curtain"]
 stream = ExtResource("snd_vine")
 volume_db = -9.0
 pitch_scale = 0.8
+
+[node name="Mother" type="Area2D" parent="Interactables" node_paths=PackedStringArray("item_place")]
+position = Vector2(1400, 700)
+script = ExtResource("talker")
+first_talk = ExtResource("talk_first")
+later_talk = ExtResource("talk_later")
+item_place = NodePath("../ClassPhoto")
+item = ExtResource("class_photo")
+taken_flag = &"home.class_photo_taken"
+text_id = "HOME_MOTHER"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Mother"]
+sprite_frames = ExtResource("mother")
+animation = &"idle"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/Mother"]
+polygon = PackedVector2Array(-135, 0, -90, -65, -10, -95, 60, -115, 90, -60, 140, -60, 145, 40, 90, 50, 60, 95, -20, 110, -95, 70)
+
+[node name="Hand" type="Marker2D" parent="Interactables/Mother"]
+position = Vector2(-147, 33)
+
+[node name="SpeechPoint" type="Marker2D" parent="Interactables/Mother"]
+position = Vector2(-30, -144)
+
+[node name="Approach" type="Marker2D" parent="Interactables/Mother"]
+position = Vector2(-290, 20)
 
 [node name="Entry" type="Marker2D" parent="."]
 position = Vector2(168, 560)

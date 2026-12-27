@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/save_bubble.tscn" id="10_save"]
 [ext_resource type="PackedScene" path="res://scenes/ui/speech_bubble.tscn" id="11_speech"]
 [ext_resource type="Resource" path="res://resources/ui/remark_moods.tres" id="12_moods"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue.tscn" id="13_dialogue"]
 
 [node name="Main" type="Node2D" unique_id=1063200538]
 script = ExtResource("1_main")
@@ -39,6 +40,8 @@ offset_bottom = 261.0
 position = Vector2(1836, 981)
 
 [node name="SpeechBubble" parent="Hud" instance=ExtResource("11_speech")]
+
+[node name="Dialogue" parent="Hud" instance=ExtResource("13_dialogue")]
 
 [node name="ItemViewer" parent="." instance=ExtResource("7_viewer")]
 layer = 3

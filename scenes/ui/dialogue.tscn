@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/dialogue.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/speech_bubble.tscn" id="bubble"]
+[ext_resource type="FontFile" path="res://assets/ui/menu/font_small.fnt" id="font"]
+[ext_resource type="Texture2D" path="res://assets/ui/speech/panel.png" id="panel"]
+
+[sub_resource type="StyleBoxTexture" id="style"]
+texture = ExtResource("panel")
+texture_margin_left = 36.0
+texture_margin_top = 36.0
+texture_margin_right = 36.0
+texture_margin_bottom = 36.0
+content_margin_left = 36.0
+content_margin_top = 21.0
+content_margin_right = 36.0
+content_margin_bottom = 18.0
+
+[sub_resource type="StyleBoxTexture" id="hover"]
+texture = ExtResource("panel")
+texture_margin_left = 36.0
+texture_margin_top = 36.0
+texture_margin_right = 36.0
+texture_margin_bottom = 36.0
+content_margin_left = 36.0
+content_margin_top = 21.0
+content_margin_right = 36.0
+content_margin_bottom = 18.0
+modulate_color = Color(1.25, 1.2, 1.1, 1)
+
+[node name="Dialogue" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("script")
+
+[node name="Bubble" parent="." instance=ExtResource("bubble")]
+layout_mode = 0
+waits = true
+height = 0.0
+
+[node name="Choices" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -240.0
+offset_right = 420.0
+offset_bottom = -24.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="Choice1" type="Button" parent="Choices"]
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.87, 0.97, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.91, 0.5, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("style")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/pressed = SubResource("hover")
+
+[node name="Choice2" type="Button" parent="Choices"]
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.87, 0.97, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.91, 0.5, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("style")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/pressed = SubResource("hover")
+
+[node name="Choice3" type="Button" parent="Choices"]
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.87, 0.97, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.91, 0.5, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("style")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/pressed = SubResource("hover")

@@ -2,6 +2,11 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-27: Mum and the first conversation
+- Mum is cut out of the user's picture (`hero_mother.py`) and has a waiting loop and four moods, silent and speaking. The user chose the larger size and phrases with two or three answers.
+- Talks are data (`DialogueData`), played by one `Dialogue` screen. She gives the class photo, which can no longer be taken from the wall. All texts are proposals.
+- The soup cannot be finished yet: the school and the ray stop do not exist. Its reward is decided: a pearl and a hint. Waits for the user's approval.
+
 ## 2026-12-27: The hero's home
 - The user's picture is in the game as a location behind the door on the square (`home_reference.py`). Bed, toy chest, musical shell, fire, pot, cups and the kelp curtain are alive; the class photo can be taken. What the objects do and all remarks are proposals.
 - The faces on the photo are silhouettes until the missing one is decided. Mum is missing: she needs the user's wishes and a picture.

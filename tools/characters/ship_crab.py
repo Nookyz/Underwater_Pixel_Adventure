@@ -449,9 +449,9 @@ def save_gif(path, frames):
     """To look at, on the color of the water; the game does not use it."""
     pictures = []
     for frame in frames:
-        shown = Image.new("RGBA", (W, H), (58, 104, 116, 255))
+        shown = Image.new("RGBA", (frame.shape[1], frame.shape[0]), (58, 104, 116, 255))
         shown.alpha_composite(Image.fromarray(frame))
-        pictures.append(shown.convert("RGB").resize((W * 4, H * 4), Image.NEAREST))
+        pictures.append(shown.convert("RGB").resize((frame.shape[1] * 4, frame.shape[0] * 4), Image.NEAREST))
     pictures[0].save(path, save_all=True, append_images=pictures[1:], duration=round(1000 / FPS), loop=0)
 
 
@@ -483,11 +483,11 @@ def run(draw, count):
     return draw(count)
 
 
-def join_animations():
+def join_animations(folder, names):
     """One SpriteFrames for the scene out of the separate animations."""
     sheets, regions, animations = [], [], []
-    for name in ANIMATIONS:
-        path = ASSETS / FOLDER / name / f"{name}_frames.tres"
+    for name in names:
+        path = ASSETS / folder / name / f"{name}_frames.tres"
         if not path.exists():
             return print(f"not joined: {name} is missing")
         text = path.read_text(encoding="utf-8").replace('"sheet"', f'"{name}"').replace('"frame_', f'"{name}_')
@@ -498,7 +498,7 @@ def join_animations():
     steps = len(sheets) + sum(r.count("[sub_resource") for r in regions) + 1
     text = f'[gd_resource type="SpriteFrames" load_steps={steps} format=3]\n\n' + "\n".join(sheets) + "\n\n" + "".join(regions)
     text += "[resource]\nanimations = [" + ", ".join(animations) + "]\n"
-    (ASSETS / FOLDER / "ship_crab_frames.tres").write_text(text, encoding="utf-8", newline="\n")
+    (ASSETS / folder / f"{Path(folder).name}_frames.tres").write_text(text, encoding="utf-8", newline="\n")
 
 
 def save_parts_apart():
@@ -519,4 +519,4 @@ if __name__ == "__main__":
             frames = draw()
             save_animations(f"{FOLDER}/{name}", name, {name: (frames, FPS, loops)})
             save_gif(ASSETS / FOLDER / name / f"{name}.gif", frames)
-    join_animations()
+    join_animations(FOLDER, ANIMATIONS)

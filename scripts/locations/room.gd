@@ -11,6 +11,7 @@ signal item_suggested(item: ItemData)
 signal object_used
 ## The hero has something to say: a key of localization/remarks.csv.
 signal remark_made(key: String)
+signal talk_started(talk: DialogueData, talker: Talker)
 signal exit_used(target_room: String, target_entry: StringName)
 
 ## How long the hero looks at what it talks about.
@@ -46,6 +47,10 @@ func _ready() -> void:
 			interactable.item_suggested.connect(item_suggested.emit)
 			interactable.item_refused.connect(_player.refuse)
 			interactable.item_given.connect(_on_item_given.bind(interactable))
+		var talker := node as Talker
+		if talker:
+			talker.talk_started.connect(talk_started.emit.bind(talker))
+			talker.talk_ended.connect(_swim_home)
 		var scenery := node as ReactingObject
 		if scenery:
 			scenery.player_startled.connect(_player.startle)
@@ -132,7 +137,7 @@ func _use(interactable: Interactable) -> void:
 
 func _on_item_given(item: ItemData, from: Vector2, source: Interactable) -> void:
 	item_given.emit(item, from)
-	if source.needs_approach:
+	if source.needs_approach and not source is Talker:  # there the talk goes on
 		_should_return = true
 
 

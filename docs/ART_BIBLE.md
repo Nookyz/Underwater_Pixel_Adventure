@@ -56,6 +56,7 @@ Reference: `assets/characters/pufferfish/concept/concept_sheet.png`
 - The picture was reduced to our grid by `to_grid.py`; `shipwreck_reference.py` cuts it into `ship.png` (moving things taken out, the holes filled from their surroundings) and `front.png` (the hull; animals outside show through its holes).
 - Mood: turquoise light through the broken deck, warm wood, one amber lantern.
 - The rope key is still an older, coarser drawing (`shipwreck_key.py`).
+- The hero's mother comes from the user's picture: 97 art pixels long, the size the user chose (the hero has 70). Body and fins are cut out; eyes, glasses, brows and lips are drawn anew after the picture. Each animation has its own folder in `assets/characters/hero_mother/`.
 - The guard crab comes from the user's picture: parts are cut out and moved, eyes and mouth are drawn anew. Each animation has its own folder in `assets/characters/ship_crab/` with the sheet and a GIF to look at.
 
 ## Interactive objects (standard for all new ones, the user's decision)
