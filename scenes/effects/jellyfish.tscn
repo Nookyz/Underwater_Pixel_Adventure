@@ -1,10 +1,10 @@
 [gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/effects/drifter.gd" id="drifter"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/jellyfish_0.png" id="jellyfish_0"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/jellyfish_1.png" id="jellyfish_1"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/jellyfish_2.png" id="jellyfish_2"]
-[ext_resource type="Texture2D" path="res://assets/locations/coral_reef/glow.png" id="glow"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/jellyfish_0.png" id="jellyfish_0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/jellyfish_1.png" id="jellyfish_1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/jellyfish_2.png" id="jellyfish_2"]
+[ext_resource type="Texture2D" path="res://assets/effects/glow.png" id="glow"]
 
 [sub_resource type="SpriteFrames" id="frames"]
 animations = [{

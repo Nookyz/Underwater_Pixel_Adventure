@@ -1,0 +1,36 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/gear_button.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/bubble_1.png" id="bubble"]
+[ext_resource type="Texture2D" path="res://assets/ui/gear/gear_0.png" id="gear_0"]
+[ext_resource type="Texture2D" path="res://assets/ui/gear/gear_1.png" id="gear_1"]
+[ext_resource type="Texture2D" path="res://assets/ui/gear/gear_2.png" id="gear_2"]
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("gear_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("gear_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("gear_2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 9.0
+}]
+
+[node name="GearButton" type="TextureButton"]
+offset_right = 99.0
+offset_bottom = 99.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("bubble")
+script = ExtResource("script")
+
+[node name="Gear" type="AnimatedSprite2D" parent="."]
+position = Vector2(49.5, 49.5)
+sprite_frames = SubResource("frames")

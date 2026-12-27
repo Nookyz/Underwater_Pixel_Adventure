@@ -1,35 +1,56 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3 uid="uid://b47jtaf5qtr2a"]
 
-[ext_resource type="Script" path="res://scripts/main/main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://uvk622tvs7xc" path="res://scripts/main/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/locations/coral_reef/coral_reef.tscn" id="2_reef"]
 [ext_resource type="PackedScene" path="res://scenes/ui/inventory_ui.tscn" id="3_inventory"]
 [ext_resource type="PackedScene" path="res://scenes/ui/game_cursor.tscn" id="4_cursor"]
-[ext_resource type="Script" path="res://scripts/locations/room_loader.gd" id="5_loader"]
-[ext_resource type="Shader" path="res://shaders/room_fade.gdshader" id="6_fade"]
+[ext_resource type="Script" uid="uid://blfh8k7723meo" path="res://scripts/locations/room_loader.gd" id="5_loader"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screen_fade.tscn" id="6_fade"]
+[ext_resource type="PackedScene" path="res://scenes/ui/item_viewer.tscn" id="7_viewer"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="8_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/gear_button.tscn" id="9_gear"]
+[ext_resource type="PackedScene" path="res://scenes/ui/save_bubble.tscn" id="10_save"]
+[ext_resource type="PackedScene" path="res://scenes/ui/speech_bubble.tscn" id="11_speech"]
+[ext_resource type="Resource" path="res://resources/ui/remark_moods.tres" id="12_moods"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue.tscn" id="13_dialogue"]
 
-[sub_resource type="ShaderMaterial" id="m_fade"]
-shader = ExtResource("6_fade")
-shader_parameter/amount = 0.0
-
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=1063200538]
 script = ExtResource("1_main")
+moods = ExtResource("12_moods")
 
-[node name="Rooms" type="Node2D" parent="."]
+[node name="Rooms" type="Node2D" parent="." unique_id=950997232]
 script = ExtResource("5_loader")
 first_room = ExtResource("2_reef")
 
-[node name="FadeLayer" type="CanvasLayer" parent="Rooms"]
+[node name="FadeLayer" parent="Rooms" instance=ExtResource("6_fade")]
 
-[node name="Fade" type="ColorRect" parent="Rooms/FadeLayer"]
-visible = false
-material = SubResource("m_fade")
-offset_right = 1920.0
-offset_bottom = 1080.0
-
-[node name="InventoryUI" parent="." instance=ExtResource("3_inventory")]
+[node name="InventoryUI" parent="." unique_id=1542958575 instance=ExtResource("3_inventory")]
 layer = 2
 
-[node name="CursorLayer" type="CanvasLayer" parent="."]
+[node name="Hud" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="GearButton" parent="Hud" instance=ExtResource("9_gear")]
+offset_left = 39.0
+offset_top = 162.0
+offset_right = 138.0
+offset_bottom = 261.0
+
+[node name="SaveBubble" parent="Hud" instance=ExtResource("10_save")]
+position = Vector2(1836, 981)
+
+[node name="SpeechBubble" parent="Hud" instance=ExtResource("11_speech")]
+
+[node name="Dialogue" parent="Hud" instance=ExtResource("13_dialogue")]
+
+[node name="ItemViewer" parent="." instance=ExtResource("7_viewer")]
+layer = 3
+
+[node name="PauseMenu" parent="." instance=ExtResource("8_pause")]
+layer = 4
+
+[node name="CursorLayer" type="CanvasLayer" parent="." unique_id=1387852615]
+process_mode = 3
 layer = 10
 
-[node name="GameCursor" parent="CursorLayer" instance=ExtResource("4_cursor")]
+[node name="GameCursor" parent="CursorLayer" unique_id=749472246 instance=ExtResource("4_cursor")]

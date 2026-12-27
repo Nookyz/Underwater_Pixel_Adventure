@@ -124,6 +124,80 @@
       "first_size": 1,
       "last_size": 0.333,
       "notes": "Frame follows the distance, not time. First frame is near and full size."
+    },
+    "doze": {
+      "sheet": "spritesheets/doze.png",
+      "frames_dir": "frames/doze",
+      "frame_count": 5,
+      "columns": 5,
+      "rows": 1,
+      "loop": false,
+      "frame_durations_ms": [
+        500,
+        550,
+        260,
+        450,
+        500
+      ],
+      "total_duration_ms": 2260,
+      "notes": "Falls asleep. Continue with sleep."
+    },
+    "sleep": {
+      "sheet": "spritesheets/sleep.png",
+      "frames_dir": "frames/sleep",
+      "frame_count": 8,
+      "columns": 8,
+      "rows": 1,
+      "loop": true,
+      "frame_durations_ms": [
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360
+      ],
+      "total_duration_ms": 2880,
+      "notes": "One slow breath per loop."
+    },
+    "wake": {
+      "sheet": "spritesheets/wake.png",
+      "frames_dir": "frames/wake",
+      "frame_count": 4,
+      "columns": 4,
+      "rows": 1,
+      "loop": false,
+      "frame_durations_ms": [
+        220,
+        160,
+        120,
+        130
+      ],
+      "total_duration_ms": 630,
+      "notes": "From sleep back to idle."
+    },
+    "refuse": {
+      "sheet": "spritesheets/refuse.png",
+      "frames_dir": "frames/refuse",
+      "frame_count": 9,
+      "columns": 9,
+      "rows": 1,
+      "loop": false,
+      "frame_durations_ms": [
+        90,
+        110,
+        60,
+        110,
+        60,
+        110,
+        60,
+        110,
+        260
+      ],
+      "total_duration_ms": 970,
+      "notes": "Shakes the head at an item that does not fit. Follows the touch of interact."
     }
   }
 }

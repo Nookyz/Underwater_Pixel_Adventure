@@ -5,6 +5,8 @@ direction, are lit together and snapped to color ramps (dark to light). Builders
 of one art pixel: a 640x360 scene fills 1920x1080 with 3x3 pixel blocks.
 """
 
+from pathlib import Path
+
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -14,11 +16,25 @@ BAYER = (
 
 
 K = 1  # art pixels per unit
+ASSETS = Path(__file__).resolve().parents[2] / "assets"
 SCALE = 3  # screen pixels per art pixel; the files are saved enlarged
 
 
 def enlarge(image):
     return image.resize((image.width * SCALE, image.height * SCALE), Image.Resampling.NEAREST)
+
+
+def save_parts(folders, names, root=ASSETS):
+    """Draws the named parts, or all of them. `folders` maps a folder to its parts: {name: function}."""
+    unknown = set(names) - {name for parts in folders.values() for name in parts}
+    if unknown:
+        raise SystemExit(f"Unknown parts: {', '.join(sorted(unknown))}")
+    for folder, parts in folders.items():
+        for name, draw in parts.items():
+            if not names or name in names:
+                path = root / folder / f"{name}.png"
+                path.parent.mkdir(parents=True, exist_ok=True)
+                enlarge(draw()).save(path, optimize=True)
 
 
 def dense(r):

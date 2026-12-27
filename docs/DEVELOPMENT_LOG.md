@@ -2,6 +2,160 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-27: The street
+- The user's picture is in the game as it is, as a passage behind the square (`street_reference.py`). Laundry, shell lamps, letter box, window, signpost and seaweed flag are alive; three manta rays, drawn by us, glide past far away. What the objects do and all remarks are proposals.
+- Any `ReactingObject` in the group `feels_puff` now also reacts to the hero's puff.
+- The prompt for the hermit crab is ready (`tools/characters/prompts/hermit_crab.md`). The ways to the school and the ray stop only bring remarks. Waits for the user's approval.
+
+## 2026-12-27: Mum and the first conversation
+- Mum is cut out of the user's picture (`hero_mother.py`) and has a waiting loop and four moods, silent and speaking. The user chose the larger size and phrases with two or three answers.
+- Talks are data (`DialogueData`), played by one `Dialogue` screen. She gives the class photo, which can no longer be taken from the wall. All texts are proposals.
+- The soup cannot be finished yet: the school and the ray stop do not exist. Its reward is decided: a pearl and a hint. Waits for the user's approval.
+
+## 2026-12-27: The hero's home
+- The user's picture is in the game as a location behind the door on the square (`home_reference.py`). Bed, toy chest, musical shell, fire, pot, cups and the kelp curtain are alive; the class photo can be taken. What the objects do and all remarks are proposals.
+- The faces on the photo are silhouettes until the missing one is decided. Mum is missing: she needs the user's wishes and a picture.
+- On the map the home is a point under the square, without a drawing of its own. An extension for Mum's bedroom on the square was tried and dropped at the user's wish. Waits for the user's approval.
+
+## 2026-12-27: Town square
+- The user's picture is in the game as a location behind the arch of the cleft (`town_square_reference.py`). Clock, notice, lamp, bench, houses, cart and snail are alive; painted fish are replaced by swimming ones. What the objects do and all remarks are proposals.
+- The portrait on the notice is a placeholder. Home and street only bring remarks until they exist.
+- The map has the square under its own ink next to the octopus. The whole map must be redrawn later for 29 places. Waits for the user's approval.
+
+## 2026-12-27: Draft of the story and quests
+- The user set the main story: the town looks for a missing fish, which sits in a prison under the cross on the map. `QUESTS.md` builds 16 main and 12 side quests, 14 mini-games and the inhabitants around it; all of that is a proposal except the lines marked ТВОЁ.
+
+## 2026-12-27: Plan of the world
+- The user wants 28 places, passages between them and at most three ways per location. `LOCATIONS.md` has the new scheme in four parts with new numbers; the user accepted 22 places, the other six are proposals. This replaces 10–15 places and 20–30 passages.
+
+## 2026-12-27: New guard crab with a bowl
+- The ship's crab now comes from the user's picture (`tools/characters/ship_crab.py`): idle, ask, receive, happy, walk, calm. The old drawings are removed.
+- The user's idea: the pearls handed over pile up in the bowl on its head and stay there, also after loading. Puzzle, flags and saves are unchanged. Waits for the user's approval.
+- The user wants to pay in parts: the crab takes one or two pearls, keeps them in the bowl and asks for the rest; saves remember it. The remark for that state (`LOOK_SHIP_CRAB_PART`) is a proposal.
+- At the user's wish each animation has its own folder with a sheet and a GIF, so that one can be found and redone alone.
+
+## 2026-12-27: Moving water surface
+- On the reef, the ship and the cleft the surface at the top of the picture heaves slowly and faint light runs along its waves (`water_surface.gdshader`); rocks, vines and threads stay still. Approved by the user, who wants it in every location where the surface is seen.
+- Only one shader in a room may read the screen (`wave_sway`): a second one before it gives it an old picture, and everything drawn in between disappears.
+
+## 2026-12-27: Corals of the reef stand on the rocks
+- At the user's request the corals of the picture got wider feet, a few young shoots and ledges of rock or sand under them (`reef_roots.py`). The corals themselves are unchanged. Approved by the user; the rule is now in the prompt template for all locations.
+- `tools/locations/prompts/coral_reef.md` is ready for a new picture of the reef.
+
+## 2026-12-27: Reef animations in the detail of the ship
+- Starfish, eel and shy fish are drawn anew with many frames; starfish and eel also live between clicks. Clam and chest look as before when closed and open in ten pictures. Two finger corals move their arms, the other corals sway a little, the sand heap and the pale jellyfish have more frames. The old pictures are removed; behaviour, flags and saves are unchanged. Waits for the user's approval.
+- The shy fish stays out a little longer, and its pearl no longer sparkles from behind the coral.
+
+## 2026-12-27: Shipwreck rebuilt
+- New look from the user's generated picture. Bell, octopus, scallop, hermit crab and barrel are redrawn in detail with many frames; octopus and hermit crab also live on their own between clicks. The old pictures of these objects are removed. The puzzle, flags and saves are unchanged.
+- The user decided: detailed objects with many frames are the standard from now on (`ART_BIBLE.md`).
+- After the user's review: four anemones of the picture move their arms and one is mirrored onto the right rib (the user approved this way; eight newly drawn ones were rejected), a new inside of the barrel, and a bell that swings by a spring. Fixed: clicking the bell again made its clapper jump; clicks during other reactions restarted their sound.
+- `to_grid.py` brings pictures of any generator to one pixel grid; `animation.py` draws the moving parts.
+- Remarks for the ship are proposals. The crab and the rope key are still the old drawings; the user will redo the crab next.
+
+## 2026-12-27: Cleft in the rocks
+- New passage behind the paid crab, from the user's generated picture: clam with a pearl, shell lantern, remarks, swaying plants, animals behind the walls. The map shows the fish on the dashed line there.
+- The user decided: the cleft leads straight to the square, and home is reached from the square. The arch waits for the square.
+- The command `/location` fills the prompt for pictures of new locations.
+- The user approved the pearl in the clam and the lantern; the new remarks are still proposals. The picture is coarser than the reef, accepted by the user.
+
+## 2026-12-27: Moods
+- While speaking the hero squints in thought, opens its eyes wide or beams. New overlays for idle and swim, waiting for approval; the approved frames are unchanged. Which remark has which mood is a proposal.
+
+## 2026-12-27: Cursor between neighbouring objects
+- Fixed: moving the mouse straight from one object to another could leave the plain arrow. Only the object under the cursor may reset it now.
+
+## 2026-12-27: Remarks about the background
+- A right click on the anchor, crates, lost things, corals, seaweed, stones or any part of the ship on the reef brings a remark, two for each kind except the crates. Texts are proposals.
+
+## 2026-12-26: Talking hero
+- The hero opens its mouth while it speaks: new overlays, approved by the user; the old frames are unchanged. It greets the reef in a new game and has a second remark about everything.
+- In the main menu the hero only moves its eyes, as the user asked.
+
+## 2026-12-26: Remarks and controls page
+- The hero says short remarks with a bubbling voice, on a right click and by itself at important moments. Texts are proposals.
+- Names at the cursor were tried and removed: the user wants it as in Freddi Fish.
+- The settings list what the mouse and the keys do. New small pixel font.
+
+## 2026-12-26: Save bubble and sleeping hero
+- A small shell in a bubble shows that the game has saved. In the pause the hero sleeps beside the buttons and wakes when the game goes on.
+
+## 2026-12-26: Saving and pause
+- The game saves itself after every change into one file; the menu offers "Continue" and "New game" with a warning.
+- A gear bubble under the inventory shell and Esc open the pause with settings and the way to the menu.
+
+## 2026-12-26: Main menu
+- The game starts with an animated menu: the user's picture as background, everything centered. Settings hold volume, fullscreen and language and are remembered.
+- Provisional: the title, the font, English and Russian. Open: pause, the way back to the menu, "Continue" (needs saving).
+
+## 2026-12-26: List of locations
+- The user named five places (home, school, casino, gym, foundry) and the way after the ship. `LOCATIONS.md` holds them with proposals for the rest.
+
+## 2026-12-26: Map key
+- M opens and closes the map once the player has it, in any keyboard layout.
+- The user plans 10–15 locations on the map and 20–30 passages that are not drawn; see the open questions in the roadmap.
+
+## 2026-12-26: Vines and exit arrows
+- Six vines hang from the reef rocks and answer a click with a swing and their own note.
+- Over exits the cursor is a shell arrow, an idea from Freddi Fish with original art. The bottle now stands in a drift of sand.
+
+## 2026-12-26: Wrong item
+- New animation `refuse` and a sound: the hero shakes its head when the chosen item does not fit the locked chest or the crab.
+
+## 2026-12-26: Swaying reef
+- Corals and seaweed sway when the hero puffs up; Space does the same as a click on it.
+- At the user's wish the heap of sand moved to the foreground and hides a sea urchin instead of a pearl, and the bottle was redrawn to match the background. Its inventory icon and large view are unchanged.
+
+## 2026-12-26: Puffing up
+- A click on the hero puffs it up; the water it pushes blows away a heap of sand on the reef. This is the first puzzle that needs an idea and not only a click.
+- The user will rework the shipwreck, so new things go to the reef for now.
+
+## 2026-12-26: Items used by hand, locked chest
+- The user wants the player to choose an item and then use it, so the crab no longer takes pearls by itself. An emptied bubble bursts and grows anew.
+- The reef chest is locked; a temporary key lies in the coil of rope in the shipwreck. The pearl inside is a stand-in.
+
+## 2026-12-26: Curious fish
+- A school of small fish gathers around the sleeping hero and scatters when it wakes. The user chose the small background fish over larger ones.
+
+## 2026-12-26: The hero falls asleep
+- New animations `doze`, `sleep`, `wake` from the same rig; the approved ones are unchanged. `build.py` can draw single animations.
+- Checks that wait for a long time run headless: in a window the user's own mouse disturbs them.
+
+## 2026-12-26: Hint by glance
+- After 20 seconds without clicks the hero looks at something not found yet, going through the finds in turn.
+
+## 2026-12-26: Bottle and ink map
+- The bottle opens from the inventory and turns into the map; places clear of ink after a visit. Art: `tools/ui/map.py`.
+- Rooms now have IDs, and the state remembers the current and visited rooms.
+- Open: what is under the rest of the ink, and whose octopus it is.
+
+## 2026-12-26: Small things answer a click
+- Fish dart away, jellyfish light up, the whale sings, two shells hop, the right amphora bubbles.
+- The user approved the ink map, the eel's trade, hints by glance and the sleeping hero.
+
+## 2026-12-26: The hero looks around
+- At rest the eyes follow the cursor in 8 directions; when the cursor stays still they follow the whale. The eel makes the hero puff up.
+
+## 2026-12-26: Ambient sound
+- Both locations have a looping murmur of water and rare bubbles; the whale sings when it sets off. All synthesized by `tools/audio/build.py`. The ship plays the same murmur lower.
+- The user approved the list of reef improvements, see the roadmap.
+
+## 2026-12-26: Sea urchins, chest and eel
+- Two sea urchins can be collected and share a bubble like pearls; what they are for is UNDECIDED.
+- The chest opens with bubbles, is empty and closes by itself. An eel peeks out of the left amphora when clicked. Both are `ReactingObject` scenes without code of their own.
+
+## 2026-12-26: Living reef
+- Fish, a school and pale jellyfish from the user's picture swim in the reef; five plants sway again. On the user's idea a whale's silhouette sometimes passes far behind the ship, left to right.
+- The shipwreck keeps its old fish and orange jellyfish.
+
+## 2026-12-26: The user's picture as the reef background
+- The reef now uses the user's picture; the old drawn layers, swaying kelp and the sponge are gone (still in git history). Objects moved to free sand; the clam and the brain coral are cut out of the picture.
+- The shipwreck keeps its dark look.
+
+## 2026-12-26: No parallax, art in folders
+- The user dropped the cursor parallax; layers are now still in both locations and `parallax_layer.gd` is gone.
+- Location art is grouped by object; fish, jellyfish, bubbles and glow moved to shared folders. The pictures themselves are unchanged.
+
 ## 2026-12-25: Shipwreck and the crab
 - Second location: the ship's hold, after the user's reference, without its treasure chest. Drawn by `tools/locations/shipwreck.py` as a real tunnel in perspective.
 - Rooms change with `RoomExit` and `RoomLoader` behind a dithered fade. The reef ship was redrawn with a broken deck to match the inside.

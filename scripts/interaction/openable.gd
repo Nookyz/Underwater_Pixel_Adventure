@@ -3,8 +3,13 @@ extends ItemSource
 ## A clam, a barrel: opens to show an item, gives it on the next use, then opens and closes freely.
 ## Hops now and then while closed until used once, to teach the player to click.
 
+## Seconds each of [member opening_textures] is shown.
+const FRAME_TIME := 0.07
+
 @export var closed_texture: Texture2D
 @export var open_texture: Texture2D
+## The lid on its way up, between the closed and the open picture; may be empty.
+@export var opening_textures: Array[Texture2D]
 
 var _is_open := false
 
@@ -35,11 +40,21 @@ func _interact() -> void:
 
 func _toggle() -> void:
 	_is_open = not _is_open
-	_sprite.texture = open_texture if _is_open else closed_texture
-	_item_sprite.visible = _is_open and not is_item_taken()
+	_item_sprite.hide()
 	_open_sound.play()
 	if _is_open:
 		_bubbles.restart()
+	var opens := _is_open
+	var frames := opening_textures.duplicate()
+	if not opens:
+		frames.reverse()
+	for texture in frames:
+		_sprite.texture = texture
+		await get_tree().create_timer(FRAME_TIME).timeout
+		if _is_open != opens:
+			return
+	_sprite.texture = open_texture if opens else closed_texture
+	_item_sprite.visible = opens and not is_item_taken()
 
 
 func _play_hint() -> void:

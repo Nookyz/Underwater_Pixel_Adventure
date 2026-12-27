@@ -1,0 +1,56 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/speech_bubble.gd" id="script"]
+[ext_resource type="FontFile" path="res://assets/ui/menu/font_small.fnt" id="font"]
+[ext_resource type="Texture2D" path="res://assets/ui/speech/panel.png" id="panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/speech/tail.png" id="tail"]
+[ext_resource type="AudioStream" path="res://assets/audio/voice_0.wav" id="voice_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/voice_1.wav" id="voice_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/voice_2.wav" id="voice_2"]
+
+[sub_resource type="StyleBoxTexture" id="style"]
+texture = ExtResource("panel")
+texture_margin_left = 36.0
+texture_margin_top = 36.0
+texture_margin_right = 36.0
+texture_margin_bottom = 36.0
+content_margin_left = 30.0
+content_margin_top = 24.0
+content_margin_right = 30.0
+content_margin_bottom = 21.0
+
+[sub_resource type="AudioStreamRandomizer" id="voice"]
+random_pitch = 1.18
+random_volume_offset_db = 2.0
+streams_count = 3
+stream_0/stream = ExtResource("voice_0")
+stream_1/stream = ExtResource("voice_1")
+stream_2/stream = ExtResource("voice_2")
+
+[node name="SpeechBubble" type="Control"]
+mouse_filter = 2
+script = ExtResource("script")
+
+[node name="Tail" type="Sprite2D" parent="."]
+texture = ExtResource("tail")
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+stream = SubResource("voice")
+volume_db = -17.0
+max_polyphony = 3
+
+[node name="Panel" type="PanelContainer" parent="."]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("style")
+
+[node name="Text" type="Label" parent="Panel"]
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+horizontal_alignment = 1
+visible_characters_behavior = 1
+
+[node name="More" type="Polygon2D" parent="."]
+visible = false
+color = Color(1, 0.91, 0.5, 1)
+polygon = PackedVector2Array(-9, -3, 9, -3, 9, 0, 6, 0, 6, 3, 3, 3, 3, 6, -3, 6, -3, 3, -6, 3, -6, 0, -9, 0)

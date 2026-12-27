@@ -37,14 +37,75 @@ def mix(*parts):
     return out / np.abs(out).max() * 0.55
 
 
+def underwater(length=12):
+    """Low murmur of the sea. Built from whole waves, so its end meets its start without a seam."""
+    n = RATE * length
+    freq = np.fft.rfftfreq(n, 1 / RATE)
+    level = np.where(freq > 25, 1 / np.maximum(freq, 25) ** 1.1, 0) / (1 + (freq / 700) ** 4)
+    phase = np.random.default_rng(4).uniform(0, 2 * np.pi, freq.size)
+    s = np.fft.irfft(level * np.exp(1j * phase), n)
+    turn = 2 * np.pi * np.arange(n) / n
+    s *= 1 + 0.22 * np.sin(turn * 2) + 0.12 * np.sin(turn * 5 + 1)  # slow swell
+    return s / np.abs(s).max() * 0.55
+
+
+def whale_song():
+    """Far, slow calls that slide up and down, with an echo from the deep."""
+    calls = (  # start, length, pitch over time
+        (0.0, 2.6, (150, 210, 330, 300)), (3.1, 1.7, (310, 420, 390, 240)), (5.2, 3.2, (260, 230, 170, 120)),
+    )  # fmt: skip
+    dry = np.zeros(int(RATE * 12))
+    for start, length, pitch in calls:
+        t = np.linspace(0, 1, int(RATE * length))
+        f = np.interp(t, np.linspace(0, 1, len(pitch)), pitch) * (1 + 0.012 * np.sin(2 * np.pi * 4.5 * t * length))
+        turn = 2 * np.pi * np.cumsum(f) / RATE
+        s = np.sin(turn) + 0.32 * np.sin(2 * turn) + 0.10 * np.sin(3 * turn)
+        at = int(RATE * start)
+        dry[at : at + t.size] += s * np.sin(np.pi * t) ** 1.3
+    wet = dry * 0.7
+    for i, delay in enumerate((0.31, 0.57, 0.93, 1.42, 2.10)):
+        shift = int(RATE * delay)
+        wet[shift:] += dry[:-shift] * 0.45 * 0.72**i
+    return mix(wet)
+
+
+def swish(length=0.38):
+    """Quick rush of water."""
+    n = int(RATE * length)
+    freq = np.fft.rfftfreq(n, 1 / RATE)
+    noise = np.fft.irfft(np.fft.rfft(np.random.default_rng(9).normal(0, 1, n)) / (1 + ((freq - 900) / 500) ** 2), n)
+    return noise * np.sin(np.pi * np.linspace(0, 1, n) ** 0.5) ** 2
+
+
 SOUNDS = {
+    "swish": mix(swish()),
+    "jellyfish": mix(*(tone(f, f * 1.01, 1.3, 3.5, i * 0.09, 0.2) for i, f in enumerate((587, 784, 988, 1175)))),
+    "amphora": mix(*(tone(150 + (i * 53) % 90, 300 + i * 38, 0.13, 20, i * 0.085, 0.5) for i in range(8))),
+    "shell": mix(knock(620, 0.08, 60), knock(520, 0.08, 60, 0.26, 2), tone(520, 860, 0.12, 22, 0.02) * 0.6),
+    "underwater": underwater(),
+    "whale_song": whale_song(),
+    "bubbles_far": mix(*(tone(260 + (i * 97) % 220, 520 + (i * 131) % 380, 0.10, 30, 0.11 * i + 0.05 * (i % 3)) * (1 - i * 0.09) for i in range(8))),
     "bubble_pop": mix(tone(320, 900, 0.10, 32)),
     "clam_open": mix(
         *(tone(180 + i * 45, 480 + i * 90, 0.12, 26, i * 0.055) for i in range(5))
     ),
-    "sponge": mix(
-        *(tone(240 + i % 4 * 70, 620 + i * 60, 0.09, 30, i * 0.06) for i in range(9))
+    "chest_open": mix(
+        knock(210, 0.2, 26), knock(130, 0.35, 14, 0.14, 1),
+        *(tone(240 + i % 4 * 70, 620 + i * 60, 0.09, 30, 0.3 + i * 0.06) for i in range(9)),
     ),
+    "puff": mix(tone(170, 520, 0.22, 9, 0, 0.5), tone(420, 240, 0.5, 6, 0.75, 0.3) * 0.5),
+    # the hero's voice, one sound for a few letters
+    **{f"voice_{i}": mix(tone(low, high, 0.11, 24, 0, 0.35), tone(low * 1.5, high * 1.4, 0.06, 40, 0.045) * 0.4) for i, (low, high) in enumerate(((230, 410), (270, 350), (210, 460)))},
+    "refuse": mix(tone(300, 235, 0.20, 9, 0, 0.45), tone(245, 175, 0.30, 8, 0.22, 0.45)),
+    "vine": mix(tone(392, 394, 1.1, 5, 0, 0.35), tone(587, 588, 0.8, 7, 0.05, 0.2) * 0.4, swish(0.45) * 0.5),
+    "eel": mix(knock(240, 0.12, 34), tone(150, 330, 0.45, 7, 0.10, 0.5), tone(330, 210, 0.3, 10, 0.55, 0.4)),
+    "cork": mix(knock(330, 0.10, 42), tone(260, 1050, 0.09, 26, 0.01) * 1.4, *(tone(300 + i * 60, 640 + i * 90, 0.08, 30, 0.16 + i * 0.07) * 0.5 for i in range(5))),
+    "paper": mix(*(np.concatenate([np.zeros(int(RATE * at)), swish(length) * power]) for at, length, power in ((0, 0.30, 0.8), (0.16, 0.42, 1.0), (0.46, 0.20, 0.5)))),
+    "ink_clear": mix(*(tone(f, f * 1.02, 1.1, 4, i * 0.13, 0.2) * 0.8 for i, f in enumerate((392, 494, 587, 784))), *(tone(220 + (i * 71) % 160, 460 + i * 40, 0.09, 30, i * 0.11) * 0.5 for i in range(9))),
+    "locked": mix(*(knock(f, 0.10, 55, d, i) for i, (f, d) in enumerate(((430, 0), (360, 0.11), (430, 0.22), (300, 0.36))))),
+    "unlock": mix(knock(900, 0.05, 90), knock(520, 0.10, 50, 0.13, 3), tone(1320, 1320, 0.5, 9, 0.15, 0.3) * 0.35),
+    "bubble_grow": mix(tone(210, 620, 0.32, 5, 0, 0.2)),
+    "sand": mix(swish(0.75) * np.linspace(1, 0.4, int(RATE * 0.75)), tone(150, 70, 0.4, 9) * 0.25),
     "critter": mix(tone(700, 1150, 0.11, 18), tone(900, 1500, 0.13, 16, 0.12)),
     "crab": mix(*(knock(f, 0.09, 60, d, i) for i, (f, d) in enumerate(((1250, 0), (980, 0.09), (1250, 0.26), (980, 0.35))))),
     "barrel_open": mix(knock(150, 0.25, 22), knock(110, 0.3, 16, 0.12, 1), tone(200, 520, 0.12, 24, 0.24), tone(260, 640, 0.12, 24, 0.32)),
@@ -52,6 +113,15 @@ SOUNDS = {
     "octopus": mix(knock(170, 0.2, 26), *(tone(190 + i * 40, 420 + i * 70, 0.16, 16, 0.14 + i * 0.1, 0.4) for i in range(4))),
     "hermit": mix(*(knock(900 - i * 60, 0.06, 80, i * 0.05, i) for i in range(3)), knock(300, 0.14, 34, 0.17, 5)),
     "scallop": mix(knock(420, 0.12, 40), *(tone(260 + i * 60, 560 + i * 80, 0.12, 24, 0.08 + i * 0.07) for i in range(3))),
+    "bed": mix(*(tone(150 - i * 8, 330 - i * 30, 0.22, 11, i * 0.27, 0.4) * 0.75**i for i in range(5))),
+    "toy": mix(knock(210, 0.15, 30), *(tone(260, 700 - i * 70, 0.16, 12, 0.35 + i * 0.29, 0.5) * 0.8**i for i in range(6))),
+    "pot": mix(*(tone(180 + (i * 67) % 150, 380 + (i * 113) % 300, 0.11, 24, i * 0.12, 0.3) for i in range(22)), *(knock(840, 0.07, 60, 0.3 + i * 0.75, i) * 0.6 for i in range(4))),
+    "letter_box": mix(knock(300, 0.10, 40), knock(260, 0.10, 40, 0.13, 1), tone(180, 620, 0.16, 16, 0.55, 0.4), *(np.concatenate([np.zeros(int(RATE * at)), swish(0.3) * 0.5]) for at in (0.8, 1.4, 2.0)), tone(420, 150, 0.22, 11, 2.95, 0.5), knock(240, 0.12, 34, 3.1, 2)),
+    "signpost": mix(swish(1.2) * 0.4, *(tone(300 + i % 3 * 46, 360 + i % 3 * 58, 0.13, 13, i * 0.12 + i * i * 0.012, 0.6) * 0.8**i for i in range(9)), knock(210, 0.14, 30, 2.4)),
+    "shell_lamps": mix(*(tone(f, f, 1.3, 4.5, i * 0.25, 0.15) for i, f in enumerate((659, 784, 988, 1175, 1319))), *(knock(1500 - i * 60, 0.05, 90, i * 0.25, i) * 0.3 for i in range(5))),
+    "cups": mix(*(tone(f, f, 0.7, 8, at, 0.15) for f, at in ((1175, 0.12), (1319, 0.29), (1480, 0.46), (1760, 0.62), (1480, 0.98), (1319, 1.15), (1175, 1.32)))),
+    # a tune of our own for the musical shell: note, beat
+    "music": mix(*(tone(f, f, 1.0, 4.2, beat * 0.19, 0.25) for f, beat in ((523, 0), (659, 2), (784, 3), (880, 4), (784, 6), (659, 8), (587, 10), (698, 11), (880, 12), (784, 14), (659, 16), (587, 18), (659, 20), (523, 22))), *(tone(f, f, 1.2, 3.5, beat * 0.19, 0.1) * 0.45 for f, beat in ((131, 0), (196, 4), (175, 8), (147, 12), (196, 16), (131, 22)))),
     "item_pickup": mix(
         *(tone(f, f, 0.6, 7, i * 0.075, 0.25) for i, f in enumerate((659, 880, 1109, 1319)))
     ),

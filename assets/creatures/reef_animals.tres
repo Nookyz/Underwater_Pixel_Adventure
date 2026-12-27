@@ -1,0 +1,412 @@
+[gd_resource type="SpriteFrames" load_steps=79 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/banner_0.png" id="banner_0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/banner_1.png" id="banner_1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/banner_2.png" id="banner_2"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/gold_0.png" id="gold_0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/gold_1.png" id="gold_1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/gold_2.png" id="gold_2"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/orange_0.png" id="orange_0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/orange_1.png" id="orange_1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/orange_2.png" id="orange_2"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/pink_0.png" id="pink_0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/pink_1.png" id="pink_1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/pink_2.png" id="pink_2"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/shadow_0.png" id="shadow_0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/shadow_1.png" id="shadow_1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/shadow_2.png" id="shadow_2"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/silver_0.png" id="silver_0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/silver_1.png" id="silver_1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/silver_2.png" id="silver_2"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/violet_0.png" id="violet_0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/violet_1.png" id="violet_1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/violet_2.png" id="violet_2"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_0.png" id="pale_large_0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_1.png" id="pale_large_1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_2.png" id="pale_large_2"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_3.png" id="pale_large_3"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_4.png" id="pale_large_4"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_5.png" id="pale_large_5"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_6.png" id="pale_large_6"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_7.png" id="pale_large_7"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_8.png" id="pale_large_8"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_9.png" id="pale_large_9"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_10.png" id="pale_large_10"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_11.png" id="pale_large_11"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_12.png" id="pale_large_12"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_13.png" id="pale_large_13"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_14.png" id="pale_large_14"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_15.png" id="pale_large_15"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_16.png" id="pale_large_16"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_large_17.png" id="pale_large_17"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_0.png" id="pale_small_0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_1.png" id="pale_small_1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_2.png" id="pale_small_2"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_3.png" id="pale_small_3"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_4.png" id="pale_small_4"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_5.png" id="pale_small_5"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_6.png" id="pale_small_6"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_7.png" id="pale_small_7"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_8.png" id="pale_small_8"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_9.png" id="pale_small_9"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_10.png" id="pale_small_10"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_11.png" id="pale_small_11"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_12.png" id="pale_small_12"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_13.png" id="pale_small_13"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_14.png" id="pale_small_14"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_15.png" id="pale_small_15"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_16.png" id="pale_small_16"]
+[ext_resource type="Texture2D" path="res://assets/creatures/jellyfish/pale_small_17.png" id="pale_small_17"]
+[ext_resource type="Texture2D" path="res://assets/creatures/whale/whale_0.png" id="whale_0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/whale/whale_1.png" id="whale_1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/whale/whale_10.png" id="whale_10"]
+[ext_resource type="Texture2D" path="res://assets/creatures/whale/whale_11.png" id="whale_11"]
+[ext_resource type="Texture2D" path="res://assets/creatures/whale/whale_2.png" id="whale_2"]
+[ext_resource type="Texture2D" path="res://assets/creatures/whale/whale_3.png" id="whale_3"]
+[ext_resource type="Texture2D" path="res://assets/creatures/whale/whale_4.png" id="whale_4"]
+[ext_resource type="Texture2D" path="res://assets/creatures/whale/whale_5.png" id="whale_5"]
+[ext_resource type="Texture2D" path="res://assets/creatures/whale/whale_6.png" id="whale_6"]
+[ext_resource type="Texture2D" path="res://assets/creatures/whale/whale_7.png" id="whale_7"]
+[ext_resource type="Texture2D" path="res://assets/creatures/whale/whale_8.png" id="whale_8"]
+[ext_resource type="Texture2D" path="res://assets/creatures/whale/whale_9.png" id="whale_9"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/yellow_0.png" id="yellow_0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/yellow_1.png" id="yellow_1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/yellow_2.png" id="yellow_2"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/striped_0.png" id="striped_0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/striped_1.png" id="striped_1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/striped_2.png" id="striped_2"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/navy_0.png" id="navy_0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/navy_1.png" id="navy_1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/fish/navy_2.png" id="navy_2"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("banner_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("banner_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("banner_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("banner_1")
+}],
+"loop": true,
+"name": &"banner",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("orange_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("orange_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("orange_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("orange_1")
+}],
+"loop": true,
+"name": &"orange",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("silver_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("silver_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("silver_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("silver_1")
+}],
+"loop": true,
+"name": &"silver",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("violet_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("violet_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("violet_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("violet_1")
+}],
+"loop": true,
+"name": &"violet",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("pink_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pink_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pink_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pink_1")
+}],
+"loop": true,
+"name": &"pink",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("gold_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("gold_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("gold_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("gold_1")
+}],
+"loop": true,
+"name": &"gold",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("shadow_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("shadow_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("shadow_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("shadow_1")
+}],
+"loop": true,
+"name": &"shadow",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("pale_large_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_large_17")
+}],
+"loop": true,
+"name": &"pale_large",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("pale_small_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("pale_small_17")
+}],
+"loop": true,
+"name": &"pale_small",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("whale_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("whale_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("whale_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("whale_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("whale_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("whale_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("whale_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("whale_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("whale_8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("whale_9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("whale_10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("whale_11")
+}],
+"loop": true,
+"name": &"whale",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("yellow_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("yellow_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("yellow_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("yellow_1")
+}],
+"loop": true,
+"name": &"yellow",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("striped_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("striped_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("striped_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("striped_1")
+}],
+"loop": true,
+"name": &"striped",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("navy_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("navy_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("navy_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("navy_1")
+}],
+"loop": true,
+"name": &"navy",
+"speed": 6.0
+}]

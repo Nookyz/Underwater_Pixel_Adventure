@@ -36,6 +36,38 @@ def bubble(size, empty):
     return Image.fromarray(a)
 
 
+def burst(stage):
+    """The rim of a bubble flies apart: 0 in arcs, 1 in drops."""
+    n = 43
+    a = np.zeros((n, n, 4), np.uint8)
+    Y, X = np.mgrid[:n, :n] + 0.5 - n / 2
+    d, turn = np.hypot(X, Y), np.degrees(np.arctan2(Y, X)) % 45
+    if stage == 0:
+        a[(np.abs(d - 18) < 0.9) & (turn > 9) & (turn < 34)] = (226, 255, 250, 255)
+    else:
+        for i in range(8):
+            t = np.radians(i * 45 + 22)
+            a[np.hypot(X - np.cos(t) * 20, Y - np.sin(t) * 20) < 1.5] = (190, 244, 238, 220)
+    return Image.fromarray(a)
+
+
+def chest_key():
+    """Old golden key with a shell-shaped bow."""
+    c = Canvas(27, 27)
+    gold = P.YELLOW[1:]
+    c.new()
+    c.limb((10.5, 10.5), (21.5, 21.5), 1.5, 1.5, 0, gold)
+    c.limb((18.0, 18.0), (21.2, 14.8), 1.4, 1.1, 0, gold)
+    c.limb((21.5, 21.5), (24.2, 18.8), 1.4, 1.1, 0, gold)
+    c.new()
+    for x, y in ((3.6, 8.4), (4.6, 4.6), (8.4, 3.6)):
+        c.limb((10, 10), (x, y), 1.3, 2.4, 4, gold)
+    c.new()
+    c.ball(10, 10, 9, 2.5, 2.5, P.TEAL[1:])
+    c.outline()
+    return c.image()
+
+
 def request_bubble():
     """Cloud of water for wordless speech, with a small tail below."""
     w, h, r = 72, 42, 14
@@ -48,6 +80,55 @@ def request_bubble():
     a[(d < 0) & (d > -4) & (Y > 18)] = (44, 140, 176, 215)
     a[(d < 0) & (d > -1.2)] = (206, 250, 244, 255)
     a[(np.abs(Y - 6) < 1) & (X > 14) & (X < 26)] = (255, 255, 255, 235)
+    return Image.fromarray(a)
+
+
+def mouse_icon(side):
+    """A computer mouse seen from above with one button in gold: -1 left, 1 right."""
+    w, h = 17, 23
+    Y, X = np.mgrid[:h, :w] + 0.5 - np.array((h / 2, w / 2))[:, None, None]
+    d = np.hypot(X, np.maximum(np.abs(Y) - 4, 0)) - 7.4
+    a = np.zeros((h, w, 4), np.uint8)
+    a[d < 1] = (44, 24, 52, 255)
+    a[d < 0] = (*P.CREAM[3].astype(int), 255)
+    a[(d < 0) & (X > 4)] = (*P.CREAM[2].astype(int), 255)
+    a[(d < 0) & (Y < -1) & (X * side > 0)] = (*P.YELLOW[4].astype(int), 255)
+    a[(d < 0) & ((np.abs(Y + 1) < 0.6) | ((np.abs(X) < 0.6) & (Y < -1)))] = (44, 24, 52, 255)
+    return Image.fromarray(a)
+
+
+def keycap():
+    """A key of the keyboard; its middle stretches."""
+    n = 16
+    a = np.zeros((n, n, 4), np.uint8)
+    a[:, :] = (44, 24, 52, 255)
+    a[1:-1, 1:-1] = (*P.CREAM[2].astype(int), 255)
+    a[1:-4, 1:-1] = (*P.CREAM[3].astype(int), 255)
+    a[1, 1:-1] = (*P.CREAM[4].astype(int), 255)
+    for y, x in ((0, 0), (0, -1), (-1, 0), (-1, -1)):
+        a[y, x] = 0
+    return Image.fromarray(a)
+
+
+def speech_panel():
+    """Rounded body of the hero's speech bubble; its middle stretches."""
+    n, r = 36, 11
+    Y, X = np.mgrid[:n, :n] + 0.5 - n / 2
+    d = np.hypot(np.maximum(np.abs(X) - (n / 2 - r), 0), np.maximum(np.abs(Y) - (n / 2 - r), 0)) - r
+    return water(d, Y > n / 2 - 6)
+
+
+def speech_tail():
+    """Two small bubbles between the speaker and the speech bubble."""
+    Y, X = np.mgrid[:16, :14] + 0.5
+    return water(np.minimum(np.hypot(X - 5, Y - 5) - 4.4, np.hypot(X - 10.5, Y - 12.5) - 2.4), Y > 99)
+
+
+def water(d, light):
+    a = np.zeros((*d.shape, 4), np.uint8)
+    a[d < 0] = (18, 58, 104, 235)
+    a[(d < 0) & light] = (30, 92, 136, 235)
+    a[(d < 0) & (d > -1.2)] = (206, 250, 244, 255)
     return Image.fromarray(a)
 
 
@@ -71,6 +152,35 @@ def shell_icon():
         c.limb((13.5, 20), (x, 5.5 + abs(i - 2) * 2.2), 1.6, 3.3, 5 - abs(i - 2), P.CREAM)
     c.outline()
     return c.image()
+
+
+def small_shell():
+    c = Canvas(17, 16)
+    c.new()
+    c.limb((6, 13.5), (11, 13.5), 1.3, 1.3, 0, P.CREAM)
+    c.new()
+    for i, x in enumerate((2.6, 5, 8.5, 12, 14.4)):
+        c.limb((8.5, 12.5), (x, 3.4 + abs(i - 2) * 1.5), 1.0, 2.0, 5 - abs(i - 2), P.CREAM)
+    c.outline()
+    return c.image()
+
+
+def gear(step):
+    """Shell-colored gear with eight teeth; three steps of a turn from tooth to tooth."""
+    n = 21
+    Y, X = np.mgrid[:n, :n] + 0.5 - n / 2
+    d = np.hypot(X, Y)
+    turn = (np.degrees(np.arctan2(Y, X)) + 22.5 - step * 15) % 45
+    solid = ((d < 6.9) | ((d < 9.4) & (np.abs(turn - 22.5) < 11))) & (d > 2.8)
+    a = np.zeros((n, n, 4), np.uint8)
+    edge = solid.copy()
+    for shift, axis in ((1, 0), (-1, 0), (1, 1), (-1, 1)):
+        edge |= np.roll(solid, shift, axis)
+    a[edge] = (44, 24, 52, 255)
+    light = -(X + Y) / 13  # from the upper left, like everywhere
+    shade = np.clip(np.round(3 + light * 1.6 - (d < 4.4) * 1.0), 1, 5).astype(int)
+    a[solid, :3] = P.CREAM[np.minimum(shade, 4)][solid]
+    return Image.fromarray(a)
 
 
 def sparkle(n):
@@ -113,19 +223,49 @@ def cursor(active):
     return im
 
 
+def exit_cursor(dx, dy):
+    """The same shell as an arrow: a pointed cone and a short tail, seen over ways to other places."""
+    c = Canvas(29, 29)
+    at = lambda along, across=0.0: (14.5 + dx * along + dy * across, 14.5 + dy * along + dx * across)
+    bands = lambda t: np.where((t * 5) % 1 < 0.3, -0.24, 0.05)
+    c.new()
+    c.limb(at(-11.5), at(-1), 2.6, 3.6, 0, P.RED[2:], tex=lambda t: np.where((t * 3) % 1 < 0.35, -0.2, 0.0))
+    c.new()
+    for across in (-5.6, 0, 5.6):  # three ribs meet at the tip
+        c.limb(at(12.5), at(0.5, across), 0.9, 3.7, 6 - abs(across) * 0.3, P.YELLOW[1:], tex=bands)
+    c.outline()
+    return c.image()
+
+
 for path, image in {
     "ui/inventory/bubble_empty": bubble(33 * K, True),
     # one per number of items in a stack, each 2 units larger
     **{f"ui/inventory/bubble_{n}": bubble((31 + n * 2) * K, False) for n in range(1, 11)},
+    # a new bubble grows where one has burst
+    **{f"ui/inventory/bubble_grow_{i}": bubble(size * K, True) for i, size in enumerate((5, 11, 17, 23, 28, 35))},
+    **{f"ui/inventory/bubble_burst_{i}": burst(i) for i in range(2)},
     "ui/inventory/bubble_toggle": bubble(41 * K, False),
     "ui/inventory/shell_icon": shell_icon(),
+    **{f"ui/gear/gear_{i}": gear(i) for i in range(3)},
+    "ui/controls/mouse_left": mouse_icon(-1),
+    "ui/controls/mouse_right": mouse_icon(1),
+    "ui/controls/key": keycap(),
+    "ui/speech/panel": speech_panel(),
+    "ui/speech/tail": speech_tail(),
+    "ui/save/bubble": bubble(25 * K, False),
+    "ui/save/shell": small_shell(),
     "ui/cursor/default": cursor(False),
     "ui/cursor/active": cursor(True),
+    "ui/cursor/exit_left": exit_cursor(-1, 0),
+    "ui/cursor/exit_right": exit_cursor(1, 0),
+    "ui/cursor/exit_up": exit_cursor(0, -1),
+    "ui/cursor/exit_down": exit_cursor(0, 1),
     "ui/request_bubble": request_bubble(),
     "effects/sparkle_small": sparkle(5),
     "effects/sparkle_medium": sparkle(9),
     "effects/sparkle_large": sparkle(13),
     "items/treasure_bottle": bottle_icon(),
+    "items/reef_chest_key": chest_key(),
     "items/pearl": pearl(15),
     "items/pearl_small": pearl(11),
 }.items():

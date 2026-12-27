@@ -1,6 +1,7 @@
 """Builds every pufferfish asset.   python tools/pufferfish/build.py   (needs pillow, numpy)
 
-Add --concept to redraw the concept sheet as well."""
+Add --concept to redraw the concept sheet as well. Name animations to draw only those;
+the Godot resource is left alone then."""
 
 import json
 import math
@@ -118,6 +119,36 @@ def interact():
     yield dict(dy=-1, pitch=2, tail=3, flap=0.2, lid=0.3)
 
 
+def doze():
+    """The lids drop, he catches himself once, then sinks into sleep."""
+    for lid, pitch, dy, flap in ((0.35, 0, 0, 0.1), (0.7, -2, 1, -0.1), (0.3, 1, 0, 0.1), (0.75, -2, 1, -0.2), (1, -4, 2, -0.4)):
+        yield dict(lid=lid, pitch=pitch, dy=dy, flap=flap, gaze=(0.3, -0.5), tail=-dy)
+
+
+def sleep():
+    """One slow breath, nose down, fins hanging."""
+    for i in range(8):
+        a = TAU * i / 8
+        yield dict(lid=1, pitch=-4, dy=2 - round(1.4 * sin(a)), squash=1.3 * sin(a), flap=-0.4 + 0.15 * sin(a - 0.6),
+                   tail=2 * sin(a), tail_curl=2 * cos(a), fan=0.4 * sin(a))
+
+
+def wake():
+    """A start, wide eyes, a blink, and he is himself again."""
+    yield dict(dy=-2, pitch=3, inflate=0.22, mouth="gulp", pupil=0.7, flap=0.8, tail=4)
+    yield dict(dy=-1, pitch=1, inflate=0.12, mouth="gulp", pupil=0.85, flap=0.4, tail=-3)
+    yield dict(lid=1, squash=-0.4, flap=0.1)
+    yield dict(lid=0.3, flap=0.2)
+
+
+def refuse():
+    """Draws back from the touch and shakes the head: this does not fit."""
+    yield dict(dx=4, dy=1, yaw=42, lid=0.5, mouth="relief", flap=0.2, tail=4)
+    for dx, yaw, tail, flap in ((1, 68, -6, 0.5), (0, 38, 0, 0.1), (0, 4, 6, -0.3), (0, 36, 0, 0.1), (0, 64, -6, 0.5), (0, 36, 0, 0.1), (0, 10, 4, -0.2)):
+        yield dict(dx=dx, yaw=yaw, lid=1, mouth="relief", tail=tail, flap=flap)
+    yield dict(yaw=30, lid=0.4, mouth="relief", flap=0.1)
+
+
 ANIMS = {  # name: (poses, frame durations in ms, loop, note)
     "idle": (
         idle,
@@ -145,6 +176,10 @@ ANIMS = {  # name: (poses, frame durations in ms, loop, note)
         False,
         "Dart toward an object. The touch happens on frame 2.",
     ),
+    "refuse": (refuse, [90, 110, 60, 110, 60, 110, 60, 110, 260], False, "Shakes the head at an item that does not fit. Follows the touch of interact."),
+    "doze": (doze, [500, 550, 260, 450, 500], False, "Falls asleep. Continue with sleep."),
+    "sleep": (sleep, [360] * 8, True, "One slow breath per loop."),
+    "wake": (wake, [220, 160, 120, 130], False, "From sleep back to idle."),
 }
 WATER = ["#0d3b5c", "#11507a", "#17688f", "#2186a6"]
 
@@ -329,9 +364,14 @@ def validate(frames):
 def main():
     for d in ("concept", "spritesheets", "metadata", "previews"):
         (OUT / d).mkdir(parents=True, exist_ok=True)
+    only = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if unknown := set(only) - set(ANIMS):
+        raise SystemExit(f"Unknown animations: {', '.join(unknown)}")
     frames, cfg = {}, {}
     pool = ProcessPoolExecutor(14)
     for name, (poses, ms, loop, note) in ANIMS.items():
+        if only and name not in only:
+            continue
         fs = frames[name] = list(pool.map(game_frame, poses()))
         assert len(fs) == len(ms)
         (OUT / "frames" / name).mkdir(parents=True, exist_ok=True)
@@ -350,6 +390,12 @@ def main():
             total_duration_ms=sum(ms),
             notes=note,
         )
+    if only:
+        path = OUT / "metadata/animation_config.json"
+        meta = json.loads(path.read_text(encoding="utf8"))
+        meta["animations"].update(cfg)
+        path.write_text(json.dumps(meta, indent=2), encoding="utf8")
+        return
     if "--no-depth" not in sys.argv:
         save_depth_sheets(pool)
     for name in DEPTH_ANIMS:

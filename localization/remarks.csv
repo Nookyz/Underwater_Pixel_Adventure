@@ -1,0 +1,168 @@
+keys,en,ru
+SAY_NEW_GAME,"Wow, what a reef! I wonder what is hidden here.","Ого, какой риф! Интересно, что тут спрятано?"
+LOOK_ITEM_PEARL,Smooth and shiny. Somebody would like this.,Гладкая и блестит. Кому-нибудь точно понравится.
+LOOK_ITEM_PEARL_2,It feels warm in the fin.,Так приятно держать её в плавнике.
+LOOK_ITEM_REEF_CHEST_KEY,An old key with a shell on it. What does it open?,Старый ключ с ракушкой. Что же он открывает?
+LOOK_ITEM_REEF_CHEST_KEY_2,There must be a lock for it somewhere.,Где-то должен быть замок для него.
+LOOK_ITEM_SEA_URCHIN,Prickly. A bit like me.,Колючий. Почти как я.
+LOOK_ITEM_SEA_URCHIN_2,"Do not worry, I will be careful.","Не бойся, я осторожно."
+LOOK_ITEM_TREASURE_BOTTLE,There is a paper rolled up inside!,Внутри свёрнутая бумага!
+LOOK_ITEM_TREASURE_BOTTLE_2,How do I get it out of there?,Как бы её оттуда достать?
+LOOK_ITEM_TREASURE_MAP,Covered in ink. It clears wherever I have been.,"Вся в чернилах. Они сходят там, где я бываю."
+LOOK_ITEM_TREASURE_MAP_2,That stain looks like an octopus.,А это пятно похоже на осьминога.
+LOOK_REEF_SHIPWRECK,Something glows inside. I should take a look.,Внутри что-то светится. Надо заглянуть.
+LOOK_REEF_SHIPWRECK_2,How long has it been lying here?,Сколько же он тут лежит?
+LOOK_REEF_SHY_FISH,Somebody is peeking out from behind the coral.,Кто-то выглядывает из-за коралла.
+LOOK_REEF_SHY_FISH_2,"Do not be afraid, I do not bite!","Не бойся, я не кусаюсь!"
+LOOK_REEF_SHY_FISH_EMPTY,"So shy, and still it shared with me.","Такая робкая, а всё-таки поделилась."
+LOOK_REEF_SHY_FISH_EMPTY_2,"Thank you, little one!","Спасибо, кроха!"
+LOOK_REEF_STARFISH,"Five arms, and every one is ticklish.","Пять лучей, и все боятся щекотки."
+LOOK_REEF_STARFISH_2,"A star, and not in the sky at all.","Звезда, а живёт совсем не на небе."
+LOOK_REEF_CLAM,There must be something hidden inside.,Внутри точно что-то спрятано.
+LOOK_REEF_CLAM_2,"Knock, knock! Anybody home?",Тук-тук! Есть кто дома?
+LOOK_REEF_CLAM_EMPTY,Empty. The pearl is mine now.,Пусто. Жемчужина уже у меня.
+LOOK_REEF_CLAM_EMPTY_2,Now it just likes to clap.,Теперь она просто любит хлопать.
+LOOK_REEF_CHEST,Unlocked! There is something in it.,Замок открыт! Там что-то лежит.
+LOOK_REEF_CHEST_2,Let us see what is in there.,"Посмотрим, что там."
+LOOK_REEF_CHEST_LOCKED,Locked. I need a key.,Заперт. Нужен ключ.
+LOOK_REEF_CHEST_LOCKED_2,Even my spines cannot open this lock.,Даже мои колючки не открывают этот замок.
+LOOK_REEF_CHEST_EMPTY,Nothing left in it.,Больше там ничего нет.
+LOOK_REEF_CHEST_EMPTY_2,"A fine chest, though.",Зато сундук красивый.
+LOOK_REEF_AMPHORA,It is dark in there. And something is breathing.,"Там темно. И, кажется, кто-то дышит."
+LOOK_REEF_AMPHORA_2,Hello in there! It echoes.,"Эй, кто там? Какое эхо!"
+LOOK_REEF_AMPHORA_RIGHT,Nobody home. Only bubbles.,Никого нет дома. Одни пузырьки.
+LOOK_REEF_AMPHORA_RIGHT_2,You could keep a lot of bubbles in it.,Сколько пузырьков туда поместится!
+LOOK_REEF_SHELL_FAN,It hops when you touch it!,"Если его тронуть, он прыгает!"
+LOOK_REEF_SHELL_FAN_2,I wonder who taught it to jump.,"Интересно, кто научил его прыгать?"
+LOOK_REEF_SHELL_RIBBED,So small and so bouncy.,Такая маленькая и такая прыгучая.
+LOOK_REEF_SHELL_RIBBED_2,"If you listen closely, you can hear the sea.","Если прислушаться, в ней шумит море."
+LOOK_REEF_SAND_HEAP,Somebody is breathing under there. If only the sand would blow away!,Под песком кто-то дышит. Вот бы сдуть этот песок!
+LOOK_REEF_SAND_HEAP_2,I could puff up right next to it...,А если надуться прямо рядом с ним?
+LOOK_REEF_ANCHOR,So heavy! Who dropped it here?,Какой тяжёлый! Кто его тут уронил?
+LOOK_REEF_ANCHOR_2,Covered in rust from top to bottom.,Весь в ржавчине сверху донизу.
+LOOK_REEF_CRATE,An old crate. The sea has made it its own.,Старый ящик. Море уже считает его своим.
+LOOK_REEF_LOST_THINGS,So many things got lost here!,Сколько тут всего растеряли!
+LOOK_REEF_LOST_THINGS_2,Old things are the best places to hide.,В старых вещах удобнее всего прятаться.
+LOOK_CORAL_FAN,"Like lace, only alive.","Как кружево, только живое."
+LOOK_CORAL_FAN_2,A fan for somebody very big.,Веер для кого-то очень большого.
+LOOK_CORAL_BRANCH,"Like a tree, only without leaves.","Как дерево, только без листьев."
+LOOK_CORAL_BRANCH_2,So many branches! You could get lost in them.,Сколько веточек! Можно и заблудиться.
+LOOK_CORAL_BRAIN,It looks as if it is thinking.,"Кажется, он о чём-то думает."
+LOOK_CORAL_BRAIN_2,What a maze! Where is the way out?,Целый лабиринт! А где же выход?
+LOOK_SEAWEED,It tickles when you swim past.,"Щекочется, когда плывёшь мимо."
+LOOK_SEAWEED_2,It dances with the waves.,Танцует вместе с волнами.
+LOOK_STONE,Smooth. The water has been polishing it.,Гладкий. Это вода его отполировала.
+LOOK_STONE_2,"Hello, stone! Not very talkative.","Привет, камень! Неразговорчивый какой."
+LOOK_VINE,Touch it and it rings. Each one in its own way.,"Если её задеть, она звенит. Каждая по-своему."
+LOOK_VINE_2,You could play a whole song on them.,На них можно сыграть целую песню.
+LOOK_WHALE,So big and so far away. How it sings!,Такой большой и такой далёкий. А как поёт!
+LOOK_WHALE_2,"Hello, whale! No, it cannot hear me.","Привет, кит! Нет, не слышит."
+LOOK_FISH_SCHOOL,Always in a hurry.,Вечно куда-то спешат.
+LOOK_FISH_SCHOOL_2,"Hey, wait for me!","Эй, подождите меня!"
+LOOK_FISH_STRIPED,I would like stripes too.,Мне бы тоже пошли полоски.
+LOOK_FISH_STRIPED_2,Who painted them so neatly?,Кто же их так ровно раскрасил?
+LOOK_JELLYFISH,It glows. Better not to touch it.,Светится. Лучше её не трогать.
+LOOK_JELLYFISH_2,Like a lamp that can swim.,"Как лампа, которая умеет плавать."
+LOOK_CLEFT_CLAM,Shut tight. What is it hiding?,Закрылась накрепко. Что же она прячет?
+LOOK_CLEFT_CLAM_2,It has found the best seat here.,Лучшее место здесь себе заняла.
+LOOK_CLEFT_CLAM_EMPTY,"It gave me a pearl. Thank you, clam!","Подарила мне жемчужину. Спасибо, ракушка!"
+LOOK_CLEFT_LANTERN,A lantern made of a shell! Will it light up?,"Фонарь из ракушки! Интересно, загорится?"
+LOOK_CLEFT_LANTERN_LIT,Much cosier now.,Так гораздо уютнее.
+LOOK_CLEFT_ARCH,Warm light! Who lives over there?,Тёплый свет! Кто же там живёт?
+LOOK_CLEFT_ARCH_2,I want to go where it is warm.,"Хочу туда, где тепло."
+LOOK_CLEFT_PLANKS,Planks from the ship. They got this far!,Доски с корабля. Вон куда добрались!
+LOOK_CLEFT_ROPE,A rope along the wall. You cannot get lost with it.,Верёвка вдоль стены. С ней не заблудишься.
+LOOK_CLEFT_ROCK,So high! I can hardly see the top.,Какие высокие! Верх еле видно.
+LOOK_SQUARE_NOTICE,"Somebody is missing! Who will find them? I will!","Кто-то пропал! Кто же его найдёт? Я найду!"
+LOOK_SQUARE_NOTICE_2,"The whole town is looking. I am looking too.","Весь город ищет. И я ищу."
+LOOK_SQUARE_CLOCK,"What time is it? This clock cannot decide.","Который час? Эти часы никак не решат."
+LOOK_SQUARE_CLOCK_2,"The long hand tries so hard to move on!","Длинная стрелка так старается сдвинуться!"
+LOOK_SQUARE_TOWER,"A whole tower made of one shell!","Целая башня из одной ракушки!"
+LOOK_SQUARE_SNAIL,"Good morning, snail! Still on the way?","Доброе утро, улитка! Всё ещё в пути?"
+LOOK_SQUARE_SNAIL_2,"It hurries. It just does not show.","Она спешит. Просто по ней не видно."
+LOOK_SQUARE_DOOR,"Somebody is at home. I heard them blink.","Дома кто-то есть. Я слышу, как там моргают."
+LOOK_SQUARE_SHUTTERS,"Closed. But somebody is peeping through!","Закрыто. Но кто-то подглядывает!"
+LOOK_SQUARE_WINDOW,"Hello in there! I can see you.","Эй, там, в окошке! Я тебя вижу."
+LOOK_SQUARE_BENCH,"A bench. Somebody lives under it.","Скамейка. Под ней кто-то живёт."
+LOOK_SQUARE_LAMP,"A street lamp. It is off.","Уличный фонарь. Не горит."
+LOOK_SQUARE_LAMP_LIT,"Now nobody will get lost on the square.","Теперь на площади никто не заблудится."
+LOOK_SQUARE_CART,"A cart full of something. It rattles!","Тележка, а в ней что-то гремит!"
+LOOK_SQUARE_CART_2,"Shells! They cannot sit still.","Ракушки! Им не сидится на месте."
+LOOK_SQUARE_HOUSES,"Houses with shells for roofs. So cosy!","Домики под ракушками. Как уютно!"
+LOOK_SQUARE_HOME,"My home! The light is on.","Мой дом! Свет горит."
+LOOK_SQUARE_STREET,"Our street starts there. Off I go!","Там начинается наша улица. Поплыли!"
+LOOK_SQUARE_GARLANDS,"Little shells on a string. Is there a holiday?","Ракушки на верёвочке. У нас праздник?"
+LOOK_STREET_SQUARE,The square is that way. You can see the tower.,Там площадь. Отсюда видно башню.
+LOOK_STREET_SHELLS,Shell lamps. They can ring!,Фонарики-ракушки. Они умеют звенеть!
+LOOK_STREET_SCARVES,Scarves drying under water. How clever!,Шарфы сушатся под водой. Вот это да!
+LOOK_STREET_SCARVES_2,If I puff up they will fly!,"Если надуться, они взлетят!"
+LOOK_STREET_SOCKS,Three socks. Who has three legs?,Три носка. У кого же три ноги?
+LOOK_STREET_SOCKS_2,And all three are different!,Да ещё и все разные!
+LOOK_STREET_WINDOW,"Closed. But I am being watched, I can feel it!","Закрыто. Но за мной следят, я чувствую!"
+LOOK_STREET_WINDOW_2,A real spyglass! So curious.,Настоящая подзорная труба! Вот любопытный.
+LOOK_STREET_LETTER_BOX,A letter box. It looks hungry.,"Почтовый ящик. Кажется, он голодный."
+LOOK_STREET_LETTER_BOX_2,"Hey, give the letter back!","Эй, отдай письмо!"
+LOOK_STREET_SIGNPOST,"The book is the school, the clock is the square.","Книжка — это школа, часы — это площадь."
+LOOK_STREET_SIGNPOST_2,"Now it is all mixed up. No, it is fine!","Всё перепуталось! А нет, всё на месте."
+LOOK_STREET_SCHOOL,My school is up there. I will look later.,Там моя школа. Загляну попозже.
+LOOK_STREET_RAY_STOP,The stop of the rays. I will look later.,Там остановка скатов. Загляну попозже.
+LOOK_STREET_HOUSE,A house like a snail shell. So pretty!,Домик как улиткина ракушка. Красивый!
+LOOK_STREET_SMALL_HOUSE,Dark inside. Everybody is out.,"В окошке темно. Наверное, все гуляют."
+LOOK_STREET_DOOR,Knock-knock! Nobody opens.,Тук-тук! Не открывают.
+LOOK_STREET_HOOK,A hook with nothing on it.,"Крючок, а на нём ничего."
+LOOK_STREET_TREASURES,"A button, a marble, a mirror. Somebody's treasures!","Пуговица, шарик, зеркальце. Чьи-то сокровища!"
+LOOK_STREET_TREASURES_2,Everything is polished until it shines.,Всё начищено до блеска.
+LOOK_STREET_YARD,What a tidy little yard!,Какой аккуратный дворик!
+LOOK_STREET_POSTS,Two stone posts. Like a gate to the sea.,Два каменных столбика. Как ворота в море.
+LOOK_RAYS,Rays! As if they were flying.,Скаты! Как будто летят.
+LOOK_RAYS_2,I wish I could ride on one!,Вот бы на них прокатиться!
+LOOK_HOME_PHOTO,Our class! I will ask Mum if I may take it.,"Наш класс! Спрошу у мамы, можно ли взять."
+LOOK_HOME_MOTHER,Mum! She always smells of something tasty.,Мама! От неё всегда вкусно пахнет.
+LOOK_ITEM_CLASS_PHOTO,Our whole class. Maybe somebody knows something.,"Весь наш класс. Вдруг кто-то что-то знает?"
+LOOK_HOME_BED,My bed! It is so springy.,Моя кровать! Такая пружинистая.
+LOOK_HOME_BED_2,I will sleep later. Somebody needs help.,Посплю потом. Сначала помогу.
+LOOK_HOME_CHEST,My toys live here.,Тут живут мои игрушки.
+LOOK_HOME_CHEST_2,It always jumps out so suddenly!,Всегда так внезапно выскакивает!
+LOOK_HOME_MUSIC,Mum loves this tune.,Мамина любимая песенка.
+LOOK_HOME_POT,Something tasty is bubbling in there.,Там булькает что-то вкусное.
+LOOK_HOME_CUPS,"Four cups: for us and for guests.","Четыре чашки: нам и гостям."
+LOOK_HOME_CURTAIN,Mum's room. I do not go in without asking.,Мамина комната. Туда без спроса нельзя.
+LOOK_HOME_FIRE,So warm! It never goes out.,Как тепло! Он никогда не гаснет.
+LOOK_HOME_WINDOW,Somebody is always swimming by.,За окном всегда кто-нибудь плавает.
+LOOK_HOME_SHELF,An empty shelf. For everything I find!,Пустая полка. Для моих находок!
+LOOK_HOME_BOOKS,Books about far seas.,Книжки про далёкие моря.
+LOOK_HOME_TOYS,My treasures. Do not touch!,"Мои сокровища. Чур, не трогать!"
+LOOK_HOME_GARLAND,Mum and I made it together.,Мы с мамой сами её сделали.
+LOOK_HOME_KNITTING,Mum is knitting a scarf. For me?,Мама вяжет шарфик. Неужели мне?
+LOOK_HOME_LAMPS,They burn even at night.,Горят даже ночью.
+LOOK_HOME_KITCHEN,Everything has its place at Mum's.,У мамы всё на своих местах.
+LOOK_HOME_MARKS,That is how I have grown!,Вот как я расту!
+LOOK_SHIP_CRAB,"He will not let me by. Three pearls, he says.",Не пропускает. Просит три жемчужины.
+LOOK_SHIP_CRAB_2,Such big claws! Better be polite.,Какие клешни! Лучше вести себя вежливо.
+LOOK_SHIP_CRAB_PART,His bowl is not full yet. I need more pearls.,Чаша ещё не полная. Нужно ещё жемчуга.
+LOOK_SHIP_CRAB_PAID,We are friends now. The way is free!,Теперь мы друзья. Путь открыт!
+LOOK_SHIP_BELL,The ship's bell. It can still ring!,Корабельный колокол. Он ещё звонит!
+LOOK_SHIP_BELL_2,Ding-dong! Everybody on deck!,Дин-дон! Все на палубу!
+LOOK_SHIP_OCTOPUS,Somebody is looking at me from that barrel.,Из бочки на меня кто-то смотрит.
+LOOK_SHIP_OCTOPUS_2,Fine hat! It used to be a lid.,Отличная шляпа! Раньше была крышкой.
+LOOK_SHIP_BARREL,Something is rolling around in there.,Внутри что-то перекатывается.
+LOOK_SHIP_BARREL_EMPTY,An empty barrel. You could live in it.,Пустая бочка. В ней можно жить.
+LOOK_SHIP_HERMIT,It carries its house on its back.,Носит свой домик на спине.
+LOOK_SHIP_HERMIT_2,"Do not hide, I only want to say hello!","Не прячься, я только поздороваться!"
+LOOK_SHIP_SCALLOP,It holds on to the wall and never lets go.,Держится за стену и не отпускает.
+LOOK_SHIP_SCALLOP_2,I saw eyes in there!,Там были глаза!
+LOOK_SHIP_WHEEL,I am the captain now! Full speed ahead!,Теперь я капитан! Полный вперёд!
+LOOK_SHIP_WHEEL_2,Stuck in the sand. We are not going anywhere.,Застрял в песке. Никуда мы не плывём.
+LOOK_SHIP_LANTERN,It is still burning. Who lights it?,До сих пор горит. Кто же его зажигает?
+LOOK_SHIP_ROPE,"Such a long rope, and not one knot.","Такая длинная верёвка, и ни одного узла."
+LOOK_SHIP_CHAIN,A chain with no anchor. Where did it go?,Цепь без якоря. Куда же он делся?
+LOOK_SHIP_PLANKS,The ship is losing its planks.,Корабль теряет доски.
+LOOK_SHIP_HULL,It creaks a little. As if it were talking.,Чуть-чуть скрипит. Будто разговаривает.
+LOOK_SHIP_HULL_2,More holes than ship!,"Дырок больше, чем корабля!"
+LOOK_SHIP_HOLE,My reef is over there.,Там мой риф.
+LOOK_SHIP_STERN,Rocks behind the ship. What is beyond them?,За кораблём скалы. А что за ними?
+LOOK_ANEMONE,"Looks like a flower, but it is an animal!","Похожа на цветок, а на самом деле зверёк!"
+LOOK_ANEMONE_2,It is waving at me. I will wave back!,Она мне машет. Помашу в ответ!
+LOOK_SPONGE,Like chimneys. But no smoke.,Как трубы. Только без дыма.
+LOOK_HERO,That is me! Round and prickly.,Это же я! Кругляш с колючками.
+LOOK_HERO_2,Click me and see how I can puff up!,"Нажми на меня, и я надуюсь!"
