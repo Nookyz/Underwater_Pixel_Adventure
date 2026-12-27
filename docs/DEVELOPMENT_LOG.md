@@ -2,6 +2,9 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-27: Draft of the story and quests
+- The user set the main story: the town looks for a missing fish, which sits in a prison under the cross on the map. `QUESTS.md` builds 16 main and 12 side quests, 14 mini-games and the inhabitants around it; all of that is a proposal except the lines marked ТВОЁ.
+
 ## 2026-12-27: Plan of the world
 - The user wants 28 places, passages between them and at most three ways per location. `LOCATIONS.md` has the new scheme in four parts with new numbers; the user accepted 22 places, the other six are proposals. This replaces 10–15 places and 20–30 passages.
 

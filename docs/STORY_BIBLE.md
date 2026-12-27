@@ -15,10 +15,12 @@ The story is written gradually and is incomplete. Only the user confirms facts.
 - The map is stained with ink. Only the reef, the ship and a mark at the far edge can be made out; the ink over a place clears when the hero gets there. One stain is shaped like an octopus, a hint at who spilled the ink.
 - Behind the crab lies a short passage in the rocks that leads straight to the town square. The hero's home is reached from the square. What follows is open.
 - The world also has a school, a casino, a gym and a foundry, whose smith is a hammerhead shark. Their order is in `LOCATIONS.md`.
+- Main story: on the town square the whole town discusses a missing fish, perhaps a classmate of the hero. The adventure is the search. At the end the missing one sits in a prison under the cross on the map, and freeing them takes a quest of its own. Before that the octopus in its lair tells what happened to the map.
+- On the reef, quests use nothing but the item from the chest. In the forest a turtle is caught in nets and needs scissors. Sharks train in the gym and give a quest.
 - The way has short forks: at most one way back and two onward from any place. The home is a dead end. Rays stop near the square and carry the hero to places it has already visited; from there the way parts into the town and the wild places.
 
 ## PROPOSED
-- (Claude) The crab took over the passage while the hero was away from home, so getting home is the first goal.
+- (Claude) The whole story, quests and mini-games: draft in `QUESTS.md`.
 - The protagonist's working name is Pip. The user may change it, so keep it out of code, IDs and file names.
 - (Claude) Pearls are hidden in several locations, so the trader has more than one exchange.
 - (Claude) The bottle comes from the shipwreck.
@@ -27,13 +29,12 @@ The story is written gradually and is incomplete. Only the user confirms facts.
 ## UNDECIDED
 - Why the crab guards the way and wants pearls.
 - What is in the reef chest and where its key finally lies.
-- Whether the eel in the reef's amphora trades a sea urchin for a find. Postponed, may not be needed.
 - What the sea urchins are for.
 - Who the trader is and what they offer.
 - Protagonist's personality and background.
-- Which octopus spilled the ink on the map, why, and whether it is the one from the ship's barrel.
-- Who made the map, how it got into the bottle, and what the treasure is.
+- Who the missing fish is, who keeps it in the prison and why.
+- Why the octopus spilled the ink, who made the map and how it got into the bottle.
 - Further locations and how they connect: proposals in `LOCATIONS.md`.
 - Supporting characters and relationships.
 - Chapters, key events and timeline.
-- The ending. The user has a general idea that is not recorded yet.
+- The details of the ending.

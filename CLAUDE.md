@@ -33,6 +33,7 @@ Open only what the task needs.
 | Systems, data flow, save state | `docs/ARCHITECTURE.md` |
 | Story, characters | `docs/STORY_BIBLE.md` |
 | List of places, their links and ideas (in Russian) | `docs/LOCATIONS.md` |
+| Draft of the story, quests and mini-games (in Russian, not approved) | `docs/QUESTS.md` |
 | Visual style, sprite specs | `docs/ART_BIBLE.md` |
 | Picture of a new location (`/location`) | `.claude/skills/location/` |
 | Current phase, next tasks, blockers | `docs/ROADMAP.md` |

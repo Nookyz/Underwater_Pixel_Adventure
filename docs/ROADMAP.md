@@ -40,8 +40,8 @@ Can be done at any time: automated tests in the repository (framework to be chos
 **The shipwreck is rebuilt from the user's picture**, and the reef's live objects are redrawn in the same detail. Its guard crab is rebuilt from the user's picture too.
 
 ## Decisions waiting for the user
-- Whether the six newest places of `LOCATIONS.md` stay, and why the hero is not at home when the game starts.
-- What lies in the reef chest.
+- Whether the six newest places of `LOCATIONS.md` stay, and the open questions at the end of `QUESTS.md`.
+- What lies in the reef chest; proposed: the broken part of the lighthouse.
 - The large map: 29 drawn locations and 17 passages, see `LOCATIONS.md`. Rays carry the player to visited places. The map picture has to be laid out for that many places.
 - The main goal of the story: who or what the hero is looking for, and how the map and pearls lead there.
 - Game languages (English and Russian are in the menu for now), the title and the hero's final name.
