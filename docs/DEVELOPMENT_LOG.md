@@ -2,6 +2,11 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-27: The school corridor
+- The user put a corridor between the street, the classroom and the library, so the school is no longer entered directly. The second of two pictures is in the game (`school_corridor_reference.py`); the bell is smaller than in the picture and has no clapper, as the user asked.
+- Bell, five lockers, four drawings, trophies, scarves, bags, ball and crayon are alive, with ten new sounds. What the objects do and all remarks are proposals.
+- Classroom and library only bring remarks. The clapper cannot be fitted yet and the classmate is missing: she needs the user's wishes and a picture. Waits for the user's approval.
+
 ## 2026-12-27: The hermit crab
 - The violet hermit crab from the user's picture lives in the yard of the street (`hermit_crab.py`): a waiting loop and four moods, silent and speaking. It boasts, is ashamed of its can and asks for a shell. All texts are proposals.
 - The exchange works: shell against clapper, with the crab moving house in one long animation. The shell is drawn by us (`crab_shell.py`).

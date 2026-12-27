@@ -104,7 +104,7 @@ LOOK_STREET_LETTER_BOX,A letter box. It looks hungry.,"Почтовый ящик
 LOOK_STREET_LETTER_BOX_2,"Hey, give the letter back!","Эй, отдай письмо!"
 LOOK_STREET_SIGNPOST,"The book is the school, the clock is the square.","Книжка — это школа, часы — это площадь."
 LOOK_STREET_SIGNPOST_2,"Now it is all mixed up. No, it is fine!","Всё перепуталось! А нет, всё на месте."
-LOOK_STREET_SCHOOL,My school is up there. I will look later.,Там моя школа. Загляну попозже.
+LOOK_STREET_SCHOOL,My school is up there.,Там моя школа.
 LOOK_STREET_RAY_STOP,The stop of the rays. I will look later.,Там остановка скатов. Загляну попозже.
 LOOK_STREET_HOUSE,A house like a snail shell. So pretty!,Домик как улиткина ракушка. Красивый!
 LOOK_STREET_SMALL_HOUSE,Dark inside. Everybody is out.,"В окошке темно. Наверное, все гуляют."
@@ -172,3 +172,28 @@ LOOK_ANEMONE_2,It is waving at me. I will wave back!,Она мне машет. �
 LOOK_SPONGE,Like chimneys. But no smoke.,Как трубы. Только без дыма.
 LOOK_HERO,That is me! Round and prickly.,Это же я! Кругляш с колючками.
 LOOK_HERO_2,Click me and see how I can puff up!,"Нажми на меня, и я надуюсь!"
+LOOK_SCHOOL_STREET,The way back to the street.,Там улица.
+LOOK_SCHOOL_BELL,"The school bell. It swings, but it is silent!","Школьный звонок. Качается, а молчит!"
+LOOK_SCHOOL_BELL_2,Its clapper is gone. So nobody rings for the lesson.,Язычка-то нет! Вот урок и не начинается.
+LOOK_SCHOOL_SCARVES,Scarves on pegs. Winter must be close!,Шарфы на крючках. Скоро холода!
+LOOK_SCHOOL_BAGS,School bags. They are fighting again!,Портфели. Опять толкаются!
+LOOK_SCHOOL_DRAWINGS,Our drawings! Mine is the best. Probably.,Наши рисунки! Мой самый лучший. Наверное.
+LOOK_SCHOOL_DRAWINGS_2,It moved! I saw it!,Он пошевелился! Я видел!
+LOOK_SCHOOL_LOCKER_EYES,Somebody is hiding in there. Ssh!,Там кто-то прячется. Тсс!
+LOOK_SCHOOL_LOCKER_BUBBLES,Who keeps so many bubbles in a locker?,Кто же хранит в шкафчике столько пузырей?
+LOOK_SCHOOL_LOCKER_TENTACLE,"Hello! Sorry, I did not knock.","Привет! Прости, я не постучал."
+LOOK_SCHOOL_LOCKER_SOCK,Phew! That sock has been here since last year.,Фу! Этот носок тут с прошлого года.
+LOOK_SCHOOL_LOCKER_STUCK,Stuck. Nobody has opened it for a long time.,Не открывается. Сюда давно никто не заглядывал.
+LOOK_SCHOOL_LOCKER_STUCK_2,Whose locker is it? Algae already grow on it.,Чей же это шкафчик? Уже водоросли выросли.
+LOOK_SCHOOL_TROPHIES,The cups of our school. How they shine!,Кубки нашей школы. Как блестят!
+LOOK_SCHOOL_TROPHIES_2,One place is empty. What stood there?,Одно место пустое. Что же там стояло?
+LOOK_SCHOOL_BALL,"A ball! Balls are my friends, we are alike.",Мячик! Мы с ним даже похожи.
+LOOK_SCHOOL_SHEET,A clean sheet. The crayon wants to draw!,Чистый листок. А мелок так и рвётся рисовать!
+LOOK_SCHOOL_CLASSROOM,My class is there. I will look later.,Там мой класс. Загляну попозже.
+LOOK_SCHOOL_LIBRARY,The library. So many books! I will look later.,Библиотека. Сколько книг! Загляну попозже.
+LOOK_SCHOOL_WINDOWS,It is more fun outside. But not much!,За окном весело. Но и тут неплохо!
+LOOK_SCHOOL_FLAGS,Flags! Was there a party?,Флажки! Тут был праздник?
+LOOK_SCHOOL_LAMPS,Lamps like sea urchins without spines.,"Лампы как морские ежи, только без иголок."
+LOOK_SCHOOL_BOARD,The board with our drawings.,Доска с нашими рисунками.
+LOOK_SCHOOL_RACK,One peg is free. I have nothing to hang up.,Один крючок свободен. А мне и повесить нечего.
+LOOK_SCHOOL_BENCH,We sit here between the lessons.,Тут мы сидим на переменке.

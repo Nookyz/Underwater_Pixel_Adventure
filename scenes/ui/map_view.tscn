@@ -147,6 +147,11 @@ position = Vector2(1290, 640)
 script = ExtResource("passage")
 room_id = &"street"
 
+[node name="SchoolCorridor" type="Marker2D" parent="Paper/Content/Passages"]
+position = Vector2(1275, 555)
+script = ExtResource("passage")
+room_id = &"school_corridor"
+
 [node name="OctopusInk" type="Sprite2D" parent="Paper/Content"]
 position = Vector2(918, 114)
 texture = ExtResource("octopus_ink")
