@@ -33,6 +33,7 @@ Open only what the task needs.
 | Story, characters | `docs/STORY_BIBLE.md` |
 | List of places, their links and ideas (in Russian) | `docs/LOCATIONS.md` |
 | Visual style, sprite specs | `docs/ART_BIBLE.md` |
+| Picture of a new location (`/location`) | `.claude/skills/location/` |
 | Current phase, next tasks, blockers | `docs/ROADMAP.md` |
 | History | `docs/DEVELOPMENT_LOG.md` (latest entries only) |
 
