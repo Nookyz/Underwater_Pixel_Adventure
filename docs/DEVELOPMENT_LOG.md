@@ -2,6 +2,11 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-29: The spine of the story
+- The user accepted: the missing one is a boxfish and friend of the hero, a storm carried him off, there is no villain, his letter never arrived, the grandfather kept the lighthouse. `QUESTS.md` is rebuilt around it (20 main and 9 side quests); the details are proposals. Texts and pictures in the game are unchanged.
+- The user decided the look and character of the boxfish and that the hero kept putting him off. The prompt for his picture is ready.
+- The first part is written step by step in `QUESTS_BEGINNING.md`. The user decided: the ship has no character but the guard crab, the hero returns to the reef only for the chest, the pepper is in the hermit crab's can, Mum gives a cookbook, the bookmark is the key. The talks in the game still name the ship; the list of texts to change is at the end of that file.
+
 ## 2026-12-28: The library
 - The user's picture is in the game behind the right door of the corridor (`library_reference.py`). It is the first place on a grid of 960×540, as the user decided; hero and other places stay at 640×360. The globe keeps its real map with the user's consent.
 - After the first look the user wanted the water in the window as bright as in the other school windows, the open door leaf gone (it opens into the corridor) and the real wall of the corridor in the doorway: window, scarves, bags and bench.
