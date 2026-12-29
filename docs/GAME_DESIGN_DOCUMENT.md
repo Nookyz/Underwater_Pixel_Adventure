@@ -168,7 +168,15 @@ The seahorse (the user's picture) floats on the left. It is shy, worries that a 
 - Bubble machine: the crank turns, the balls jump, a large bubble comes out, floats up and bursts.
 - Road stones: light up and sound one after another like piano keys. Lamp: can be lit and put out.
 - Three rays cross the sky behind the roof and dart when clicked; the seaweed flag always waves.
-- **Not built:** the market lane and the way to the wild places, which only bring remarks. That the latter is the dark drop beside the pier is PROPOSED. The old manta, the young ray, the sea cucumber with the seasoning, the quest of the first flight (its draft names five stones, the picture has six) and the travelling by ray.
+- The gate on the right leads to the market lane.
+- **Not built:** the way to the wild places, which only brings a remark. That it is the dark drop beside the pier is PROPOSED. The old manta, the young ray, the sea cucumber with the seasoning, the quest of the first flight (its draft names five stones, the picture has six) and the travelling by ray.
+
+**The market lane** (a passage between the ray stop, the shop and the market): the user's picture, evening with all lamps lit. The gate on the left leads back to the ray stop. The user chose the objects and exits; what the objects do and all remarks are proposals:
+- Three signs swing on their chains: the pretzel turns like a wheel, the scissors snip, the teapot boils and blows bubbles.
+- Toy window: the boat rides on waves, the top spins, the wound-up whale jumps and blows a fountain.
+- Fruit cart: the fruits hop, one falls out, bounces on the paving and jumps back.
+- Garland: the seven lanterns go out and light up again one after another like a scale. Signs, cart and garland also feel a puff.
+- **Not built:** the gatekeeper, a parrotfish asleep in a bubble that fills the whole archway to the market (the user's decision), the market behind it, and the shop, whose door is open from the start (the user's decision). Archway and door only bring remarks.
 
 **The hero's home**: the user's picture, one shared room with the child's corner on the left, the hearth and kitchen in the middle and Mum's bedroom behind a curtain of kelp at the far right. The door on the left leads to the square. The user chose the objects and the class photo as the only thing to get; what the others do is a proposal:
 - Mum (the user's picture) floats by the stove. The user chose the way of talking: phrases in a bubble and two or three answers. She tells the news, gives the class photo and asks for three seasonings from the ship, the school and the ray stop. Every answer leads there. The texts are proposals. **Not built:** the seasonings and the end of the soup, for which she gives a pearl and a hint where to go next (the user's decision).

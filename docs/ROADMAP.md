@@ -1,6 +1,6 @@
 # Roadmap
 
-**Now:** playable from the reef through the ship and the cleft to the town square, the hero's home, the street, the school corridor, the classroom, the library and the ray stop. The hero talks with Mum at home, with the hermit crab on the street and with the three classmates in the classroom; the chain pearl, shell, bell clapper works. **Next:** the teacher, a turtle, the bell that gets its clapper back, the librarian with his quest, and the inhabitants of the ray stop; after that the soup can be finished.
+**Now:** playable from the reef through the ship and the cleft to the town square, the hero's home, the street, the school corridor, the classroom, the library, the ray stop and the market lane. The hero talks with Mum at home, with the hermit crab on the street and with the three classmates in the classroom; the chain pearl, shell, bell clapper works. **Next:** the teacher, a turtle, the bell that gets its clapper back, the librarian with his quest, the inhabitants of the ray stop and the gatekeeper of the market lane; after that the soup can be finished.
 
 ## Reef improvements, approved 2026-12-26
 Each one is a branch of its own.

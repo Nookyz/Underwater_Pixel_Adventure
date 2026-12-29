@@ -156,6 +156,13 @@ SOUNDS = {
     "timetable": mix(*(knock(780 + k * 50, 0.045, 100, (4.5 + 3 * k + 5 * n) / 12, k + 6 * n) * 0.7 for k in range(6) for n in range(4)), *(tone(f, f, 0.9, 6, 3.35 + i * 0.14, 0.2) * 0.6 for i, f in enumerate((784, 1047)))),
     "bubble_machine": mix(*(knock(900 + i % 2 * 160, 0.04, 100, 0.1 + i * 0.13, i) * 0.6 for i in range(16)), *(knock(1400 + (i * 97) % 500, 0.04, 110, 0.4 + i * 0.11, i + 20) * 0.35 for i in range(22)), tone(190, 640, 0.75, 1.5, 2.0, 0.2) * 0.6, tone(420, 900, 0.12, 24, 2.85), tone(320, 1000, 0.10, 32, 5.17)),
     "road_stones": mix(*(tone(f, f, 1.1, 4.5, 0.25 + i / 3, 0.2) for i, f in enumerate((523, 587, 659, 784, 880, 1047))), *(tone(f, f, 1.6, 3, 2.85, 0.2) * 0.6 for f in (523, 784, 1047))),
+    # the market lane
+    "sign_pretzel": mix(*(tone(330 - i % 2 * 60, 390 - i % 2 * 80, 0.2, 10, 0.05 + i * 0.6, 0.7) * 0.5 * 0.8**i for i in range(6)), *(knock(620, 0.05, 90, 0.25 + 2.7 * (1 - (1 - i / 16) ** 0.45), i) * 0.7 for i in range(16)), tone(520, 780, 0.2, 14, 3.0, 0.3) * 0.5),
+    "sign_scissors": mix(*(part for at in (0.54, 1.04, 1.54, 2.6) for part in (np.concatenate([np.zeros(int(RATE * (at - 0.16))), swish(0.18) * 0.5]), tone(2350, 2300, 0.25, 22, at, 0.4) * 0.45, knock(1700, 0.05, 90, at, 3)))),
+    "sign_teapot": mix(*(tone(260 + (i * 97) % 240, 520 + (i * 131) % 380, 0.10, 30, 0.7 + i * 0.12) * 0.7 for i in range(24)), *(knock(1250, 0.05, 90, 0.42 + i * 0.42, i) * 0.6 for i in range(8)), tone(1100, 1500, 1.3, 1.6, 1.6, 0.1) * 0.18),
+    "toys": mix(*(knock(1300 + i % 2 * 200, 0.03, 120, 0.35 + i * 0.11, i) * 0.6 for i in range(18)), tone(300, 700, 0.18, 14, 2.35, 0.4), tone(300, 760, 0.18, 14, 2.93, 0.4), *(tone(700 + (i * 211) % 700, 1100 + (i * 157) % 700, 0.07, 36, 3.5 + i * 0.09) * 0.5 for i in range(22)), *(tone(f, f, 0.5, 8, 0.4 + i * 0.36, 0.2) * 0.3 for i, f in enumerate((659, 784, 880, 784, 988, 880, 784, 659, 587, 659, 784, 1047)))),
+    "fruits": mix(*(tone(260 + i * 40, 520 + i * 50, 0.11, 22, 0.1 + i * 0.08, 0.4) * 0.6 for i in range(5)), *(knock(260 + i * 25, 0.09, 44, 1.0 + i * 0.08, i) * 0.5 for i in range(5)), *(tone(190, 90, 0.16, 22, at, 0.5) * a for at, a in ((1.42, 1), (2.08, 0.7), (2.5, 0.5))), tone(240, 720, 0.3, 9, 3.2, 0.4) * 0.7, knock(300, 0.10, 40, 4.67, 7)),
+    "garland": mix(*(knock(900 - i * 40, 0.04, 110, (2 + 3 * i) / 12, i) * 0.6 for i in range(7)), *(tone(f, f, 1.2, 4.5, (29 + 4 * i) / 12, 0.15) for i, f in enumerate((523, 587, 659, 784, 880, 988, 1175))), *(tone(f, f, 1.6, 3, 5.25, 0.2) * 0.6 for f in (523, 784, 1175))),
     "item_pickup": mix(
         *(tone(f, f, 0.6, 7, i * 0.075, 0.25) for i, f in enumerate((659, 880, 1109, 1319)))
     ),
