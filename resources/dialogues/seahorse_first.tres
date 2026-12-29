@@ -1,0 +1,99 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_part.gd" id="part"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="data"]
+
+[sub_resource type="Resource" id="hello_line_1"]
+script = ExtResource("line")
+text = "SEAHORSE_HELLO"
+mood = &"worried"
+
+[sub_resource type="Resource" id="hello_line_2"]
+script = ExtResource("line")
+text = "SEAHORSE_WHAT_IF"
+mood = &"whisper"
+
+[sub_resource type="Resource" id="hello_choice_1"]
+script = ExtResource("choice")
+text = "SEAHORSE_A_FIND"
+next = &"find"
+
+[sub_resource type="Resource" id="hello_choice_2"]
+script = ExtResource("choice")
+text = "SEAHORSE_A_STORM"
+next = &"storm"
+
+[sub_resource type="Resource" id="hello_choice_3"]
+script = ExtResource("choice")
+text = "SEAHORSE_A_AFRAID"
+next = &"afraid"
+
+[sub_resource type="Resource" id="hello"]
+script = ExtResource("part")
+id = &"hello"
+lines = Array[ExtResource("line")]([SubResource("hello_line_1"), SubResource("hello_line_2")])
+choices = Array[ExtResource("choice")]([SubResource("hello_choice_1"), SubResource("hello_choice_2"), SubResource("hello_choice_3")])
+
+[sub_resource type="Resource" id="storm_line_1"]
+script = ExtResource("line")
+text = "SEAHORSE_STORM"
+mood = &"worried"
+
+[sub_resource type="Resource" id="storm_choice_1"]
+script = ExtResource("choice")
+text = "SEAHORSE_A_FIND"
+next = &"find"
+
+[sub_resource type="Resource" id="storm_choice_2"]
+script = ExtResource("choice")
+text = "SEAHORSE_A_AFRAID"
+next = &"afraid"
+
+[sub_resource type="Resource" id="storm"]
+script = ExtResource("part")
+id = &"storm"
+lines = Array[ExtResource("line")]([SubResource("storm_line_1")])
+choices = Array[ExtResource("choice")]([SubResource("storm_choice_1"), SubResource("storm_choice_2")])
+
+[sub_resource type="Resource" id="afraid_line_1"]
+script = ExtResource("line")
+text = "SEAHORSE_AFRAID"
+mood = &"calm"
+
+[sub_resource type="Resource" id="afraid_choice_1"]
+script = ExtResource("choice")
+text = "SEAHORSE_A_FIND"
+next = &"find"
+
+[sub_resource type="Resource" id="afraid_choice_2"]
+script = ExtResource("choice")
+text = "SEAHORSE_A_STORM"
+next = &"storm"
+
+[sub_resource type="Resource" id="afraid"]
+script = ExtResource("part")
+id = &"afraid"
+lines = Array[ExtResource("line")]([SubResource("afraid_line_1")])
+choices = Array[ExtResource("choice")]([SubResource("afraid_choice_1"), SubResource("afraid_choice_2")])
+
+[sub_resource type="Resource" id="find_line_1"]
+script = ExtResource("line")
+text = "SEAHORSE_DARK"
+mood = &"surprised"
+
+[sub_resource type="Resource" id="find_line_2"]
+script = ExtResource("line")
+text = "SEAHORSE_RETURN"
+mood = &"happy"
+
+[sub_resource type="Resource" id="find"]
+script = ExtResource("part")
+id = &"find"
+lines = Array[ExtResource("line")]([SubResource("find_line_1"), SubResource("find_line_2")])
+choices = Array[ExtResource("choice")]([])
+
+[resource]
+script = ExtResource("data")
+parts = Array[ExtResource("part")]([SubResource("hello"), SubResource("storm"), SubResource("afraid"), SubResource("find")])

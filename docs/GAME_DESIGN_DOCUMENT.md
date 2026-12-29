@@ -152,7 +152,9 @@ The path in the depth leads to the school corridor. **Not built:** the way to th
 
 **The classroom** (behind the middle door of the corridor): the user's picture of a biology lesson. Ten things react to a click: chart, books, skull, drawers, the chalk skeleton that swims around the board, three jars, a seashell and a blue notebook with crosses like those on the hero's map. What they do, the notebook, the empty desk and all remarks are proposals.
 
-The red betta girl (the user's picture) floats in the middle. The user decided that she first tells about the missing pupil, then trades her shell for one pearl and wears the pearl in her clip for good. The shell lies on the desk below her; a click on it starts the talk too. She takes the pearl by an answer or from the inventory, spins around with it and then gives the shell. All texts are proposals. **Not built:** the teacher, the seahorse and the angelfish.
+The red betta girl (the user's picture) floats in the middle. The user decided that she first tells about the missing pupil, then trades her shell for one pearl and wears the pearl in her clip for good. The shell lies on the desk below her; a click on it starts the talk too. She takes the pearl by an answer or from the inventory, spins around with it and then gives the shell. All texts are proposals.
+
+The seahorse (the user's picture) floats on the left. It is shy, worries that a storm carried the missing pupil off, and only talks: once at length, afterwards it asks for news. The angelfish (the user's picture) floats on the right above the empty desk, a know-it-all that has a theory about a treasure and points to the crosses in the notebook. It only talks too. Places, sizes and texts of both are proposals. **Not built:** the teacher.
 
 **The library** (behind the right door of the corridor, its only exit so far): the user's picture. The user chose the magical mood, the high shelves, the librarian and the objects; what the objects do and all remarks are proposals:
 - Four shining books slip out of their rows, open and fly a round like butterflies. Three lamps shaped like jellyfish swim a few strokes.

@@ -49,6 +49,13 @@
 [ext_resource type="Resource" path="res://resources/dialogues/betta_thanks.tres" id="talk_thanks"]
 [ext_resource type="Resource" path="res://resources/dialogues/betta_paid.tres" id="talk_paid"]
 [ext_resource type="AudioStream" path="res://assets/audio/pearl_set.wav" id="snd_pearl"]
+[ext_resource type="Script" path="res://scripts/interaction/talker.gd" id="talker_script"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/seahorse_classmate/seahorse_classmate_frames.tres" id="seahorse"]
+[ext_resource type="Resource" path="res://resources/dialogues/seahorse_first.tres" id="seahorse_first"]
+[ext_resource type="Resource" path="res://resources/dialogues/seahorse_later.tres" id="seahorse_later"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/angelfish_classmate/angelfish_classmate_frames.tres" id="angelfish"]
+[ext_resource type="Resource" path="res://resources/dialogues/angelfish_first.tres" id="angelfish_first"]
+[ext_resource type="Resource" path="res://resources/dialogues/angelfish_later.tres" id="angelfish_later"]
 
 [sub_resource type="RectangleShape2D" id="s_shell"]
 size = Vector2(84, 72)
@@ -414,6 +421,52 @@ position = Vector2(-221, -91)
 stream = ExtResource("snd_paper")
 volume_db = -9.0
 pitch_scale = 1.0
+
+[node name="Seahorse" type="Area2D" parent="Interactables"]
+position = Vector2(429, 789)
+script = ExtResource("talker_script")
+first_talk = ExtResource("seahorse_first")
+later_talk = ExtResource("seahorse_later")
+met_flag = &"classroom.seahorse_met"
+text_id = "CLASS_SEAHORSE"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Seahorse"]
+sprite_frames = ExtResource("seahorse")
+animation = &"idle"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/Seahorse"]
+polygon = PackedVector2Array(-65, -75, -45, -125, 15, -130, 40, -95, 60, -55, 40, -35, 40, 20, 15, 55, 30, 75, 20, 110, -20, 112, -45, 80, -48, 40, -70, 15, -70, -15, -48, -35)
+
+[node name="Hand" type="Marker2D" parent="Interactables/Seahorse"]
+
+[node name="SpeechPoint" type="Marker2D" parent="Interactables/Seahorse"]
+position = Vector2(20, -168)
+
+[node name="Approach" type="Marker2D" parent="Interactables/Seahorse"]
+position = Vector2(235, 10)
+
+[node name="Angelfish" type="Area2D" parent="Interactables"]
+position = Vector2(1686, 819)
+script = ExtResource("talker_script")
+first_talk = ExtResource("angelfish_first")
+later_talk = ExtResource("angelfish_later")
+met_flag = &"classroom.angelfish_met"
+text_id = "CLASS_ANGELFISH"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Angelfish"]
+sprite_frames = ExtResource("angelfish")
+animation = &"idle"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/Angelfish"]
+polygon = PackedVector2Array(-125, 10, -108, -40, -75, -70, 0, -105, 100, -112, 58, -75, 62, -20, 98, -35, 98, 32, 62, 25, 60, 60, 105, 112, 0, 95, -45, 78, -90, 78, -92, 55)
+
+[node name="Hand" type="Marker2D" parent="Interactables/Angelfish"]
+
+[node name="SpeechPoint" type="Marker2D" parent="Interactables/Angelfish"]
+position = Vector2(-70, -115)
+
+[node name="Approach" type="Marker2D" parent="Interactables/Angelfish"]
+position = Vector2(-276, 6)
 
 [node name="Betta" type="Area2D" parent="Interactables" node_paths=PackedStringArray("item_place")]
 position = Vector2(960, 780)
