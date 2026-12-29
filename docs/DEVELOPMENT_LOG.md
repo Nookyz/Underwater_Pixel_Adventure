@@ -2,6 +2,14 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-30: The angelfish
+- The know-it-all angelfish from the user's picture floats above the empty desk (`angelfish_classmate.py`), with a waiting loop, five moods and two short talks. The three classmates are complete. What the scripts of seahorse and angelfish share is in `cutout.py`.
+- Texts, size and place are proposals. Waits for the user's approval.
+
+## 2026-12-29: The seahorse
+- The shy seahorse from the user's picture floats in the classroom (`seahorse_classmate.py`): a waiting loop and five moods, silent and speaking. It was made from the single picture, without a sheet of poses.
+- It has two short talks around the line about the storm from `QUESTS_BEGINNING.md`. `Talker` now allows characters without an item. Texts, size and place are proposals. Waits for the user's approval.
+
 ## 2026-12-29: The spine of the story
 - The user accepted: the missing one is a boxfish and friend of the hero, a storm carried him off, there is no villain, his letter never arrived, the grandfather kept the lighthouse. `QUESTS.md` is rebuilt around it (20 main and 9 side quests); the details are proposals. Texts and pictures in the game are unchanged.
 - The user decided the look and character of the boxfish and that the hero kept putting him off. The prompt for his picture is ready.
