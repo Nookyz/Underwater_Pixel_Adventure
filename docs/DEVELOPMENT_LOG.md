@@ -2,6 +2,12 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-30: The stop of the rays
+- The second of the user's two pictures is in the game behind the street (`ray_stop_reference.py`), on the grid of 960×540. The user marked the right gate as the way to the market lane and kept six stones instead of five.
+- Bell, suitcases, timetable, bubble machine, stones and lamp react, with four new sounds; flag, water and rays move. What they do and all remarks are proposals.
+- `water_surface` and `ray_shimmer` take the size of the art pixel as a parameter, `water_surface` also knows golden water.
+- Missing: manta, young ray and sea cucumber (they need the user's pictures), the quest, the market lane, the way to the wild places. On the map the fish only stands beside the town: the stop has no drawing yet. Waits for the user's approval.
+
 ## 2026-12-30: The angelfish
 - The know-it-all angelfish from the user's picture floats above the empty desk (`angelfish_classmate.py`), with a waiting loop, five moods and two short talks. The three classmates are complete. What the scripts of seahorse and angelfish share is in `cutout.py`.
 - Texts, size and place are proposals. Waits for the user's approval.

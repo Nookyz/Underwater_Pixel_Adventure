@@ -139,7 +139,7 @@ The door of the hero's home on the right leads inside, the lane in the depth lea
 
 - Hermit crab in the yard: lives in a tin can, boasts of the treasures on the bench, is ashamed of the can and asks for a beautiful shell. The clapper of the school bell hangs on an antenna as a jewel. When the player hands the shell over, by an answer in the talk or from the inventory, the crab jumps out of the can, blushes without a home, backs into the shell and gives the clapper away; the empty can stays in the yard. The user chose the crab and the exchange; all words are proposals.
 
-The path in the depth leads to the school corridor. **Not built:** the way to the ray stop, which only brings a remark so far. The shell for the crab comes from the betta girl in the classroom.
+The path in the depth leads to the school corridor, the one between the posts on the right to the ray stop. The shell for the crab comes from the betta girl in the classroom.
 
 **The school corridor** (a passage between the street, the classroom and the library): the user's picture. The door on the left leads back to the street. The user chose the objects and wanted the bell smaller than in the picture and without its clapper; what the objects do and all remarks are proposals:
 - Bell: swings without a sound, the hero notices that the clapper is gone.
@@ -161,6 +161,14 @@ The seahorse (the user's picture) floats on the left. It is shy, worries that a 
 - Cabinet: the book about the map rises, its compass races, the lock rattles and stays shut. The hero notices the compass of its own map. Three empty places on the shelves show that books are missing.
 - Globe, ladder on wheels, bell on the desk, wobbly stack, armchair and lamp react to a click. Stack, books and jellyfish also feel a puff.
 - **Not built:** the librarian, an elderly octopus, who will sit in the armchair and answer the bell; his quest about books; opening the cabinet.
+
+**The ray stop** (behind the street, on the edge of the town): the user's picture, a golden evening. The arch on the left leads back to the street, the user marked the gate on the right as the way to the market lane, and kept the six stones of the picture. What the objects do and all remarks are proposals:
+- Bell: swings and rings. Suitcases: hop, the smallest one highest; both also feel a puff.
+- Timetable: the picture cards turn over one after another until every one is back in its place.
+- Bubble machine: the crank turns, the balls jump, a large bubble comes out, floats up and bursts.
+- Road stones: light up and sound one after another like piano keys. Lamp: can be lit and put out.
+- Three rays cross the sky behind the roof and dart when clicked; the seaweed flag always waves.
+- **Not built:** the market lane and the way to the wild places, which only bring remarks. That the latter is the dark drop beside the pier is PROPOSED. The old manta, the young ray, the sea cucumber with the seasoning, the quest of the first flight (its draft names five stones, the picture has six) and the travelling by ray.
 
 **The hero's home**: the user's picture, one shared room with the child's corner on the left, the hearth and kitchen in the middle and Mum's bedroom behind a curtain of kelp at the far right. The door on the left leads to the square. The user chose the objects and the class photo as the only thing to get; what the others do is a proposal:
 - Mum (the user's picture) floats by the stove. The user chose the way of talking: phrases in a bubble and two or three answers. She tells the news, gives the class photo and asks for three seasonings from the ship, the school and the ray stop. Every answer leads there. The texts are proposals. **Not built:** the seasonings and the end of the soup, for which she gives a pearl and a hint where to go next (the user's decision).

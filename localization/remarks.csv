@@ -105,7 +105,7 @@ LOOK_STREET_LETTER_BOX_2,"Hey, give the letter back!","Эй, отдай пись
 LOOK_STREET_SIGNPOST,"The book is the school, the clock is the square.","Книжка — это школа, часы — это площадь."
 LOOK_STREET_SIGNPOST_2,"Now it is all mixed up. No, it is fine!","Всё перепуталось! А нет, всё на месте."
 LOOK_STREET_SCHOOL,My school is up there.,Там моя школа.
-LOOK_STREET_RAY_STOP,The stop of the rays. I will look later.,Там остановка скатов. Загляну попозже.
+LOOK_STREET_RAY_STOP,The rays land over there. Off to the stop!,"Там садятся скаты. Поплыли на остановку!"
 LOOK_STREET_HOUSE,A house like a snail shell. So pretty!,Домик как улиткина ракушка. Красивый!
 LOOK_STREET_SMALL_HOUSE,Dark inside. Everybody is out.,"В окошке темно. Наверное, все гуляют."
 LOOK_STREET_DOOR,Knock-knock! Nobody opens.,Тук-тук! Не открывают.
@@ -248,3 +248,22 @@ LOOK_LIB_BOOK_WAVE,This book glows like the sea at night.,"Эта книга с�
 LOOK_LIB_BOOK_SUN,"It is warm, as if there were a sun inside.","Тёплая, будто внутри солнышко."
 LOOK_LIB_BOOK_NIGHT,"A book of dreams, I think.","Наверное, это книга снов."
 LOOK_LIB_BOOK_TIDE,It cannot keep still!,Ей на месте не сидится!
+LOOK_STOP_STREET,"The way back to our street.","Там наша улица."
+LOOK_STOP_MARKET,"The market lane is over there. I will look later.","Там Торговая улочка. Загляну попозже."
+LOOK_STOP_DROP,"It is dark and deep down there. The town ends here.","Там темно и глубоко. Здесь город кончается."
+LOOK_STOP_BELL,"One ring, and a ray comes. Maybe.","Позвонишь, и приплывёт скат. Наверное."
+LOOK_STOP_BELL_2,"What a big voice for a little bell!","Колокольчик маленький, а голос какой!"
+LOOK_STOP_SUITCASES,"Whose are they? There is nobody here.","Чьи это чемоданы? Никого же нет."
+LOOK_STOP_SUITCASES_2,"Somebody is going on a very long trip.","Кто-то собрался очень надолго."
+LOOK_STOP_TIMETABLE,"Pictures instead of words. Easy to read!","Картинки вместо слов. Легко читать!"
+LOOK_STOP_TIMETABLE_2,"A coral, a boat, a tower... Where would I go?","Коралл, кораблик, башня... Куда бы поехать?"
+LOOK_STOP_MACHINE,"A bubble machine! And it works without a coin.","Автомат с пузырями! И монетка не нужна."
+LOOK_STOP_MACHINE_2,"One more! Only one more!","Ещё один! Самый последний!"
+LOOK_STOP_LAMP,"A lamp for those who arrive late.","Фонарь для тех, кто прилетает поздно."
+LOOK_STOP_LAMP_LIT,"Now the rays can see where to land.","Теперь скатам видно, куда садиться."
+LOOK_STOP_STONES,"They look like piano keys. What if I press them?","Похожи на клавиши. А если нажать?"
+LOOK_STOP_STONES_2,"One, two, three... Six!","Раз, два, три... Шесть!"
+LOOK_STOP_SHELTER,"A whole shell for a roof. That was a giant!","Крыша из целой ракушки. Вот это великан был!"
+LOOK_STOP_BENCH,"Good for waiting. I am bad at waiting.","Тут хорошо ждать. Только ждать я не умею."
+LOOK_STOP_PIER,"The rays land here.","Сюда садятся скаты."
+LOOK_STOP_FLAG,"A flag of seaweed! It shows where the water flows.","Флаг из водоросли! Показывает, куда течёт вода."

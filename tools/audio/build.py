@@ -151,6 +151,11 @@ SOUNDS = {
     "chair": mix(knock(170, 0.2, 28), *(tone(160 - i * 8, 340 - i * 34, 0.24, 11, 0.05 + i * 0.34, 0.5) * 0.7**i for i in range(4)), *(tone(300 + (i * 97) % 220, 600 + (i * 131) % 300, 0.09, 30, 0.25 + i * 0.17) * 0.5 for i in range(9))),
     "lamp": mix(*(knock(1300, 0.04, 110, at, i) for i, at in enumerate((0.06, 0.33, 0.6, 3.98))), *(tone(f, f, 1.2, 4, 0.66 + i * 0.07, 0.15) * 0.6 for i, f in enumerate((523, 659, 784)))),
     "flying_book": mix(swish(0.35) * 0.6, *(np.concatenate([np.zeros(int(RATE * (0.95 + i * 0.455))), swish(0.26) * (0.6 + i % 2 * 0.25)]) for i in range(8)), *(tone(f, f * 1.01, 0.9, 5, 0.9 + i * 0.5, 0.2) * 0.45 for i, f in enumerate((784, 988, 1175, 1480, 1319, 1175, 988))), knock(260, 0.12, 40, 4.85, 2)),
+    # the stop of the rays
+    "suitcases": mix(swish(0.3) * 0.5, *(knock(f, 0.16, 32, at, i) * a for i, (f, at, a) in enumerate(((190, 0.92, 1), (320, 1.42, 0.8), (190, 1.67, 0.6), (320, 2.17, 0.6)))), *(knock(420, 0.06, 70, 2.5 + i * 0.25, i) * 0.4 for i in range(4))),
+    "timetable": mix(*(knock(780 + k * 50, 0.045, 100, (4.5 + 3 * k + 5 * n) / 12, k + 6 * n) * 0.7 for k in range(6) for n in range(4)), *(tone(f, f, 0.9, 6, 3.35 + i * 0.14, 0.2) * 0.6 for i, f in enumerate((784, 1047)))),
+    "bubble_machine": mix(*(knock(900 + i % 2 * 160, 0.04, 100, 0.1 + i * 0.13, i) * 0.6 for i in range(16)), *(knock(1400 + (i * 97) % 500, 0.04, 110, 0.4 + i * 0.11, i + 20) * 0.35 for i in range(22)), tone(190, 640, 0.75, 1.5, 2.0, 0.2) * 0.6, tone(420, 900, 0.12, 24, 2.85), tone(320, 1000, 0.10, 32, 5.17)),
+    "road_stones": mix(*(tone(f, f, 1.1, 4.5, 0.25 + i / 3, 0.2) for i, f in enumerate((523, 587, 659, 784, 880, 1047))), *(tone(f, f, 1.6, 3, 2.85, 0.2) * 0.6 for f in (523, 784, 1047))),
     "item_pickup": mix(
         *(tone(f, f, 0.6, 7, i * 0.075, 0.25) for i, f in enumerate((659, 880, 1109, 1319)))
     ),

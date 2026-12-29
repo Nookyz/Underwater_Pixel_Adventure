@@ -147,6 +147,11 @@ position = Vector2(1290, 640)
 script = ExtResource("passage")
 room_id = &"street"
 
+[node name="RayStop" type="Marker2D" parent="Paper/Content/Passages"]
+position = Vector2(1365, 655)
+script = ExtResource("passage")
+room_id = &"ray_stop"
+
 [node name="SchoolCorridor" type="Marker2D" parent="Paper/Content/Passages"]
 position = Vector2(1275, 555)
 script = ExtResource("passage")
