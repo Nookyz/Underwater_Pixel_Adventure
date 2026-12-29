@@ -10,11 +10,11 @@ uniform float strength = 0.13;
 uniform float reach_px = 860.0;
 uniform float half_angle = 0.75; // radians
 uniform float density = 1.0; // more shafts for a source far above the view
-const float BLOCK = 3.0; // screen pixels per art pixel
+uniform float block = 3.0; // screen pixels per art pixel
 const float STEPS = 6.0;
 
 void fragment() {
-	vec2 p = floor(UV * size_px / BLOCK) * BLOCK - source_px;
+	vec2 p = floor(UV * size_px / block) * block - source_px;
 	float angle = atan(p.x, p.y);
 	float rays = sin(angle * 21.0 * density + TIME * 0.23) + 0.7 * sin(angle * 37.0 * density - TIME * 0.31);
 	rays += 0.4 * sin(angle * 71.0 * density + TIME * 0.42);
