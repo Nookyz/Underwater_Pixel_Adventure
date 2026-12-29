@@ -2,6 +2,12 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2026-12-30: The market lane
+- The second of the user's two pictures is in the game behind the right gate of the ray stop (`market_lane_reference.py`), on the grid of 960×540.
+- The user decided: the sleeping gatekeeper stands here, his bubble fills the archway to the market, the shop is open from the start, the game with the three shells stays in the casino.
+- Three signs, the toy window, the fruit cart and the garland react, with six new sounds. What they do and all remarks are proposals.
+- Missing: the gatekeeper (he needs the user's picture), the shop and the market. The map has no drawing for the lane yet. Waits for the user's approval.
+
 ## 2026-12-30: The stop of the rays
 - The second of the user's two pictures is in the game behind the street (`ray_stop_reference.py`), on the grid of 960×540. The user marked the right gate as the way to the market lane and kept six stones instead of five.
 - Bell, suitcases, timetable, bubble machine, stones and lamp react, with four new sounds; flag, water and rays move. What they do and all remarks are proposals.
