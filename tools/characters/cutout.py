@@ -10,11 +10,11 @@ from PIL import Image, ImageDraw
 
 
 class Cutout:
-    def __init__(self, name):
-        """Loads `reference/<name>.webp` without the green."""
+    def __init__(self, name, green_by=14):
+        """Loads `reference/<name>.webp` without the green; `green_by`: how much greener than red and blue that is."""
         picture = np.array(Image.open(Path(__file__).parent / "reference" / f"{name}.webp").convert("RGB")).astype(int)
         r, g, b = (picture[..., i] for i in range(3))
-        green = g > np.maximum(r, b) + 14
+        green = g > np.maximum(r, b) + green_by
         size = picture.shape[1] // 2, picture.shape[0] // 2
         premultiplied = np.dstack([np.where(green[..., None], 0, picture), ~green * 255]).astype(np.float32)
         layers = [np.array(Image.fromarray(premultiplied[..., i]).resize(size, Image.BOX)) for i in range(4)]

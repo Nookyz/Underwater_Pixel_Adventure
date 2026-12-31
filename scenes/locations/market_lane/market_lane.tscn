@@ -30,6 +30,11 @@
 [ext_resource type="AudioStream" path="res://assets/audio/fruits.wav" id="snd_fruits"]
 [ext_resource type="AudioStream" path="res://assets/audio/underwater.wav" id="snd_underwater"]
 [ext_resource type="AudioStream" path="res://assets/audio/bubbles_far.wav" id="snd_bubbles_far"]
+[ext_resource type="Script" path="res://scripts/interaction/sleeping_guard.gd" id="sleeping_guard"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/market_gatekeeper/market_gatekeeper_frames.tres" id="gatekeeper"]
+[ext_resource type="AudioStream" path="res://assets/audio/bubble_wobble.wav" id="snd_bubble_wobble"]
+[ext_resource type="AudioStream" path="res://assets/audio/bubble_burst.wav" id="snd_bubble_burst"]
+[ext_resource type="AudioStream" path="res://assets/audio/snore.wav" id="snd_snore"]
 
 [sub_resource type="ShaderMaterial" id="m_surface"]
 shader = ExtResource("water_surface")
@@ -308,6 +313,35 @@ polygon = PackedVector2Array(-80, -310, -20, -300, 40, -250, 75, -160, 85, 0, 60
 
 [node name="Approach" type="Marker2D" parent="Interactables/ToRayStop"]
 scale = Vector2(0.6666667, 0.6666667)
+
+[node name="Guard" type="Area2D" parent="Interactables" groups=["feels_puff"]]
+position = Vector2(1393, 580)
+script = ExtResource("sleeping_guard")
+speaks_when_used = true
+text_id = "LANE_GUARD"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Guard"]
+sprite_frames = ExtResource("gatekeeper")
+animation = &"idle"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/Guard"]
+polygon = PackedVector2Array(0, -172, 82, -149, 142, -86, 164, 0, 142, 86, 82, 149, 0, 172, -82, 149, -142, 86, -164, 0, -142, -86, -82, -149)
+
+[node name="Approach" type="Marker2D" parent="Interactables/Guard"]
+position = Vector2(-190, 230)
+
+[node name="Sound" type="AudioStreamPlayer" parent="Interactables/Guard"]
+stream = ExtResource("snd_bubble_wobble")
+volume_db = -10.0
+
+[node name="BurstSound" type="AudioStreamPlayer" parent="Interactables/Guard"]
+stream = ExtResource("snd_bubble_burst")
+volume_db = -7.0
+
+[node name="Snore" type="AudioStreamPlayer" parent="Interactables/Guard"]
+stream = ExtResource("snd_snore")
+volume_db = -20.0
+bus = &"Ambience"
 
 [node name="Garland" type="Area2D" parent="Interactables" groups=["feels_puff"]]
 position = Vector2(1170, 258)

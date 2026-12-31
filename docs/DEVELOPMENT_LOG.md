@@ -2,6 +2,11 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2027-01-01: The gatekeeper
+- The parrotfish from the user's picture sleeps in the archway of the market lane (`market_gatekeeper.py`, `SleepingGuard`). His bubble breathes with his snoring and wobbles at a click. When the hero puffs up near it, it bursts; he starts up, looks around, falls asleep and blows a new one.
+- He and his bubble are on the fine grid of 2×2 pixels, like the lane: on the grid of the hero his scales turned into noise.
+- Three new sounds. Remarks, size and timing are proposals. Missing: waking him with the fry, his talk, the card, the market behind him. Waits for the user's approval.
+
 ## 2027-01-01: The teacher
 - The old turtle from the user's picture floats in the school corridor (`turtle_teacher.py`): a waiting loop, in which he nods off and starts up, and five moods, silent and speaking. The user moved him from the classroom to the corridor.
 - He has two short talks: he waits for the bell to ring and sends the hero to the street for the clapper. Texts, size and place are proposals. The usual place of the hero in the corridor moved to the left.

@@ -1,5 +1,6 @@
 """Synthesizes simple sound effects.   python tools/audio/build.py"""
 
+import math
 import wave
 from pathlib import Path
 
@@ -163,6 +164,14 @@ SOUNDS = {
     "toys": mix(*(knock(1300 + i % 2 * 200, 0.03, 120, 0.35 + i * 0.11, i) * 0.6 for i in range(18)), tone(300, 700, 0.18, 14, 2.35, 0.4), tone(300, 760, 0.18, 14, 2.93, 0.4), *(tone(700 + (i * 211) % 700, 1100 + (i * 157) % 700, 0.07, 36, 3.5 + i * 0.09) * 0.5 for i in range(22)), *(tone(f, f, 0.5, 8, 0.4 + i * 0.36, 0.2) * 0.3 for i, f in enumerate((659, 784, 880, 784, 988, 880, 784, 659, 587, 659, 784, 1047)))),
     "fruits": mix(*(tone(260 + i * 40, 520 + i * 50, 0.11, 22, 0.1 + i * 0.08, 0.4) * 0.6 for i in range(5)), *(knock(260 + i * 25, 0.09, 44, 1.0 + i * 0.08, i) * 0.5 for i in range(5)), *(tone(190, 90, 0.16, 22, at, 0.5) * a for at, a in ((1.42, 1), (2.08, 0.7), (2.5, 0.5))), tone(240, 720, 0.3, 9, 3.2, 0.4) * 0.7, knock(300, 0.10, 40, 4.67, 7)),
     "garland": mix(*(knock(900 - i * 40, 0.04, 110, (2 + 3 * i) / 12, i) * 0.6 for i in range(7)), *(tone(f, f, 1.2, 4.5, (29 + 4 * i) / 12, 0.15) for i, f in enumerate((523, 587, 659, 784, 880, 988, 1175))), *(tone(f, f, 1.6, 3, 5.25, 0.2) * 0.6 for f in (523, 784, 1175))),
+    # the gatekeeper in his bubble
+    "snore": mix(*(tone(74 + i % 2 * 9, 88 - i % 2 * 7, 0.13, 9, i * 0.085, 0.8) * (0.4 + 0.6 * math.sin(math.pi * i / 15)) for i in range(16)), tone(330, 210, 0.8, 4, 2.0, 0.1) * 0.25),
+    "bubble_wobble": mix(*(tone(240 - i * 12, 330 - i * 22, 0.26, 9, i * 0.36, 0.3) * 0.7**i for i in range(6))),
+    "bubble_burst": mix(
+        tone(260, 1150, 0.10, 26, 0.15) * 1.4, swish(0.5) * 0.6, *(tone(500 + (i * 97) % 400, 900 + (i * 131) % 500, 0.07, 36, 0.24 + i * 0.05) * 0.45 for i in range(9)),
+        tone(150, 290, 0.32, 7, 0.34, 0.7) * 0.8, *(tone(130, 104, 0.22, 9, at, 0.8) * 0.5 for at in (1.75, 2.75)), tone(190, 90, 0.8, 3.5, 4.1, 0.5) * 0.4,
+        tone(130, 520, 2.4, 0.7, 5.6, 0.25) * 0.5, *(tone(240 - i * 14, 320 - i * 24, 0.24, 9, 8.05 + i * 0.3, 0.3) * 0.5 * 0.65**i for i in range(3)),
+    ),
     "item_pickup": mix(
         *(tone(f, f, 0.6, 7, i * 0.075, 0.25) for i, f in enumerate((659, 880, 1109, 1319)))
     ),

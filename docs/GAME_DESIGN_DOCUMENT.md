@@ -178,7 +178,8 @@ The seahorse (the user's picture) floats on the left. It is shy, worries that a 
 - Toy window: the boat rides on waves, the top spins, the wound-up whale jumps and blows a fountain.
 - Fruit cart: the fruits hop, one falls out, bounces on the paving and jumps back.
 - Garland: the seven lanterns go out and light up again one after another like a scale. Signs, cart and garland also feel a puff.
-- **Not built:** the gatekeeper, a parrotfish asleep in a bubble that fills the whole archway to the market (the user's decision), the market behind it, and the shop, whose door is open from the start (the user's decision). Archway and door only bring remarks.
+- Gatekeeper: a parrotfish (the user's picture), big and fierce to look at but kind, asleep in a bubble that fills the whole archway to the market (the user's decision). A click makes the bubble wobble. Puffing up near it bursts it, but he falls asleep again and blows a new one, so the way stays closed.
+- **Not built:** waking the gatekeeper for good, the market behind him, and the shop, whose door is open from the start (the user's decision). The door only brings remarks.
 
 **The hero's home**: the user's picture, one shared room with the child's corner on the left, the hearth and kitchen in the middle and Mum's bedroom behind a curtain of kelp at the far right. The door on the left leads to the square. The user chose the objects and the class photo as the only thing to get; what the others do is a proposal:
 - Mum (the user's picture) floats by the stove. The user chose the way of talking: phrases in a bubble and two or three answers. She tells the news, gives the class photo and asks for three seasonings from the ship, the school and the ray stop. Every answer leads there. The texts are proposals. **Not built:** the seasonings and the end of the soup, for which she gives a pearl and a hint where to go next (the user's decision).
