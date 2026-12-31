@@ -2,6 +2,10 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2027-01-01: The fry
+- Six little mackerels from the user's picture in six colors (`mackerel_fry.py`), size and colors approved. Animations: `idle`, `swim`, `giggle` (in hiding), `found` (once: startled, then a somersault), `shout` (the counting rhyme).
+- They are not in the game yet. Next: the hide-and-seek, three in the corridor, two in the classroom, one in the library, and its end with the teacher. The animations wait for the user's approval.
+
 ## 2027-01-01: The school bell rings
 - The clapper is used on the bell in the school corridor and stays there (`SchoolBell`). The bell with a clapper is a second sheet, `bell_ringing`; the clapper is the one from the user's picture, the silent bell is unchanged. New sounds `school_bell`, `clapper_set`.
 - The teacher (`Teacher`) has three more talks: the hero carries the clapper, after the first ring, during the break. After the ring he calls the hero and gives the key to the yellow locker (new icon). In the draft of the quests the game of the fry comes before the key; until it exists the key follows the ring at once.
