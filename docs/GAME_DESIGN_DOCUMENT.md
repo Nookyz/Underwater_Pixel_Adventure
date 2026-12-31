@@ -124,7 +124,7 @@ The lit arch on the right leads to the town square.
 
 **Town square**: the user's picture, without a crowd; the townsfolk appear only in the user's later cutscene. The arch on the left leads back to the cleft. The user chose the objects; what each one does is a proposal:
 - Clock on the shell tower: the hands race around, the bell rings.
-- Notice post: the sheet flutters and the hero says the goal. The portrait is a PLACEHOLDER with a question mark until the missing one is decided.
+- Notice post: the sheet flutters and the hero says the goal. It shows the missing boxfish with his scarf (after the user's picture).
 - Lamp: lights up and goes out. Bench: a small fish looks out from under it. Snail: hides in its shell.
 - Door and round window of the left house, window of the middle house: somebody with bright eyes looks out. Who lives there is UNDECIDED.
 - Cart: the lid opens and shells hop inside.
@@ -180,7 +180,7 @@ The seahorse (the user's picture) floats on the left. It is shy, worries that a 
 
 **The hero's home**: the user's picture, one shared room with the child's corner on the left, the hearth and kitchen in the middle and Mum's bedroom behind a curtain of kelp at the far right. The door on the left leads to the square. The user chose the objects and the class photo as the only thing to get; what the others do is a proposal:
 - Mum (the user's picture) floats by the stove. The user chose the way of talking: phrases in a bubble and two or three answers. She tells the news, gives the class photo and asks for three seasonings from the ship, the school and the ray stop. Every answer leads there. The texts are proposals. **Not built:** the seasonings and the end of the soup, for which she gives a pearl and a hint where to go next (the user's decision).
-- Class photo above the toy chest: Mum takes it down and gives it in the talk; a nail and a pale patch stay on the wall. The silhouettes on it are a PLACEHOLDER until the missing one is decided.
+- Class photo above the toy chest: Mum takes it down and gives it in the talk; a nail and a pale patch stay on the wall. It shows the whole class: angelfish, seahorse and betta above, the hero and the missing boxfish side by side below; on the item icon only these two.
 - Bed: springs. Toy chest: a toy octopus jumps out on a spring. Musical shell: turns its crank and plays a tune.
 - Pot: the lid hops over the bubbles. Cups: ring one after another. Fire: flares up.
 - Kelp curtain: sways, and the hero says that one does not go in without asking.

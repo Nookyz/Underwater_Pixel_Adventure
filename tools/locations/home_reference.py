@@ -73,7 +73,6 @@ STOVE_BOX = 440, 205, 26, 24
 STOVE = ((444.6, 227), (444.6, 214), (447, 210.6), (451.6, 208.6), (457, 209), (460.6, 212.4), (461.8, 217), (461.8, 227))
 
 PHOTO_BOX = 212, 138, 42, 44
-SEPIA = ramp("#5c4038", "#7c5a4a", "#98745c", "#b48e70")
 
 
 # ------------------------------------------------------------------ layers
@@ -498,21 +497,86 @@ def stove_idle():
 
 
 # ------------------------------------------------------------- class photo
-def classmate(paint, x, y, size, flip, color):
-    """A PLACEHOLDER: only an outline, because the classmates are not decided."""
-    X, Y = paint.X, paint.Y
-    body = ellipse(X, Y, x, y, 3.9 * size, 3.1 * size)
-    tail = np.maximum(np.abs(Y - y) - (np.abs(X - x) - 2.6 * size) * 0.9, np.abs(X - x + flip * 4.4 * size) - 1.3 * size)
-    fin = ellipse(X, Y, x, y - 3 * size, 1.8 * size, 1.4 * size)
-    paint.fill(np.minimum(np.minimum(body, tail), fin) < 0, color)
+# The class, drawn anew pixel by pixel after the pictures of the characters: scaled down they are not readable.
+HERO = (
+    "....h.h...",
+    "...hHHH...",
+    "h.HHHHHH..",
+    "hhHHHWBWB.",
+    "hhHhHWBWB.",
+    "h.HhHHHHP.",
+    "..PPPPPP..",
+    "...PPPP...",
+)
+BOXFISH = (
+    "....G.G....",
+    ".YYYYYYYY..",
+    ".YYYYYDYG.F",
+    ".BWYBWGDGFF",
+    ".BWYBWGGGGF",
+    ".YYYYYGDGFF",
+    ".YKKYYGGG.F",
+    ".rrCCrrCC..",
+    ".rrCCrrCCr.",
+    "..........r",
+)
+ANGELFISH = (
+    ".....AA.",
+    "..NNAA..",
+    ".ANAN...",
+    "AAANANA.",
+    "WBANANAA",
+    "WAANANA.",
+    ".ANAN...",
+    "..NNAA..",
+    ".....AA.",
+)
+SEAHORSE = (
+    ".VV..",
+    ".SSS.",
+    "VSBSS",
+    ".NWN.",
+    "VSCC.",
+    ".SCC.",
+    ".SS..",
+    "..S.S",
+    "..SS.",
+)
+BETTA = (
+    "...ORRO..",
+    "..RRRO.RR",
+    ".URRRRRRO",
+    "WBRRRRORR",
+    "RRRRRRRRO",
+    ".RRRRO.RR",
+    "..OROR.RO",
+    "..O.RO...",
+)
+CLASS_COLORS = {
+    "H": (240, 152, 44), "h": (206, 92, 34), "P": (250, 236, 206),
+    "Y": (184, 200, 44), "G": (124, 166, 46), "D": (38, 104, 84), "F": (150, 186, 76), "r": (190, 48, 38), "C": (250, 236, 206),
+    "A": (232, 194, 50), "N": (34, 44, 92),
+    "S": (92, 148, 214), "V": (158, 122, 200),
+    "R": (214, 44, 40), "O": (140, 22, 40), "U": (240, 190, 70),
+    "W": (255, 252, 244), "B": (48, 26, 26), "K": (62, 70, 48),
+}  # fmt: skip
+
+
+def classmate(paint, lines, x, y, only=True):
+    """Shows a pupil of the class; x, y is the upper left art pixel."""
+    for row, line in enumerate(lines):
+        for column, key in enumerate(line):
+            if key != ".":
+                here = (np.floor(paint.X) == x + column) & (np.floor(paint.Y) == y + row)
+                paint.fill(here & only, CLASS_COLORS[key])
 
 
 def photo():
     paint = Paint(PHOTO_BOX)
     whole = paint.polygon(((214.6, 141.8), (229.6, 141.8), (229.6, 140.4), (234, 140.4), (234, 141.8), (249.6, 141.8), (249.6, 177), (214.6, 177)))
     paint.picture(whole, FULL)
-    for x, y, size, flip, tone in ((227, 154.6, 0.95, 1, 3), (237.6, 154.4, 1.0, -1, 3), (224.6, 163.6, 1.0, 1, 1), (232.6, 164.4, 1.1, 1, 0), (240.4, 163.4, 0.95, -1, 2)):
-        classmate(paint, x, y, size, flip, SEPIA[tone])
+    for lines, x, y in ((ANGELFISH, 221, 149), (SEAHORSE, 229, 149), (BETTA, 234, 149), (HERO, 221, 160), (BOXFISH, 232, 159)):
+        classmate(paint, lines, x, y)
     return Image.fromarray(paint.frame())
 
 
@@ -524,8 +588,8 @@ def photo_icon():
     paper = np.maximum(np.abs(X - 13.5) - 8, np.abs(Y - 13.5) - 6.4)
     paint.fill(paper < 0.7, WOOD[0])
     paint.fill(paper < 0, (244, 222, 180))
-    for x, y, flip, tone in ((9.6, 11, 1, 2), (17.6, 11, -1, 1), (13.6, 16, 1, 0)):
-        classmate(paint, x, y, 0.95, flip, SEPIA[tone])
+    classmate(paint, HERO, 3, 7, paper < 0)  # only the two friends fit
+    classmate(paint, BOXFISH, 11, 10, paper < 0)
     return Image.fromarray(paint.frame())
 
 

@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from animation import INK, Paint, ease, ellipse, eye, limb, melt, save_animations
+from animation import FINE, INK, Paint, ease, ellipse, eye, limb, melt, save_animations
 from canvas import ramp, save_parts
 from reef_reference import calm, flood, grow
 
@@ -184,26 +184,57 @@ def clock_react():
 
 
 # ------------------------------------------------------------------ notice
+# The missing boxfish after `characters/reference/missing_boxfish.webp`, drawn anew: scaled down it is not readable.
+PORTRAIT_AT = 184, 228  # its upper left art pixel
+PORTRAIT = (
+    "........GY..........",
+    ".....YG.GY.YG.......",
+    "......YGGYYG........",
+    "..KKKKKKKKKKKKK.....",
+    ".KYYYYYYYYYDYYYK....",
+    ".KKKYYYKKKYYYYGK..KK",
+    "KBBWKYKBBWKYDDGK.KFK",
+    "KBBWKYKBBWKGDDGKKFFK",
+    "KBBWKYKBBWKGGGGGGFFK",
+    ".KWKYYYKWKYGGGDGGFFK",
+    ".KYYYYYYYYGGFFGKKFFK",
+    ".KYKYYKYYYGFFFGK.KFK",
+    ".KYYKKYYYGGFFGGK..KK",
+    ".KYYYYYYYGGGGGGK....",
+    ".KRRCCCRRRCCCRRR....",
+    ".KRRCCCRRRCCCRRRCC..",
+    ".KRRCCCRRRCCCRRKCCR.",
+    "..KKKKKKKKKKKKK.RRR.",
+    ".................RR.",
+)
+PORTRAIT_COLORS = {
+    "K": (62, 70, 48),
+    "Y": (196, 208, 52),
+    "G": (138, 176, 48),
+    "D": (38, 104, 84),
+    "F": (186, 214, 104),
+    "W": (252, 248, 236),
+    "B": (84, 44, 24),
+    "R": (190, 48, 38),
+    "C": (244, 224, 184),
+}
+
+
 @lru_cache
 def sheet_picture():
-    """The sheet with a pencil portrait. A PLACEHOLDER: who is missing is not decided, so it shows only an outline."""
+    """The sheet with the portrait of the missing boxfish in colored pencil."""
     paint = Paint((0, 0, W, H))
     X, Y = paint.X, paint.Y
     left, top, right, bottom = SHEET
     out = FULL.copy()
     plain = (X > left + 0.8) & (X < right - 0.8) & (Y > 254) & (Y < bottom)
     out[plain] = PAPER
-    x, y = 194.0, 238.6
-    body = ellipse(X, Y, x - 1, y, 7.2, 5.6)
-    tail = np.maximum(np.abs(Y - y) - (X - x - 4.4) * 0.8, np.abs(X - x - 7.2) - 2.2)
-    fin = ellipse(X, Y, x - 1, y - 5.6, 3.2, 2.0, 0.2)
-    shape = np.minimum(np.minimum(body, tail), fin)
-    out[shape < 0] = np.array((196, 168, 156))
-    out[np.abs(shape) < 0.45] = PENCIL
-    # a question mark in the middle of it
-    hook = np.abs(np.hypot(X - x + 1, Y - y + 1.7) - 1.7) < 0.5
-    mark = (hook & ((Y < y - 1.4) | (X > x - 1))) | ((np.abs(X - x + 1) < 0.5) & (Y > y - 0.2) & (Y < y + 1.4)) | (np.hypot(X - x + 1, Y - y - 2.9) < 0.65)
-    out[mark] = PENCIL * 0.7
+    for row, line in enumerate(PORTRAIT):
+        for column, key in enumerate(line):
+            if key != ".":
+                x, y = (PORTRAIT_AT[0] + column) * FINE, (PORTRAIT_AT[1] + row) * FINE
+                out[y : y + FINE, x : x + FINE] = PORTRAIT_COLORS[key]
+    x = 194.0
     for row, wide in ((248.6, 8.0), (251.2, 6.4), (253.8, 7.2)):  # scribbled lines
         out[(np.abs(Y - row - 0.4 * np.sin(X * 2.4)) < 0.42) & (np.abs(X - x) < wide)] = PENCIL
     return out

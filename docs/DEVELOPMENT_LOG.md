@@ -2,6 +2,11 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2027-01-01: The boxfish on the notice and the class photo
+- The user chose the look of the missing boxfish as it is (`tools/characters/reference/missing_boxfish.webp`). His portrait replaces the question mark on the notice of the square; it is drawn anew pixel by pixel, because the picture is not readable at 20 pixels.
+- The class photo at home shows all five pupils instead of silhouettes, its icon the hero and the boxfish.
+- Remaining: his six poses, his name in the texts. The photo waits for the user's approval.
+
 ## 2026-12-30: The market lane
 - The second of the user's two pictures is in the game behind the right gate of the ray stop (`market_lane_reference.py`), on the grid of 960×540.
 - The user decided: the sleeping gatekeeper stands here, his bubble fills the archway to the market, the shop is open from the start, the game with the three shells stays in the casino.
