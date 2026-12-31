@@ -2,6 +2,11 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2027-01-01: The school bell rings
+- The clapper is used on the bell in the school corridor and stays there (`SchoolBell`). The bell with a clapper is a second sheet, `bell_ringing`; the clapper is the one from the user's picture, the silent bell is unchanged. New sounds `school_bell`, `clapper_set`.
+- The teacher (`Teacher`) has three more talks: the hero carries the clapper, after the first ring, during the break. After the ring he calls the hero and gives the key to the yellow locker (new icon). In the draft of the quests the game of the fry comes before the key; until it exists the key follows the ring at once.
+- Texts, icon and sounds are proposals. Missing: the yellow locker (the key has no use yet), the fry with their game. Waits for the user's approval.
+
 ## 2027-01-01: The gatekeeper
 - The parrotfish from the user's picture sleeps in the archway of the market lane (`market_gatekeeper.py`, `SleepingGuard`). His bubble breathes with his snoring and wobbles at a click. When the hero puffs up near it, it bursts; he starts up, looks around, falls asleep and blows a new one.
 - He and his bubble are on the fine grid of 2×2 pixels, like the lane: on the grid of the hero his scales turned into noise.

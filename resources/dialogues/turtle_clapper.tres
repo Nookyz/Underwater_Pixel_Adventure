@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_part.gd" id="part"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="data"]
+
+[sub_resource type="Resource" id="hello_line_1"]
+script = ExtResource("line")
+text = "TURTLE_HELLO"
+mood = &"sleepy"
+
+[sub_resource type="Resource" id="hello_line_2"]
+script = ExtResource("line")
+text = "TURTLE_AWAKE"
+mood = &"surprised"
+
+[sub_resource type="Resource" id="hello_line_3"]
+script = ExtResource("line")
+text = "TURTLE_FOUND"
+mood = &"surprised"
+
+[sub_resource type="Resource" id="hello_line_4"]
+script = ExtResource("line")
+text = "TURTLE_HANG"
+mood = &"explain"
+
+[sub_resource type="Resource" id="hello"]
+script = ExtResource("part")
+id = &"hello"
+lines = Array[ExtResource("line")]([SubResource("hello_line_1"), SubResource("hello_line_2"), SubResource("hello_line_3"), SubResource("hello_line_4")])
+choices = Array[ExtResource("choice")]([])
+
+[resource]
+script = ExtResource("data")
+parts = Array[ExtResource("part")]([SubResource("hello")])

@@ -119,6 +119,7 @@ LOOK_STREET_HERMIT_MOVED,"What a shell! Now the crab is happy.","Вот это �
 LOOK_STREET_OLD_CAN,An empty can. Who will move in next?,Пустая банка. Кто же в ней поселится?
 LOOK_ITEM_CRAB_SHELL,"Such a beauty! Big, with a curl, and it shines.","Какая красота! Большая, с завитком и блестит."
 LOOK_ITEM_BELL_CLAPPER,Golden and it rings. Where does it belong?,"Золотой и звенит. Откуда же он?"
+LOOK_ITEM_LOCKER_KEY,"The key to my friend's locker. The yellow one!","Ключ от шкафчика моего друга. От жёлтого!"
 LOOK_STREET_POSTS,Two stone posts. Like a gate to the sea.,Два каменных столбика. Как ворота в море.
 LOOK_RAYS,Rays! As if they were flying.,Скаты! Как будто летят.
 LOOK_RAYS_2,I wish I could ride on one!,Вот бы на них прокатиться!
@@ -175,6 +176,8 @@ LOOK_HERO_2,Click me and see how I can puff up!,"Нажми на меня, и я
 LOOK_SCHOOL_STREET,The way back to the street.,Там улица.
 LOOK_SCHOOL_BELL,"The school bell. It swings, but it is silent!","Школьный звонок. Качается, а молчит!"
 LOOK_SCHOOL_BELL_2,Its clapper is gone. So nobody rings for the lesson.,Язычка-то нет! Вот урок и не начинается.
+LOOK_SCHOOL_BELL_REPAIRED,"It rings! The whole school can hear it.","Звенит! Слышно на всю школу."
+LOOK_SCHOOL_BELL_REPAIRED_2,"The clapper is home again.","Язычок снова дома."
 LOOK_SCHOOL_SCARVES,Scarves on pegs. Winter must be close!,Шарфы на крючках. Скоро холода!
 LOOK_SCHOOL_BAGS,School bags. They are fighting again!,Портфели. Опять толкаются!
 LOOK_SCHOOL_DRAWINGS,Our drawings! Mine is the best. Probably.,Наши рисунки! Мой самый лучший. Наверное.

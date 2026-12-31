@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_part.gd" id="part"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="data"]
+
+[sub_resource type="Resource" id="hello_line_1"]
+script = ExtResource("line")
+text = "TURTLE_AGAIN"
+mood = &"surprised"
+
+[sub_resource type="Resource" id="hello_line_2"]
+script = ExtResource("line")
+text = "TURTLE_RANG"
+mood = &"sleepy"
+
+[sub_resource type="Resource" id="hello_choice_1"]
+script = ExtResource("choice")
+text = "TURTLE_A_LOCKER"
+next = &"locker"
+
+[sub_resource type="Resource" id="hello_choice_2"]
+script = ExtResource("choice")
+text = "TURTLE_A_DOZED"
+next = &"dozed"
+
+[sub_resource type="Resource" id="hello"]
+script = ExtResource("part")
+id = &"hello"
+lines = Array[ExtResource("line")]([SubResource("hello_line_1"), SubResource("hello_line_2")])
+choices = Array[ExtResource("choice")]([SubResource("hello_choice_1"), SubResource("hello_choice_2")])
+
+[sub_resource type="Resource" id="dozed_line_1"]
+script = ExtResource("line")
+text = "TURTLE_LISTENED"
+mood = &"happy"
+
+[sub_resource type="Resource" id="dozed_choice_1"]
+script = ExtResource("choice")
+text = "TURTLE_A_LOCKER"
+next = &"locker"
+
+[sub_resource type="Resource" id="dozed"]
+script = ExtResource("part")
+id = &"dozed"
+lines = Array[ExtResource("line")]([SubResource("dozed_line_1")])
+choices = Array[ExtResource("choice")]([SubResource("dozed_choice_1")])
+
+[sub_resource type="Resource" id="locker_line_1"]
+script = ExtResource("line")
+text = "TURTLE_KEY"
+mood = &"happy"
+gives_item = true
+
+[sub_resource type="Resource" id="locker_line_2"]
+script = ExtResource("line")
+text = "TURTLE_LOOK"
+mood = &"explain"
+
+[sub_resource type="Resource" id="locker"]
+script = ExtResource("part")
+id = &"locker"
+lines = Array[ExtResource("line")]([SubResource("locker_line_1"), SubResource("locker_line_2")])
+choices = Array[ExtResource("choice")]([])
+
+[resource]
+script = ExtResource("data")
+parts = Array[ExtResource("part")]([SubResource("hello"), SubResource("dozed"), SubResource("locker")])
