@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_part.gd" id="part"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="data"]
+
+[sub_resource type="Resource" id="hello_line_1"]
+script = ExtResource("line")
+text = "TURTLE_AGAIN"
+mood = &"surprised"
+
+[sub_resource type="Resource" id="hello_choice_1"]
+script = ExtResource("choice")
+text = "TURTLE_A_NOT_YET"
+next = &"lesson"
+
+[sub_resource type="Resource" id="hello_choice_2"]
+script = ExtResource("choice")
+text = "TURTLE_A_ASLEEP"
+next = &"asleep"
+
+[sub_resource type="Resource" id="hello"]
+script = ExtResource("part")
+id = &"hello"
+lines = Array[ExtResource("line")]([SubResource("hello_line_1")])
+choices = Array[ExtResource("choice")]([SubResource("hello_choice_1"), SubResource("hello_choice_2")])
+
+[sub_resource type="Resource" id="lesson_line_1"]
+script = ExtResource("line")
+text = "TURTLE_LESSON"
+mood = &"sleepy"
+
+[sub_resource type="Resource" id="lesson"]
+script = ExtResource("part")
+id = &"lesson"
+lines = Array[ExtResource("line")]([SubResource("lesson_line_1")])
+choices = Array[ExtResource("choice")]([])
+
+[sub_resource type="Resource" id="asleep_line_1"]
+script = ExtResource("line")
+text = "TURTLE_ASLEEP"
+mood = &"happy"
+
+[sub_resource type="Resource" id="asleep"]
+script = ExtResource("part")
+id = &"asleep"
+lines = Array[ExtResource("line")]([SubResource("asleep_line_1")])
+choices = Array[ExtResource("choice")]([])
+
+[resource]
+script = ExtResource("data")
+parts = Array[ExtResource("part")]([SubResource("hello"), SubResource("lesson"), SubResource("asleep")])

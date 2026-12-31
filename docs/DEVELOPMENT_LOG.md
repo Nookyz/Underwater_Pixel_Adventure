@@ -2,6 +2,11 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2027-01-01: The teacher
+- The old turtle from the user's picture floats in the school corridor (`turtle_teacher.py`): a waiting loop, in which he nods off and starts up, and five moods, silent and speaking. The user moved him from the classroom to the corridor.
+- He has two short talks: he waits for the bell to ring and sends the hero to the street for the clapper. Texts, size and place are proposals. The usual place of the hero in the corridor moved to the left.
+- Missing: fitting the clapper, the ringing bell, the fry with their game, the key to the yellow locker. Waits for the user's approval.
+
 ## 2027-01-01: The boxfish on the notice and the class photo
 - The user chose the look of the missing boxfish as it is (`tools/characters/reference/missing_boxfish.webp`). His portrait replaces the question mark on the notice of the square; it is drawn anew pixel by pixel, because the picture is not readable at 20 pixels.
 - The class photo at home shows all five pupils instead of silhouettes, its icon the hero and the boxfish.
