@@ -148,13 +148,15 @@ The path in the depth leads to the school corridor, the one between the posts on
 - Trophies jump, then the empty round place in the cabinet lights up. What stood there is UNDECIDED.
 - Scarves and bags swing, also from a puff; the ball bounces; the red crayon draws a fish that swims off the sheet.
 
-**Not built:** fitting the clapper into the bell.
+The teacher, an old turtle (the user's picture), floats on the right of the corridor. He nods off, starts up and pretends that he was awake. In the first talk he waits for the break, praises the questions of the missing pupil and sends the hero to the street for the clapper; afterwards he only asks whether the break has come. Place, size and texts are proposals.
+
+**Not built:** fitting the clapper into the bell and what follows: the fry, their game, the key to the yellow locker.
 
 **The classroom** (behind the middle door of the corridor): the user's picture of a biology lesson. Ten things react to a click: chart, books, skull, drawers, the chalk skeleton that swims around the board, three jars, a seashell and a blue notebook with crosses like those on the hero's map. What they do, the notebook, the empty desk and all remarks are proposals.
 
 The red betta girl (the user's picture) floats in the middle. The user decided that she first tells about the missing pupil, then trades her shell for one pearl and wears the pearl in her clip for good. The shell lies on the desk below her; a click on it starts the talk too. She takes the pearl by an answer or from the inventory, spins around with it and then gives the shell. All texts are proposals.
 
-The seahorse (the user's picture) floats on the left. It is shy, worries that a storm carried the missing pupil off, and only talks: once at length, afterwards it asks for news. The angelfish (the user's picture) floats on the right above the empty desk, a know-it-all that has a theory about a treasure and points to the crosses in the notebook. It only talks too. Places, sizes and texts of both are proposals. **Not built:** the teacher.
+The seahorse (the user's picture) floats on the left. It is shy, worries that a storm carried the missing pupil off, and only talks: once at length, afterwards it asks for news. The angelfish (the user's picture) floats on the right above the empty desk, a know-it-all that has a theory about a treasure and points to the crosses in the notebook. It only talks too. Places, sizes and texts of both are proposals.
 
 **The library** (behind the right door of the corridor, its only exit so far): the user's picture. The user chose the magical mood, the high shelves, the librarian and the objects; what the objects do and all remarks are proposals:
 - Four shining books slip out of their rows, open and fly a round like butterflies. Three lamps shaped like jellyfish swim a few strokes.

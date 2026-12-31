@@ -46,6 +46,10 @@
 [ext_resource type="AudioStream" path="res://assets/audio/octopus.wav" id="snd_octopus"]
 [ext_resource type="AudioStream" path="res://assets/audio/trophies.wav" id="snd_trophies"]
 [ext_resource type="AudioStream" path="res://assets/audio/vine.wav" id="snd_vine"]
+[ext_resource type="Script" path="res://scripts/interaction/talker.gd" id="talker_script"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/turtle_teacher/turtle_teacher_frames.tres" id="turtle"]
+[ext_resource type="Resource" path="res://resources/dialogues/turtle_first.tres" id="turtle_first"]
+[ext_resource type="Resource" path="res://resources/dialogues/turtle_later.tres" id="turtle_later"]
 
 [sub_resource type="ShaderMaterial" id="m_sway"]
 shader = ExtResource("wave_sway")
@@ -569,6 +573,29 @@ stream = ExtResource("snd_crayon")
 volume_db = -10.0
 pitch_scale = 1.0
 
+[node name="Turtle" type="Area2D" parent="Interactables"]
+position = Vector2(1290, 870)
+script = ExtResource("talker_script")
+first_talk = ExtResource("turtle_first")
+later_talk = ExtResource("turtle_later")
+met_flag = &"school_corridor.turtle_met"
+text_id = "SCHOOL_TURTLE"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Turtle"]
+sprite_frames = ExtResource("turtle")
+animation = &"idle"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/Turtle"]
+polygon = PackedVector2Array(-166, 95, -164, 62, -118, 16, -129, -21, -148, -58, -125, -99, -72, -108, 25, -117, 99, -97, 145, 9, 166, 78, 136, 118, 30, 106, -74, 45)
+
+[node name="Hand" type="Marker2D" parent="Interactables/Turtle"]
+
+[node name="SpeechPoint" type="Marker2D" parent="Interactables/Turtle"]
+position = Vector2(-75, -143)
+
+[node name="Approach" type="Marker2D" parent="Interactables/Turtle"]
+position = Vector2(-335, -20)
+
 [node name="Entry" type="Marker2D" parent="."]
 position = Vector2(100, 590)
 scale = Vector2(0.6666667, 0.6666667)
@@ -582,7 +609,7 @@ position = Vector2(1790, 640)
 scale = Vector2(0.6666667, 0.6666667)
 
 [node name="Start" type="Marker2D" parent="."]
-position = Vector2(1240, 885)
+position = Vector2(860, 885)
 
 [node name="Plankton" type="GPUParticles2D" parent="."]
 position = Vector2(960, 480)
@@ -596,7 +623,7 @@ process_material = SubResource("p_plankton")
 [node name="CuriousFish" parent="." instance=ExtResource("curious_fish")]
 
 [node name="Player" parent="." instance=ExtResource("player")]
-position = Vector2(1240, 885)
+position = Vector2(860, 885)
 
 [node name="Ambience" type="Node" parent="."]
 
