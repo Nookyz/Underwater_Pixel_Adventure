@@ -43,6 +43,7 @@ Can be done at any time: automated tests in the repository (framework to be chos
 - Whether the six newest places of `LOCATIONS.md` stay, and the open questions at the end of `QUESTS.md`.
 - What lies in the reef chest; proposed: the broken part of the lighthouse.
 - The large map: 29 drawn locations and 17 passages, see `LOCATIONS.md`. Rays carry the player to visited places. The map picture has to be laid out for that many places.
+- The picture of the gatekeeper of the market lane (`tools/characters/prompts/market_gatekeeper.md`).
 - The final name of the missing boxfish: the talks wait for it. His picture is chosen and used for the portrait on the square and the class photo; his six poses are not drawn yet.
 - Game languages (English and Russian are in the menu for now), the title and the hero's final name.
 
