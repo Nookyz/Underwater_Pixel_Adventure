@@ -46,7 +46,16 @@
 [ext_resource type="AudioStream" path="res://assets/audio/octopus.wav" id="snd_octopus"]
 [ext_resource type="AudioStream" path="res://assets/audio/trophies.wav" id="snd_trophies"]
 [ext_resource type="AudioStream" path="res://assets/audio/vine.wav" id="snd_vine"]
-[ext_resource type="Script" path="res://scripts/interaction/talker.gd" id="talker_script"]
+[ext_resource type="Script" path="res://scripts/interaction/teacher.gd" id="teacher_script"]
+[ext_resource type="Script" path="res://scripts/interaction/school_bell.gd" id="school_bell"]
+[ext_resource type="SpriteFrames" path="res://assets/locations/school_corridor/bell/bell_ringing_frames.tres" id="bell_ringing"]
+[ext_resource type="AudioStream" path="res://assets/audio/school_bell.wav" id="snd_school_bell"]
+[ext_resource type="AudioStream" path="res://assets/audio/clapper_set.wav" id="snd_clapper_set"]
+[ext_resource type="Resource" path="res://resources/items/bell_clapper.tres" id="bell_clapper"]
+[ext_resource type="Resource" path="res://resources/items/locker_key.tres" id="locker_key"]
+[ext_resource type="Resource" path="res://resources/dialogues/turtle_clapper.tres" id="turtle_clapper"]
+[ext_resource type="Resource" path="res://resources/dialogues/turtle_ring.tres" id="turtle_ring"]
+[ext_resource type="Resource" path="res://resources/dialogues/turtle_break.tres" id="turtle_break"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/turtle_teacher/turtle_teacher_frames.tres" id="turtle"]
 [ext_resource type="Resource" path="res://resources/dialogues/turtle_first.tres" id="turtle_first"]
 [ext_resource type="Resource" path="res://resources/dialogues/turtle_later.tres" id="turtle_later"]
@@ -272,8 +281,10 @@ scale = Vector2(0.6666667, 0.6666667)
 
 [node name="Bell" type="Area2D" parent="Interactables" groups=["feels_puff"]]
 position = Vector2(699, 276)
-script = ExtResource("reacting")
-speaks_when_used = true
+script = ExtResource("school_bell")
+clapper_item = ExtResource("bell_clapper")
+repaired_flag = &"school_corridor.bell_repaired"
+ringing_frames = ExtResource("bell_ringing")
 text_id = "SCHOOL_BELL"
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Bell"]
@@ -290,6 +301,16 @@ position = Vector2(191, -41)
 stream = ExtResource("snd_bell_empty")
 volume_db = -8.0
 pitch_scale = 1.0
+
+[node name="FitSound" type="AudioStreamPlayer" parent="Interactables/Bell"]
+stream = ExtResource("snd_clapper_set")
+volume_db = -6.0
+
+[node name="RingSound" type="AudioStreamPlayer" parent="Interactables/Bell"]
+stream = ExtResource("snd_school_bell")
+
+[node name="ClapperSpot" type="Marker2D" parent="Interactables/Bell"]
+position = Vector2(3, 48)
 
 [node name="Scarves" type="Area2D" parent="Interactables" groups=["feels_puff"]]
 position = Vector2(366, 525)
@@ -575,10 +596,17 @@ pitch_scale = 1.0
 
 [node name="Turtle" type="Area2D" parent="Interactables"]
 position = Vector2(1290, 870)
-script = ExtResource("talker_script")
+script = ExtResource("teacher_script")
+clapper_item = ExtResource("bell_clapper")
+bell_flag = &"school_corridor.bell_repaired"
+clapper_talk = ExtResource("turtle_clapper")
+ring_talk = ExtResource("turtle_ring")
+break_talk = ExtResource("turtle_break")
 first_talk = ExtResource("turtle_first")
 later_talk = ExtResource("turtle_later")
 met_flag = &"school_corridor.turtle_met"
+item = ExtResource("locker_key")
+taken_flag = &"school_corridor.locker_key_taken"
 text_id = "SCHOOL_TURTLE"
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Turtle"]
@@ -645,3 +673,5 @@ material = SubResource("m_vignette")
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
+
+[connection signal="rang" from="Interactables/Bell" to="Interactables/Turtle" method="_on_bell_rang"]

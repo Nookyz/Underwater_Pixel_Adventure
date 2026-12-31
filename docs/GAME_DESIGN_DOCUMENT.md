@@ -142,15 +142,15 @@ The door of the hero's home on the right leads inside, the lane in the depth lea
 The path in the depth leads to the school corridor, the one between the posts on the right to the ray stop. The shell for the crab comes from the betta girl in the classroom.
 
 **The school corridor** (a passage between the street, the classroom and the library): the user's picture. The door on the left leads back to the street. The user chose the objects and wanted the bell smaller than in the picture and without its clapper; what the objects do and all remarks are proposals:
-- Bell: swings without a sound, the hero notices that the clapper is gone.
+- Bell: swings without a sound, the hero notices that the clapper is gone. The clapper from the hermit crab is used on it and stays; from then on it rings loudly at every click and puff.
 - Four lockers open on a click: two eyes in the dark, a crowd of bubbles, a tentacle that waves and pulls the door shut, a forgotten sock that smells. The yellow locker of the missing pupil stands apart under algae and only rattles.
 - Drawings on the board: the sun smiles and turns, the octopus jumps, the crab dances, the boat rocks on its waves.
 - Trophies jump, then the empty round place in the cabinet lights up. What stood there is UNDECIDED.
 - Scarves and bags swing, also from a puff; the ball bounces; the red crayon draws a fish that swims off the sheet.
 
-The teacher, an old turtle (the user's picture), floats on the right of the corridor. He nods off, starts up and pretends that he was awake. In the first talk he waits for the break, praises the questions of the missing pupil and sends the hero to the street for the clapper; afterwards he only asks whether the break has come. Place, size and texts are proposals.
+The teacher, an old turtle (the user's picture), floats on the right of the corridor. He nods off, starts up and pretends that he was awake. In the first talk he waits for the break, praises the questions of the missing pupil and sends the hero to the street for the clapper; afterwards he only asks whether the break has come. If the hero already carries the clapper, he recognizes it and asks to hang it back. After the first ring he starts up, the hero swims to him by itself, and he gives the key to the yellow locker; later he enjoys the break. Every ring startles him. Place, size and texts are proposals.
 
-**Not built:** fitting the clapper into the bell and what follows: the fry, their game, the key to the yellow locker.
+**Not built:** the yellow locker, so its key has no use yet; the fry and their game.
 
 **The classroom** (behind the middle door of the corridor): the user's picture of a biology lesson. Ten things react to a click: chart, books, skull, drawers, the chalk skeleton that swims around the board, three jars, a seashell and a blue notebook with crosses like those on the hero's map. What they do, the notebook, the empty desk and all remarks are proposals.
 

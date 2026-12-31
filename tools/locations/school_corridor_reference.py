@@ -3,7 +3,8 @@
 python tools/locations/school_corridor_reference.py [part ...]
 
 `reference/school_corridor.png` is that picture on our grid, `school_corridor_full.webp` the same four times finer,
-see `animation.py`. The bell hangs smaller than in the picture and has no clapper, as the user asked.
+see `animation.py`. The bell hangs smaller than in the picture and has no clapper, as the user asked;
+`bell_ringing` is the same bell once the hero has put the clapper back.
 Coordinates are art pixels of the view. Rebuilding overwrites edits made by hand.
 """
 
@@ -46,6 +47,13 @@ BEHIND_BELL = ((199, 62), (254, 61), (255, 78), (258, 98), (264, 108), (264, 118
 HOOK = 236.8, 73.0  # in the picture
 HANGS = 233.0, 74.0  # in the game
 SMALLER = 0.76
+MOUTH = (
+    (218.3, 116.4), (219.5, 114), (223, 111.6), (230, 110.3), (237, 109.9), (245, 109.2), (253, 108.9), (257.5, 110), (258.6, 113),
+    (257, 116), (250, 119.5), (243, 122.2), (234, 122.8), (225, 121.3), (219.5, 119),
+)  # fmt: skip
+CLAPPER_PIN = 237.7, 94.0  # deep inside the bell
+CLAPPER_ROD, CLAPPER_BALL = (235.4, 240.0), (238.0, 117.7, 4.1, 4.1)
+MAX_LEAN = 24.0  # there the clapper hits the wall
 SHADOW = 0.88, 0.83, 0.87  # what a shadow leaves of the color of the wall
 
 # ---- the coat rack
@@ -218,12 +226,24 @@ def bracket(paint):
     return mask
 
 
-def hanging_bell(paint, angle):
+def hanging_bell(paint, angle, lean=None):
+    """`lean` is the angle of the clapper to the bell; without it there is no clapper."""
     X, Y = turned(paint.X, paint.Y, HANGS, angle)
     at = HOOK[0] + (X - HANGS[0]) / SMALLER, HOOK[1] + (Y - HANGS[1]) / SMALLER
     mask = looked_up(cut(BELL), at)
     paint.picture(mask, without_clapper(), at)
+    if lean is not None:
+        clapper(paint, at, lean)
     return mask
+
+
+def clapper(paint, at, lean):
+    """The clapper of the picture; its rod goes on above the rim, where the picture hides it."""
+    x, y = turned(*at, CLAPPER_PIN, lean)
+    left, right = CLAPPER_ROD
+    rod = (x > left) & (x < right) & (y > CLAPPER_PIN[1]) & (y < CLAPPER_BALL[1])
+    ball = ellipse(x, y, *CLAPPER_BALL) < 0
+    paint.picture((rod | ball) & looked_up(cut(MOUTH), at), FULL, (x, np.maximum(y, 111.4)))
 
 
 @lru_cache
@@ -288,13 +308,13 @@ def front():
 
 
 # -------------------------------------------------------------------- bell
-def bell_frame(angle):
+def bell_frame(angle, lean=None):
     paint = Paint(BELL_BOX)
     in_front = bracket(Paint(BELL_BOX))
     shadow = Paint(BELL_BOX)
     shadow.X, shadow.Y = paint.X + 3, paint.Y - 3
     paint.picture(hanging_bell(shadow, angle) & ~in_front, healed(), tint=np.array(SHADOW))
-    hanging_bell(paint, angle)
+    hanging_bell(paint, angle, lean)
     return paint.frame()
 
 
@@ -304,6 +324,19 @@ def bell_idle():
 
 def bell_react():
     return [bell_frame(round(40 * fade(i, 54) * math.sin(i * 0.56), 1)) for i in range(55)]
+
+
+def ringing_idle():
+    return [bell_frame(round(1.8 * math.sin(a), 2), round(3 * math.sin(a - 0.9), 1)) for a in (i / 48 * math.tau for i in range(48))]
+
+
+def ringing_react():
+    """The clapper is late and hits the wall whenever the bell turns back; the sound "school_bell" has the same beats."""
+    out = []
+    for i in range(41):
+        swing, lean = 30 * fade(i, 40) * math.sin(i * 0.56), 1.7 * MAX_LEAN * fade(i, 40) ** 0.5 * math.sin(i * 0.56 - 0.9)
+        out.append(bell_frame(round(swing, 1), round(max(-MAX_LEAN, min(MAX_LEAN, lean * min(1, i / 2))), 1)))
+    return out
 
 
 # --------------------------------------------------------------- coat rack
@@ -815,6 +848,7 @@ def loop(frames):
 PARTS = {
     "background": lambda: save_parts({f"{CORRIDOR}/background": {"corridor": background, "front": front}}, []),
     "bell": animated("bell", "bell", loop(bell_idle), bell_react),
+    "bell_ringing": animated("bell", "bell_ringing", loop(ringing_idle), ringing_react),
     "scarves": animated("scarves", "scarves", loop(scarves_idle), scarves_react),
     "bags": animated("bags", "bags", lambda: still(bags_frame(0, 0)), bags_react),
     "locker_eyes": animated("locker_eyes", "locker_eyes", lambda: still(locker_frame("locker_eyes", 0).frame()), eyes_react),
