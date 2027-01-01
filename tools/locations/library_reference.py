@@ -43,6 +43,21 @@ LEFT_RAIL = (306, 88), (286.2, 200), (268, 300), (257.5, 358)
 RIGHT_RAIL = (341, 84), (331, 150), (321.8, 200), (308.7, 300), (300, 358)
 RUNGS = ((306, 336, 94.5), (302, 332, 116.8), (298, 328, 137.6), (294, 326, 158.2), (290, 322, 179.2), (286, 319, 200.4), (283, 315, 222.4), (279, 312, 244.4), (275, 308, 266.6), (271, 304, 289.6), (266, 300, 313), (262, 297, 335.8), (262, 294, 359.6))
 KNOBS = (305.5, 89, 7.6, 8.4), (342, 84.6, 7.6, 8.2), (257.2, 364, 9.6, 9.6), (300.4, 364.3, 10.4, 9.8)
+# behind it, from the top: where a board is seen left and right of the ladder, the shelf that is laid out anew,
+# a clean piece of the board, the books that stand there; None is a gap
+SHELVES = (
+    ((295, 92), (352, 85), (297, 345), (352, 398), ()),
+    ((280, 144), (346, 138), (297, 347), (398, 440), ("plum", "blue", "green", "purple")),
+    ((262, 192), (334, 188), (286, 336), (334, 400), ("olive", "brown", "pair", "teal", None)),
+    ((256, 241), (328, 237), (269, 328), (328, 392), ("crimson", "violet", "green", "red", "purple")),
+    ((256, 286), (322, 285), (265, 323), (324, 392), ("blue", "brown", "olive", "gold", "green")),
+    ((314, 338), (340, 338), (253, 318), (314, 360), ("orange", "violet", None, "moss", "ruby", "teal")),
+)
+SPINES = {  # left, right, top, bottom
+    "plum": (412, 428, 93, 134), "purple": (337, 348, 153, 187), "crimson": (348, 360, 155, 187), "blue": (329, 339, 203, 236), "teal": (339, 347, 208, 236),
+    "olive": (347, 359, 205, 236), "gold": (411, 425, 206, 236), "violet": (324, 336, 251, 284), "pair": (336, 348, 255, 284), "green": (406, 418, 253, 284),
+    "red": (438, 448, 253, 284), "brown": (351, 361, 303, 337), "moss": (399, 413, 300, 337), "orange": (417, 431, 297, 337), "ruby": (436, 448, 301, 337),
+}  # fmt: skip
 LADDER_BOX = 246, 74, 186, 302
 LADDER_GOES = 76
 
@@ -66,13 +81,11 @@ STACK = (  # from the lowest book to the highest
     ((717, 315.8), (757, 315.8), (759.4, 319), (759, 327.4), (756, 329.2), (718.6, 329.2), (718.8, 320)),
 )
 
-# ---- the corner for reading
-CHAIR_BOX = 778, 234, 126, 120
+# ---- the corner for reading; the librarian has brought his own armchair, see tools/characters/octopus_librarian.py
 CHAIR_BACK = (
     (803, 308), (798, 300), (796, 290), (797, 281), (803, 274), (811, 270.6), (812.4, 263), (819, 258.4), (825, 257.6), (831, 259), (834, 254),
     (842, 250), (850, 249), (858, 251.6), (863, 258), (872, 257), (879, 262), (883, 270.4), (890, 272), (896.4, 280), (898.4, 290), (893, 302), (888, 308), (882, 330), (808, 330),
 )  # fmt: skip
-CUSHION = (805.4, 335), (808, 331), (816, 328.4), (845, 327.6), (860, 328.4), (867, 330), (870, 334), (870, 347), (866, 350), (820, 350), (808, 348), (805.4, 345)
 LAMP_BOX = 862, 186, 98, 112
 SHADE = (
     (898, 252), (892, 248), (885, 240), (883.6, 233), (886, 228), (891.4, 225), (892, 219), (899, 214.4), (903.6, 214), (907, 209.6), (914, 208.4),
@@ -92,10 +105,12 @@ BOOKS = {
 PAGE, PAGE_SHADE = np.array((255, 250, 226)), np.array((214, 196, 176))
 
 
-# ---- the door: its opening, the leaf that is taken away, and what of the corridor is seen (screen pixels there)
-OPENING = (19.6, 378), (19.6, 210), (23.4, 192), (30.6, 177), (40, 166.6), (54, 166.6), (64, 175), (72, 187), (77, 200), (79, 218), (79, 367)
+# ---- the door: the leaf that is taken away, and what of the corridor is seen (screen pixels there)
 LEAF = (91.6, 372), (91.6, 214), (94, 203), (101, 193), (113, 190), (126, 189), (139, 196), (141, 216), (142, 280), (148, 288), (148, 301), (142, 306), (142, 376), (128, 376)
-HINGES = (85, 235, 94, 253), (85, 329, 94, 349)
+# where the front of the frame ends on the right, at the wall and at its depth; the picture shows it only above the leaf
+FRAME_OUTER = (184, 190, 196, 204, 212, 222), (107, 109, 110.6, 112.4, 113.4, 114)
+FRAME_INNER = (184, 190, 196, 204, 212, 222), (97.4, 99.4, 100.8, 102, 102.7, 103)
+POST_EDGE = 117
 CORRIDOR_AT, CORRIDOR_SIZE = (437, 737), 0.42
 FLOOR_LINE = 317
 
@@ -183,6 +198,41 @@ def daylight(picture):
     return out
 
 
+@lru_cache
+def opening():
+    """What is seen through the door, row by row; its edge is smooth, without the crumbs of the picture."""
+    r, b = (PICTURE[..., i].astype(int) for i in (0, 2))
+    mask = np.zeros((H, W), bool)
+    rows, edges = range(165, 372), []
+    for y in rows:
+        cool = np.flatnonzero(b[y, 16:84] > r[y, 16:84] - 12) + 16
+        edges.append((cool[0], cool[-1]) if y < FLOOR_LINE - 8 and len(cool) > 3 else (None, None))
+    known = [(y, *edge) for y, edge in zip(rows, edges) if edge[0] is not None]
+    left = np.minimum.accumulate([np.median([k[1] for k in known[max(0, i - 2) : i + 3]]) for i in range(len(known))])
+    right = np.maximum.accumulate([np.median([k[2] for k in known[max(0, i - 2) : i + 3]]) for i in range(len(known))])
+    left, right = (np.convolve(np.pad(v.astype(float), 5, "reflect", reflect_type="odd"), np.ones(11) / 11, "valid") for v in (left, right))
+    for (y, *_), a, c in zip(known, left, right):
+        mask[y, round(max(a, 20)) : round(min(c, 78)) + 1] = True
+    mask[known[-1][0] + 1 : 366, 20:79] = True
+    return mask
+
+
+def framed(out):
+    """One unbroken dark line around the opening, and wood right beside it instead of crumbs of the old view."""
+    inside = opening()
+    line = grow(inside) & ~inside & (ROWS < 366)
+    plant = (PICTURE[..., 1].astype(int) > PICTURE[..., 0].astype(int) + 8) & (ROWS > 346)
+    line &= ~plant
+    out = out.copy()
+    beyond = grow(grow(grow(inside))) & ~inside & ~line & (ROWS < 366) & ~plant
+    for y, x in zip(*np.nonzero(beyond)):
+        red, green, blue = (int(v) for v in out[y, x])
+        if blue > red - 18 or red + green + blue < 150:
+            out[y, x] = out[y, x + (4 if x > 50 else -4)]
+    out[line] = INK
+    return out
+
+
 def corridor_seen(out):
     """Through the door one sees the wall across the corridor: its window, the coats and bags and the bench."""
     full = Image.open(REFERENCE / "school_corridor_full.webp").convert("RGB")
@@ -193,12 +243,12 @@ def corridor_seen(out):
     x0, y0, x1, y1 = (v * k for v in (x0, max(y0, 0), x0 + wide * step, CORRIDOR_AT[1]))
     view = np.array(full.resize((wide, high), Image.Resampling.LANCZOS, (x0, y0, x1, y1))).astype(float)
     view = view * 0.88 + np.array((196, 190, 222)) * 0.12  # a little haze, it is farther away
-    seen = coarse(cut(OPENING), 0.5) & (ROWS < FLOOR_LINE)
+    seen = opening() & (ROWS < FLOOR_LINE)
     laid = out.copy()
     laid[top : top + high, left : left + wide] = view.astype(np.uint8)
     out = np.where(seen[..., None], laid, out)
     # the floor there: what lay under the corals, and the shadow of the bench
-    floor = coarse(cut(OPENING), 0.5) & (ROWS >= FLOOR_LINE) & (ROWS < FLOOR_LINE + 5)
+    floor = opening() & (ROWS >= FLOOR_LINE) & (ROWS < FLOOR_LINE + 5)
     out = np.where(floor[..., None], out[np.clip(2 * FLOOR_LINE + 10 - ROWS, 0, H - 1), COLUMNS], out)
     shade = floor & (ROWS < FLOOR_LINE + 3) & (COLUMNS > 20) & (COLUMNS < 78)
     return np.where(shade[..., None], out * 0.80, out).astype(np.uint8)
@@ -207,9 +257,6 @@ def corridor_seen(out):
 def without_leaf(out):
     """The door opens into the corridor: here are only the frame, the post beside it, the wall and the floor."""
     source = out.copy()
-    for a, top, b, bottom in HINGES:
-        for y in range(top, bottom):
-            source[y, a:b] = out[2 * top - 1 - y, a:b]
     leaf = grow(coarse(cut(LEAF), 0.02))
     out = source.copy()
     new = source.copy()
@@ -226,39 +273,97 @@ def without_leaf(out):
         new[y, 112:150] = np.clip(beside[min(y, 350)] + np.pad(patch[turn if turn < 38 else 75 - turn], ((0, 4), (0, 0)), "reflect") * 0.8, 0, 255)
     for y in range(354, 364):  # the skirting board
         new[y, 112:150] = source[y, [143 + abs((x % 20) - 10) for x in range(112, 150)]]
-    for y in range(188, 364):  # the post goes on down to the floor
-        turn = (y - 188) % 60
-        new[y, 97:119] = source[150 + (turn if turn < 30 else 59 - turn), 97:119]
-        new[y, 119:122] = new[y, 119:122] * np.array((0.72, 0.82, 0.92))[:, None]
-    # the frame: its depth, then its left side seen in a mirror
-    for y in range(188, 369):
-        outer = round(np.interp(y, (188, 196, 208, 220), (110, 112, 113, 114)))
-        inner = outer - 12
-        row = 428 - y if y < 214 else y if y < 322 else 644 - y
-        deep = 428 - y if y < 214 else min(y, 365)
+    for y in range(188, 206):  # without a seam to the wall above the leaf
+        share = (y - 187) / 19
+        new[y, 120:150] = new[y, 120:150] * share + source[375 - y, 120:150] * (1 - share)
+    for y in range(184, 364):  # the post goes on down to the floor
+        turn = (y - 184) % 60
+        new[y, 105:POST_EDGE] = source[150 + (turn if turn < 30 else 59 - turn), 105:POST_EDGE]
+        new[y, POST_EDGE] = INK
+        new[y, POST_EDGE + 1 : POST_EDGE + 4] = new[y, POST_EDGE + 1 : POST_EDGE + 4] * np.array((0.70, 0.82, 0.92))[:, None]
+    # the frame: its depth of two boards, then its front with the wood of its left side; every edge is one line
+    for y in range(184, 369):
+        outer, inner = (round(float(np.interp(y, *edge))) for edge in (FRAME_OUTER, FRAME_INNER))
+        turn = (y - 184) % 116
+        row = 262 + (turn if turn < 58 else 115 - turn)
+        if y >= 231:
+            new[y, 80:91] = source[row, 80:91]
         for x in range(91, inner):
-            new[y, x] = source[max(deep, 222), 181 - x] * (0.80 - 0.012 * (x - 91)) * np.array((0.88, 0.82, 1.12))
-        for x in range(inner, outer):
-            new[y, x] = source[row, 19 - (x - inner)]
+            grain = (0, 5, -4, 3, 7, -3, 2, -6)[x % 8] + (4 if (y + x * 37) % 97 < 26 else 0)  # the wood runs upright
+            new[y, x] = np.array((86, 47, 48)) + grain - 1.6 * (x - 91)
+        new[y, 91] = (58, 30, 36)
+        for x in range(inner + 1, outer):
+            t = (x - inner - 1) / max(outer - inner - 2, 1)
+            new[y, x] = source[row, round(16 - 9 * t)]
+        new[y, inner + 1] = np.minimum(new[y, inner + 1] * 1.0 + np.array((34, 26, 14)), 255)  # the light edge
+        new[y, outer - 1] = new[y, outer - 1] * 0.74
         new[y, [inner, outer]] = INK
         if y < 364:
             new[y, outer + 1] = new[y, outer + 1] * 0.7
-    new[367, 91:101] = INK
-    new[368, 102:115] = INK
+    new[366, 80:103] = INK
+    new[367:369, 80:102] = source[372:374, 80:102]
+    new[368, 103:115] = INK
     # the floor: lit below the line where the light from the corridor ends, in the shadow above it
     for y in range(364, 379):
         for x in range(80, 152):
-            if x < 115 and y <= (368 if x >= 101 else 367):
+            if x < 115 and y <= (368 if x >= 103 else 366):
                 continue
             lit = y > 370 + 0.28 * (x - 115)
             new[y, x] = source[757 - y, x] if lit else source[y, 146 + abs(x % 28 - 14)]
-    return np.where(leaf[..., None], new, out)
+    frame = leaf | (COLUMNS >= 80) & (COLUMNS < 104) & (ROWS > 230) & (ROWS < 369)
+    return np.where(frame[..., None], new, out)
+
+
+def board_top(x, guess):
+    """The first bright row of a shelf board in this column of the picture."""
+    tone = PICTURE[:, x - 2 : x + 3].astype(float).sum(axis=(1, 2))
+    rows = range(round(guess) - 4, round(guess) + 5)
+    return max(rows, key=lambda y: tone[y] + tone[y + 1] + tone[y + 2] - tone[y - 1] - tone[y - 2] - tone[y - 3])
+
+
+def behind_ladder(out):
+    """The ladder rolls away, so there are whole shelves behind it: boards like their right ends, books like other books."""
+    source, out = PICTURE, out.copy()
+    wall = np.median(source[296:301, 365:385].reshape(-1, 3), axis=0)
+    lines = []
+    for (x0, y0), (x1, y1), *_ in SHELVES:
+        y0, y1 = board_top(x0, y0), board_top(x1, y1)
+        lines.append(lambda x, x0=x0, y0=y0, x1=x1, y1=y1: round(y0 + (y1 - y0) * (x - x0) / (x1 - x0)))
+    for number, (_, _, (start, end), _, books) in enumerate(SHELVES):
+        for x in range(start, end):  # the empty shelf, darkest under the board above it
+            above = lines[number - 1](x) + 10 if number else 73
+            floor = lines[number](x)
+            if number == 0 and 313 <= x < 334:
+                continue  # seen between the knobs of the ladder
+            for y in range(above, floor):
+                out[y, x] = wall * (0.8 if y - above < 4 else 1.0)
+        x = start + 1
+        for name in books:
+            if name is None:
+                x += 7
+                continue
+            left, right, top, bottom = SPINES[name]
+            floor = lines[number](x + (right - left) // 2) - 1
+            right = min(right, left + end - x)
+            shade = 0.70 + 0.16 * (x - start) / (end - start)  # the corner behind the ladder lies in shadow
+            out[floor - (bottom - top) : floor, x : x + right - left] = source[top:bottom, left:right] * shade
+            x += right - left
+    for number, ((x0, _), (x1, _), _, (clean, until), _) in enumerate(SHELVES[:-1]):  # the lowest books stand on the base
+        wide = until - clean
+        for x in range(x0 + 2, x1 + 1):
+            turn = (x1 - x) % (2 * wide)
+            column = clean + (turn if turn < wide else 2 * wide - 1 - turn)
+            top, there = lines[number](x), board_top(column, lines[number](column))
+            out[top - 1 : top + 10, x] = source[there - 1 : there + 10, column] * (0.84 + 0.16 * (x - x0) / (x1 - x0))
+    for x in range(253, 313):  # the base
+        out[336:367, x] = source[336:367, 314 + abs((312 - x) % 88 - 44)]
+    return out
 
 
 @lru_cache
 def background_now():
-    out = corridor_seen(without_leaf(PICTURE))
-    # behind the ladder: rungs from above and below, then the rails from both sides
+    out = framed(corridor_seen(without_leaf(PICTURE)))
+    # no crumb of the ladder stays: rungs from above and below, then the rails from both sides
     hole = grow(grow(coarse(ladder_mask(), 0.05)))
     hole[2:] |= hole[:-2].copy()  # the shadows of the rungs
     rails = np.zeros(hole.shape, bool)
@@ -273,6 +378,7 @@ def background_now():
     gold = (hole | knobs) & (out[..., 0] > 150) & (out[..., 2] < 100)  # crumbs of the ladder in what was laid over it
     out = sideways(out, grow(gold), 3)
     out[365:376, 246:312] = PICTURE[365:376, 322:388]  # the floor without the shadow of the wheels
+    out = behind_ladder(out)
     for (x, y), (rx, ry), _, dark in BOOKS.values():  # the empty places of the shining books
         gap = box(round(x - rx), round(y - ry), round(x + rx), round(y + ry))
         shade = np.clip((ROWS - y + ry) / (2 * ry), 0, 1)[..., None]
@@ -302,7 +408,14 @@ def background_now():
     for x in range(756, 772):
         mirrored[:, x] = out[:, 769 + 769 - x]
     out = np.where(side[..., None], mirrored, out)
-    return sideways(out, stack & ~side, 8)
+    out = sideways(out, stack & ~side, 8)
+    # where the empty armchair peeks out behind the librarian: the shelf goes on, below it the wood and the floor
+    out[260:334, 784:808] = out[260:334, 758:782]
+    out[:360] = sideways(out, box(780, 334, 897, 360), 12)[:360]
+    under = np.arange(780, 897)
+    out[360:375, 780:897] = out[360:375, 768 + np.abs((under - 768) % 22 - 11)]  # the floor left of it, not the foot of the lamp
+    shadow = ellipse(COLUMNS, ROWS, 842, 373, 60, 8) < 0
+    return np.where((shadow & (ROWS >= 361))[..., None], out * 0.76, out).astype(np.uint8)
 
 
 def layer(picture, alpha=None):
@@ -486,37 +599,6 @@ def stack_react():
     return out + [stack(STILL)]
 
 
-# ------------------------------------------------------------------- chair
-def chair(back=0.0, seat=0.0, puff=-1):
-    """Things here only grow: the same chair stands in the background."""
-    paint = Paint(CHAIR_BOX)
-    if back:
-        fan = 1 + 0.05 * back
-        at = 847.6 + (paint.X - 847.6) / fan, 330 + (paint.Y - 330) / (1 + 0.075 * back)
-        paint.picture(looked_up(cut(CHAIR_BACK), at) & (paint.Y < 329), FULL, at)
-    if seat:
-        tall = 1 + 0.30 * seat
-        at = paint.X, 350 + (paint.Y - 350) / tall
-        paint.picture(looked_up(cut(CUSHION), at), FULL, at)
-    if puff >= 0:
-        for k in range(7):
-            size = 1.1 + (k * 3 % 4) * 0.55
-            bx, by = 815 + k * 9.5 + 2 * math.sin(puff * 0.5 + k), 328 - puff * (1.6 + (k * 5 % 3) * 0.7) - k % 3 * 3
-            if puff < 24 - k % 4 * 3 and by > 240:
-                far = np.hypot(paint.X - bx, paint.Y - by)
-                paint.fill(far < size + 0.7, (120, 190, 214))
-                paint.fill(far < size - 0.3, (196, 240, 246))
-    return paint.frame()
-
-
-def chair_react():
-    out = [chair()]
-    for i in range(1, 34):
-        power = math.exp(-i / 9)
-        out.append(chair(round(abs(math.sin(i * 0.75)) * power, 2), round(abs(math.cos(i * 0.75)) * power, 2) if i > 1 else 0.5, i))
-    return out + [chair()]
-
-
 # -------------------------------------------------------------------- lamp
 def lamp(on):
     """What is near the lamp is painted once more in its light."""
@@ -666,13 +748,12 @@ PARTS = {
     "cabinet": animated("cabinet", loop(cabinet_idle), cabinet_react),
     "bell": animated("bell", still(bell), bell_react),
     "stack": animated("stack", still(lambda: stack(STILL)), stack_react),
-    "chair": animated("chair", still(chair), chair_react),
     "lamp": animated("lamp", still(lambda: lamp(0)), lamp_react),
     **{name: animated(name, loop(jelly_idle, name), lambda name=name: jelly_react(name)) for name in JELLYFISH},
     **{name: animated(name, loop(book_idle, name), lambda name=name: book_react(name)) for name in BOOKS},
 }
 BOXES = {
-    "globe": GLOBE_BOX, "ladder": LADDER_BOX, "cabinet": CABINET_BOX, "bell": BELL_BOX, "stack": STACK_BOX, "chair": CHAIR_BOX, "lamp": LAMP_BOX,
+    "globe": GLOBE_BOX, "ladder": LADDER_BOX, "cabinet": CABINET_BOX, "bell": BELL_BOX, "stack": STACK_BOX, "lamp": LAMP_BOX,
     **{name: jelly_box(name) for name in JELLYFISH}, **{name: book_box(name) for name in BOOKS},
 }  # fmt: skip
 

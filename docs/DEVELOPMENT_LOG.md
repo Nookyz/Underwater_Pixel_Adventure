@@ -2,6 +2,12 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2027-01-01: The librarian
+- The old octopus from the user's picture sits in the library (`octopus_librarian.py`, fine grid). Animations: `idle` (reads, turns a page), `bell` (once: startled), and the moods `calm`, `explain`, `thoughtful`, `surprised`, `happy`, `sad`, each with `_talk`. Size approved.
+- On the user's approval his armchair replaced the empty one; the old one is gone from the background, and its assets were deleted.
+- `Librarian` looks up when the bell on the desk rings (`ReactingObject.reacted`). Missing: his talk and the quest about the books. Waits for the user's approval.
+- On the user's wish he sits lower, the frame of the library door is redrawn, and the shelves behind the rolling ladder have whole books and boards (`behind_ladder` in `library_reference.py`). The rolling animation itself is unchanged.
+
 ## 2027-01-01: Hide-and-seek
 - The first ring starts a break: the fry rush out and announce the game; the hero counts to five with closed eyes, the screen is dark, and they hide in three rooms (`SchoolBreak`, `Eyelids`, `HiddenFry`). The found ones wait in the corridor and wake the teacher at the end.
 - On the user's wish they no longer follow the hero. They wait on the market lane and wake the gatekeeper there once his bubble has burst (`GuardAwakening`). He got the animations `wake`, `awake` and `awake_talk`; the old ones are unchanged.

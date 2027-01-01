@@ -29,7 +29,8 @@
 [ext_resource type="SpriteFrames" path="res://assets/locations/library/ladder/ladder_frames.tres" id="ladder"]
 [ext_resource type="SpriteFrames" path="res://assets/locations/library/cabinet/cabinet_frames.tres" id="cabinet"]
 [ext_resource type="SpriteFrames" path="res://assets/locations/library/lamp/lamp_frames.tres" id="lamp"]
-[ext_resource type="SpriteFrames" path="res://assets/locations/library/chair/chair_frames.tres" id="chair"]
+[ext_resource type="Script" path="res://scripts/interaction/librarian.gd" id="librarian"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/octopus_librarian/octopus_librarian_frames.tres" id="octopus_librarian"]
 [ext_resource type="SpriteFrames" path="res://assets/locations/library/bell/bell_frames.tres" id="bell"]
 [ext_resource type="SpriteFrames" path="res://assets/locations/library/stack/stack_frames.tres" id="stack"]
 [ext_resource type="AudioStream" path="res://assets/audio/cabinet.wav" id="snd_cabinet"]
@@ -421,25 +422,25 @@ stream = ExtResource("snd_lamp")
 volume_db = -11.0
 pitch_scale = 1.0
 
-[node name="Chair" type="Area2D" parent="Interactables"]
-position = Vector2(1682, 588)
-script = ExtResource("reacting")
-text_id = "LIB_CHAIR"
+[node name="Librarian" type="Area2D" parent="Interactables"]
+position = Vector2(1684, 600)
+script = ExtResource("librarian")
+speaks_when_used = true
+text_id = "LIB_OCTOPUS"
 
-[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Chair"]
-sprite_frames = ExtResource("chair")
+[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Librarian"]
+sprite_frames = ExtResource("octopus_librarian")
 animation = &"idle"
 
-[node name="Shape" type="CollisionPolygon2D" parent="Interactables/Chair"]
-polygon = PackedVector2Array(-112, 37, -90, 24, -90, -28, -42, -73, 10, -88, 63, -73, 113, -28, 113, 24, 120, 52, 100, 157, -92, 157)
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/Librarian"]
+polygon = PackedVector2Array(-145, 22, -122, -52, -60, -58, -46, -138, 0, -166, 48, -142, 66, -104, 112, -78, 142, -34, 144, 32, 130, 106, 70, 168, -30, 156, -132, 138, -140, 60)
 
-[node name="Approach" type="Marker2D" parent="Interactables/Chair"]
-position = Vector2(8, 322)
+[node name="Approach" type="Marker2D" parent="Interactables/Librarian"]
+position = Vector2(-292, 274)
 
-[node name="Sound" type="AudioStreamPlayer" parent="Interactables/Chair"]
+[node name="Sound" type="AudioStreamPlayer" parent="Interactables/Librarian"]
 stream = ExtResource("snd_chair")
 volume_db = -9.0
-pitch_scale = 1.0
 
 [node name="Bell" type="Area2D" parent="Interactables"]
 position = Vector2(1174, 576)
@@ -543,5 +544,6 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 
+[connection signal="reacted" from="Interactables/Bell" to="Interactables/Librarian" method="look_up"]
 [connection signal="found" from="Interactables/FryPink" to="FryShoal" method="join"]
 [connection signal="said" from="FryShoal" to="." method="_on_said"]
