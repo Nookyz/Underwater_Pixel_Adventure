@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="item"]
+[ext_resource type="Texture2D" path="res://assets/locations/library/lost_books/card_sand.png" id="icon"]
+[ext_resource type="PackedScene" path="res://scenes/ui/card_view.tscn" id="view"]
+
+[resource]
+script = ExtResource("item")
+id = &"card_sand"
+icon = ExtResource("icon")
+view_scene = ExtResource("view")

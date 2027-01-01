@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="item"]
+[ext_resource type="Texture2D" path="res://assets/items/book_expeditions.png" id="icon"]
+
+[resource]
+script = ExtResource("item")
+id = &"book_expeditions"
+icon = ExtResource("icon")

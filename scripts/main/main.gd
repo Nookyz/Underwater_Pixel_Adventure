@@ -35,6 +35,7 @@ func _ready() -> void:
 	_rooms.speech_made.connect(_say_as)
 	_rooms.room_left.connect(_speech.stop)
 	_rooms.talk_started.connect(_on_talk_started)
+	_rooms.view_requested.connect(_viewer.open)
 	_inventory.remark_made.connect(_say)
 	_speech.syllable_spoken.connect(_move_mouth)
 	_speech.hidden.connect(func() -> void: _rooms.get_player().show_mood(RemarkMoods.Mood.CALM))

@@ -14,6 +14,8 @@ signal remark_made(key: String)
 ## Someone else says something in passing: a key of localization/remarks.csv.
 signal speech_made(key: String, speaker: Node2D)
 signal talk_started(talk: DialogueData, talker: Talker)
+## Something in the room should be shown large.
+signal view_requested(item: ItemData)
 signal exit_used(target_room: String, target_entry: StringName)
 
 ## How long the hero looks at what it talks about.
@@ -53,6 +55,9 @@ func _ready() -> void:
 		if talker:
 			talker.talk_started.connect(talk_started.emit.bind(talker))
 			talker.talk_ended.connect(_swim_home)
+		var place := node as BookPlace
+		if place:
+			place.card_shown.connect(view_requested.emit)
 		var scenery := node as ReactingObject
 		if scenery:
 			scenery.player_startled.connect(_player.startle)

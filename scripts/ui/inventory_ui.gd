@@ -1,6 +1,7 @@
 class_name InventoryUI
 extends CanvasLayer
-## Row of floating bubbles that mirrors the items in GameState. A click on an item takes it
+## Row of floating bubbles that mirrors the items in GameState. It grows with them: one bubble is always free,
+## up to [constant GameState.CAPACITY]. A click on an item takes it
 ## in hand: it follows the cursor until it is used on something or put back.
 
 ## This item should be shown large.
@@ -12,6 +13,8 @@ signal remark_made(key: String)
 
 const SLOT_SCENE := preload("res://scenes/ui/bubble_slot.tscn")
 const SLOT_GAP := 15.0
+## The row is never shorter than this.
+const FEWEST_SLOTS := 3
 ## Far enough up to hide the largest bubble.
 const HIDDEN_OFFSET := -210.0
 const FLIGHT_TIME := 0.75
@@ -42,21 +45,12 @@ var _row_tween: Tween
 
 
 func _ready() -> void:
-	for i in GameState.CAPACITY:
-		var slot: BubbleSlot = SLOT_SCENE.instantiate()
-		slot.phase = i * 0.9
-		slot.clicked.connect(_on_slot_clicked.bind(slot))
-		slot.looked_at.connect(_on_slot_looked_at.bind(slot))
-		_row.add_child(slot)
-		_slots.append(slot)
-		_places.append("")
 	_row.hide()
 	_held_icon.hide()
 	_toggle.pressed.connect(_on_toggle_pressed)
 	_auto_close.timeout.connect(set_open.bind(false))
 	GameState.items_changed.connect(_refresh)
 	_refresh()
-	_place_slots()
 
 
 func _process(_delta: float) -> void:
@@ -90,7 +84,7 @@ func set_open(open: bool) -> void:
 			order * 0.035
 		).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT if open else Tween.EASE_IN)
 	if not open:
-		_row_tween.chain().tween_callback(_row.hide)
+		_row_tween.chain().tween_callback(_put_away)
 
 
 ## Puts the held item back into its bubble.
@@ -182,8 +176,7 @@ func _refresh() -> void:
 	var stacks := _get_stacks_by_place(_in_flight)
 	for i in _slots.size():
 		_slots[i].show_stack(stacks.get(_places[i]))
-	if not (_row_tween and _row_tween.is_running()):
-		_place_slots()
+	_place_slots()
 
 
 ## New stacks go where one has just left (the bottle turns into the map), else into the first free bubble.
@@ -195,8 +188,44 @@ func _assign_places() -> void:
 			_places[i] = ""
 			free.append(i)
 	for place in stacks:
-		if place not in _places:
-			_places[free.pop_front() if free else _places.find("")] = place
+		if place in _places:
+			continue
+		if free.is_empty():
+			if "" not in _places:
+				_add_slot()
+			free.append(_places.find(""))
+		_places[free.pop_front()] = place
+	while _slots.size() < _count_needed_slots():
+		_add_slot()
+
+
+## Everything up to the last item, and a free one after it.
+func _count_needed_slots() -> int:
+	var used := _places.size()
+	while used > 0 and _places[used - 1] == "":
+		used -= 1
+	return maxi(used, clampi(used + 1, FEWEST_SLOTS, GameState.CAPACITY))
+
+
+func _add_slot() -> void:
+	var slot: BubbleSlot = SLOT_SCENE.instantiate()
+	slot.phase = _slots.size() * 0.9
+	slot.position.y = _get_slot_y()
+	slot.clicked.connect(_on_slot_clicked.bind(slot))
+	slot.looked_at.connect(_on_slot_looked_at.bind(slot))
+	_row.add_child(slot)
+	_slots.append(slot)
+	_places.append("")
+	if _is_open:
+		slot.grow()
+
+
+## Out of sight the row loses the bubbles it does not need any more.
+func _put_away() -> void:
+	_row.hide()
+	while _slots.size() > _count_needed_slots() and not _slots.back().is_changing():
+		_places.pop_back()
+		(_slots.pop_back() as BubbleSlot).queue_free()
 
 
 func _get_stacks_by_place(skip_newest := 0) -> Dictionary[String, ItemStack]:
@@ -211,10 +240,13 @@ func _get_stacks_by_place(skip_newest := 0) -> Dictionary[String, ItemStack]:
 
 ## Bubbles hang from one line and make room for the ones that have grown.
 func _place_slots() -> void:
+	var is_moving := _row_tween != null and _row_tween.is_running()
 	var x := 0.0
-	for i in _slots.size():
-		_slots[i].position = Vector2(x, _get_slot_y())
-		x += _slots[i].size.x + SLOT_GAP
+	for slot in _slots:
+		slot.position.x = x
+		if not is_moving:
+			slot.position.y = _get_slot_y()
+		x += slot.size.x + SLOT_GAP
 
 
 func _get_slot_y() -> float:

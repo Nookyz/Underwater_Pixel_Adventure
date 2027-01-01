@@ -231,8 +231,6 @@ LOOK_LIB_CORRIDOR,The way back to the corridor.,Там школьный кори
 LOOK_LIB_SHELVES,Books right up to the ceiling!,Книги до самого потолка!
 LOOK_LIB_SHELVES_2,Even a hundred years are not enough to read them all.,Тут и за сто лет всё не прочитаешь.
 LOOK_LIB_WINDOW,Fish swim past. They are not allowed to make noise either.,Рыбки плывут мимо. И тоже не шумят.
-LOOK_LIB_GAPS,An empty place. A book is missing here.,Пустое место. Тут не хватает книги.
-LOOK_LIB_GAPS_2,Three books are gone. Who took them?,Трёх книг нет. Кто же их взял?
 LOOK_LIB_COUNTER,The desk of the librarian. He sits in his armchair instead.,"Стойка библиотекаря. А сам он сидит в кресле."
 LOOK_LIB_BLUE_BOOK,Somebody has not finished reading it.,Кто-то её не дочитал.
 LOOK_LIB_RUG,A soft rug with a shell.,Мягкий коврик с ракушкой.
@@ -324,3 +322,10 @@ SAY_GUARD_NOT_ASLEEP,"I was not asleep! I was on guard with my eyes closed!","Я
 SAY_GUARD_WHY,"To the city? And what for?","В город? А зачем?"
 SAY_GUARD_ORDER,"Nobody passes without a reason. Order is order!","Без причины не пропускаю. Порядок есть порядок!"
 SAY_FRY_GO_HOME,"We did it! And now back to school!","Получилось! А теперь обратно в школу!"
+LOOK_LIB_CARD_SOUP,"The ring of a plate and a drop. It smells so familiar!","Кружок от тарелки и капля. Пахнет так знакомо!"
+LOOK_LIB_CARD_SAND,"Sand! And a wet fin. Who lives where there is sand?","Песок! И мокрый плавник. Кто живёт там, где песок?"
+LOOK_LIB_CARD_BITE,"Somebody has bitten it. And what a square bite!","Кто-то откусил уголок. И укус какой-то квадратный!"
+LOOK_LIB_CARD_BITE_FILLED,"Now it stands in its place.","Теперь она на своём месте."
+LOOK_LIB_LOST_BOOK,"A book is peeking out behind the ladder!","За лестницей выглядывает книга!"
+LOOK_ITEM_BOOK_EXPEDITIONS,"The Great Expeditions! The corner is bitten off, and the bite is square.","Великие экспедиции! Уголок откушен, и укус квадратный."
+SAY_LIB_BOOK_BACK,"Oh! The Great Expeditions are back!","Ого! Великие экспедиции вернулись!"

@@ -121,11 +121,22 @@ func burst() -> void:
 		await get_tree().create_timer(FRAME_TIME).timeout
 	_burst_frame = null
 	await get_tree().create_timer(EMPTY_TIME).timeout
+	await grow()
+
+
+## A new bubble appears.
+func grow() -> void:
+	_is_bursting = true
 	_grow_sound.play()
 	for texture in grow_textures:
 		_burst_frame = texture
 		await get_tree().create_timer(FRAME_TIME).timeout
 	_is_bursting = false
+
+
+## Whether an animation is running that must come to its end.
+func is_changing() -> bool:
+	return _is_bursting or _is_popping
 
 
 func _get_bubble(swollen := false) -> Texture2D:

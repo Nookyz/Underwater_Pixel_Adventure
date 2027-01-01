@@ -42,6 +42,21 @@
 [ext_resource type="AudioStream" path="res://assets/audio/ladder.wav" id="snd_ladder"]
 [ext_resource type="AudioStream" path="res://assets/audio/lamp.wav" id="snd_lamp"]
 [ext_resource type="AudioStream" path="res://assets/audio/stack.wav" id="snd_stack"]
+[ext_resource type="Script" path="res://scripts/interaction/covered_pickup.gd" id="covered_pickup"]
+[ext_resource type="Script" path="res://scripts/interaction/book_place.gd" id="book_place"]
+[ext_resource type="Resource" path="res://resources/dialogues/librarian_first.tres" id="librarian_first"]
+[ext_resource type="Resource" path="res://resources/dialogues/librarian_later.tres" id="librarian_later"]
+[ext_resource type="Resource" path="res://resources/dialogues/librarian_returned.tres" id="librarian_returned"]
+[ext_resource type="Resource" path="res://resources/items/book_expeditions.tres" id="book_expeditions"]
+[ext_resource type="Texture2D" path="res://assets/locations/library/lost_books/expeditions_spine.png" id="expeditions_spine"]
+[ext_resource type="Texture2D" path="res://assets/locations/library/lost_books/expeditions_cover.png" id="expeditions_cover"]
+[ext_resource type="AudioStream" path="res://assets/audio/paper.wav" id="snd_paper"]
+[ext_resource type="Resource" path="res://resources/items/card_soup.tres" id="card_soup"]
+[ext_resource type="Texture2D" path="res://assets/locations/library/lost_books/card_soup.png" id="card_soup_picture"]
+[ext_resource type="Resource" path="res://resources/items/card_sand.tres" id="card_sand"]
+[ext_resource type="Texture2D" path="res://assets/locations/library/lost_books/card_sand.png" id="card_sand_picture"]
+[ext_resource type="Resource" path="res://resources/items/card_bite.tres" id="card_bite"]
+[ext_resource type="Texture2D" path="res://assets/locations/library/lost_books/card_bite.png" id="card_bite_picture"]
 
 [sub_resource type="ShaderMaterial" id="m_sway"]
 shader = ExtResource("wave_sway")
@@ -132,19 +147,6 @@ text_id = "LIB_WINDOW"
 
 [node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Window"]
 polygon = PackedVector2Array(300, 210, 335, 120, 425, 88, 510, 120, 548, 210, 510, 300, 425, 332, 335, 300)
-
-[node name="Gaps" type="Area2D" parent="Scenery"]
-script = ExtResource("scenery")
-text_id = "LIB_GAPS"
-
-[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/Gaps"]
-polygon = PackedVector2Array(818, 308, 900, 308, 900, 370, 818, 370)
-
-[node name="Shape2" type="CollisionPolygon2D" parent="Scenery/Gaps"]
-polygon = PackedVector2Array(736, 410, 806, 410, 806, 468, 736, 468)
-
-[node name="Shape3" type="CollisionPolygon2D" parent="Scenery/Gaps"]
-polygon = PackedVector2Array(714, 506, 794, 506, 794, 566, 714, 566)
 
 [node name="Counter" type="Area2D" parent="Scenery"]
 script = ExtResource("scenery")
@@ -361,6 +363,114 @@ stream = ExtResource("snd_globe")
 volume_db = -9.0
 pitch_scale = 1.0
 
+[node name="Expeditions" type="Area2D" parent="Interactables"]
+position = Vector2(858, 340)
+script = ExtResource("book_place")
+card = ExtResource("card_bite")
+book = ExtResource("book_expeditions")
+filled_flag = &"library.expeditions_filled"
+text_id = "LIB_CARD_BITE"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/Expeditions"]
+polygon = PackedVector2Array(-38, -27, 38, -27, 38, 27, -38, 27)
+
+[node name="Card" type="Sprite2D" parent="Interactables/Expeditions"]
+position = Vector2(-1, 13)
+texture = ExtResource("card_bite_picture")
+
+[node name="Book" type="Sprite2D" parent="Interactables/Expeditions"]
+visible = false
+position = Vector2(0, 1)
+texture = ExtResource("expeditions_cover")
+
+[node name="Approach" type="Marker2D" parent="Interactables/Expeditions"]
+position = Vector2(-40, 530)
+
+[node name="CardSound" type="AudioStreamPlayer" parent="Interactables/Expeditions"]
+stream = ExtResource("snd_paper")
+volume_db = -9.0
+
+[node name="BookSound" type="AudioStreamPlayer" parent="Interactables/Expeditions"]
+stream = ExtResource("snd_flying_book")
+volume_db = -8.0
+
+[node name="Atlas" type="Area2D" parent="Interactables"]
+position = Vector2(772, 440)
+script = ExtResource("book_place")
+card = ExtResource("card_sand")
+filled_flag = &"library.atlas_filled"
+text_id = "LIB_CARD_SAND"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/Atlas"]
+polygon = PackedVector2Array(-35, -25, 35, -25, 35, 25, -35, 25)
+
+[node name="Card" type="Sprite2D" parent="Interactables/Atlas"]
+position = Vector2(0, 11)
+texture = ExtResource("card_sand_picture")
+
+[node name="Book" type="Sprite2D" parent="Interactables/Atlas"]
+visible = false
+position = Vector2(0, -1)
+
+[node name="Approach" type="Marker2D" parent="Interactables/Atlas"]
+position = Vector2(-60, 430)
+
+[node name="CardSound" type="AudioStreamPlayer" parent="Interactables/Atlas"]
+stream = ExtResource("snd_paper")
+volume_db = -9.0
+
+[node name="BookSound" type="AudioStreamPlayer" parent="Interactables/Atlas"]
+stream = ExtResource("snd_flying_book")
+volume_db = -8.0
+
+[node name="Cookbook" type="Area2D" parent="Interactables"]
+position = Vector2(754, 536)
+script = ExtResource("book_place")
+card = ExtResource("card_soup")
+filled_flag = &"library.cookbook_filled"
+text_id = "LIB_CARD_SOUP"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/Cookbook"]
+polygon = PackedVector2Array(-38, -26, 38, -26, 38, 26, -38, 26)
+
+[node name="Card" type="Sprite2D" parent="Interactables/Cookbook"]
+position = Vector2(-1, 12)
+texture = ExtResource("card_soup_picture")
+
+[node name="Book" type="Sprite2D" parent="Interactables/Cookbook"]
+visible = false
+position = Vector2(0, 0)
+
+[node name="Approach" type="Marker2D" parent="Interactables/Cookbook"]
+position = Vector2(-60, 334)
+
+[node name="CardSound" type="AudioStreamPlayer" parent="Interactables/Cookbook"]
+stream = ExtResource("snd_paper")
+volume_db = -9.0
+
+[node name="BookSound" type="AudioStreamPlayer" parent="Interactables/Cookbook"]
+stream = ExtResource("snd_flying_book")
+volume_db = -8.0
+
+[node name="LostBook" type="Area2D" parent="Interactables" node_paths=PackedStringArray("cover")]
+position = Vector2(614, 638)
+script = ExtResource("covered_pickup")
+cover = NodePath("../Ladder")
+open_from = 14
+open_until = 58
+item = ExtResource("book_expeditions")
+taken_flag = &"library.book_expeditions_taken"
+text_id = "LIB_LOST_BOOK"
+
+[node name="Sprite" type="Sprite2D" parent="Interactables/LostBook"]
+texture = ExtResource("expeditions_spine")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/LostBook"]
+polygon = PackedVector2Array(-20, -42, 20, -42, 20, 40, -20, 40)
+
+[node name="Approach" type="Marker2D" parent="Interactables/LostBook"]
+position = Vector2(-24, 232)
+
 [node name="Ladder" type="Area2D" parent="Interactables"]
 position = Vector2(678, 450)
 script = ExtResource("reacting")
@@ -425,7 +535,11 @@ pitch_scale = 1.0
 [node name="Librarian" type="Area2D" parent="Interactables"]
 position = Vector2(1684, 600)
 script = ExtResource("librarian")
-speaks_when_used = true
+returned_talk = ExtResource("librarian_returned")
+book_flags = Array[StringName]([&"library.expeditions_filled", &"library.atlas_filled", &"library.cookbook_filled"])
+first_talk = ExtResource("librarian_first")
+later_talk = ExtResource("librarian_later")
+met_flag = &"library.librarian_met"
 text_id = "LIB_OCTOPUS"
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Librarian"]
@@ -434,6 +548,14 @@ animation = &"idle"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Interactables/Librarian"]
 polygon = PackedVector2Array(-145, 22, -122, -52, -60, -58, -46, -138, 0, -166, 48, -142, 66, -104, 112, -78, 142, -34, 144, 32, 130, 106, 70, 168, -30, 156, -132, 138, -140, 60)
+
+[node name="Hand" type="Marker2D" parent="Interactables/Librarian"]
+
+[node name="SpeechPoint" type="Marker2D" parent="Interactables/Librarian"]
+position = Vector2(-44, -150)
+
+[node name="RemarkPoint" type="Marker2D" parent="Interactables/Librarian"]
+position = Vector2(-44, -35)
 
 [node name="Approach" type="Marker2D" parent="Interactables/Librarian"]
 position = Vector2(-292, 274)
@@ -547,3 +669,5 @@ mouse_filter = 2
 [connection signal="reacted" from="Interactables/Bell" to="Interactables/Librarian" method="look_up"]
 [connection signal="found" from="Interactables/FryPink" to="FryShoal" method="join"]
 [connection signal="said" from="FryShoal" to="." method="_on_said"]
+[connection signal="filled" from="Interactables/Expeditions" to="Interactables/Librarian" method="rejoice"]
+[connection signal="said" from="Interactables/Librarian" to="." method="_on_said"]
