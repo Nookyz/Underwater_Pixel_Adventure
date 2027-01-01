@@ -1,0 +1,125 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_part.gd" id="part"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="data"]
+
+[sub_resource type="Resource" id="hello_line_1"]
+script = ExtResource("line")
+text = "LIBR_HELLO"
+mood = &"surprised"
+
+[sub_resource type="Resource" id="hello_line_2"]
+script = ExtResource("line")
+text = "LIBR_MINUTE"
+mood = &"calm"
+
+[sub_resource type="Resource" id="hello_choice_1"]
+script = ExtResource("choice")
+text = "LIBR_A_BOOK"
+next = &"book"
+
+[sub_resource type="Resource" id="hello_choice_2"]
+script = ExtResource("choice")
+text = "LIBR_A_FRIEND"
+next = &"friend"
+
+[sub_resource type="Resource" id="hello"]
+script = ExtResource("part")
+id = &"hello"
+lines = Array[ExtResource("line")]([SubResource("hello_line_1"), SubResource("hello_line_2")])
+choices = Array[ExtResource("choice")]([SubResource("hello_choice_1"), SubResource("hello_choice_2")])
+
+[sub_resource type="Resource" id="friend_line_1"]
+script = ExtResource("line")
+text = "LIBR_FRIEND"
+mood = &"sad"
+
+[sub_resource type="Resource" id="friend_line_2"]
+script = ExtResource("line")
+text = "LIBR_QUIET"
+mood = &"sad"
+
+[sub_resource type="Resource" id="friend_line_3"]
+script = ExtResource("line")
+text = "LIBR_MAPS"
+mood = &"thoughtful"
+
+[sub_resource type="Resource" id="friend_choice_1"]
+script = ExtResource("choice")
+text = "LIBR_A_WHERE"
+next = &"book"
+
+[sub_resource type="Resource" id="friend"]
+script = ExtResource("part")
+id = &"friend"
+lines = Array[ExtResource("line")]([SubResource("friend_line_1"), SubResource("friend_line_2"), SubResource("friend_line_3")])
+choices = Array[ExtResource("choice")]([SubResource("friend_choice_1")])
+
+[sub_resource type="Resource" id="book_line_1"]
+script = ExtResource("line")
+text = "LIBR_CABINET"
+mood = &"explain"
+
+[sub_resource type="Resource" id="book_line_2"]
+script = ExtResource("line")
+text = "LIBR_FORGOT"
+mood = &"sad"
+
+[sub_resource type="Resource" id="book_line_3"]
+script = ExtResource("line")
+text = "LIBR_GAPS"
+mood = &"thoughtful"
+
+[sub_resource type="Resource" id="book_choice_1"]
+script = ExtResource("choice")
+text = "LIBR_A_FIND"
+next = &"find"
+
+[sub_resource type="Resource" id="book_choice_2"]
+script = ExtResource("choice")
+text = "LIBR_A_WHO"
+next = &"who"
+
+[sub_resource type="Resource" id="book"]
+script = ExtResource("part")
+id = &"book"
+lines = Array[ExtResource("line")]([SubResource("book_line_1"), SubResource("book_line_2"), SubResource("book_line_3")])
+choices = Array[ExtResource("choice")]([SubResource("book_choice_1"), SubResource("book_choice_2")])
+
+[sub_resource type="Resource" id="who_line_1"]
+script = ExtResource("line")
+text = "LIBR_WHO"
+mood = &"thoughtful"
+
+[sub_resource type="Resource" id="who_choice_1"]
+script = ExtResource("choice")
+text = "LIBR_A_CARDS"
+next = &"find"
+
+[sub_resource type="Resource" id="who"]
+script = ExtResource("part")
+id = &"who"
+lines = Array[ExtResource("line")]([SubResource("who_line_1")])
+choices = Array[ExtResource("choice")]([SubResource("who_choice_1")])
+
+[sub_resource type="Resource" id="find_line_1"]
+script = ExtResource("line")
+text = "LIBR_CARDS"
+mood = &"happy"
+
+[sub_resource type="Resource" id="find_line_2"]
+script = ExtResource("line")
+text = "LIBR_READ"
+mood = &"calm"
+
+[sub_resource type="Resource" id="find"]
+script = ExtResource("part")
+id = &"find"
+lines = Array[ExtResource("line")]([SubResource("find_line_1"), SubResource("find_line_2")])
+choices = Array[ExtResource("choice")]([])
+
+[resource]
+script = ExtResource("data")
+parts = Array[ExtResource("part")]([SubResource("hello"), SubResource("friend"), SubResource("book"), SubResource("who"), SubResource("find")])

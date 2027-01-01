@@ -2,6 +2,11 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2027-01-01: The first lost book
+- The librarian talks (`Librarian` is a `Talker` now): the first ring of the bell brings the hero to him. Three cards with traces stand in the empty places (`BookPlace`), Great Expeditions stands behind the ladder (`CoveredPickup`) and can be put back. Art: `library_books.py`.
+- The user kept the three books and chose which one hides behind the ladder. Open: which book lies in the yellow locker. Texts, traces and art are proposals. Waits for the user's approval.
+- The font has no «», so texts go without them.
+
 ## 2027-01-01: The librarian
 - The old octopus from the user's picture sits in the library (`octopus_librarian.py`, fine grid). Animations: `idle` (reads, turns a page), `bell` (once: startled), and the moods `calm`, `explain`, `thoughtful`, `surprised`, `happy`, `sad`, each with `_talk`. Size approved.
 - On the user's approval his armchair replaced the empty one; the old one is gone from the background, and its assets were deleted.

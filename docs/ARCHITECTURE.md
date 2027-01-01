@@ -74,11 +74,13 @@ Object checks `GameState.can_add_item()` and sets its own "taken" flag → emits
 - `Interactable._get_cursor_shape()` decides the cursor over an object. `RoomExit.direction` picks one of the arrows, which `GameCursor` puts on unused system shapes (`EXIT_SHAPES`).
 - `item_suggested` from an object makes the inventory open and the item's bubble hop (`InventoryUI.suggest()`). It never chooses the item for the player.
 - `LockedChest` is an `Openable` that needs a key. `Interactable.can_be_found()` keeps the glance hint away from things that cannot be reached yet.
+- `CoveredPickup` lies behind a `ReactingObject` and can be taken only between two frames of its "react".
 - Every stack keeps its bubble while others leave. When a stack runs out, `BubbleSlot.burst()` pops the bubble and a new one grows there.
 
 ## Item views and the map
 - `ItemData.view_scene` names an `ItemView` scene. A click on such an item: `InventoryUI.view_requested` → Main → `ItemViewer.open()`. The key M (`open_map`) goes the same way through `InventoryUI.view_item()`. A click outside, Esc or M closes it. A view that turns its item into another one calls `GameState.replace_item()` at once and emits `replaced` after its animation.
 - `Room.id` is the stable ID of a location. `GameState.enter_room()` stores it as `current_room` and sets `visited.<id>`.
+- A `BookPlace` in the library shows its card the same way: `card_shown` → `Room.view_requested` → RoomLoader → Main → `ItemViewer.open()`. The cards are `ItemData`, because one of them is to be carried later. Its `book` stays empty until that book is in the game.
 - The map scene holds one `MapPlace` per location: drawing, ink stain, `Here` marker, `room_id`, and `hinted_by`, the room after which the place shows faintly through its ink. The ink melts at the first look after a visit and sets `map_cleared.<id>`. A new location needs two pictures from `tools/ui/map.py` and one more `MapPlace`, no code. A passage that is not drawn gets a `MapPassage` marker on the dashed line instead.
 
 ## State and saves

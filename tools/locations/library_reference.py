@@ -44,19 +44,19 @@ RIGHT_RAIL = (341, 84), (331, 150), (321.8, 200), (308.7, 300), (300, 358)
 RUNGS = ((306, 336, 94.5), (302, 332, 116.8), (298, 328, 137.6), (294, 326, 158.2), (290, 322, 179.2), (286, 319, 200.4), (283, 315, 222.4), (279, 312, 244.4), (275, 308, 266.6), (271, 304, 289.6), (266, 300, 313), (262, 297, 335.8), (262, 294, 359.6))
 KNOBS = (305.5, 89, 7.6, 8.4), (342, 84.6, 7.6, 8.2), (257.2, 364, 9.6, 9.6), (300.4, 364.3, 10.4, 9.8)
 # behind it, from the top: where a board is seen left and right of the ladder, the shelf that is laid out anew,
-# a clean piece of the board, the books that stand there; None is a gap
+# a clean piece of the board, the books that stand there; None is a gap, "lost" the place of the book that hides there
 SHELVES = (
     ((295, 92), (352, 85), (297, 345), (352, 398), ()),
     ((280, 144), (346, 138), (297, 347), (398, 440), ("plum", "blue", "green", "purple")),
     ((262, 192), (334, 188), (286, 336), (334, 400), ("olive", "brown", "pair", "teal", None)),
     ((256, 241), (328, 237), (269, 328), (328, 392), ("crimson", "violet", "green", "red", "purple")),
     ((256, 286), (322, 285), (265, 323), (324, 392), ("blue", "brown", "olive", "gold", "green")),
-    ((314, 338), (340, 338), (253, 318), (314, 360), ("orange", "violet", None, "moss", "ruby", "teal")),
+    ((314, 338), (340, 338), (253, 318), (314, 360), ("orange", "violet", None, "moss", "lost", "teal")),
 )
 SPINES = {  # left, right, top, bottom
     "plum": (412, 428, 93, 134), "purple": (337, 348, 153, 187), "crimson": (348, 360, 155, 187), "blue": (329, 339, 203, 236), "teal": (339, 347, 208, 236),
     "olive": (347, 359, 205, 236), "gold": (411, 425, 206, 236), "violet": (324, 336, 251, 284), "pair": (336, 348, 255, 284), "green": (406, 418, 253, 284),
-    "red": (438, 448, 253, 284), "brown": (351, 361, 303, 337), "moss": (399, 413, 300, 337), "orange": (417, 431, 297, 337), "ruby": (436, 448, 301, 337),
+    "red": (438, 448, 253, 284), "brown": (351, 361, 303, 337), "moss": (399, 413, 300, 337), "orange": (417, 431, 297, 337),
 }  # fmt: skip
 LADDER_BOX = 246, 74, 186, 302
 LADDER_GOES = 76
@@ -339,8 +339,8 @@ def behind_ladder(out):
                 out[y, x] = wall * (0.8 if y - above < 4 else 1.0)
         x = start + 1
         for name in books:
-            if name is None:
-                x += 7
+            if name in (None, "lost"):
+                x += 7 if name is None else 12  # see library_books.py
                 continue
             left, right, top, bottom = SPINES[name]
             floor = lines[number](x + (right - left) // 2) - 1

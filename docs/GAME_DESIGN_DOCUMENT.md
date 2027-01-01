@@ -168,10 +168,13 @@ The seahorse (the user's picture) floats on the left. It is shy, worries that a 
 
 **The library** (behind the right door of the corridor, its only exit so far): the user's picture. The user chose the magical mood, the high shelves, the librarian and the objects; what the objects do and all remarks are proposals:
 - Four shining books slip out of their rows, open and fly a round like butterflies. Three lamps shaped like jellyfish swim a few strokes.
-- Cabinet: the book about the map rises, its compass races, the lock rattles and stays shut. The hero notices the compass of its own map. Three empty places on the shelves show that books are missing.
+- Cabinet: the book about the map rises, its compass races, the lock rattles and stays shut. The hero notices the compass of its own map.
 - Globe, ladder on wheels, bell on the desk, wobbly stack and lamp react to a click. Stack, books and jellyfish also feel a puff.
 - The librarian, an elderly octopus (the user's picture), sits in an armchair of his own in place of the empty one. He reads, turns pages and lets his tea get cold. The bell on the desk or a click startles him: he looks over his glasses for a while and goes back to his book.
-- **Not built:** the talk with the librarian and his quest about books; opening the cabinet.
+- The first ring of the bell brings the hero to him for a talk; later a click does. He cannot remember where the key of the cabinet is while three books are missing (texts are proposals).
+- Cards stand in the three empty places. A click shows one large: the sign of the book and the trace of its last reader, a plate ring with soup, sand with a wet fin, a square bite. The player works out whose it is.
+- Great Expeditions stands behind the ladder (the user's choice), its edge just shows. It can be taken only while the ladder is rolled away. Put back on its shelf it glows, and the librarian is glad.
+- **Not built:** the cookbook and the atlas, the end of the quest with the bookmark key, opening the cabinet.
 
 **The ray stop** (behind the street, on the edge of the town): the user's picture, a golden evening. The arch on the left leads back to the street, the user marked the gate on the right as the way to the market lane, and kept the six stones of the picture. What the objects do and all remarks are proposals:
 - Bell: swings and rings. Suitcases: hop, the smallest one highest; both also feel a puff.
