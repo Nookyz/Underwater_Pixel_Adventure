@@ -233,7 +233,7 @@ LOOK_LIB_SHELVES_2,Even a hundred years are not enough to read them all.,Тут 
 LOOK_LIB_WINDOW,Fish swim past. They are not allowed to make noise either.,Рыбки плывут мимо. И тоже не шумят.
 LOOK_LIB_GAPS,An empty place. A book is missing here.,Пустое место. Тут не хватает книги.
 LOOK_LIB_GAPS_2,Three books are gone. Who took them?,Трёх книг нет. Кто же их взял?
-LOOK_LIB_COUNTER,The desk of the librarian. Nobody is here.,Стойка библиотекаря. Никого нет.
+LOOK_LIB_COUNTER,The desk of the librarian. He sits in his armchair instead.,"Стойка библиотекаря. А сам он сидит в кресле."
 LOOK_LIB_BLUE_BOOK,Somebody has not finished reading it.,Кто-то её не дочитал.
 LOOK_LIB_RUG,A soft rug with a shell.,Мягкий коврик с ракушкой.
 LOOK_LIB_GLOBE,A globe! I want to spin it!,Глобус! Хочу его покрутить!
@@ -244,7 +244,8 @@ LOOK_LIB_CABINET_2,Who has the key to this cabinet?,У кого же ключ о
 LOOK_LIB_BELL,A little bell. Shall I ring it?,Звоночек. Позвонить?
 LOOK_LIB_STACK,It is about to fall!,Сейчас упадёт!
 LOOK_LIB_STACK_2,I had better not breathe.,Лучше не дышать.
-LOOK_LIB_CHAIR,The softest chair of all. Somebody often sits here.,Самое мягкое кресло. Тут часто сидят.
+LOOK_LIB_OCTOPUS,He is so lost in his book that his tea is cold!,"Так зачитался, что чай остыл!"
+LOOK_LIB_OCTOPUS_2,Just one more page... I know that!,Ещё одну страничку... Мне это знакомо!
 LOOK_LIB_LAMP,A lamp like a shell. It is nice to read by it.,Лампа-ракушка. С ней уютно читать.
 LOOK_LIB_JELLY,A lamp like a jellyfish. Or a jellyfish like a lamp?,Лампа как медуза. Или медуза как лампа?
 LOOK_LIB_BOOK_WAVE,This book glows like the sea at night.,"Эта книга светится, как море ночью."

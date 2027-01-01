@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6wgethdiiy1c"
-path="res://.godot/imported/chair.png-8e50e6ec5dff1bcdd35cecb5c4334835.ctex"
+uid="uid://bfl1q8c4hn1c8"
+path="res://.godot/imported/sad_talk.png-91eca6e48b8304e29db1162e16dfff25.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/locations/library/chair/chair.png"
-dest_files=["res://.godot/imported/chair.png-8e50e6ec5dff1bcdd35cecb5c4334835.ctex"]
+source_file="res://assets/characters/octopus_librarian/sad_talk/sad_talk.png"
+dest_files=["res://.godot/imported/sad_talk.png-91eca6e48b8304e29db1162e16dfff25.ctex"]
 
 [params]
 

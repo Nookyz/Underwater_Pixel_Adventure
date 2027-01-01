@@ -1,6 +1,6 @@
 # Roadmap
 
-**Now:** playable from the reef through the ship and the cleft to the town square, the hero's home, the street, the school corridor, the classroom, the library, the ray stop and the market lane. The hero talks with Mum at home, with the hermit crab on the street and with the three classmates in the classroom and with the teacher in the school corridor; the chain pearl, shell, bell clapper, ringing bell, locker key works, and so do the hide-and-seek with the fry in the school and waking the gatekeeper with them. **Next:** the yellow locker, the librarian with his quest, the inhabitants of the ray stop, the reason for which the gatekeeper lets the hero into the city; after that the soup can be finished.
+**Now:** playable from the reef through the ship and the cleft to the town square, the hero's home, the street, the school corridor, the classroom, the library, the ray stop and the market lane. The hero talks with Mum at home, with the hermit crab on the street and with the three classmates in the classroom and with the teacher in the school corridor; the chain pearl, shell, bell clapper, ringing bell, locker key works, and so do the hide-and-seek with the fry in the school and waking the gatekeeper with them. **Next:** the yellow locker, the quest of the librarian, who already sits in the library, the inhabitants of the ray stop, the reason for which the gatekeeper lets the hero into the city; after that the soup can be finished.
 
 ## Reef improvements, approved 2026-12-26
 Each one is a branch of its own.

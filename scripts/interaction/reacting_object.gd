@@ -7,6 +7,8 @@ extends Interactable
 
 ## Something sudden happened; the player puffs up.
 signal player_startled
+## It has answered a click or a puff.
+signal reacted
 
 ## The wave of a puff reaches this many times its radius.
 const PUFF_REACH := 2.0
@@ -48,6 +50,7 @@ func _interact() -> void:
 		_bubbles.restart()
 	if _animation:
 		_animation.play(&"react")
+	reacted.emit()
 
 
 func _rest() -> void:

@@ -169,8 +169,9 @@ The seahorse (the user's picture) floats on the left. It is shy, worries that a 
 **The library** (behind the right door of the corridor, its only exit so far): the user's picture. The user chose the magical mood, the high shelves, the librarian and the objects; what the objects do and all remarks are proposals:
 - Four shining books slip out of their rows, open and fly a round like butterflies. Three lamps shaped like jellyfish swim a few strokes.
 - Cabinet: the book about the map rises, its compass races, the lock rattles and stays shut. The hero notices the compass of its own map. Three empty places on the shelves show that books are missing.
-- Globe, ladder on wheels, bell on the desk, wobbly stack, armchair and lamp react to a click. Stack, books and jellyfish also feel a puff.
-- **Not built:** the librarian, an elderly octopus, who will sit in the armchair and answer the bell; his quest about books; opening the cabinet.
+- Globe, ladder on wheels, bell on the desk, wobbly stack and lamp react to a click. Stack, books and jellyfish also feel a puff.
+- The librarian, an elderly octopus (the user's picture), sits in an armchair of his own in place of the empty one. He reads, turns pages and lets his tea get cold. The bell on the desk or a click startles him: he looks over his glasses for a while and goes back to his book.
+- **Not built:** the talk with the librarian and his quest about books; opening the cabinet.
 
 **The ray stop** (behind the street, on the edge of the town): the user's picture, a golden evening. The arch on the left leads back to the street, the user marked the gate on the right as the way to the market lane, and kept the six stones of the picture. What the objects do and all remarks are proposals:
 - Bell: swings and rings. Suitcases: hop, the smallest one highest; both also feel a puff.
