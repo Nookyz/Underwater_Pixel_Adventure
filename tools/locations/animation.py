@@ -13,7 +13,7 @@ from typing import Callable, NamedTuple
 import numpy as np
 from PIL import Image, ImageDraw
 
-from canvas import ASSETS, enlarge, ramp
+from canvas import ASSETS, SCALE, enlarge, ramp
 from to_grid import FINE, typical
 
 LIGHT = np.array([-0.50, -0.70, 0.52])  # from above, a little left and toward the viewer
@@ -218,7 +218,7 @@ def sway_arms(own, picture, strength=1.0, count=72):
     return frames
 
 
-def save_animations(folder, name, animations):
+def save_animations(folder, name, animations, scale=SCALE):
     """`animations` maps a name to (frames, frames per second, loops). Equal frames are stored once."""
     cells, texts = [], []
     for title, (frames, speed, loops) in animations.items():
@@ -237,11 +237,11 @@ def save_animations(folder, name, animations):
     for i, cell in enumerate(cells):
         x, y = i % COLUMNS * w, i // COLUMNS * h
         sheet[y : y + h, x : x + w] = cell
-        regions.append(f'[sub_resource type="AtlasTexture" id="frame_{i}"]\natlas = ExtResource("sheet")\nregion = Rect2({x * 3}, {y * 3}, {w * 3}, {h * 3})\n')
+        regions.append(f'[sub_resource type="AtlasTexture" id="frame_{i}"]\natlas = ExtResource("sheet")\nregion = Rect2({x * scale}, {y * scale}, {w * scale}, {h * scale})\n')
     path = ASSETS / folder
     path.mkdir(parents=True, exist_ok=True)
-    enlarge(Image.fromarray(sheet)).save(path / f"{name}.png", optimize=True)
+    enlarge(Image.fromarray(sheet), scale).save(path / f"{name}.png", optimize=True)
     text = f'[gd_resource type="SpriteFrames" load_steps={len(cells) + 2} format=3]\n\n[ext_resource type="Texture2D" path="res://assets/{folder}/{name}.png" id="sheet"]\n\n'
     text += "\n".join(regions) + "\n[resource]\nanimations = [" + ", ".join(texts) + "]\n"
     (path / f"{name}_frames.tres").write_text(text, encoding="utf-8", newline="\n")
-    print(f"{name}: {len(cells)} different frames, {w * 3}x{h * 3}")
+    print(f"{name}: {len(cells)} different frames, {w * scale}x{h * scale}")

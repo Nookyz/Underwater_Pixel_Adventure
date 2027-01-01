@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_part.gd" id="part"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="data"]
+
+[sub_resource type="Resource" id="hello_line_1"]
+script = ExtResource("line")
+text = "BETTA_SUITS"
+mood = &"proud"
+
+[sub_resource type="Resource" id="hello_choice_1"]
+script = ExtResource("choice")
+text = "BETTA_A_VERY"
+next = &"very"
+
+[sub_resource type="Resource" id="hello_choice_2"]
+script = ExtResource("choice")
+text = "BETTA_A_SHINE"
+next = &"shine"
+
+[sub_resource type="Resource" id="hello"]
+script = ExtResource("part")
+id = &"hello"
+lines = Array[ExtResource("line")]([SubResource("hello_line_1")])
+choices = Array[ExtResource("choice")]([SubResource("hello_choice_1"), SubResource("hello_choice_2")])
+
+[sub_resource type="Resource" id="very_line_1"]
+script = ExtResource("line")
+text = "BETTA_VERY"
+mood = &"happy"
+
+[sub_resource type="Resource" id="very_line_2"]
+script = ExtResource("line")
+text = "BETTA_DEAL"
+mood = &"give"
+gives_item = true
+
+[sub_resource type="Resource" id="very"]
+script = ExtResource("part")
+id = &"very"
+lines = Array[ExtResource("line")]([SubResource("very_line_1"), SubResource("very_line_2")])
+choices = Array[ExtResource("choice")]([])
+
+[sub_resource type="Resource" id="shine_line_1"]
+script = ExtResource("line")
+text = "BETTA_SHINE"
+mood = &"happy"
+
+[sub_resource type="Resource" id="shine_line_2"]
+script = ExtResource("line")
+text = "BETTA_DEAL"
+mood = &"give"
+gives_item = true
+
+[sub_resource type="Resource" id="shine"]
+script = ExtResource("part")
+id = &"shine"
+lines = Array[ExtResource("line")]([SubResource("shine_line_1"), SubResource("shine_line_2")])
+choices = Array[ExtResource("choice")]([])
+
+[resource]
+script = ExtResource("data")
+parts = Array[ExtResource("part")]([SubResource("hello"), SubResource("very"), SubResource("shine")])

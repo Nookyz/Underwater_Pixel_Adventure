@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_part.gd" id="part"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="data"]
+
+[sub_resource type="Resource" id="hello_line_1"]
+script = ExtResource("line")
+text = "ANGELFISH_HELLO"
+mood = &"thinking"
+
+[sub_resource type="Resource" id="hello_line_2"]
+script = ExtResource("line")
+text = "ANGELFISH_FACT"
+mood = &"explain"
+
+[sub_resource type="Resource" id="hello_choice_1"]
+script = ExtResource("choice")
+text = "ANGELFISH_A_HOW"
+next = &"how"
+
+[sub_resource type="Resource" id="hello_choice_2"]
+script = ExtResource("choice")
+text = "ANGELFISH_A_WHAT"
+next = &"what"
+
+[sub_resource type="Resource" id="hello_choice_3"]
+script = ExtResource("choice")
+text = "ANGELFISH_A_FIND"
+next = &"find"
+
+[sub_resource type="Resource" id="hello"]
+script = ExtResource("part")
+id = &"hello"
+lines = Array[ExtResource("line")]([SubResource("hello_line_1"), SubResource("hello_line_2")])
+choices = Array[ExtResource("choice")]([SubResource("hello_choice_1"), SubResource("hello_choice_2"), SubResource("hello_choice_3")])
+
+[sub_resource type="Resource" id="how_line_1"]
+script = ExtResource("line")
+text = "ANGELFISH_CROSSES"
+mood = &"explain"
+
+[sub_resource type="Resource" id="how_line_2"]
+script = ExtResource("line")
+text = "ANGELFISH_MISTAKES"
+mood = &"thinking"
+
+[sub_resource type="Resource" id="how_choice_1"]
+script = ExtResource("choice")
+text = "ANGELFISH_A_WHAT"
+next = &"what"
+
+[sub_resource type="Resource" id="how_choice_2"]
+script = ExtResource("choice")
+text = "ANGELFISH_A_FIND"
+next = &"find"
+
+[sub_resource type="Resource" id="how"]
+script = ExtResource("part")
+id = &"how"
+lines = Array[ExtResource("line")]([SubResource("how_line_1"), SubResource("how_line_2")])
+choices = Array[ExtResource("choice")]([SubResource("how_choice_1"), SubResource("how_choice_2")])
+
+[sub_resource type="Resource" id="what_line_1"]
+script = ExtResource("line")
+text = "ANGELFISH_UNKNOWN"
+mood = &"surprised"
+
+[sub_resource type="Resource" id="what_choice_1"]
+script = ExtResource("choice")
+text = "ANGELFISH_A_HOW"
+next = &"how"
+
+[sub_resource type="Resource" id="what_choice_2"]
+script = ExtResource("choice")
+text = "ANGELFISH_A_FIND"
+next = &"find"
+
+[sub_resource type="Resource" id="what"]
+script = ExtResource("part")
+id = &"what"
+lines = Array[ExtResource("line")]([SubResource("what_line_1")])
+choices = Array[ExtResource("choice")]([SubResource("what_choice_1"), SubResource("what_choice_2")])
+
+[sub_resource type="Resource" id="find_line_1"]
+script = ExtResource("line")
+text = "ANGELFISH_REMEMBER"
+mood = &"happy"
+
+[sub_resource type="Resource" id="find_line_2"]
+script = ExtResource("line")
+text = "ANGELFISH_PLEASE"
+mood = &"calm"
+
+[sub_resource type="Resource" id="find"]
+script = ExtResource("part")
+id = &"find"
+lines = Array[ExtResource("line")]([SubResource("find_line_1"), SubResource("find_line_2")])
+choices = Array[ExtResource("choice")]([])
+
+[resource]
+script = ExtResource("data")
+parts = Array[ExtResource("part")]([SubResource("hello"), SubResource("how"), SubResource("what"), SubResource("find")])

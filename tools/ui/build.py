@@ -68,6 +68,28 @@ def chest_key():
     return c.image()
 
 
+def locker_key():
+    """Small steel key with a round bow; a yellow tag like the door of its locker hangs on it."""
+    c = Canvas(27, 27)
+    steel = ramp("#3c4a66", "#6d84a4", "#a4bccf", "#dcecf0")
+    c.new()
+    c.limb((17, 10), (17, 23), 1.4, 1.4, 0, steel)
+    c.limb((17, 18.6), (21, 18.6), 1.1, 1.1, 0, steel)
+    c.limb((17, 22.6), (22, 22.6), 1.2, 1.2, 0, steel)
+    c.new()
+    c.ball(17, 6.6, 9, 5, 5, steel)
+    c.new()
+    c.limb((7, 13), (7, 20), 3.6, 3.6, 0, P.YELLOW[1:])
+    c.outline()
+    image = np.array(c.image())
+    Y, X = np.mgrid[:27, :27] + 0.5
+    image[np.hypot(X - 17, Y - 6.6) < 1.9] = 0
+    string = np.abs(Y - (12 - (X - 7) * 0.62)) < 0.75
+    image[string & (X > 7) & (X < 14)] = (58, 34, 60, 255)
+    image[np.hypot(X - 7, Y - 12) < 1.1] = (58, 34, 60, 255)
+    return Image.fromarray(image)
+
+
 def request_bubble():
     """Cloud of water for wordless speech, with a small tail below."""
     w, h, r = 72, 42, 14
@@ -266,6 +288,7 @@ for path, image in {
     "effects/sparkle_large": sparkle(13),
     "items/treasure_bottle": bottle_icon(),
     "items/reef_chest_key": chest_key(),
+    "items/locker_key": locker_key(),
     "items/pearl": pearl(15),
     "items/pearl_small": pearl(11),
 }.items():

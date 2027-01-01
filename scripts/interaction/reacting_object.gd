@@ -7,6 +7,8 @@ extends Interactable
 
 ## Something sudden happened; the player puffs up.
 signal player_startled
+## It has answered a click or a puff.
+signal reacted
 
 ## The wave of a puff reaches this many times its radius.
 const PUFF_REACH := 2.0
@@ -26,8 +28,8 @@ func _ready() -> void:
 	if _animation:
 		_animation.frame_changed.connect(_on_frame_changed)
 		if _animation.sprite_frames.has_animation(&"idle"):
-			_animation.animation_finished.connect(_animation.play.bind(&"idle"))
-			_animation.play(&"idle")
+			_animation.animation_finished.connect(_rest)
+			_rest()
 
 
 func needs_comment() -> bool:
@@ -48,6 +50,11 @@ func _interact() -> void:
 		_bubbles.restart()
 	if _animation:
 		_animation.play(&"react")
+	reacted.emit()
+
+
+func _rest() -> void:
+	_animation.play(&"idle")
 
 
 func _on_frame_changed() -> void:

@@ -9,8 +9,9 @@ signal changed
 ## Followed by the ID of a room.
 const VISITED_FLAG := "visited.%s"
 const VERSION := 1
-## Number of bubbles. Stacked items share one.
-const CAPACITY := 6
+## The most bubbles there can be; [InventoryUI] shows only as many as are needed. Stacked items share one.
+## The final number is not decided yet; 15 small ones fit beside each other on the screen.
+const CAPACITY := 12
 
 ## ID of the room the player is in.
 var current_room := &""

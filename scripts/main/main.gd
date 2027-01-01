@@ -32,10 +32,12 @@ func _ready() -> void:
 	_rooms.item_suggested.connect(_inventory.suggest)
 	_rooms.object_used.connect(_inventory.release_item)
 	_rooms.remark_made.connect(_say)
+	_rooms.speech_made.connect(_say_as)
 	_rooms.room_left.connect(_speech.stop)
 	_rooms.talk_started.connect(_on_talk_started)
+	_rooms.view_requested.connect(_viewer.open)
 	_inventory.remark_made.connect(_say)
-	_speech.syllable_spoken.connect(func() -> void: _rooms.get_player().say_syllable())
+	_speech.syllable_spoken.connect(_move_mouth)
 	_speech.hidden.connect(func() -> void: _rooms.get_player().show_mood(RemarkMoods.Mood.CALM))
 	_inventory.held_item_changed.connect(_rooms.hold_item)
 	_inventory.view_requested.connect(_viewer.open)
@@ -79,11 +81,24 @@ func _on_talk_started(talk: DialogueData, talker: Talker) -> void:
 	_dialogue.start(talk, talker)
 
 
-## [param key] is one of localization/remarks.csv.
+## [param key] is one of localization/remarks.csv. Nobody talks into a talk.
 func _say(key: String) -> void:
+	if _dialogue.visible:
+		return
 	var player := _rooms.get_player()
 	_speech.say(tr(key), player)
 	player.show_mood(moods.get_mood(key))
+
+
+func _say_as(key: String, speaker: Node2D) -> void:
+	if not _dialogue.visible:
+		_rooms.get_player().show_mood(RemarkMoods.Mood.CALM)
+		_speech.say(tr(key), speaker)
+
+
+func _move_mouth() -> void:
+	if _speech.is_spoken_by(_rooms.get_player()):
+		_rooms.get_player().say_syllable()
 
 
 func _open_pause() -> void:

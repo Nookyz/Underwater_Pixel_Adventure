@@ -104,8 +104,8 @@ LOOK_STREET_LETTER_BOX,A letter box. It looks hungry.,"Почтовый ящик
 LOOK_STREET_LETTER_BOX_2,"Hey, give the letter back!","Эй, отдай письмо!"
 LOOK_STREET_SIGNPOST,"The book is the school, the clock is the square.","Книжка — это школа, часы — это площадь."
 LOOK_STREET_SIGNPOST_2,"Now it is all mixed up. No, it is fine!","Всё перепуталось! А нет, всё на месте."
-LOOK_STREET_SCHOOL,My school is up there. I will look later.,Там моя школа. Загляну попозже.
-LOOK_STREET_RAY_STOP,The stop of the rays. I will look later.,Там остановка скатов. Загляну попозже.
+LOOK_STREET_SCHOOL,My school is up there.,Там моя школа.
+LOOK_STREET_RAY_STOP,The rays land over there. Off to the stop!,"Там садятся скаты. Поплыли на остановку!"
 LOOK_STREET_HOUSE,A house like a snail shell. So pretty!,Домик как улиткина ракушка. Красивый!
 LOOK_STREET_SMALL_HOUSE,Dark inside. Everybody is out.,"В окошке темно. Наверное, все гуляют."
 LOOK_STREET_DOOR,Knock-knock! Nobody opens.,Тук-тук! Не открывают.
@@ -113,6 +113,13 @@ LOOK_STREET_HOOK,A hook with nothing on it.,"Крючок, а на нём нич
 LOOK_STREET_TREASURES,"A button, a marble, a mirror. Somebody's treasures!","Пуговица, шарик, зеркальце. Чьи-то сокровища!"
 LOOK_STREET_TREASURES_2,Everything is polished until it shines.,Всё начищено до блеска.
 LOOK_STREET_YARD,What a tidy little yard!,Какой аккуратный дворик!
+LOOK_STREET_HERMIT,"A hermit crab in a tin can! And so elegant.","Рак-отшельник в банке! А какой нарядный."
+LOOK_STREET_HERMIT_2,Something shines on the feeler.,"У него на усике что-то блестит."
+LOOK_STREET_HERMIT_MOVED,"What a shell! Now the crab is happy.","Вот это ракушка! Теперь рак доволен."
+LOOK_STREET_OLD_CAN,An empty can. Who will move in next?,Пустая банка. Кто же в ней поселится?
+LOOK_ITEM_CRAB_SHELL,"Such a beauty! Big, with a curl, and it shines.","Какая красота! Большая, с завитком и блестит."
+LOOK_ITEM_BELL_CLAPPER,Golden and it rings. Where does it belong?,"Золотой и звенит. Откуда же он?"
+LOOK_ITEM_LOCKER_KEY,"The key to my friend's locker. The yellow one!","Ключ от шкафчика моего друга. От жёлтого!"
 LOOK_STREET_POSTS,Two stone posts. Like a gate to the sea.,Два каменных столбика. Как ворота в море.
 LOOK_RAYS,Rays! As if they were flying.,Скаты! Как будто летят.
 LOOK_RAYS_2,I wish I could ride on one!,Вот бы на них прокатиться!
@@ -166,3 +173,159 @@ LOOK_ANEMONE_2,It is waving at me. I will wave back!,Она мне машет. �
 LOOK_SPONGE,Like chimneys. But no smoke.,Как трубы. Только без дыма.
 LOOK_HERO,That is me! Round and prickly.,Это же я! Кругляш с колючками.
 LOOK_HERO_2,Click me and see how I can puff up!,"Нажми на меня, и я надуюсь!"
+LOOK_SCHOOL_STREET,The way back to the street.,Там улица.
+LOOK_SCHOOL_BELL,"The school bell. It swings, but it is silent!","Школьный звонок. Качается, а молчит!"
+LOOK_SCHOOL_BELL_2,Its clapper is gone. So nobody rings for the lesson.,Язычка-то нет! Вот урок и не начинается.
+LOOK_SCHOOL_BELL_REPAIRED,"It rings! The whole school can hear it.","Звенит! Слышно на всю школу."
+LOOK_SCHOOL_BELL_REPAIRED_2,"The clapper is home again.","Язычок снова дома."
+LOOK_SCHOOL_SCARVES,Scarves on pegs. Winter must be close!,Шарфы на крючках. Скоро холода!
+LOOK_SCHOOL_BAGS,School bags. They are fighting again!,Портфели. Опять толкаются!
+LOOK_SCHOOL_DRAWINGS,Our drawings! Mine is the best. Probably.,Наши рисунки! Мой самый лучший. Наверное.
+LOOK_SCHOOL_DRAWINGS_2,It moved! I saw it!,Он пошевелился! Я видел!
+LOOK_SCHOOL_LOCKER_EYES,Somebody is hiding in there. Ssh!,Там кто-то прячется. Тсс!
+LOOK_SCHOOL_LOCKER_BUBBLES,Who keeps so many bubbles in a locker?,Кто же хранит в шкафчике столько пузырей?
+LOOK_SCHOOL_LOCKER_TENTACLE,"Hello! Sorry, I did not knock.","Привет! Прости, я не постучал."
+LOOK_SCHOOL_LOCKER_SOCK,Phew! That sock has been here since last year.,Фу! Этот носок тут с прошлого года.
+LOOK_SCHOOL_LOCKER_STUCK,Stuck. Nobody has opened it for a long time.,Не открывается. Сюда давно никто не заглядывал.
+LOOK_SCHOOL_LOCKER_STUCK_2,Whose locker is it? Algae already grow on it.,Чей же это шкафчик? Уже водоросли выросли.
+LOOK_SCHOOL_TROPHIES,The cups of our school. How they shine!,Кубки нашей школы. Как блестят!
+LOOK_SCHOOL_TROPHIES_2,One place is empty. What stood there?,Одно место пустое. Что же там стояло?
+LOOK_SCHOOL_BALL,"A ball! Balls are my friends, we are alike.",Мячик! Мы с ним даже похожи.
+LOOK_SCHOOL_SHEET,A clean sheet. The crayon wants to draw!,Чистый листок. А мелок так и рвётся рисовать!
+LOOK_SCHOOL_CLASSROOM,My class is there.,Там мой класс.
+LOOK_SCHOOL_LIBRARY,The library. So many books!,Библиотека. Сколько книг!
+LOOK_SCHOOL_WINDOWS,It is more fun outside. But not much!,За окном весело. Но и тут неплохо!
+LOOK_SCHOOL_FLAGS,Flags! Was there a party?,Флажки! Тут был праздник?
+LOOK_SCHOOL_LAMPS,Lamps like sea urchins without spines.,"Лампы как морские ежи, только без иголок."
+LOOK_SCHOOL_BOARD,The board with our drawings.,Доска с нашими рисунками.
+LOOK_SCHOOL_RACK,One peg is free. I have nothing to hang up.,Один крючок свободен. А мне и повесить нечего.
+LOOK_SCHOOL_BENCH,We sit here between the lessons.,Тут мы сидим на переменке.
+LOOK_CLASS_CORRIDOR,The way back to the corridor.,Там школьный коридор.
+LOOK_CLASS_SKELETON,The skeleton of a fish. It glows!,Скелет рыбы. Он светится!
+LOOK_CLASS_SKELETON_2,It winked at me! I saw it!,Он мне подмигнул! Я видел!
+LOOK_CLASS_SKULL,Whose skull is it? Look at those teeth!,Чей это череп? Ну и зубы!
+LOOK_CLASS_SKULL_2,Is that really a fish? I am not so sure.,Это точно рыба? Что-то я сомневаюсь.
+LOOK_CLASS_BOOKS,Thick books. One of them is rustling.,Толстые книги. Одна из них шуршит.
+LOOK_CLASS_BOOKS_2,A real bookworm lives in there!,Там живёт настоящий книжный червь!
+LOOK_CLASS_CHART,A chart of a sea plant. It never hangs still.,Плакат с водорослью. Никак не висит спокойно.
+LOOK_CLASS_DRAWERS,Close one drawer and another one opens.,"Закроешь один ящик, а откроется другой."
+LOOK_CLASS_LIGHT,A little light in a jar. It is dancing!,Огонёк в банке. Он танцует!
+LOOK_CLASS_SNAIL,A spiral shell. Is somebody at home?,Витая ракушка. Есть кто дома?
+LOOK_CLASS_STAR,A starfish. It loves to dance.,Морская звезда. Любит потанцевать.
+LOOK_CLASS_SEASHELL,A shell somebody forgot. Or did it come by itself?,Кто-то забыл ракушку. Или она сама пришла?
+LOOK_CLASS_NOTEBOOK,Crosses! Just like on my map!,Крестики! Прямо как на моей карте!
+LOOK_CLASS_NOTEBOOK_2,Who else is looking for that place?,Кто же ещё ищет это место?
+LOOK_CLASS_WINDOW,How can you study with such a view?,"Ну как учиться, когда за окном такое?"
+LOOK_CLASS_HERB,A green herb. It smells of soup.,Зелёная травка. Пахнет супом.
+LOOK_CLASS_STOOL,The stool of our teacher.,Табуретка нашего учителя.
+LOOK_CLASS_DESKS,Our desks. I sit in the middle.,Наши парты. Я сижу посередине.
+LOOK_CLASS_EMPTY_DESK,This desk is empty now.,А эта парта теперь пустая.
+LOOK_CLASS_BETTA,My classmate. What fins!,Моя одноклассница. Какие плавники!
+LOOK_CLASS_BETTA_2,Something is missing in the clip.,В заколке чего-то не хватает.
+LOOK_CLASS_BETTA_PAID,The pearl suits her so well!,Жемчужина ей очень идёт!
+LOOK_CLASS_SEAHORSE,A seahorse from my class. So shy!,Морской конёк из моего класса. Такой застенчивый!
+LOOK_CLASS_SEAHORSE_2,"The more it worries, the tighter its tail curls.","Чем больше волнуется, тем туже хвостик."
+LOOK_CLASS_ANGELFISH,The angelfish knows everything. Almost everything!,Рыба-ангел знает всё. Ну почти всё!
+LOOK_CLASS_ANGELFISH_2,"With a bow tie, any thought sounds clever.","С бабочкой любая мысль звучит умнее."
+LOOK_LIB_CORRIDOR,The way back to the corridor.,Там школьный коридор.
+LOOK_LIB_SHELVES,Books right up to the ceiling!,Книги до самого потолка!
+LOOK_LIB_SHELVES_2,Even a hundred years are not enough to read them all.,Тут и за сто лет всё не прочитаешь.
+LOOK_LIB_WINDOW,Fish swim past. They are not allowed to make noise either.,Рыбки плывут мимо. И тоже не шумят.
+LOOK_LIB_COUNTER,The desk of the librarian. He sits in his armchair instead.,"Стойка библиотекаря. А сам он сидит в кресле."
+LOOK_LIB_BLUE_BOOK,Somebody has not finished reading it.,Кто-то её не дочитал.
+LOOK_LIB_RUG,A soft rug with a shell.,Мягкий коврик с ракушкой.
+LOOK_LIB_GLOBE,A globe! I want to spin it!,Глобус! Хочу его покрутить!
+LOOK_LIB_GLOBE_2,So much water! I like it.,Сколько воды! Мне нравится.
+LOOK_LIB_LADDER,A ladder on wheels. All aboard!,Лесенка на колёсиках. Поехали!
+LOOK_LIB_CABINET,My map has a compass like this! But it is locked.,"Компас, как на моей карте! Но тут замок."
+LOOK_LIB_CABINET_2,Who has the key to this cabinet?,У кого же ключ от этой витрины?
+LOOK_LIB_BELL,A little bell. Shall I ring it?,Звоночек. Позвонить?
+LOOK_LIB_STACK,It is about to fall!,Сейчас упадёт!
+LOOK_LIB_STACK_2,I had better not breathe.,Лучше не дышать.
+LOOK_LIB_OCTOPUS,He is so lost in his book that his tea is cold!,"Так зачитался, что чай остыл!"
+LOOK_LIB_OCTOPUS_2,Just one more page... I know that!,Ещё одну страничку... Мне это знакомо!
+LOOK_LIB_LAMP,A lamp like a shell. It is nice to read by it.,Лампа-ракушка. С ней уютно читать.
+LOOK_LIB_JELLY,A lamp like a jellyfish. Or a jellyfish like a lamp?,Лампа как медуза. Или медуза как лампа?
+LOOK_LIB_BOOK_WAVE,This book glows like the sea at night.,"Эта книга светится, как море ночью."
+LOOK_LIB_BOOK_SUN,"It is warm, as if there were a sun inside.","Тёплая, будто внутри солнышко."
+LOOK_LIB_BOOK_NIGHT,"A book of dreams, I think.","Наверное, это книга снов."
+LOOK_LIB_BOOK_TIDE,It cannot keep still!,Ей на месте не сидится!
+LOOK_STOP_STREET,"The way back to our street.","Там наша улица."
+LOOK_STOP_MARKET,"The market lane is over there. How it shines!","Там Торговая улочка. Как светится!"
+LOOK_STOP_DROP,"It is dark and deep down there. The town ends here.","Там темно и глубоко. Здесь город кончается."
+LOOK_STOP_BELL,"One ring, and a ray comes. Maybe.","Позвонишь, и приплывёт скат. Наверное."
+LOOK_STOP_BELL_2,"What a big voice for a little bell!","Колокольчик маленький, а голос какой!"
+LOOK_STOP_SUITCASES,"Whose are they? There is nobody here.","Чьи это чемоданы? Никого же нет."
+LOOK_STOP_SUITCASES_2,"Somebody is going on a very long trip.","Кто-то собрался очень надолго."
+LOOK_STOP_TIMETABLE,"Pictures instead of words. Easy to read!","Картинки вместо слов. Легко читать!"
+LOOK_STOP_TIMETABLE_2,"A coral, a boat, a tower... Where would I go?","Коралл, кораблик, башня... Куда бы поехать?"
+LOOK_STOP_MACHINE,"A bubble machine! And it works without a coin.","Автомат с пузырями! И монетка не нужна."
+LOOK_STOP_MACHINE_2,"One more! Only one more!","Ещё один! Самый последний!"
+LOOK_STOP_LAMP,"A lamp for those who arrive late.","Фонарь для тех, кто прилетает поздно."
+LOOK_STOP_LAMP_LIT,"Now the rays can see where to land.","Теперь скатам видно, куда садиться."
+LOOK_STOP_STONES,"They look like piano keys. What if I press them?","Похожи на клавиши. А если нажать?"
+LOOK_STOP_STONES_2,"One, two, three... Six!","Раз, два, три... Шесть!"
+LOOK_STOP_SHELTER,"A whole shell for a roof. That was a giant!","Крыша из целой ракушки. Вот это великан был!"
+LOOK_STOP_BENCH,"Good for waiting. I am bad at waiting.","Тут хорошо ждать. Только ждать я не умею."
+LOOK_STOP_PIER,"The rays land here.","Сюда садятся скаты."
+LOOK_STOP_FLAG,"A flag of seaweed! It shows where the water flows.","Флаг из водоросли! Показывает, куда течёт вода."
+LOOK_LANE_STOP,"The way back to the rays.","Там остановка скатов."
+LOOK_LANE_ARCH,"There is the market! I will look later.","Там рынок! Загляну попозже."
+LOOK_LANE_ARCH_2,"Somebody has worn these stones quite smooth.","Камни тут совсем стёрлись. Кто-то любит здесь сидеть."
+LOOK_LANE_SHOP,"A shop! I will come back a bit later.","Магазин! Загляну чуть попозже."
+LOOK_LANE_PRETZEL,"A pretzel! Now I am hungry.","Крендель! Теперь хочется есть."
+LOOK_LANE_SCISSORS,"Who gets a haircut here? Nobody has any hair!","Кого тут стригут? Ни у кого же нет волос!"
+LOOK_LANE_TEAPOT,"Tea under water? It must be very thin.","Чай под водой? Наверное, очень жидкий."
+LOOK_LANE_TOYS,"A boat, a top and a whale with a key!","Кораблик, волчок и кит с ключиком!"
+LOOK_LANE_TOYS_2,"I would take all three of them.","Вот бы всех троих домой!"
+LOOK_LANE_FRUITS,"Sea fruits! They look very round. Like me.","Фрукты моря! Такие круглые. Прямо как я."
+LOOK_LANE_FRUITS_2,"Nobody is selling. They must be asleep.","Продавца не видно. Спит, наверное."
+LOOK_LANE_GARLAND,"Seven lanterns, seven colors!","Семь фонариков, и все разные!"
+LOOK_LANE_GARLAND_2,"I want one like this over my bed.","Вот бы такую над моей кроватью."
+LOOK_LANE_LAMPS,"They keep the lamps on for those who are late.","Фонари горят для тех, кто задержался."
+LOOK_LANE_SHUTTERS,"Closed. Shops sleep at night, too.","Закрыто. Лавки ночью тоже спят."
+LOOK_LANE_ROOFS,"Every roof here was somebody's shell.","Каждая крыша тут была чьей-то ракушкой."
+LOOK_SCHOOL_TURTLE,"Our teacher. He knows everything, only slowly.","Наш учитель. Он знает всё, только медленно."
+LOOK_SCHOOL_TURTLE_2,"Is he thinking or sleeping? You never know.","Он думает или спит? Никогда не поймёшь."
+LOOK_LANE_GUARD,"The gatekeeper is asleep. He cannot hear me in there!","Привратник спит. Из пузыря меня и не слышно!"
+LOOK_LANE_GUARD_2,"What a bubble! The whole gate is stuck shut.","Вот это пузырь! Все ворота закупорил."
+LOOK_LANE_GUARD_AWAKE,"Now he is awake. And how stern he is!","Теперь он не спит. И какой строгий!"
+LOOK_FRY,"Who is giggling there?","Кто это там хихикает?"
+SAY_FRY_BREAK,"A break! Let's play hide-and-seek!","Перемена! Играем в прятки!"
+SAY_FRY_YOU_SEEK,"You seek! Close your eyes and count to five!","Чур, ты водишь! Закрой глаза и считай до пяти!"
+SAY_COUNT_1,"One...","Раз..."
+SAY_COUNT_2,"Two...","Два..."
+SAY_COUNT_3,"Three...","Три..."
+SAY_COUNT_4,"Four...","Четыре..."
+SAY_COUNT_5,"Five!","Пять!"
+SAY_FRY_SEEK,"Ready or not, here I come! Six tails, all over the school!","Я иду искать! Шесть хвостов на всю школу!"
+SAY_FRY_FOUND_CORAL,"Oh no! I forgot my tail!","Ой! Я забыл спрятать хвост!"
+SAY_FRY_FOUND_TURQUOISE,"The door pinched my tail!","Мне дверью хвост прищемило!"
+SAY_FRY_FOUND_LILAC,"And the teacher did not notice me!","А учитель меня не заметил!"
+SAY_FRY_FOUND_BLUE,"Boo! That was my eye!","Бу! Это был мой глаз!"
+SAY_FRY_FOUND_MINT,"But I was as quiet as a mouse!","Я же сидел тише воды!"
+SAY_FRY_FOUND_PINK,"I was only reading!","А я тут просто читала!"
+SAY_FRY_NONE_HERE,"Nobody is left here. Where are the others?","Здесь больше никого. Где же остальные?"
+SAY_FRY_ALL_FOUND,"Again! Again! We are in the corridor!","Ещё! Ещё! Мы в коридоре!"
+SAY_FRY_TEACHER_SLEEPS,"The teacher is asleep again! Now, all together!","Учитель опять уснул! Ну-ка, хором!"
+SAY_FRY_RHYME,"Bubble one and bubble two, sleepyhead, we're waking you!","Раз пузырь и два пузырь, просыпайся, богатырь!"
+SAY_TURTLE_NOT_ASLEEP,"I am not asleep! I was thinking!","Я не сплю! Я думал!"
+SAY_FRY_WAKE_GUARD,"Wow! If only we could wake the gatekeeper of the market like that!","Ого! Вот бы так разбудить привратника на Торговой улочке!"
+SAY_FRY_SO_LOUD,"Wow! Voices like these wake anybody!","Ого! Такие голоса кого угодно разбудят!"
+SAY_FRY_TO_MARKET,"We are off to the market lane! They have toys! Catch up!","Мы на Торговую улочку! Там игрушки! Догоняй!"
+SAY_FRY_TO_GUARD,"We will wake him! Catch up!","Разбудим! Догоняй!"
+SAY_FRY_HERE_HE_IS,"There he is, the sleepyhead! Swim to him!","Вот он, соня! Плыви к нему!"
+SAY_FRY_CANNOT_HEAR,"He cannot hear us! The bubble is in the way!","Он не слышит! Пузырь мешает!"
+SAY_FRY_POP_IT,"Then the bubble has to pop! I have spikes!","Значит, пузырь надо лопнуть! У меня же иголки!"
+SAY_GUARD_ALMOST,"He almost woke up! Somebody louder is needed here.","Почти проснулся! Тут нужен кто-то погромче."
+SAY_GUARD_NOT_ASLEEP,"I was not asleep! I was on guard with my eyes closed!","Я не спал! Я сторожил с закрытыми глазами!"
+SAY_GUARD_WHY,"To the city? And what for?","В город? А зачем?"
+SAY_GUARD_ORDER,"Nobody passes without a reason. Order is order!","Без причины не пропускаю. Порядок есть порядок!"
+SAY_FRY_GO_HOME,"We did it! And now back to school!","Получилось! А теперь обратно в школу!"
+LOOK_LIB_CARD_SOUP,"The ring of a plate and a drop. It smells so familiar!","Кружок от тарелки и капля. Пахнет так знакомо!"
+LOOK_LIB_CARD_SAND,"Sand! And a wet fin. Who lives where there is sand?","Песок! И мокрый плавник. Кто живёт там, где песок?"
+LOOK_LIB_CARD_BITE,"Somebody has bitten it. And what a square bite!","Кто-то откусил уголок. И укус какой-то квадратный!"
+LOOK_LIB_CARD_BITE_FILLED,"Now it stands in its place.","Теперь она на своём месте."
+LOOK_LIB_LOST_BOOK,"A book is peeking out behind the ladder!","За лестницей выглядывает книга!"
+LOOK_ITEM_BOOK_EXPEDITIONS,"The Great Expeditions! The corner is bitten off, and the bite is square.","Великие экспедиции! Уголок откушен, и укус квадратный."
+SAY_LIB_BOOK_BACK,"Oh! The Great Expeditions are back!","Ого! Великие экспедиции вернулись!"

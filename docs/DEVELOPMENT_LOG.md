@@ -2,10 +2,104 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2027-01-01: A growing inventory
+- On the user's wish the number of bubbles is no longer fixed at 6: the row starts with 3, keeps one free and grows up to 12. The final limit is open. Old saves work unchanged. A long row covers more of the top of the screen.
+
+## 2027-01-01: The first lost book
+- The librarian talks (`Librarian` is a `Talker` now): the first ring of the bell brings the hero to him. Three cards with traces stand in the empty places (`BookPlace`), Great Expeditions stands behind the ladder (`CoveredPickup`) and can be put back. Art: `library_books.py`.
+- The user kept the three books and chose which one hides behind the ladder. Open: which book lies in the yellow locker. Texts, traces and art are proposals. Waits for the user's approval.
+- The font has no «», so texts go without them.
+
+## 2027-01-01: The librarian
+- The old octopus from the user's picture sits in the library (`octopus_librarian.py`, fine grid). Animations: `idle` (reads, turns a page), `bell` (once: startled), and the moods `calm`, `explain`, `thoughtful`, `surprised`, `happy`, `sad`, each with `_talk`. Size approved.
+- On the user's approval his armchair replaced the empty one; the old one is gone from the background, and its assets were deleted.
+- `Librarian` looks up when the bell on the desk rings (`ReactingObject.reacted`). Missing: his talk and the quest about the books. Waits for the user's approval.
+- On the user's wish he sits lower, the frame of the library door is redrawn, and the shelves behind the rolling ladder have whole books and boards (`behind_ladder` in `library_reference.py`). The rolling animation itself is unchanged.
+
+## 2027-01-01: Hide-and-seek
+- The first ring starts a break: the fry rush out and announce the game; the hero counts to five with closed eyes, the screen is dark, and they hide in three rooms (`SchoolBreak`, `Eyelids`, `HiddenFry`). The found ones wait in the corridor and wake the teacher at the end.
+- On the user's wish they no longer follow the hero. They wait on the market lane and wake the gatekeeper there once his bubble has burst (`GuardAwakening`). He got the animations `wake`, `awake` and `awake_talk`; the old ones are unchanged.
+- The teacher calls the hero for the key only after the fry have hidden. Other characters can now speak in passing (`Room.speech_made`).
+- Hiding places, texts and three new sounds are proposals. Missing: the reason to let the hero into the city. Waits for the user's approval.
+
+## 2027-01-01: The fry
+- Six little mackerels from the user's picture in six colors (`mackerel_fry.py`), size and colors approved. Animations: `idle`, `swim`, `giggle` (in hiding), `found` (once: startled, then a somersault), `shout` (the counting rhyme).
+
+## 2027-01-01: The school bell rings
+- The clapper is used on the bell in the school corridor and stays there (`SchoolBell`). The bell with a clapper is a second sheet, `bell_ringing`; the clapper is the one from the user's picture, the silent bell is unchanged. New sounds `school_bell`, `clapper_set`.
+- The teacher (`Teacher`) has three more talks: the hero carries the clapper, after the first ring, during the break. After the ring he calls the hero and gives the key to the yellow locker (new icon). In the draft of the quests the game of the fry comes before the key; until it exists the key follows the ring at once.
+- Texts, icon and sounds are proposals. Missing: the yellow locker (the key has no use yet), the fry with their game. Waits for the user's approval.
+
+## 2027-01-01: The gatekeeper
+- The parrotfish from the user's picture sleeps in the archway of the market lane (`market_gatekeeper.py`, `SleepingGuard`). His bubble breathes with his snoring and wobbles at a click. When the hero puffs up near it, it bursts; he starts up, looks around, falls asleep and blows a new one.
+- He and his bubble are on the fine grid of 2×2 pixels, like the lane: on the grid of the hero his scales turned into noise.
+- Three new sounds. Remarks, size and timing are proposals. Missing: waking him with the fry, his talk, the card, the market behind him. Waits for the user's approval.
+
+## 2027-01-01: The teacher
+- The old turtle from the user's picture floats in the school corridor (`turtle_teacher.py`): a waiting loop, in which he nods off and starts up, and five moods, silent and speaking. The user moved him from the classroom to the corridor.
+- He has two short talks: he waits for the bell to ring and sends the hero to the street for the clapper. Texts, size and place are proposals. The usual place of the hero in the corridor moved to the left.
+- Missing: fitting the clapper, the ringing bell, the fry with their game, the key to the yellow locker. Waits for the user's approval.
+
+## 2027-01-01: The boxfish on the notice and the class photo
+- The user chose the look of the missing boxfish as it is (`tools/characters/reference/missing_boxfish.webp`). His portrait replaces the question mark on the notice of the square; it is drawn anew pixel by pixel, because the picture is not readable at 20 pixels.
+- The class photo at home shows all five pupils instead of silhouettes, its icon the hero and the boxfish.
+- Remaining: his six poses, his name in the texts. The photo waits for the user's approval.
+
+## 2026-12-30: The market lane
+- The second of the user's two pictures is in the game behind the right gate of the ray stop (`market_lane_reference.py`), on the grid of 960×540.
+- The user decided: the sleeping gatekeeper stands here, his bubble fills the archway to the market, the shop is open from the start, the game with the three shells stays in the casino.
+- Three signs, the toy window, the fruit cart and the garland react, with six new sounds. What they do and all remarks are proposals.
+- Missing: the gatekeeper (he needs the user's picture), the shop and the market. The map has no drawing for the lane yet. Waits for the user's approval.
+
+## 2026-12-30: The stop of the rays
+- The second of the user's two pictures is in the game behind the street (`ray_stop_reference.py`), on the grid of 960×540. The user marked the right gate as the way to the market lane and kept six stones instead of five.
+- Bell, suitcases, timetable, bubble machine, stones and lamp react, with four new sounds; flag, water and rays move. What they do and all remarks are proposals.
+- `water_surface` and `ray_shimmer` take the size of the art pixel as a parameter, `water_surface` also knows golden water.
+- Missing: manta, young ray and sea cucumber (they need the user's pictures), the quest, the market lane, the way to the wild places. On the map the fish only stands beside the town: the stop has no drawing yet. Waits for the user's approval.
+
+## 2026-12-30: The angelfish
+- The know-it-all angelfish from the user's picture floats above the empty desk (`angelfish_classmate.py`), with a waiting loop, five moods and two short talks. The three classmates are complete. What the scripts of seahorse and angelfish share is in `cutout.py`.
+- Texts, size and place are proposals. Waits for the user's approval.
+
+## 2026-12-29: The seahorse
+- The shy seahorse from the user's picture floats in the classroom (`seahorse_classmate.py`): a waiting loop and five moods, silent and speaking. It was made from the single picture, without a sheet of poses.
+- It has two short talks around the line about the storm from `QUESTS_BEGINNING.md`. `Talker` now allows characters without an item. Texts, size and place are proposals. Waits for the user's approval.
+
+## 2026-12-29: The spine of the story
+- The user accepted: the missing one is a boxfish and friend of the hero, a storm carried him off, there is no villain, his letter never arrived, the grandfather kept the lighthouse. `QUESTS.md` is rebuilt around it (20 main and 9 side quests); the details are proposals. Texts and pictures in the game are unchanged.
+- The user decided the look and character of the boxfish and that the hero kept putting him off. The prompt for his picture is ready.
+- The first part is written step by step in `QUESTS_BEGINNING.md`. The user decided: the ship has no character but the guard crab, the hero returns to the reef only for the chest, the pepper is in the hermit crab's can, Mum gives a cookbook, the bookmark is the key. The talks in the game still name the ship; the list of texts to change is at the end of that file.
+
+## 2026-12-28: The library
+- The user's picture is in the game behind the right door of the corridor (`library_reference.py`). It is the first place on a grid of 960×540, as the user decided; hero and other places stay at 640×360. The globe keeps its real map with the user's consent.
+- After the first look the user wanted the water in the window as bright as in the other school windows, the open door leaf gone (it opens into the corridor) and the real wall of the corridor in the doorway: window, scarves, bags and bench.
+- Fourteen things are alive, with eight new sounds. What they do and all remarks are proposals.
+- The librarian, his quest and the key to the cabinet are missing: he needs the user's picture (the prompt is ready). At 1440p the 2×2 pixels are scaled by 1.33 and come out uneven. Waits for the user's approval.
+
+## 2026-12-27: The betta girl
+- The red betta girl from the user's picture floats in the classroom (`betta_classmate.py`): a waiting loop, five moods, silent and speaking, and `wear`, in which she puts on the pearl. The user chose the size, the pearl in the clip and the news of the missing pupil before the trade. All texts are proposals.
+- The trade of the hermit crab became a class of its own, `Trader`, used by both. `ShellForTesting` is gone from the street; an old save that already has its shell can get a second one, which does no harm.
+- The answers of the player cover her lower fins and the shell while one picks. Waits for the user's approval.
+
+## 2026-12-27: The classroom
+- The user's picture is in the game behind the middle door of the corridor (`classroom_reference.py`). At the user's wish the lockers seen through the door and the hand bell are gone; the skull stays as it is.
+- Chart, books, skull, drawers, chalk skeleton, three jars, seashell and notebook are alive, with six new sounds. What the objects do, the crosses in the notebook, the empty desk and all remarks are proposals.
+- The turtle teacher and the three classmates are missing: they need the user's pictures (prompts are ready). Waits for the user's approval.
+
+## 2026-12-27: The school corridor
+- The user put a corridor between the street, the classroom and the library, so the school is no longer entered directly. The second of two pictures is in the game (`school_corridor_reference.py`); the bell is smaller than in the picture and has no clapper, as the user asked.
+- Bell, five lockers, four drawings, trophies, scarves, bags, ball and crayon are alive, with ten new sounds. What the objects do and all remarks are proposals.
+- Classroom and library only bring remarks. The clapper cannot be fitted yet and the classmate is missing: she needs the user's wishes and a picture. Waits for the user's approval.
+
+## 2026-12-27: The hermit crab
+- The violet hermit crab from the user's picture lives in the yard of the street (`hermit_crab.py`): a waiting loop and four moods, silent and speaking. It boasts, is ashamed of its can and asks for a shell. All texts are proposals.
+- The exchange works: shell against clapper, with the crab moving house in one long animation. The shell is drawn by us (`crab_shell.py`).
+- The user decided that a classmate at school trades the shell for one pearl; before, it was to lie at the ray stop. Until the school exists it lies in the street for testing (`ShellForTesting`, flag `street.test_shell_taken`). The clapper has no use yet. Waits for the user's approval.
+
 ## 2026-12-27: The street
 - The user's picture is in the game as it is, as a passage behind the square (`street_reference.py`). Laundry, shell lamps, letter box, window, signpost and seaweed flag are alive; three manta rays, drawn by us, glide past far away. What the objects do and all remarks are proposals.
 - Any `ReactingObject` in the group `feels_puff` now also reacts to the hero's puff.
-- The prompt for the hermit crab is ready (`tools/characters/prompts/hermit_crab.md`). The ways to the school and the ray stop only bring remarks. Waits for the user's approval.
+- The ways to the school and the ray stop only bring remarks. Waits for the user's approval.
 
 ## 2026-12-27: Mum and the first conversation
 - Mum is cut out of the user's picture (`hero_mother.py`) and has a waiting loop and four moods, silent and speaking. The user chose the larger size and phrases with two or three answers.

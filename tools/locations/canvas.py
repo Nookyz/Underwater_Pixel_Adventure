@@ -20,11 +20,11 @@ ASSETS = Path(__file__).resolve().parents[2] / "assets"
 SCALE = 3  # screen pixels per art pixel; the files are saved enlarged
 
 
-def enlarge(image):
-    return image.resize((image.width * SCALE, image.height * SCALE), Image.Resampling.NEAREST)
+def enlarge(image, scale=SCALE):
+    return image.resize((image.width * scale, image.height * scale), Image.Resampling.NEAREST)
 
 
-def save_parts(folders, names, root=ASSETS):
+def save_parts(folders, names, root=ASSETS, scale=SCALE):
     """Draws the named parts, or all of them. `folders` maps a folder to its parts: {name: function}."""
     unknown = set(names) - {name for parts in folders.values() for name in parts}
     if unknown:
@@ -34,7 +34,7 @@ def save_parts(folders, names, root=ASSETS):
             if not names or name in names:
                 path = root / folder / f"{name}.png"
                 path.parent.mkdir(parents=True, exist_ok=True)
-                enlarge(draw()).save(path, optimize=True)
+                enlarge(draw(), scale).save(path, optimize=True)
 
 
 def dense(r):

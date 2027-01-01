@@ -61,6 +61,11 @@ func needs_comment() -> bool:
 	return false
 
 
+## Whether a hint may point here because something was not found yet.
+func can_be_found() -> bool:
+	return false
+
+
 ## Where the player stops, in global coordinates.
 func get_approach_point() -> Vector2:
 	return ($Approach as Marker2D).global_position

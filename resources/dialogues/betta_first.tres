@@ -1,0 +1,141 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_part.gd" id="part"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="data"]
+
+[sub_resource type="Resource" id="hello_line_1"]
+script = ExtResource("line")
+text = "BETTA_HELLO"
+mood = &"worried"
+
+[sub_resource type="Resource" id="hello_line_2"]
+script = ExtResource("line")
+text = "BETTA_EMPTY"
+mood = &"worried"
+
+[sub_resource type="Resource" id="hello_choice_1"]
+script = ExtResource("choice")
+text = "BETTA_A_KNOW"
+next = &"know"
+
+[sub_resource type="Resource" id="hello_choice_2"]
+script = ExtResource("choice")
+text = "BETTA_A_FIND"
+next = &"find"
+
+[sub_resource type="Resource" id="hello_choice_3"]
+script = ExtResource("choice")
+text = "BETTA_A_ELEGANT"
+next = &"elegant"
+
+[sub_resource type="Resource" id="hello"]
+script = ExtResource("part")
+id = &"hello"
+lines = Array[ExtResource("line")]([SubResource("hello_line_1"), SubResource("hello_line_2")])
+choices = Array[ExtResource("choice")]([SubResource("hello_choice_1"), SubResource("hello_choice_2"), SubResource("hello_choice_3")])
+
+[sub_resource type="Resource" id="elegant_line_1"]
+script = ExtResource("line")
+text = "BETTA_ELEGANT"
+mood = &"proud"
+
+[sub_resource type="Resource" id="elegant_choice_1"]
+script = ExtResource("choice")
+text = "BETTA_A_KNOW"
+next = &"know"
+
+[sub_resource type="Resource" id="elegant_choice_2"]
+script = ExtResource("choice")
+text = "BETTA_A_FIND"
+next = &"find"
+
+[sub_resource type="Resource" id="elegant"]
+script = ExtResource("part")
+id = &"elegant"
+lines = Array[ExtResource("line")]([SubResource("elegant_line_1")])
+choices = Array[ExtResource("choice")]([SubResource("elegant_choice_1"), SubResource("elegant_choice_2")])
+
+[sub_resource type="Resource" id="know_line_1"]
+script = ExtResource("line")
+text = "BETTA_KNOW"
+mood = &"worried"
+
+[sub_resource type="Resource" id="know_line_2"]
+script = ExtResource("line")
+text = "BETTA_NOTEBOOK"
+mood = &"calm"
+
+[sub_resource type="Resource" id="know_choice_1"]
+script = ExtResource("choice")
+text = "BETTA_A_FIND"
+next = &"find"
+
+[sub_resource type="Resource" id="know"]
+script = ExtResource("part")
+id = &"know"
+lines = Array[ExtResource("line")]([SubResource("know_line_1"), SubResource("know_line_2")])
+choices = Array[ExtResource("choice")]([SubResource("know_choice_1")])
+
+[sub_resource type="Resource" id="find_line_1"]
+script = ExtResource("line")
+text = "BETTA_BRAVE"
+mood = &"happy"
+
+[sub_resource type="Resource" id="find_line_2"]
+script = ExtResource("line")
+text = "BETTA_COLLECT"
+mood = &"proud"
+
+[sub_resource type="Resource" id="find_line_3"]
+script = ExtResource("line")
+text = "BETTA_CLIP"
+mood = &"worried"
+
+[sub_resource type="Resource" id="find_line_4"]
+script = ExtResource("line")
+text = "BETTA_OFFER"
+mood = &"give"
+
+[sub_resource type="Resource" id="find_choice_1"]
+script = ExtResource("choice")
+text = "BETTA_A_PEARL"
+next = &"promise"
+
+[sub_resource type="Resource" id="find_choice_2"]
+script = ExtResource("choice")
+text = "BETTA_A_WHY"
+next = &"why"
+
+[sub_resource type="Resource" id="find"]
+script = ExtResource("part")
+id = &"find"
+lines = Array[ExtResource("line")]([SubResource("find_line_1"), SubResource("find_line_2"), SubResource("find_line_3"), SubResource("find_line_4")])
+choices = Array[ExtResource("choice")]([SubResource("find_choice_1"), SubResource("find_choice_2")])
+
+[sub_resource type="Resource" id="promise_line_1"]
+script = ExtResource("line")
+text = "BETTA_ROUND"
+mood = &"happy"
+
+[sub_resource type="Resource" id="promise"]
+script = ExtResource("part")
+id = &"promise"
+lines = Array[ExtResource("line")]([SubResource("promise_line_1")])
+choices = Array[ExtResource("choice")]([])
+
+[sub_resource type="Resource" id="why_line_1"]
+script = ExtResource("line")
+text = "BETTA_WHY"
+mood = &"proud"
+
+[sub_resource type="Resource" id="why"]
+script = ExtResource("part")
+id = &"why"
+lines = Array[ExtResource("line")]([SubResource("why_line_1")])
+choices = Array[ExtResource("choice")]([])
+
+[resource]
+script = ExtResource("data")
+parts = Array[ExtResource("part")]([SubResource("hello"), SubResource("elegant"), SubResource("know"), SubResource("find"), SubResource("promise"), SubResource("why")])

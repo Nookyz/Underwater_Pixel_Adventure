@@ -35,6 +35,20 @@
 [ext_resource type="AudioStream" path="res://assets/audio/signpost.wav" id="snd_signpost"]
 [ext_resource type="AudioStream" path="res://assets/audio/shell_lamps.wav" id="snd_shell_lamps"]
 [ext_resource type="AudioStream" path="res://assets/audio/vine.wav" id="snd_vine"]
+[ext_resource type="Script" path="res://scripts/interaction/hermit_crab.gd" id="hermit_script"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/hermit_crab/hermit_crab_frames.tres" id="hermit"]
+[ext_resource type="Resource" path="res://resources/dialogues/hermit_first.tres" id="talk_first"]
+[ext_resource type="Resource" path="res://resources/dialogues/hermit_later.tres" id="talk_later"]
+[ext_resource type="Resource" path="res://resources/dialogues/hermit_thanks.tres" id="talk_thanks"]
+[ext_resource type="Resource" path="res://resources/dialogues/hermit_home.tres" id="talk_home"]
+[ext_resource type="Resource" path="res://resources/dialogues/hermit_trade.tres" id="talk_trade"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/hermit_crab/in_shell/in_shell_frames.tres" id="hermit_in_shell"]
+[ext_resource type="Texture2D" path="res://assets/characters/hermit_crab/props/old_can.png" id="old_can"]
+[ext_resource type="Texture2D" path="res://assets/characters/hermit_crab/props/clapper.png" id="clapper"]
+[ext_resource type="Resource" path="res://resources/items/crab_shell.tres" id="shell_item"]
+[ext_resource type="Resource" path="res://resources/items/bell_clapper.tres" id="clapper_item"]
+[ext_resource type="AudioStream" path="res://assets/audio/cork.wav" id="snd_cork"]
+[ext_resource type="AudioStream" path="res://assets/audio/shell.wav" id="snd_shell"]
 
 [sub_resource type="ShaderMaterial" id="m_street"]
 shader = ExtResource("caustics")
@@ -117,20 +131,6 @@ offset_bottom = 210.0
 mouse_filter = 2
 
 [node name="Scenery" type="Node2D" parent="."]
-
-[node name="School" type="Area2D" parent="Scenery"]
-script = ExtResource("scenery")
-text_id = "STREET_SCHOOL"
-
-[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/School"]
-polygon = PackedVector2Array(1080, 170, 1150, 170, 1155, 250, 1235, 310, 1235, 370, 1130, 375, 1220, 460, 1130, 520, 1100, 640, 1010, 640, 1010, 520, 1090, 440, 1060, 380, 1020, 370, 1020, 310, 1080, 250)
-
-[node name="RayStop" type="Area2D" parent="Scenery"]
-script = ExtResource("scenery")
-text_id = "STREET_RAY_STOP"
-
-[node name="Shape1" type="CollisionPolygon2D" parent="Scenery/RayStop"]
-polygon = PackedVector2Array(1700, 405, 1810, 430, 1810, 485, 1725, 485, 1730, 590, 1810, 650, 1800, 740, 1620, 740, 1640, 600, 1695, 590)
 
 [node name="House" type="Area2D" parent="Scenery"]
 script = ExtResource("scenery")
@@ -457,6 +457,18 @@ sprite_frames = ExtResource("flag")
 animation = &"idle"
 autoplay = "idle"
 
+[node name="OldCan" type="Area2D" parent="."]
+visible = false
+position = Vector2(417, 648)
+script = ExtResource("scenery")
+text_id = "STREET_OLD_CAN"
+
+[node name="Sprite" type="Sprite2D" parent="OldCan"]
+texture = ExtResource("old_can")
+
+[node name="Shape" type="CollisionPolygon2D" parent="OldCan"]
+polygon = PackedVector2Array(-66, -30, 20, -42, 66, 60, -40, 74, -66, 30)
+
 [node name="Interactables" type="Node2D" parent="."]
 
 [node name="ToTownSquare" type="Area2D" parent="Interactables"]
@@ -472,6 +484,32 @@ polygon = PackedVector2Array(-60, -160, -15, -190, 35, -175, 90, -80, 105, 20, 9
 [node name="Approach" type="Marker2D" parent="Interactables/ToTownSquare"]
 position = Vector2(-16, 20)
 scale = Vector2(0.6666667, 0.6666667)
+
+[node name="ToSchool" type="Area2D" parent="Interactables"]
+position = Vector2(1130, 382)
+script = ExtResource("room_exit")
+text_id = "STREET_SCHOOL"
+target_room = "res://scenes/locations/school_corridor/school_corridor.tscn"
+direction = 2
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/ToSchool"]
+polygon = PackedVector2Array(-50, -212, 20, -212, 25, -132, 105, -72, 105, -12, 0, -7, 90, 78, 0, 138, -30, 258, -120, 258, -120, 138, -40, 58, -70, -2, -110, -12, -110, -72, -50, -132)
+
+[node name="Approach" type="Marker2D" parent="Interactables/ToSchool"]
+scale = Vector2(0.33333334, 0.33333334)
+
+[node name="ToRayStop" type="Area2D" parent="Interactables"]
+position = Vector2(1740, 600)
+script = ExtResource("room_exit")
+text_id = "STREET_RAY_STOP"
+target_room = "res://scenes/locations/ray_stop/ray_stop.tscn"
+direction = 1
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/ToRayStop"]
+polygon = PackedVector2Array(-40, -195, 70, -170, 70, -115, -15, -115, -10, -10, 70, 50, 60, 140, -120, 140, -100, 0, -45, -10)
+
+[node name="Approach" type="Marker2D" parent="Interactables/ToRayStop"]
+scale = Vector2(0.5, 0.5)
 
 [node name="ShellLamps" type="Area2D" parent="Interactables" groups=["feels_puff"]]
 position = Vector2(402, 303)
@@ -597,9 +635,73 @@ stream = ExtResource("snd_signpost")
 volume_db = -8.0
 pitch_scale = 1.0
 
+[node name="Hermit" type="Area2D" parent="Interactables" node_paths=PackedStringArray("old_home", "item_place")]
+position = Vector2(588, 624)
+script = ExtResource("hermit_script")
+wanted_item = ExtResource("shell_item")
+paid_flag = &"street.hermit_shell_given"
+receive_animation = &"move"
+new_home = ExtResource("hermit_in_shell")
+thanks_talk = ExtResource("talk_thanks")
+trade_talk = ExtResource("talk_trade")
+paid_talk = ExtResource("talk_home")
+old_home = NodePath("../../OldCan")
+item_place = NodePath("../Jewel")
+item = ExtResource("clapper_item")
+taken_flag = &"street.bell_clapper_taken"
+first_talk = ExtResource("talk_first")
+later_talk = ExtResource("talk_later")
+met_flag = &"street.hermit_met"
+text_id = "STREET_HERMIT"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Interactables/Hermit"]
+sprite_frames = ExtResource("hermit")
+animation = &"idle"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/Hermit"]
+polygon = PackedVector2Array(-152, -8, -78, -34, -52, -72, -20, -84, 42, -84, 66, -30, 112, -30, 124, 30, 98, 96, 20, 108, -110, 92, -146, 60)
+
+[node name="Hand" type="Marker2D" parent="Interactables/Hermit"]
+position = Vector2(100, -12)
+
+[node name="SpeechPoint" type="Marker2D" parent="Interactables/Hermit"]
+position = Vector2(14, -92)
+
+[node name="Approach" type="Marker2D" parent="Interactables/Hermit"]
+position = Vector2(345, -8)
+
+[node name="ItemSpot" type="Marker2D" parent="Interactables/Hermit"]
+position = Vector2(-95, -133)
+
+[node name="PopSound" type="AudioStreamPlayer" parent="Interactables/Hermit"]
+stream = ExtResource("snd_cork")
+volume_db = -6.0
+
+[node name="ShellSound" type="AudioStreamPlayer" parent="Interactables/Hermit"]
+stream = ExtResource("snd_shell")
+volume_db = -8.0
+
+[node name="JewelSound" type="AudioStreamPlayer" parent="Interactables/Hermit"]
+stream = ExtResource("snd_shell_lamps")
+volume_db = -12.0
+pitch_scale = 1.4
+
+[node name="Jewel" type="Sprite2D" parent="Interactables"]
+visible = false
+position = Vector2(724.5, 723)
+texture = ExtResource("clapper")
+
 [node name="Entry" type="Marker2D" parent="."]
 position = Vector2(44, 475)
 scale = Vector2(0.6666667, 0.6666667)
+
+[node name="EntryFromSchool" type="Marker2D" parent="."]
+position = Vector2(1130, 382)
+scale = Vector2(0.33333334, 0.33333334)
+
+[node name="EntryFromRayStop" type="Marker2D" parent="."]
+position = Vector2(1740, 600)
+scale = Vector2(0.5, 0.5)
 
 [node name="Start" type="Marker2D" parent="."]
 position = Vector2(1590, 330)

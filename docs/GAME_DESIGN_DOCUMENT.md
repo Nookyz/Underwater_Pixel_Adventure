@@ -46,7 +46,7 @@ A signature feature: each item floats inside its own bubble. Original art and UI
 
 **Item data:** unique ID, name, description, icon, states, combinations.
 
-**Layout:** a shell button in the top left corner opens a row of 6 bubbles beside it, over open water, so it never covers objects. The row opens by itself on a pickup and then closes, unless the player opened it.
+**Layout:** a shell button in the top left corner opens a row of bubbles beside it. The row grows with the items (the user's wish): at least 3 bubbles, always one free, for now at most 12; the user decides the final number later. Bubbles that are no longer needed vanish while the row is closed. Decided by the user, not built yet: the map gets a button of its own and no longer takes up a bubble. The row opens by itself on a pickup and then closes, unless the player opened it.
 
 ### Tutorial item: pearl
 The clam on the coral reef teaches interaction without text: it hops and releases bubbles every few seconds until clicked → opens and shows a sparkling pearl → a second click sends the pearl flying into a bubble. The first three pearls pay the crab in the shipwreck; later ones are for a trader in a later location.
@@ -124,7 +124,7 @@ The lit arch on the right leads to the town square.
 
 **Town square**: the user's picture, without a crowd; the townsfolk appear only in the user's later cutscene. The arch on the left leads back to the cleft. The user chose the objects; what each one does is a proposal:
 - Clock on the shell tower: the hands race around, the bell rings.
-- Notice post: the sheet flutters and the hero says the goal. The portrait is a PLACEHOLDER with a question mark until the missing one is decided.
+- Notice post: the sheet flutters and the hero says the goal. It shows the missing boxfish with his scarf (after the user's picture).
 - Lamp: lights up and goes out. Bench: a small fish looks out from under it. Snail: hides in its shell.
 - Door and round window of the left house, window of the middle house: somebody with bright eyes looks out. Who lives there is UNDECIDED.
 - Cart: the lid opens and shells hop inside.
@@ -137,11 +137,65 @@ The door of the hero's home on the right leads inside, the lane in the depth lea
 - Round window: somebody opens the shutters and looks at the hero through a spyglass. Who lives there is UNDECIDED.
 - Signpost: the boards spin and stop where they were. Rays glide past far away.
 
-**Not built:** the ways to the school and to the ray stop, which only bring remarks so far, and the hermit crab in the yard, who waits for its picture. Nothing can be picked up here yet.
+- Hermit crab in the yard: lives in a tin can, boasts of the treasures on the bench, is ashamed of the can and asks for a beautiful shell. The clapper of the school bell hangs on an antenna as a jewel. When the player hands the shell over, by an answer in the talk or from the inventory, the crab jumps out of the can, blushes without a home, backs into the shell and gives the clapper away; the empty can stays in the yard. The user chose the crab and the exchange; all words are proposals.
+
+The path in the depth leads to the school corridor, the one between the posts on the right to the ray stop. The shell for the crab comes from the betta girl in the classroom.
+
+**The school corridor** (a passage between the street, the classroom and the library): the user's picture. The door on the left leads back to the street. The user chose the objects and wanted the bell smaller than in the picture and without its clapper; what the objects do and all remarks are proposals:
+- Bell: swings without a sound, the hero notices that the clapper is gone. The clapper from the hermit crab is used on it and stays; from then on it rings loudly at every click and puff.
+- Four lockers open on a click: two eyes in the dark, a crowd of bubbles, a tentacle that waves and pulls the door shut, a forgotten sock that smells. The yellow locker of the missing pupil stands apart under algae and only rattles.
+- Drawings on the board: the sun smiles and turns, the octopus jumps, the crab dances, the boat rocks on its waves.
+- Trophies jump, then the empty round place in the cabinet lights up. What stood there is UNDECIDED.
+- Scarves and bags swing, also from a puff; the ball bounces; the red crayon draws a fish that swims off the sheet.
+
+The teacher, an old turtle (the user's picture), floats on the right of the corridor. He nods off, starts up and pretends that he was awake. In the first talk he waits for the break, praises the questions of the missing pupil and sends the hero to the street for the clapper; afterwards he only asks whether the break has come. If the hero already carries the clapper, he recognizes it and asks to hang it back. After the first ring he starts up, the hero swims to him by itself, and he gives the key to the yellow locker; later he enjoys the break. Every ring startles him. Place, size and texts are proposals.
+
+**Hide-and-seek:** at the first ring six fry rush out of the classroom, announce the game, and the hero closes its eyes and counts to five. The screen is dark meanwhile, so nobody sees where they go (the user's wish). Three hide in the corridor, two in the classroom, one in the library (the user's choice; the user wanted some hidden well). The places are proposals:
+- Easy: a coral tail under the red scarf. Medium: a turquoise tail caught in the turquoise locker; the mint one behind a desk.
+- Hard, seen only for a moment: behind the teacher's shell, in the eye of the skull, in a gap between the books of the library.
+- A giggle sounds when one peeks out. Puffing up nearby makes them peek at once. After a while without clicks the hero looks at them. The cursor does not give them away.
+- Whoever is found waits in the corridor; nobody follows the hero (the user's wish). Once all are there, they wake the dozing teacher with their rhyme; the hero thinks of the gatekeeper, or, if he was not seen yet, the fry want to see the toys. Then they swim ahead to the market lane.
+
+**Waking the gatekeeper:** the fry wait beside him. A click makes them shout in vain: he does not hear through the bubble. After a puff bursts it, the rhyme wakes him for good, and the fry swim back to school. Without the fry he nods off again, and the hero says that somebody louder is needed. Awake, he asks what the hero wants in the city and still lets nobody through. Texts are proposals.
+
+**Not built:** the yellow locker, so its key has no use yet; the reason that makes the gatekeeper step aside, and the city behind him.
+
+**The classroom** (behind the middle door of the corridor): the user's picture of a biology lesson. Ten things react to a click: chart, books, skull, drawers, the chalk skeleton that swims around the board, three jars, a seashell and a blue notebook with crosses like those on the hero's map. What they do, the notebook, the empty desk and all remarks are proposals.
+
+The red betta girl (the user's picture) floats in the middle. The user decided that she first tells about the missing pupil, then trades her shell for one pearl and wears the pearl in her clip for good. The shell lies on the desk below her; a click on it starts the talk too. She takes the pearl by an answer or from the inventory, spins around with it and then gives the shell. All texts are proposals.
+
+The seahorse (the user's picture) floats on the left. It is shy, worries that a storm carried the missing pupil off, and only talks: once at length, afterwards it asks for news. The angelfish (the user's picture) floats on the right above the empty desk, a know-it-all that has a theory about a treasure and points to the crosses in the notebook. It only talks too. Places, sizes and texts of both are proposals.
+
+**The library** (behind the right door of the corridor, its only exit so far): the user's picture. The user chose the magical mood, the high shelves, the librarian and the objects; what the objects do and all remarks are proposals:
+- Four shining books slip out of their rows, open and fly a round like butterflies. Three lamps shaped like jellyfish swim a few strokes.
+- Cabinet: the book about the map rises, its compass races, the lock rattles and stays shut. The hero notices the compass of its own map.
+- Globe, ladder on wheels, bell on the desk, wobbly stack and lamp react to a click. Stack, books and jellyfish also feel a puff.
+- The librarian, an elderly octopus (the user's picture), sits in an armchair of his own in place of the empty one. He reads, turns pages and lets his tea get cold. The bell on the desk or a click startles him: he looks over his glasses for a while and goes back to his book.
+- The first ring of the bell brings the hero to him for a talk; later a click does. He cannot remember where the key of the cabinet is while three books are missing (texts are proposals).
+- Cards stand in the three empty places. A click shows one large: the sign of the book and the trace of its last reader, a plate ring with soup, sand with a wet fin, a square bite. The player works out whose it is.
+- Great Expeditions stands behind the ladder (the user's choice), its edge just shows. It can be taken only while the ladder is rolled away. Put back on its shelf it glows, and the librarian is glad.
+- **Not built:** the cookbook and the atlas, the end of the quest with the bookmark key, opening the cabinet.
+
+**The ray stop** (behind the street, on the edge of the town): the user's picture, a golden evening. The arch on the left leads back to the street, the user marked the gate on the right as the way to the market lane, and kept the six stones of the picture. What the objects do and all remarks are proposals:
+- Bell: swings and rings. Suitcases: hop, the smallest one highest; both also feel a puff.
+- Timetable: the picture cards turn over one after another until every one is back in its place.
+- Bubble machine: the crank turns, the balls jump, a large bubble comes out, floats up and bursts.
+- Road stones: light up and sound one after another like piano keys. Lamp: can be lit and put out.
+- Three rays cross the sky behind the roof and dart when clicked; the seaweed flag always waves.
+- The gate on the right leads to the market lane.
+- **Not built:** the way to the wild places, which only brings a remark. That it is the dark drop beside the pier is PROPOSED. The old manta, the young ray, the sea cucumber with the seasoning, the quest of the first flight (its draft names five stones, the picture has six) and the travelling by ray.
+
+**The market lane** (a passage between the ray stop, the shop and the market): the user's picture, evening with all lamps lit. The gate on the left leads back to the ray stop. The user chose the objects and exits; what the objects do and all remarks are proposals:
+- Three signs swing on their chains: the pretzel turns like a wheel, the scissors snip, the teapot boils and blows bubbles.
+- Toy window: the boat rides on waves, the top spins, the wound-up whale jumps and blows a fountain.
+- Fruit cart: the fruits hop, one falls out, bounces on the paving and jumps back.
+- Garland: the seven lanterns go out and light up again one after another like a scale. Signs, cart and garland also feel a puff.
+- Gatekeeper: a parrotfish (the user's picture), big and fierce to look at but kind, asleep in a bubble that fills the whole archway to the market (the user's decision). A click makes the bubble wobble. Puffing up near it bursts it, but he falls asleep again and blows a new one, so the way stays closed.
+- **Not built:** waking the gatekeeper for good, the market behind him, and the shop, whose door is open from the start (the user's decision). The door only brings remarks.
 
 **The hero's home**: the user's picture, one shared room with the child's corner on the left, the hearth and kitchen in the middle and Mum's bedroom behind a curtain of kelp at the far right. The door on the left leads to the square. The user chose the objects and the class photo as the only thing to get; what the others do is a proposal:
 - Mum (the user's picture) floats by the stove. The user chose the way of talking: phrases in a bubble and two or three answers. She tells the news, gives the class photo and asks for three seasonings from the ship, the school and the ray stop. Every answer leads there. The texts are proposals. **Not built:** the seasonings and the end of the soup, for which she gives a pearl and a hint where to go next (the user's decision).
-- Class photo above the toy chest: Mum takes it down and gives it in the talk; a nail and a pale patch stay on the wall. The silhouettes on it are a PLACEHOLDER until the missing one is decided.
+- Class photo above the toy chest: Mum takes it down and gives it in the talk; a nail and a pale patch stay on the wall. It shows the whole class: angelfish, seahorse and betta above, the hero and the missing boxfish side by side below; on the item icon only these two.
 - Bed: springs. Toy chest: a toy octopus jumps out on a spring. Musical shell: turns its crank and plays a tune.
 - Pot: the lid hops over the bubbles. Cups: ring one after another. Fire: flares up.
 - Kelp curtain: sways, and the hero says that one does not go in without asking.
@@ -153,7 +207,7 @@ Tracked and saved: discovered objects, collected items and their states, complet
 The game saves itself after every change; there is one save. A shell in a small bubble rises in the lower right corner each time. The hero returns to the location where the player stopped.
 
 ## Pause
-The gear bubble under the inventory shell or Esc stops the game: continue, settings, main menu. The hero swims to the buttons and sleeps there until the game goes on. Esc first empties the hand or closes the map.
+The gear bubble under the inventory shell or Esc stops the game: continue, settings, main menu, quit. The hero swims to the buttons and sleeps there until the game goes on. Esc first empties the hand or closes the map.
 
 ## Main menu
 The title and the buttons Play, Settings and Quit stand in the center over a living sea made from the user's picture. The hero waits there, only follows the cursor with its eyes and swims off when the game starts. With saved progress the first button is "Continue", and a new game asks before it erases the old one. The title shown is a working one.
