@@ -75,6 +75,7 @@ Object checks `GameState.can_add_item()` and sets its own "taken" flag → emits
 - `item_suggested` from an object makes the inventory open and the item's bubble hop (`InventoryUI.suggest()`). It never chooses the item for the player.
 - `LockedChest` is an `Openable` that needs a key. `Interactable.can_be_found()` keeps the glance hint away from things that cannot be reached yet.
 - `CoveredPickup` lies behind a `ReactingObject` and can be taken only between two frames of its "react".
+- `GameState.CAPACITY` is the limit, `InventoryUI.FEWEST_SLOTS` the shortest row; in between the row adds a `BubbleSlot` when the last free one is taken and drops spare ones when it closes.
 - Every stack keeps its bubble while others leave. When a stack runs out, `BubbleSlot.burst()` pops the bubble and a new one grows there.
 
 ## Item views and the map

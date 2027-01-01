@@ -46,7 +46,7 @@ A signature feature: each item floats inside its own bubble. Original art and UI
 
 **Item data:** unique ID, name, description, icon, states, combinations.
 
-**Layout:** a shell button in the top left corner opens a row of 6 bubbles beside it, over open water, so it never covers objects. Decided by the user, not built yet: the map gets a button of its own and no longer takes up a bubble. The row opens by itself on a pickup and then closes, unless the player opened it.
+**Layout:** a shell button in the top left corner opens a row of bubbles beside it. The row grows with the items (the user's wish): at least 3 bubbles, always one free, for now at most 12; the user decides the final number later. Bubbles that are no longer needed vanish while the row is closed. Decided by the user, not built yet: the map gets a button of its own and no longer takes up a bubble. The row opens by itself on a pickup and then closes, unless the player opened it.
 
 ### Tutorial item: pearl
 The clam on the coral reef teaches interaction without text: it hops and releases bubbles every few seconds until clicked → opens and shows a sparkling pearl → a second click sends the pearl flying into a bubble. The first three pearls pay the crab in the shipwreck; later ones are for a trader in a later location.

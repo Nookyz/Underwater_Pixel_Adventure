@@ -2,6 +2,9 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2027-01-01: A growing inventory
+- On the user's wish the number of bubbles is no longer fixed at 6: the row starts with 3, keeps one free and grows up to 12. The final limit is open. Old saves work unchanged. A long row covers more of the top of the screen.
+
 ## 2027-01-01: The first lost book
 - The librarian talks (`Librarian` is a `Talker` now): the first ring of the bell brings the hero to him. Three cards with traces stand in the empty places (`BookPlace`), Great Expeditions stands behind the ladder (`CoveredPickup`) and can be put back. Art: `library_books.py`.
 - The user kept the three books and chose which one hides behind the ladder. Open: which book lies in the yellow locker. Texts, traces and art are proposals. Waits for the user's approval.
