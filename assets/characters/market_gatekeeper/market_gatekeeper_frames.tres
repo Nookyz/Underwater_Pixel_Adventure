@@ -1,8 +1,11 @@
-[gd_resource type="SpriteFrames" load_steps=244 format=3]
+[gd_resource type="SpriteFrames" load_steps=403 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/characters/market_gatekeeper/idle/idle.png" id="idle"]
 [ext_resource type="Texture2D" path="res://assets/characters/market_gatekeeper/react/react.png" id="react"]
 [ext_resource type="Texture2D" path="res://assets/characters/market_gatekeeper/burst/burst.png" id="burst"]
+[ext_resource type="Texture2D" path="res://assets/characters/market_gatekeeper/wake/wake.png" id="wake"]
+[ext_resource type="Texture2D" path="res://assets/characters/market_gatekeeper/awake/awake.png" id="awake"]
+[ext_resource type="Texture2D" path="res://assets/characters/market_gatekeeper/awake_talk/awake_talk.png" id="awake_talk"]
 
 [sub_resource type="AtlasTexture" id="idle_0"]
 atlas = ExtResource("idle")
@@ -964,6 +967,630 @@ region = Rect2(864, 5304, 432, 408)
 atlas = ExtResource("burst")
 region = Rect2(1296, 5304, 432, 408)
 
+[sub_resource type="AtlasTexture" id="wake_0"]
+atlas = ExtResource("wake")
+region = Rect2(0, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_1"]
+atlas = ExtResource("wake")
+region = Rect2(432, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_2"]
+atlas = ExtResource("wake")
+region = Rect2(864, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_3"]
+atlas = ExtResource("wake")
+region = Rect2(1296, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_4"]
+atlas = ExtResource("wake")
+region = Rect2(1728, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_5"]
+atlas = ExtResource("wake")
+region = Rect2(2160, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_6"]
+atlas = ExtResource("wake")
+region = Rect2(2592, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_7"]
+atlas = ExtResource("wake")
+region = Rect2(3024, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_8"]
+atlas = ExtResource("wake")
+region = Rect2(0, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_9"]
+atlas = ExtResource("wake")
+region = Rect2(432, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_10"]
+atlas = ExtResource("wake")
+region = Rect2(864, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_11"]
+atlas = ExtResource("wake")
+region = Rect2(1296, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_12"]
+atlas = ExtResource("wake")
+region = Rect2(1728, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_13"]
+atlas = ExtResource("wake")
+region = Rect2(2160, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_14"]
+atlas = ExtResource("wake")
+region = Rect2(2592, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_15"]
+atlas = ExtResource("wake")
+region = Rect2(3024, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_16"]
+atlas = ExtResource("wake")
+region = Rect2(0, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_17"]
+atlas = ExtResource("wake")
+region = Rect2(432, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_18"]
+atlas = ExtResource("wake")
+region = Rect2(864, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_19"]
+atlas = ExtResource("wake")
+region = Rect2(1296, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_20"]
+atlas = ExtResource("wake")
+region = Rect2(1728, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_21"]
+atlas = ExtResource("wake")
+region = Rect2(2160, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_22"]
+atlas = ExtResource("wake")
+region = Rect2(2592, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_23"]
+atlas = ExtResource("wake")
+region = Rect2(3024, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_24"]
+atlas = ExtResource("wake")
+region = Rect2(0, 1224, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_25"]
+atlas = ExtResource("wake")
+region = Rect2(432, 1224, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_26"]
+atlas = ExtResource("wake")
+region = Rect2(864, 1224, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_27"]
+atlas = ExtResource("wake")
+region = Rect2(1296, 1224, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_28"]
+atlas = ExtResource("wake")
+region = Rect2(1728, 1224, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_29"]
+atlas = ExtResource("wake")
+region = Rect2(2160, 1224, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_30"]
+atlas = ExtResource("wake")
+region = Rect2(2592, 1224, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_31"]
+atlas = ExtResource("wake")
+region = Rect2(3024, 1224, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_32"]
+atlas = ExtResource("wake")
+region = Rect2(0, 1632, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_33"]
+atlas = ExtResource("wake")
+region = Rect2(432, 1632, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_34"]
+atlas = ExtResource("wake")
+region = Rect2(864, 1632, 432, 408)
+
+[sub_resource type="AtlasTexture" id="wake_35"]
+atlas = ExtResource("wake")
+region = Rect2(1296, 1632, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_0"]
+atlas = ExtResource("awake")
+region = Rect2(0, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_1"]
+atlas = ExtResource("awake")
+region = Rect2(432, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_2"]
+atlas = ExtResource("awake")
+region = Rect2(864, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_3"]
+atlas = ExtResource("awake")
+region = Rect2(1296, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_4"]
+atlas = ExtResource("awake")
+region = Rect2(1728, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_5"]
+atlas = ExtResource("awake")
+region = Rect2(2160, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_6"]
+atlas = ExtResource("awake")
+region = Rect2(2592, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_7"]
+atlas = ExtResource("awake")
+region = Rect2(3024, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_8"]
+atlas = ExtResource("awake")
+region = Rect2(0, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_9"]
+atlas = ExtResource("awake")
+region = Rect2(432, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_10"]
+atlas = ExtResource("awake")
+region = Rect2(864, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_11"]
+atlas = ExtResource("awake")
+region = Rect2(1296, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_12"]
+atlas = ExtResource("awake")
+region = Rect2(1728, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_13"]
+atlas = ExtResource("awake")
+region = Rect2(2160, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_14"]
+atlas = ExtResource("awake")
+region = Rect2(2592, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_15"]
+atlas = ExtResource("awake")
+region = Rect2(3024, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_16"]
+atlas = ExtResource("awake")
+region = Rect2(0, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_17"]
+atlas = ExtResource("awake")
+region = Rect2(432, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_18"]
+atlas = ExtResource("awake")
+region = Rect2(864, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_19"]
+atlas = ExtResource("awake")
+region = Rect2(1296, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_20"]
+atlas = ExtResource("awake")
+region = Rect2(1728, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_21"]
+atlas = ExtResource("awake")
+region = Rect2(2160, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_22"]
+atlas = ExtResource("awake")
+region = Rect2(2592, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_23"]
+atlas = ExtResource("awake")
+region = Rect2(3024, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_24"]
+atlas = ExtResource("awake")
+region = Rect2(0, 1224, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_25"]
+atlas = ExtResource("awake")
+region = Rect2(432, 1224, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_26"]
+atlas = ExtResource("awake")
+region = Rect2(864, 1224, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_27"]
+atlas = ExtResource("awake")
+region = Rect2(1296, 1224, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_28"]
+atlas = ExtResource("awake")
+region = Rect2(1728, 1224, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_29"]
+atlas = ExtResource("awake")
+region = Rect2(2160, 1224, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_30"]
+atlas = ExtResource("awake")
+region = Rect2(2592, 1224, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_31"]
+atlas = ExtResource("awake")
+region = Rect2(3024, 1224, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_32"]
+atlas = ExtResource("awake")
+region = Rect2(0, 1632, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_33"]
+atlas = ExtResource("awake")
+region = Rect2(432, 1632, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_34"]
+atlas = ExtResource("awake")
+region = Rect2(864, 1632, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_35"]
+atlas = ExtResource("awake")
+region = Rect2(1296, 1632, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_36"]
+atlas = ExtResource("awake")
+region = Rect2(1728, 1632, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_37"]
+atlas = ExtResource("awake")
+region = Rect2(2160, 1632, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_38"]
+atlas = ExtResource("awake")
+region = Rect2(2592, 1632, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_39"]
+atlas = ExtResource("awake")
+region = Rect2(3024, 1632, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_40"]
+atlas = ExtResource("awake")
+region = Rect2(0, 2040, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_41"]
+atlas = ExtResource("awake")
+region = Rect2(432, 2040, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_42"]
+atlas = ExtResource("awake")
+region = Rect2(864, 2040, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_43"]
+atlas = ExtResource("awake")
+region = Rect2(1296, 2040, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_44"]
+atlas = ExtResource("awake")
+region = Rect2(1728, 2040, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_45"]
+atlas = ExtResource("awake")
+region = Rect2(2160, 2040, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_46"]
+atlas = ExtResource("awake")
+region = Rect2(2592, 2040, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_47"]
+atlas = ExtResource("awake")
+region = Rect2(3024, 2040, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_48"]
+atlas = ExtResource("awake")
+region = Rect2(0, 2448, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_49"]
+atlas = ExtResource("awake")
+region = Rect2(432, 2448, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_50"]
+atlas = ExtResource("awake")
+region = Rect2(864, 2448, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_51"]
+atlas = ExtResource("awake")
+region = Rect2(1296, 2448, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_52"]
+atlas = ExtResource("awake")
+region = Rect2(1728, 2448, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_53"]
+atlas = ExtResource("awake")
+region = Rect2(2160, 2448, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_54"]
+atlas = ExtResource("awake")
+region = Rect2(2592, 2448, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_55"]
+atlas = ExtResource("awake")
+region = Rect2(3024, 2448, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_56"]
+atlas = ExtResource("awake")
+region = Rect2(0, 2856, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_57"]
+atlas = ExtResource("awake")
+region = Rect2(432, 2856, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_58"]
+atlas = ExtResource("awake")
+region = Rect2(864, 2856, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_59"]
+atlas = ExtResource("awake")
+region = Rect2(1296, 2856, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_60"]
+atlas = ExtResource("awake")
+region = Rect2(1728, 2856, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_61"]
+atlas = ExtResource("awake")
+region = Rect2(2160, 2856, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_62"]
+atlas = ExtResource("awake")
+region = Rect2(2592, 2856, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_63"]
+atlas = ExtResource("awake")
+region = Rect2(3024, 2856, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_64"]
+atlas = ExtResource("awake")
+region = Rect2(0, 3264, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_65"]
+atlas = ExtResource("awake")
+region = Rect2(432, 3264, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_66"]
+atlas = ExtResource("awake")
+region = Rect2(864, 3264, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_67"]
+atlas = ExtResource("awake")
+region = Rect2(1296, 3264, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_68"]
+atlas = ExtResource("awake")
+region = Rect2(1728, 3264, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_69"]
+atlas = ExtResource("awake")
+region = Rect2(2160, 3264, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_70"]
+atlas = ExtResource("awake")
+region = Rect2(2592, 3264, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_71"]
+atlas = ExtResource("awake")
+region = Rect2(3024, 3264, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_72"]
+atlas = ExtResource("awake")
+region = Rect2(0, 3672, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_73"]
+atlas = ExtResource("awake")
+region = Rect2(432, 3672, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_74"]
+atlas = ExtResource("awake")
+region = Rect2(864, 3672, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_75"]
+atlas = ExtResource("awake")
+region = Rect2(1296, 3672, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_76"]
+atlas = ExtResource("awake")
+region = Rect2(1728, 3672, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_77"]
+atlas = ExtResource("awake")
+region = Rect2(2160, 3672, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_78"]
+atlas = ExtResource("awake")
+region = Rect2(2592, 3672, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_79"]
+atlas = ExtResource("awake")
+region = Rect2(3024, 3672, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_80"]
+atlas = ExtResource("awake")
+region = Rect2(0, 4080, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_81"]
+atlas = ExtResource("awake")
+region = Rect2(432, 4080, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_82"]
+atlas = ExtResource("awake")
+region = Rect2(864, 4080, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_83"]
+atlas = ExtResource("awake")
+region = Rect2(1296, 4080, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_84"]
+atlas = ExtResource("awake")
+region = Rect2(1728, 4080, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_85"]
+atlas = ExtResource("awake")
+region = Rect2(2160, 4080, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_86"]
+atlas = ExtResource("awake")
+region = Rect2(2592, 4080, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_87"]
+atlas = ExtResource("awake")
+region = Rect2(3024, 4080, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_88"]
+atlas = ExtResource("awake")
+region = Rect2(0, 4488, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_89"]
+atlas = ExtResource("awake")
+region = Rect2(432, 4488, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_90"]
+atlas = ExtResource("awake")
+region = Rect2(864, 4488, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_91"]
+atlas = ExtResource("awake")
+region = Rect2(1296, 4488, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_92"]
+atlas = ExtResource("awake")
+region = Rect2(1728, 4488, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_93"]
+atlas = ExtResource("awake")
+region = Rect2(2160, 4488, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_94"]
+atlas = ExtResource("awake")
+region = Rect2(2592, 4488, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_95"]
+atlas = ExtResource("awake")
+region = Rect2(3024, 4488, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_0"]
+atlas = ExtResource("awake_talk")
+region = Rect2(0, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_1"]
+atlas = ExtResource("awake_talk")
+region = Rect2(432, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_2"]
+atlas = ExtResource("awake_talk")
+region = Rect2(864, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_3"]
+atlas = ExtResource("awake_talk")
+region = Rect2(1296, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_4"]
+atlas = ExtResource("awake_talk")
+region = Rect2(1728, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_5"]
+atlas = ExtResource("awake_talk")
+region = Rect2(2160, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_6"]
+atlas = ExtResource("awake_talk")
+region = Rect2(2592, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_7"]
+atlas = ExtResource("awake_talk")
+region = Rect2(3024, 0, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_8"]
+atlas = ExtResource("awake_talk")
+region = Rect2(0, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_9"]
+atlas = ExtResource("awake_talk")
+region = Rect2(432, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_10"]
+atlas = ExtResource("awake_talk")
+region = Rect2(864, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_11"]
+atlas = ExtResource("awake_talk")
+region = Rect2(1296, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_12"]
+atlas = ExtResource("awake_talk")
+region = Rect2(1728, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_13"]
+atlas = ExtResource("awake_talk")
+region = Rect2(2160, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_14"]
+atlas = ExtResource("awake_talk")
+region = Rect2(2592, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_15"]
+atlas = ExtResource("awake_talk")
+region = Rect2(3024, 408, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_16"]
+atlas = ExtResource("awake_talk")
+region = Rect2(0, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_17"]
+atlas = ExtResource("awake_talk")
+region = Rect2(432, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_18"]
+atlas = ExtResource("awake_talk")
+region = Rect2(864, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_19"]
+atlas = ExtResource("awake_talk")
+region = Rect2(1296, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_20"]
+atlas = ExtResource("awake_talk")
+region = Rect2(1728, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_21"]
+atlas = ExtResource("awake_talk")
+region = Rect2(2160, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_22"]
+atlas = ExtResource("awake_talk")
+region = Rect2(2592, 816, 432, 408)
+
+[sub_resource type="AtlasTexture" id="awake_talk_23"]
+atlas = ExtResource("awake_talk")
+region = Rect2(3024, 816, 432, 408)
+
 [resource]
 animations = [{
 "frames": [{
@@ -1699,5 +2326,488 @@ animations = [{
 }],
 "loop": false,
 "name": &"burst",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("wake_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_19")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_20")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_21")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_22")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_23")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_24")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_25")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_26")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_27")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_28")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_29")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_30")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_31")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_32")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_33")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_34")
+}, {
+"duration": 1.0,
+"texture": SubResource("wake_35")
+}],
+"loop": false,
+"name": &"wake",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("awake_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_19")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_20")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_21")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_22")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_23")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_24")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_25")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_26")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_27")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_28")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_29")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_30")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_31")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_32")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_33")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_34")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_35")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_36")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_37")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_38")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_39")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_40")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_41")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_42")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_43")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_44")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_45")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_46")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_47")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_48")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_49")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_50")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_51")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_52")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_53")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_54")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_55")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_56")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_57")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_58")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_59")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_60")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_61")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_62")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_63")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_64")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_65")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_66")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_67")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_68")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_69")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_70")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_71")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_72")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_73")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_74")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_75")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_76")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_77")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_78")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_79")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_80")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_81")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_82")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_83")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_84")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_85")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_86")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_87")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_88")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_89")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_90")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_91")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_92")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_93")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_94")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_95")
+}],
+"loop": true,
+"name": &"awake",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("awake_talk_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_19")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_20")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_21")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_22")
+}, {
+"duration": 1.0,
+"texture": SubResource("awake_talk_23")
+}],
+"loop": true,
+"name": &"awake_talk",
 "speed": 12.0
 }]

@@ -167,6 +167,10 @@ SOUNDS = {
     # the school bell with its clapper; the beats of `ringing_react` in school_corridor_reference.py
     "school_bell": mix(*(tone(f, f, 2.2, d, (math.pi * (i + 0.5) / 0.56) / 12) * a * 0.82**i for i in range(6) for f, d, a in ((784, 2.2, 1), (1568, 3, 0.6), (1882, 3.6, 0.45), (2352, 4.5, 0.35), (4180, 8, 0.2)))),
     "clapper_set": mix(knock(1200, 0.05, 80), knock(860, 0.07, 60, 0.12, 2), tone(1568, 1568, 0.6, 9, 0.14, 0.2) * 0.4),
+    # the fry
+    "fry_giggle": mix(*(tone(980 + (i * 137) % 260, 1280 + (i * 97) % 220, 0.07, 30, i * 0.085, 0.2) * (1 - i * 0.12) for i in range(6))),
+    "fry_found": mix(tone(520, 1500, 0.16, 12), *(tone(f, f * 1.15, 0.12, 16, 0.2 + i * 0.1, 0.2) * 0.8 for i, f in enumerate((1047, 1319, 1568, 2093)))),
+    "fry_shout": mix(*(tone(f * k, f * k * (1.12 if i % 2 else 0.94), 0.19, 7, i * 0.215 + n * 0.012, 0.45) * 0.4 for i, f in enumerate((660, 660, 784, 660, 660, 784, 660, 880, 784, 880, 988, 784, 988, 1175)) for n, k in enumerate((1, 1.19, 1.34, 1.5)))),
     # the gatekeeper in his bubble
     "snore": mix(*(tone(74 + i % 2 * 9, 88 - i % 2 * 7, 0.13, 9, i * 0.085, 0.8) * (0.4 + 0.6 * math.sin(math.pi * i / 15)) for i in range(16)), tone(330, 210, 0.8, 4, 2.0, 0.1) * 0.25),
     "bubble_wobble": mix(*(tone(240 - i * 12, 330 - i * 22, 0.26, 9, i * 0.36, 0.3) * 0.7**i for i in range(6))),

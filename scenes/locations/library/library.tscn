@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/interaction/hidden_fry.gd" id="hidden_fry"]
+[ext_resource type="Script" path="res://scripts/effects/fry_shoal.gd" id="fry_shoal"]
 [ext_resource type="PackedScene" path="res://scenes/effects/curious_fish.tscn" id="curious_fish"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
 [ext_resource type="Script" path="res://scripts/locations/room.gd" id="room"]
@@ -479,6 +481,21 @@ stream = ExtResource("snd_stack")
 volume_db = -9.0
 pitch_scale = 1.0
 
+[node name="FryPink" type="Area2D" parent="Interactables" groups=["feels_puff"]]
+position = Vector2(804, 540)
+script = ExtResource("hidden_fry")
+color = &"pink"
+window = PackedVector2Array(-88, -29, -13, -29, -13, 22, -88, 22)
+rest_offset = Vector2(81, 0)
+pause_min = 6.0
+pause_max = 11.0
+peek_time = 1.4
+shade = Color(0.72, 0.66, 0.8, 1)
+text_id = "FRY"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/FryPink"]
+polygon = PackedVector2Array(-89, -30, -12, -30, -12, 23, -89, 23)
+
 [node name="Entry" type="Marker2D" parent="."]
 position = Vector2(95, 640)
 scale = Vector2(0.6666667, 0.6666667)
@@ -496,6 +513,11 @@ visibility_rect = Rect2(-1200, -750, 2400, 1500)
 process_material = SubResource("p_plankton")
 
 [node name="CuriousFish" parent="." instance=ExtResource("curious_fish")]
+
+[node name="FryShoal" type="Node2D" parent="." node_paths=PackedStringArray("door")]
+script = ExtResource("fry_shoal")
+door = NodePath("../Entry")
+looks_at = Vector2(760, 880)
 
 [node name="Player" parent="." instance=ExtResource("player")]
 position = Vector2(760, 880)
@@ -520,3 +542,6 @@ material = SubResource("m_vignette")
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
+
+[connection signal="found" from="Interactables/FryPink" to="FryShoal" method="join"]
+[connection signal="said" from="FryShoal" to="." method="_on_said"]

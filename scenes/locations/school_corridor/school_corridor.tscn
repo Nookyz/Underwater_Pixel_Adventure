@@ -46,6 +46,11 @@
 [ext_resource type="AudioStream" path="res://assets/audio/octopus.wav" id="snd_octopus"]
 [ext_resource type="AudioStream" path="res://assets/audio/trophies.wav" id="snd_trophies"]
 [ext_resource type="AudioStream" path="res://assets/audio/vine.wav" id="snd_vine"]
+[ext_resource type="Script" path="res://scripts/interaction/hidden_fry.gd" id="hidden_fry"]
+[ext_resource type="Script" path="res://scripts/effects/fry_shoal.gd" id="fry_shoal"]
+[ext_resource type="Script" path="res://scripts/effects/eyelids.gd" id="eyelids"]
+[ext_resource type="Shader" path="res://shaders/eyelids.gdshader" id="eyelids_shader"]
+[ext_resource type="Script" path="res://scripts/locations/school_break.gd" id="school_break"]
 [ext_resource type="Script" path="res://scripts/interaction/teacher.gd" id="teacher_script"]
 [ext_resource type="Script" path="res://scripts/interaction/school_bell.gd" id="school_bell"]
 [ext_resource type="SpriteFrames" path="res://assets/locations/school_corridor/bell/bell_ringing_frames.tres" id="bell_ringing"]
@@ -59,6 +64,9 @@
 [ext_resource type="SpriteFrames" path="res://assets/characters/turtle_teacher/turtle_teacher_frames.tres" id="turtle"]
 [ext_resource type="Resource" path="res://resources/dialogues/turtle_first.tres" id="turtle_first"]
 [ext_resource type="Resource" path="res://resources/dialogues/turtle_later.tres" id="turtle_later"]
+
+[sub_resource type="ShaderMaterial" id="m_eyelids"]
+shader = ExtResource("eyelids_shader")
 
 [sub_resource type="ShaderMaterial" id="m_sway"]
 shader = ExtResource("wave_sway")
@@ -594,6 +602,19 @@ stream = ExtResource("snd_crayon")
 volume_db = -10.0
 pitch_scale = 1.0
 
+[node name="FryLilac" type="Area2D" parent="Interactables" groups=["feels_puff"]]
+position = Vector2(1345, 741)
+script = ExtResource("hidden_fry")
+color = &"lilac"
+rest_offset = Vector2(0, 108)
+pause_min = 6.0
+pause_max = 11.0
+peek_time = 1.3
+text_id = "FRY"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/FryLilac"]
+polygon = PackedVector2Array(-77, -51, 75, -51, 75, 15, -77, 15)
+
 [node name="Turtle" type="Area2D" parent="Interactables"]
 position = Vector2(1290, 870)
 script = ExtResource("teacher_script")
@@ -624,6 +645,39 @@ position = Vector2(-75, -143)
 [node name="Approach" type="Marker2D" parent="Interactables/Turtle"]
 position = Vector2(-335, -20)
 
+[node name="FryCoral" type="Area2D" parent="Interactables" groups=["feels_puff"]]
+position = Vector2(332, 549)
+script = ExtResource("hidden_fry")
+color = &"coral"
+window = PackedVector2Array(-42, 32, 42, 32, 42, 91, -42, 91)
+is_upright = true
+pause_min = 7.0
+pause_max = 13.0
+text_id = "FRY"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/FryCoral"]
+polygon = PackedVector2Array(-32, 33, 32, 33, 32, 79, -32, 79)
+
+[node name="FryTurquoise" type="Area2D" parent="Interactables" groups=["feels_puff"]]
+position = Vector2(647, 687)
+script = ExtResource("hidden_fry")
+color = &"turquoise"
+window = PackedVector2Array(-74, -47, -49, -47, -49, 48, -74, 48)
+faces_right = true
+pause_min = 8.0
+pause_max = 14.0
+text_id = "FRY"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Interactables/FryTurquoise"]
+polygon = PackedVector2Array(-74, -37, -47, -37, -47, 41, -74, 41)
+
+[node name="SchoolBreak" type="Node2D" parent="." node_paths=PackedStringArray("teacher", "classroom_door", "shoal", "eyelids")]
+script = ExtResource("school_break")
+teacher = NodePath("../Interactables/Turtle")
+classroom_door = NodePath("../EntryFromClassroom")
+shoal = NodePath("../FryShoal")
+eyelids = NodePath("../Eyelids")
+
 [node name="Entry" type="Marker2D" parent="."]
 position = Vector2(100, 590)
 scale = Vector2(0.6666667, 0.6666667)
@@ -650,6 +704,12 @@ process_material = SubResource("p_plankton")
 
 [node name="CuriousFish" parent="." instance=ExtResource("curious_fish")]
 
+[node name="FryShoal" type="Node2D" parent="." node_paths=PackedStringArray("door")]
+script = ExtResource("fry_shoal")
+places = PackedVector2Array(340, 830, 520, 860, 250, 920, 430, 945, 610, 960, 330, 1015)
+door = NodePath("../Entry")
+looks_at = Vector2(1290, 870)
+
 [node name="Player" parent="." instance=ExtResource("player")]
 position = Vector2(860, 885)
 
@@ -674,4 +734,18 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 
-[connection signal="rang" from="Interactables/Bell" to="Interactables/Turtle" method="_on_bell_rang"]
+[node name="Eyelids" type="ColorRect" parent="."]
+visible = false
+material = SubResource("m_eyelids")
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("eyelids")
+
+[connection signal="rang" from="Interactables/Bell" to="Interactables/Turtle" method="startle"]
+[connection signal="rang" from="Interactables/Bell" to="SchoolBreak" method="_on_bell_rang"]
+[connection signal="calmed_down" from="SchoolBreak" to="Interactables/Turtle" method="call_player"]
+[connection signal="said" from="SchoolBreak" to="." method="_on_said"]
+[connection signal="found" from="Interactables/FryLilac" to="FryShoal" method="join"]
+[connection signal="found" from="Interactables/FryCoral" to="FryShoal" method="join"]
+[connection signal="found" from="Interactables/FryTurquoise" to="FryShoal" method="join"]
+[connection signal="said" from="FryShoal" to="." method="_on_said"]

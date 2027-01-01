@@ -288,7 +288,55 @@ def burst():
     return frames
 
 
-ANIMATIONS = {"idle": (idle, True), "react": (react, False), "burst": (burst, False)}
+def upright(i, period):
+    """Awake and on duty: he hangs straight and tries to look stern."""
+    return dict(phase=round(i / period * math.tau * (period // 32 or 1), 4), fins=0.9, y=round(1.3 * wave(i, period), 1), tilt=round(0.8 * wave(i, period, period / 4), 2), lid=0.18, brow=(-3.0, 4.0))
+
+
+def wake():
+    """The rhyme reaches him while he nods off again: he jumps so that the cap flies up, shakes himself and is awake."""
+    frames = []
+    for i in range(36):
+        drowsy = glide(i, (0, 0.5), (2, 0.5), (4, 0), (36, 0))
+        start = glide(i, (0, 0), (2, 0), (4, 1), (14, 1), (22, 0), (36, 0))
+        done = glide(i, (0, 0), (22, 0), (32, 1), (36, 1))
+        hop = 96 * math.sin(math.pi * min(1, max(0, (i - 2) / 12)))
+        shake = max(0.0, 1 - abs(i - 18) / 8) * wave(i, 4)
+        frames.append((dict(
+            phase=round(i / 36 * 3 * math.tau, 4), fins=round(0.9 + 0.7 * start, 2), y=round(-5 * start, 1), tilt=round(-3 * drowsy + 7 * start + 5 * shake, 2),
+            squash=round(-0.04 * start, 3), side=round(16 * drowsy - 40 * start, 1), lid=round(0.18 * (1 - start) + 0.82 * drowsy, 2), look=round(-0.6 * start * (i < 20), 2),
+            brow=(round(22 * drowsy + 36 * start - 3 * done, 1), round(12 * drowsy + 6 * start + 4 * done, 1)), cap=(round(-14 * drowsy + 10 * shake, 1), round(34 * drowsy - hop, 1), round(-7 * drowsy + 9 * start, 1)),
+            mouth=round(56 * start, 1),
+        ), None, None))  # fmt: skip
+    return frames
+
+
+def awake():
+    """Looks for order to the left and to the right, and blinks."""
+    frames = []
+    for i in range(96):
+        look = glide(i, (0, 0), (22, 0), (27, -1), (44, -1), (50, 0.9), (68, 0.9), (74, 0), (96, 0))
+        blink = max(glide(i, (0, 0), (at, 0), (at + 1, 1), (at + 2, 1), (at + 4, 0), (96, 0)) for at in (12, 47, 82))
+        move = upright(i, 96) | dict(look=round(look, 2))
+        move["lid"] = round(0.18 + 0.82 * blink, 2)
+        frames.append((move, None, None))
+    return frames
+
+
+def awake_talk():
+    """Speaks: the jaw opens four times in a loop, the brow and the side fin stress the words."""
+    frames = []
+    for i in range(24):
+        gap = (0, 26, 50, 34, 10, 0, 30, 46, 22, 0, 0, 38, 52, 28, 6, 0, 24, 40, 48, 20, 0, 14, 30, 8)[i]
+        move = upright(i, 24) | dict(mouth=float(gap), side=round(-12 * max(0.0, wave(i, 24)), 1), brow=(round(-3 + 0.24 * gap, 1), 4.0))
+        frames.append((move, None, None))
+    return frames
+
+
+ANIMATIONS = {
+    "idle": (idle, True), "react": (react, False), "burst": (burst, False),
+    "wake": (wake, False), "awake": (awake, True), "awake_talk": (awake_talk, True),
+}  # fmt: skip
 
 
 def draw(what):
