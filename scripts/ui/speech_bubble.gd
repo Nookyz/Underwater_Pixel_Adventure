@@ -81,6 +81,10 @@ func say(text: String, speaker: Node2D) -> void:
 	_tween.tween_callback(hide)
 
 
+func is_spoken_by(speaker: Node2D) -> bool:
+	return speaker == _speaker
+
+
 ## Completes the text, or tells that it was read.
 func go_on() -> void:
 	if not visible:

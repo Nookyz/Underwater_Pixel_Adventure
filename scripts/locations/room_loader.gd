@@ -8,6 +8,7 @@ signal items_paid(item: ItemData, count: int, to: Vector2)
 signal item_suggested(item: ItemData)
 signal object_used
 signal remark_made(key: String)
+signal speech_made(key: String, speaker: Node2D)
 signal talk_started(talk: DialogueData, talker: Talker)
 ## The player leaves the room, it starts to fade.
 signal room_left
@@ -50,6 +51,7 @@ func _enter(scene: PackedScene, entry: StringName) -> void:
 	_room.item_suggested.connect(item_suggested.emit)
 	_room.object_used.connect(object_used.emit)
 	_room.remark_made.connect(remark_made.emit)
+	_room.speech_made.connect(speech_made.emit)
 	_room.talk_started.connect(talk_started.emit)
 	_room.exit_used.connect(_on_exit_used)
 	add_child(_room)

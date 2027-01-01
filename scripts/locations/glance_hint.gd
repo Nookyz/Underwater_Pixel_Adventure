@@ -34,11 +34,11 @@ func _input(event: InputEvent) -> void:
 
 
 func _give_hint() -> void:
-	var hidden: Array[ItemSource] = []
+	var hidden: Array[Interactable] = []
 	for node in _objects.get_children():
-		var source := node as ItemSource
-		if source and source.can_be_found():
-			hidden.append(source)
+		var interactable := node as Interactable
+		if interactable and interactable.can_be_found():
+			hidden.append(interactable)
 	if hidden.is_empty():
 		return
 	var point := hidden[_hint_count % hidden.size()].global_position

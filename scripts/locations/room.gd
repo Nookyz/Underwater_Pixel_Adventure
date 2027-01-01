@@ -11,6 +11,8 @@ signal item_suggested(item: ItemData)
 signal object_used
 ## The hero has something to say: a key of localization/remarks.csv.
 signal remark_made(key: String)
+## Someone else says something in passing: a key of localization/remarks.csv.
+signal speech_made(key: String, speaker: Node2D)
 signal talk_started(talk: DialogueData, talker: Talker)
 signal exit_used(target_room: String, target_entry: StringName)
 
@@ -75,6 +77,14 @@ func _ready() -> void:
 
 func get_player() -> Player:
 	return _player
+
+
+## Connected in the scenes to those who speak in passing. [param speaker] is null when the hero says it.
+func _on_said(key: String, speaker: Node2D) -> void:
+	if speaker:
+		speech_made.emit(key, speaker)
+	else:
+		remark_made.emit(key)
 
 
 func _on_interactable_clicked(interactable: Interactable) -> void:

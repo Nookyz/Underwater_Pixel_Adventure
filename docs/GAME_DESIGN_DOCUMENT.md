@@ -150,7 +150,15 @@ The path in the depth leads to the school corridor, the one between the posts on
 
 The teacher, an old turtle (the user's picture), floats on the right of the corridor. He nods off, starts up and pretends that he was awake. In the first talk he waits for the break, praises the questions of the missing pupil and sends the hero to the street for the clapper; afterwards he only asks whether the break has come. If the hero already carries the clapper, he recognizes it and asks to hang it back. After the first ring he starts up, the hero swims to him by itself, and he gives the key to the yellow locker; later he enjoys the break. Every ring startles him. Place, size and texts are proposals.
 
-**Not built:** the yellow locker, so its key has no use yet; the fry and their game.
+**Hide-and-seek:** at the first ring six fry rush out of the classroom, announce the game, and the hero closes its eyes and counts to five. The screen is dark meanwhile, so nobody sees where they go (the user's wish). Three hide in the corridor, two in the classroom, one in the library (the user's choice; the user wanted some hidden well). The places are proposals:
+- Easy: a coral tail under the red scarf. Medium: a turquoise tail caught in the turquoise locker; the mint one behind a desk.
+- Hard, seen only for a moment: behind the teacher's shell, in the eye of the skull, in a gap between the books of the library.
+- A giggle sounds when one peeks out. Puffing up nearby makes them peek at once. After a while without clicks the hero looks at them. The cursor does not give them away.
+- Whoever is found waits in the corridor; nobody follows the hero (the user's wish). Once all are there, they wake the dozing teacher with their rhyme; the hero thinks of the gatekeeper, or, if he was not seen yet, the fry want to see the toys. Then they swim ahead to the market lane.
+
+**Waking the gatekeeper:** the fry wait beside him. A click makes them shout in vain: he does not hear through the bubble. After a puff bursts it, the rhyme wakes him for good, and the fry swim back to school. Without the fry he nods off again, and the hero says that somebody louder is needed. Awake, he asks what the hero wants in the city and still lets nobody through. Texts are proposals.
+
+**Not built:** the yellow locker, so its key has no use yet; the reason that makes the gatekeeper step aside, and the city behind him.
 
 **The classroom** (behind the middle door of the corridor): the user's picture of a biology lesson. Ten things react to a click: chart, books, skull, drawers, the chalk skeleton that swims around the board, three jars, a seashell and a blue notebook with crosses like those on the hero's map. What they do, the notebook, the empty desk and all remarks are proposals.
 

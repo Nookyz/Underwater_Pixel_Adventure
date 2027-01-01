@@ -26,8 +26,8 @@ func _ready() -> void:
 	if _animation:
 		_animation.frame_changed.connect(_on_frame_changed)
 		if _animation.sprite_frames.has_animation(&"idle"):
-			_animation.animation_finished.connect(_animation.play.bind(&"idle"))
-			_animation.play(&"idle")
+			_animation.animation_finished.connect(_rest)
+			_rest()
 
 
 func needs_comment() -> bool:
@@ -48,6 +48,10 @@ func _interact() -> void:
 		_bubbles.restart()
 	if _animation:
 		_animation.play(&"react")
+
+
+func _rest() -> void:
+	_animation.play(&"idle")
 
 
 func _on_frame_changed() -> void:

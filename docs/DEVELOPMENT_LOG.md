@@ -2,6 +2,15 @@
 
 Newest first. A few lines per entry: what changed, decisions, remaining issues.
 
+## 2027-01-01: Hide-and-seek
+- The first ring starts a break: the fry rush out and announce the game; the hero counts to five with closed eyes, the screen is dark, and they hide in three rooms (`SchoolBreak`, `Eyelids`, `HiddenFry`). The found ones wait in the corridor and wake the teacher at the end.
+- On the user's wish they no longer follow the hero. They wait on the market lane and wake the gatekeeper there once his bubble has burst (`GuardAwakening`). He got the animations `wake`, `awake` and `awake_talk`; the old ones are unchanged.
+- The teacher calls the hero for the key only after the fry have hidden. Other characters can now speak in passing (`Room.speech_made`).
+- Hiding places, texts and three new sounds are proposals. Missing: the reason to let the hero into the city. Waits for the user's approval.
+
+## 2027-01-01: The fry
+- Six little mackerels from the user's picture in six colors (`mackerel_fry.py`), size and colors approved. Animations: `idle`, `swim`, `giggle` (in hiding), `found` (once: startled, then a somersault), `shout` (the counting rhyme).
+
 ## 2027-01-01: The school bell rings
 - The clapper is used on the bell in the school corridor and stays there (`SchoolBell`). The bell with a clapper is a second sheet, `bell_ringing`; the clapper is the one from the user's picture, the silent bell is unchanged. New sounds `school_bell`, `clapper_set`.
 - The teacher (`Teacher`) has three more talks: the hero carries the clapper, after the first ring, during the break. After the ring he calls the hero and gives the key to the yellow locker (new icon). In the draft of the quests the game of the fry comes before the key; until it exists the key follows the ring at once.
